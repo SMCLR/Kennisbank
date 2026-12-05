@@ -73,7 +73,7 @@ Alleen bedoeld voor ontwikkelen; luistert op `127.0.0.1`.
 |---|---|
 | Interface bevat geen editor, verwijder- of importfunctie | Geslaagd |
 | `#/new` en `#/edit` tonen alleen een melding | Geslaagd (code) en in de browser bekeken |
-| Lokale opslag alleen voor stijl, zoekgeschiedenis en meldingen | Geslaagd |
+| Lokale opslag alleen voor stijl, zoekgeschiedenis, meldingen en of het menu "Meer" zichtbaar is | Geslaagd |
 | `POST`, `PUT`, `DELETE`, `PATCH` naar de lokale server geven `405` | Geslaagd |
 | Padtraversal, verborgen mappen, `scripts/`, `tests/`, null-byte geven geen bestand | Geslaagd |
 | Beveiligingsheaders aanwezig | Geslaagd |

@@ -10,7 +10,7 @@
   }
 
   var esc = KB.escapeHtml;
-  var LS_THEME = 'tkb.theme', LS_HIST = 'tkb.history.v1', LS_UNLOCKED = 'tkb.unlocked.v1';
+  var LS_THEME = 'tkb.theme', LS_HIST = 'tkb.history.v1', LS_UNLOCKED = 'tkb.unlocked.v1', LS_MORE = 'tkb.more.v1';
   var DATA = (window.KB_DATA && Array.isArray(window.KB_DATA.articles)) ? window.KB_DATA : null;
   var BUILTIN = DATA ? DATA.articles : [];
   var CATS = KB.CATEGORIES, catById = {}, wpByCode = {};
@@ -250,9 +250,14 @@
     CATS.forEach(function (c) {
       h += '<li>' + navLink('c:' + c.id, '#/c/' + c.id, c.letter, c.title, String(countIn(c.id))) + '</li>';
     });
-    h += '</ul><p class="nav-heading">Meer</p><ul class="nav-list">';
-    h += '<li>' + navLink('wp', '#/wp', '', 'Werkprocessen', '') + '</li>';
-    h += '<li>' + navLink('manage', '#/beheer', '', 'Info en export', '') + '</li></ul></nav>';
+    h += '</ul>';
+    // "Meer" is verborgen tot je 8x achter elkaar op Overzicht klikt.
+    if (moreVisible()) {
+      h += '<p class="nav-heading">Meer</p><ul class="nav-list">';
+      h += '<li>' + navLink('wp', '#/wp', '', 'Werkprocessen', '') + '</li>';
+      h += '<li>' + navLink('manage', '#/beheer', '', 'Info en export', '') + '</li></ul>';
+    }
+    h += '</nav>';
     $('#sidebar').innerHTML = h;
   }
   function navLink(key, href, letter, title, count) {
@@ -275,7 +280,28 @@
     if (document.body.classList.contains('nav-open')) closeDrawer(); else openDrawer();
   });
   scrim.addEventListener('click', closeDrawer);
-  $('#sidebar').addEventListener('click', function (e) { if (e.target.closest('a')) closeDrawer(); });
+  $('#sidebar').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    closeDrawer();
+    if (a.getAttribute('href') === '#/') countHomeClick();
+  });
+
+  /* ---------- verborgen menu "Meer" ---------- */
+  var MORE_CLICKS = 8, MORE_GAP_MS = 2000, homeClicks = 0, lastHomeClick = 0;
+  function moreVisible() { return lsGet(LS_MORE) === '1'; }
+  function countHomeClick() {
+    var now = Date.now();
+    homeClicks = now - lastHomeClick <= MORE_GAP_MS ? homeClicks + 1 : 1;
+    lastHomeClick = now;
+    if (homeClicks < MORE_CLICKS) return;
+    homeClicks = 0;
+    var show = !moreVisible();
+    lsSet(LS_MORE, show ? '1' : '0');
+    renderSidebar();
+    if (KB.parseRoute(location.hash).name === 'home') render();
+    toast(show ? 'Werkprocessen en Info en export staan nu in het menu.' : 'Werkprocessen en Info en export zijn weer verborgen.');
+  }
 
   /* ---------- zoekbalk en suggesties ---------- */
   var qEl = $('#q'), sugEl = $('#suggest'), sugItems = [], sugActive = -1;
@@ -415,7 +441,7 @@
       return '<li class="cat-item"><span class="count">' + countIn(c.id) + '</span><span class="letter">' + esc(c.letter) + '</span><a href="#/c/' + esc(c.id) + '">' + esc(c.title) + '</a><p>' + esc(c.description) + '</p></li>';
     }).join('') + '</ul>';
     h += '<h2>Recent bijgewerkt</h2>' + articleList(recent, true);
-    h += '<h2>Werkprocessen</h2><p>Bekijk welke artikelen bij welk werkproces (Basisdeel en Profieldeel) horen. <a href="#/wp">Naar het werkprocessen-overzicht</a></p>';
+    if (moreVisible()) h += '<h2>Werkprocessen</h2><p>Bekijk welke artikelen bij welk werkproces (Basisdeel en Profieldeel) horen. <a href="#/wp">Naar het werkprocessen-overzicht</a></p>';
     if (hist.length) {
       h += '<h2>Recent gezocht</h2><ul class="history">' + hist.map(function (q) { return '<li><a href="' + esc(searchHash({ q: q })) + '">' + esc(q) + '</a></li>'; }).join('') + '</ul>' +
         '<button type="button" class="linkbtn small" data-act="clear-hist">Zoekgeschiedenis wissen</button>';
