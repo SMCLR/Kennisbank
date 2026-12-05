@@ -775,14 +775,9 @@
         list.filter(function (c) { return c.group === g; }).forEach(function (c) {
           var lines = c.cmd.split('\n');
           var hay = KB.fold([c.cmd, c.desc, c.group, t.title, c.mode].join(' '));
-          h += '<li class="cmd-item" data-s="' + esc(hay) + '"><details><summary><code>' + esc(lines[0]) + '</code>' +
+          h += '<li class="cmd-item" data-s="' + esc(hay) + '"><a class="cmd-link" href="#/commandos/' + esc(encodeURIComponent(c.id)) + '"><code>' + esc(lines[0]) + '</code>' +
             (lines.length > 1 ? '<span class="cmd-more">+' + (lines.length - 1) + ' regel' + (lines.length > 2 ? 's' : '') + '</span>' : '') +
-            (c.warn ? '<span class="badge b-warn" title="Let op">Let op</span>' : '') + '</summary>' +
-            '<div class="cmd-body"><p class="cmd-desc">' + esc(c.desc) + '</p>' +
-            (c.mode ? '<p class="cmd-mode">Typ in: <code>' + esc(c.mode) + '</code></p>' : '') +
-            (c.warn ? '<blockquote class="callout callout-warn"><strong class="callout-title">Let op</strong> ' + esc(c.warn) + '</blockquote>' : '') +
-            '<figure class="codeblock"><figcaption><span class="lang">' + esc(t.lang) + '</span><button type="button" class="copy" data-copy>Kopieer</button></figcaption>' +
-            '<pre tabindex="0"><code>' + KB.highlight(c.cmd, t.lang) + '</code></pre></figure></div></details></li>';
+            (c.warn ? '<span class="badge b-warn">Let op</span>' : '') + '</a></li>';
         });
         h += '</ul></div>';
       });
@@ -828,6 +823,95 @@
         apply();
       }
     };
+  }
+
+  /* ---------- één commando, als artikel ---------- */
+  function cmdPrompt(c) {
+    var m = c.mode || '';
+    if (c.topic === 'cisco') return m ? (m.charAt(0) === '(' ? 'Router' + m : m) + ' ' : 'Router# ';
+    if (c.topic === 'windows') return 'C:\\> ';
+    if (c.topic === 'powershell') return 'PS C:\\> ';
+    return '$ ';
+  }
+  function cmdExample(c) {
+    var lines = c.cmd.split('\n'), p = cmdPrompt(c);
+    if (c.topic === 'cisco') {
+      // Bovenste regels krijgen de prompt van de modus; ingesprongen regels de prompt van de submodus
+      // die het vorige commando opent (zoals IOS die toont). Onbekende submodus: regel zonder prompt.
+      var SUB = [
+        [/^interface range /, 'config-if-range'], [/^interface /, 'config-if'], [/^line /, 'config-line'],
+        [/^vlan \d/, 'config-vlan'], [/^router /, 'config-router'], [/^ip dhcp pool /, 'dhcp-config'],
+        [/^ip access-list standard /, 'config-std-nacl'], [/^ip access-list extended /, 'config-ext-nacl'],
+        [/^ipv6 access-list /, 'config-ipv6-acl'], [/^ipv6 dhcp pool /, 'config-dhcpv6'], [/^radius server /, 'config-radius-server']
+      ];
+      var inConfig = /^\(config/.test(c.mode || ''), sub = '';
+      return lines.map(function (l) {
+        if (/^\s/.test(l)) return sub ? 'Router(' + sub + ')#' + l : l;
+        if (inConfig && (l === 'exit' || l === 'end')) {
+          // exit/end wordt getypt in de submodus waar je op dat moment zit.
+          var out = (sub ? 'Router(' + sub + ')# ' : p) + l;
+          if (l === 'end') p = 'Router# ';
+          sub = '';
+          return out;
+        }
+        sub = '';
+        if (inConfig) SUB.some(function (s) { if (s[0].test(l)) { sub = s[1]; return true; } return false; });
+        return p + l;
+      }).join('\n');
+    }
+    if (c.topic === 'powershell') return lines.map(function (l, i) { return (i ? '>> ' : p) + l; }).join('\n');
+    return p + lines.join('\n');
+  }
+  function cmdCode(text, lang, label) {
+    return '<figure class="codeblock"><figcaption><span class="lang">' + esc(label || lang) + '</span><button type="button" class="copy" data-copy>Kopieer</button></figcaption>' +
+      '<pre tabindex="0"><code>' + (lang ? KB.highlight(text, lang) : esc(text)) + '</code></pre></figure>';
+  }
+  function viewCommand(id) {
+    activeNav = 'commands';
+    var c = null;
+    for (var i = 0; i < CMDS.length; i++) if (CMDS[i].id === id) { c = CMDS[i]; break; }
+    if (!c) return notFound('Commando niet gevonden', 'Dit commando bestaat niet (meer). <a href="#/commandos">Naar alle commando\'s</a>.');
+    var t = CMD_TOPICS.filter(function (x) { return x.id === c.topic; })[0] || { title: c.topic, lang: 'text' };
+    var first = c.cmd.split('\n')[0];
+    var h = '<nav class="breadcrumb" aria-label="Broodkruimel"><ol><li><a href="#/commandos">Commando\'s</a></li>' +
+      '<li><a href="' + esc(cmdHash(c.topic, '')) + '">' + esc(t.title) + '</a></li>' +
+      '<li aria-current="page">' + esc(c.group) + '</li></ol></nav>';
+    h += '<article class="article cmd-article"><h1 class="cmd-title"><code>' + esc(first) + '</code></h1>';
+    h += '<p class="lead">' + esc(c.desc) + '</p>';
+    if (c.warn) h += '<blockquote class="callout callout-warn"><strong class="callout-title">Let op</strong> ' + esc(c.warn) + '</blockquote>';
+
+    if (c.about) h += '<h2 id="h-achtergrond">Achtergrond: ' + esc(c.group) + '</h2><p>' + esc(c.about) + '</p>';
+    h += '<dl class="cmd-facts"><dt>Onderwerp</dt><dd>' + esc(t.title) + '</dd><dt>Onderdeel</dt><dd>' + esc(c.group) + '</dd>' +
+      (c.mode ? '<dt>Typ in</dt><dd><code>' + esc(c.mode) + '</code></dd>' : '') + '</dl>';
+
+    h += '<h2 id="h-commando">Commando</h2>' + cmdCode(c.cmd, t.lang, t.lang);
+    if (/<[^>]+>/.test(c.cmd)) h += '<p class="muted">Vervang de delen tussen &lt; en &gt; door je eigen waarden.</p>';
+
+    h += '<h2 id="h-voorbeeld">Voorbeeld</h2><p>Zo ziet het eruit als je het typt' + (c.mode ? ' (vanuit <code>' + esc(c.mode) + '</code>)' : '') + ':</p>' +
+      cmdCode(cmdExample(c), '', 'voorbeeld');
+
+    var siblings = CMDS.filter(function (x) { return x.topic === c.topic && x.group === c.group && x.id !== c.id; });
+    if (siblings.length) {
+      h += '<h2 id="h-hoort">Hoort hierbij</h2><p>Andere commando\'s bij ' + esc(c.group) + ':</p><ul class="cmd-related">' + siblings.map(function (x) {
+        return '<li><a href="#/commandos/' + esc(encodeURIComponent(x.id)) + '"><code>' + esc(x.cmd.split('\n')[0]) + '</code></a><span>' + esc(x.desc) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+
+    var words = first.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(function (w) { return w && !/^(sudo|no|do|-.*|\d.*|\|)$/.test(w); });
+    var f = {};
+    if (c.topic === 'cisco') f.category = 'cisco';
+    var res = [];
+    if (words.length) {
+      res = KB.search(INDEX, words.slice(0, 2).join(' '), f);
+      if (!res.length && words.length > 1) res = KB.search(INDEX, words[0], f);
+    }
+    if (res.length) {
+      h += '<h2 id="h-artikelen">Meer lezen</h2><ul class="article-list">' + res.slice(0, 5).map(function (r) {
+        return '<li>' + aLink(r.article.slug, esc(r.article.title)) + '<span class="li-desc">' + esc(r.article.description) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    h += '<p class="cmd-back"><a href="' + esc(cmdHash(c.topic, '')) + '">Alle ' + esc(t.title) + '-commando\'s</a></p></article>';
+    return { title: first, html: h };
   }
 
   /* ---------- info en export (alleen-lezen) ---------- */
@@ -919,6 +1003,7 @@
         case 'edit': activeNav = ''; v = notFound('Alleen-lezen', 'Artikelen toevoegen of bewerken kan niet in deze kennisbank. Wijzigingen lopen via de beheerder van de repository.'); break;
         case 'manage': v = viewManage(); break;
         case 'commands': v = viewCommands(r.params); break;
+        case 'command': v = viewCommand(r.id); break;
         default: activeNav = ''; v = notFound('Pagina niet gevonden', 'Deze pagina bestaat niet.');
       }
     } catch (err) {

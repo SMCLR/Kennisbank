@@ -4,6 +4,7 @@
 # Formaat (wordt gelezen door scripts/build.mjs):
 #   @topic <id>      onderwerp: cisco, windows, powershell, linux, tools
 #   @group <naam>    kopje binnen het onderwerp
+#   @about <tekst>   korte inleiding bij het kopje (getoond op de commandopagina)
 #   $ <regel>        commando; meerdere $-regels achter elkaar vormen één blok
 #   ~ <modus>        optioneel: modus of plek waar je het typt, bijv. (config)#
 #   > <tekst>        uitleg (verplicht)
@@ -13,6 +14,7 @@
 
 @topic cisco
 @group Basis en modi
+@about Cisco IOS werkt met modi. Elke modus heeft een eigen prompt en eigen commando's: user EXEC (>) om te kijken, privileged EXEC (#) voor beheer en de configuratiemodi (config)# om instellingen te wijzigen.
 
 $ enable
 ~ Router>
@@ -45,6 +47,7 @@ $ do show ip interface brief
 > Een show-commando uitvoeren zonder de configuratiemodus te verlaten.
 
 @group Basisconfiguratie en wachtwoorden
+@about De eerste stappen op een nieuw apparaat: naam, melding bij inloggen en wachtwoorden op de console, de VTY-lijnen en de overgang naar privileged EXEC.
 
 $ hostname S1
 ~ (config)#
@@ -93,6 +96,7 @@ $  login
 > Wachtwoord op de virtuele lijnen (Telnet/SSH) zetten.
 
 @group SSH
+@about SSH geeft versleuteld beheer op afstand. Nodig zijn een hostname, een domeinnaam, een RSA-sleutel, een lokale gebruiker en VTY-lijnen die alleen SSH toestaan.
 
 $ ip domain-name <domein>
 $ crypto key generate rsa general-keys modulus 2048
@@ -135,6 +139,7 @@ $ ssh -l admin 192.168.1.2
 > Vanaf een router of switch met SSH verbinden met een ander apparaat.
 
 @group SVI en router-interfaces
+@about Een switch krijgt een beheeradres op een SVI (interface vlan). Een router krijgt een IP-adres per fysieke of seriële interface. Interfaces op een router staan standaard uit.
 
 $ interface vlan 99
 $  ip address 192.168.99.2 255.255.255.0
@@ -164,6 +169,7 @@ $  no shutdown
 > Seriële link instellen. clock rate alleen aan de DCE-kant van de kabel.
 
 @group Switchpoorten
+@about Instellingen per switchpoort zoals snelheid en duplex, en de MAC-adrestabel waarmee de switch bepaalt waar frames heen gaan.
 
 $ interface f0/1
 $  description Naar PC1
@@ -201,6 +207,7 @@ $ show interfaces status
 > Overzicht van alle poorten: status, VLAN, duplex en snelheid.
 
 @group VLAN's
+@about Een VLAN deelt een switch op in losse logische netwerken (broadcastdomeinen). Een access-poort hoort bij één data-VLAN en eventueel een voice-VLAN.
 
 $ vlan 10
 $  name Sales
@@ -249,6 +256,7 @@ $ show interfaces f0/5 switchport
 > Switchport-modus, access-VLAN, trunkinstellingen en voice-VLAN van een poort.
 
 @group Trunks en DTP
+@about Een trunk draagt meerdere VLAN's over één link met 802.1Q-tags. Het native VLAN gaat zonder tag en moet aan beide kanten gelijk zijn. DTP onderhandelt automatisch over trunking.
 
 $ interface g0/1
 $  switchport trunk encapsulation dot1q
@@ -291,6 +299,7 @@ $ show dtp interface g0/1
 > DTP-status van een poort.
 
 @group Inter-VLAN routing
+@about Verkeer tussen VLAN's gaat via een router (router-on-a-stick met subinterfaces) of via een Layer 3-switch met een SVI per VLAN.
 
 $ interface g0/0/1.10
 $  description VLAN 10 - Sales
@@ -330,6 +339,7 @@ $  ip address 10.10.10.2 255.255.255.252
 > Switchpoort omzetten naar een gerouteerde poort met eigen IP-adres.
 
 @group IPv6
+@about IPv6-adressen en routes op Cisco IOS. Elke IPv6-interface heeft een link-local-adres (fe80::) en meestal ook een global unicast-adres.
 
 $ ipv6 unicast-routing
 ~ (config)#
@@ -381,6 +391,7 @@ $ show ipv6 neighbors
 > IPv6-buren (de IPv6-tegenhanger van de ARP-tabel).
 
 @group SLAAC en DHCPv6
+@about Clients kunnen een IPv6-adres zelf maken (SLAAC), extra gegevens halen bij een stateless DHCPv6-server, of alles krijgen van een stateful DHCPv6-server. De vlaggen in de Router Advertisement bepalen welke methode.
 
 $ ipv6 dhcp pool STATELESS
 $  dns-server 2001:db8:acad:1::254
@@ -424,6 +435,7 @@ $ show ipv6 dhcp interface
 > Welke interfaces DHCPv6 gebruiken.
 
 @group DHCPv4
+@about Een Cisco-router kan als DHCP-server werken, verzoeken doorsturen naar een andere server (relay) of zelf een adres krijgen als client.
 
 $ ip dhcp excluded-address 192.168.10.1 192.168.10.10
 ~ (config)#
@@ -472,6 +484,7 @@ $ debug ip dhcp server events
 ! Debug belast de CPU. Zet het daarna uit met undebug all.
 
 @group Statische routes
+@about Statische routes stel je handmatig in. Gebruik ze voor kleine netwerken, een standaardroute naar internet of als back-up (floating static).
 
 $ ip route 192.168.2.0 255.255.255.0 10.1.1.2
 ~ (config)#
@@ -514,6 +527,7 @@ $ show ip route | include S
 > Regels uit de routeringstabel filteren (hier: regels met een S).
 
 @group OSPF
+@about OSPF is een link-state routeringsprotocol. Routers worden buren, wisselen link-state-informatie uit en berekenen de kortste route op basis van de cost.
 
 $ router ospf 10
 $  router-id 1.1.1.1
@@ -595,6 +609,7 @@ $ show ip ospf database
 > De link-state database.
 
 @group Spanning Tree
+@about Spanning Tree voorkomt lussen in een geschakeld netwerk door overbodige verbindingen te blokkeren. Je kiest zelf welke switch root bridge wordt.
 
 $ spanning-tree mode rapid-pvst
 ~ (config)#
@@ -644,6 +659,7 @@ $ show spanning-tree interface f0/5 detail
 > Details van één poort.
 
 @group EtherChannel
+@about EtherChannel bundelt meerdere fysieke links tot één logische link. Dat geeft meer bandbreedte en redundantie zonder dat Spanning Tree poorten blokkeert.
 
 $ interface range f0/1 - 2
 $  shutdown
@@ -675,6 +691,7 @@ $ show interfaces f0/1 etherchannel
 > EtherChannel-gegevens van één poort.
 
 @group HSRP
+@about HSRP laat twee routers één virtuele gateway delen. Valt de actieve router uit, dan neemt de standby-router het adres over.
 
 $ interface g0/0/1
 $  ip address 192.168.1.2 255.255.255.0
@@ -692,6 +709,7 @@ $ show standby brief
 > HSRP-status in één regel per groep.
 
 @group Port Security en LAN-beveiliging
+@about Maatregelen op de switch tegen aanvallen in het LAN: beperken welke MAC-adressen op een poort mogen, valse DHCP-servers en ARP-spoofing blokkeren en VLAN-hopping voorkomen.
 
 $ interface f0/1
 $  switchport mode access
@@ -796,6 +814,7 @@ $ aaa authentication login default group radius local
 > Inloggen via een RADIUS-server, met lokale accounts als terugval.
 
 @group ACL's
+@about Een ACL filtert verkeer op een interface. Regels worden van boven naar beneden gelezen; de eerste treffer telt en aan het eind staat een onzichtbare deny any.
 
 $ access-list 10 remark Alleen LAN 10 toestaan
 $ access-list 10 permit 192.168.10.0 0.0.0.255
@@ -871,6 +890,7 @@ $ clear access-list counters
 > Tellers van de ACL's op nul zetten.
 
 @group NAT en PAT
+@about NAT vertaalt interne (private) adressen naar publieke adressen. PAT (overload) laat veel interne apparaten één publiek adres delen via poortnummers.
 
 $ interface g0/0/0
 $  ip nat inside
@@ -921,6 +941,7 @@ $ debug ip nat
 ! Debug belast de CPU. Zet het daarna uit met undebug all.
 
 @group CDP, LLDP, NTP, Syslog en SNMP
+@about Beheerprotocollen: buren ontdekken (CDP, LLDP), de klok gelijk zetten (NTP), meldingen centraal opslaan (Syslog) en monitoren (SNMP).
 
 $ cdp run
 ~ (config)#
@@ -991,6 +1012,7 @@ $ snmp-server contact <e-mailadres>
 > SNMP v2c alleen-lezen met locatie en contactpersoon.
 
 @group Configuratie opslaan en IOS-bestanden
+@about Wijzigingen staan eerst alleen in de running-config (geheugen). Pas na opslaan in de startup-config blijven ze bewaard na een herstart.
 
 $ copy running-config startup-config
 ~ Router#
@@ -1048,6 +1070,7 @@ $ reload
 ! Wist alle VLAN's en de configuratie. Alleen op een testswitch of bij een bewuste reset.
 
 @group Wachtwoordherstel (eigen apparatuur)
+@about Ben je het wachtwoord van je eigen router kwijt, dan kun je via de console en ROMMON opstarten zonder de opgeslagen configuratie en een nieuw wachtwoord instellen.
 
 $ confreg 0x2142
 $ reset
@@ -1066,6 +1089,7 @@ $ copy running-config startup-config
 > Wachtwoordherstel stap 2: configuratie terugladen, nieuw wachtwoord zetten en het configuratieregister terugzetten.
 
 @group Verificatie en troubleshooting
+@about Commando's om te controleren of alles werkt en om fouten te zoeken: status van interfaces, routes, bereikbaarheid en live meldingen.
 
 $ show ip interface brief
 > Alle interfaces met IP-adres en status in één overzicht.
@@ -1113,6 +1137,7 @@ $ undebug all
 
 @topic windows
 @group Netwerk
+@about Netwerkcommando's in de opdrachtprompt (CMD) van Windows: IP-instellingen bekijken en vernieuwen, bereikbaarheid testen en namen opzoeken.
 
 $ ipconfig
 > IP-adres, subnetmasker en gateway per adapter.
@@ -1161,6 +1186,7 @@ $ netstat -ano
 > Zelfde, met het proces-ID (PID) per verbinding.
 
 @group Systeem, GPO en beheerconsoles
+@about Systeemgegevens, lokale gebruikers, groepsbeleid (GPO) en beheerconsoles die je vanuit CMD of het venster Uitvoeren opent.
 
 $ winver
 > Windows-versie en buildnummer in een venster.
@@ -1200,6 +1226,7 @@ $ taskschd.msc
 
 @topic powershell
 @group Netwerk
+@about PowerShell-cmdlets voor netwerkadapters, IP-configuratie en routes. Ze geven objecten terug die je kunt filteren met Select en Where-Object.
 
 $ Get-NetAdapter
 > Netwerkadapters met status en verbindingssnelheid.
@@ -1227,6 +1254,7 @@ $ Resolve-DnsName <hostnaam>
 > Naam opzoeken via DNS.
 
 @group Active Directory
+@about Cmdlets uit de module ActiveDirectory (RSAT of een domeincontroller) om het domein, gebruikers, groepen en het wachtwoordbeleid te bekijken.
 
 $ Get-ADDomain
 > Gegevens van het domein.
@@ -1248,6 +1276,7 @@ $ Get-ADDefaultDomainPasswordPolicy
 > Wachtwoordbeleid van het domein.
 
 @group DNS en DHCP
+@about Cmdlets voor de rollen DNS-server en DHCP-server op Windows Server: zones, records, forwarders, scopes en leases.
 
 $ Get-DnsServerZone
 > Forward- en reverse-lookupzones op de DNS-server.
@@ -1274,6 +1303,7 @@ $ Get-DhcpServerv4Lease -ScopeId <scope-id>
 > Uitgedeelde adressen in een scope.
 
 @group Firewall en poorten
+@about De Windows Defender Firewall en luisterende poorten bekijken met PowerShell.
 
 $ Get-NetFirewallProfile | Select Name, Enabled, DefaultInboundAction, DefaultOutboundAction
 > Status en standaardactie van de drie firewallprofielen.
@@ -1288,6 +1318,7 @@ $     Sort LocalPort
 > Luisterende TCP-poorten met procesnaam.
 
 @group Updates, rollen en services
+@about Geïnstalleerde updates, serverrollen en draaiende services controleren.
 
 $ Get-HotFix | Sort InstalledOn -Descending | Select -First 15
 > De 15 laatst geïnstalleerde updates.
@@ -1299,6 +1330,7 @@ $ Get-Service | Where-Object {$_.Status -eq "Running"}
 > Draaiende services.
 
 @group Shares, rechten en RDP
+@about Gedeelde mappen, SMB-instellingen, NTFS-rechten en de instellingen van Extern bureaublad controleren.
 
 $ Get-SmbServerConfiguration | Select EnableSMB1Protocol, EnableSMB2Protocol, RequireSecuritySignature, EncryptData
 > Of SMBv1 uitstaat en of SMB-signing en -versleuteling aanstaan.
@@ -1319,6 +1351,7 @@ $ Get-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server
 > Of Network Level Authentication (NLA) aanstaat: 1 = aan.
 
 @group Logboeken en back-up
+@about Gebeurtenissen uit de logboeken filteren en de status van Windows Server Backup bekijken.
 
 $ Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} -MaxEvents 20 |
 $     Select TimeCreated, Message
@@ -1339,6 +1372,7 @@ $ Get-WBSummary
 
 @topic linux
 @group Netwerk
+@about Netwerkinstellingen en verbindingen op Linux bekijken met de moderne iproute2-commando's (ip, ss).
 
 $ ip a
 > Interfaces met IP-adressen en subnet (CIDR).
@@ -1356,6 +1390,7 @@ $ sudo ss -tulnp
 > Luisterende TCP- en UDP-poorten met het bijbehorende proces. Ouder alternatief: netstat -tulnp.
 
 @group Gebruikers en rechten
+@about Accounts, sudo-rechten, wachtwoordbeleid en aanmeldingen controleren. Veel van deze bestanden zijn alleen met sudo leesbaar.
 
 $ cat /etc/passwd | grep -vE 'nologin|false'
 > Accounts die kunnen inloggen (met een echte shell).
@@ -1393,6 +1428,7 @@ $ lastlog | grep -v "Never logged in"
 > Laatste aanmelding per account. Op nieuwere distributies vervangen door lastlog2.
 
 @group Systeem en updates
+@about Versie van distributie, kernel en software bekijken en controleren of er updates klaarstaan.
 
 $ cat /etc/os-release
 > Distributie en versie.
@@ -1423,6 +1459,7 @@ $ mysql --version
 > MySQL- of MariaDB-versie.
 
 @group Firewall
+@about De firewall op Linux bekijken. Afhankelijk van de distributie is dat UFW, firewalld, iptables of nftables.
 
 $ sudo ufw status verbose
 > UFW-status met regels en standaardbeleid (Ubuntu en Debian).
@@ -1441,6 +1478,7 @@ $ sudo firewall-cmd --list-all
 > Status en regels van firewalld (RHEL, Rocky).
 
 @group Webserver en SSH
+@about Configuratie van Apache, Nginx en de SSH-server controleren.
 
 $ ls -la /etc/apache2/sites-enabled/
 > Actieve Apache-sites.
@@ -1455,6 +1493,7 @@ $ sudo grep -iE 'Port|Protocol|PermitRootLogin|PasswordAuthentication|PermitEmpt
 > Belangrijkste beveiligingsinstellingen van de SSH-server.
 
 @group Logboeken
+@about Logbestanden staan meestal in /var/log. Hier kijk je of logging draait, wat er gelogd wordt en hoe lang logs bewaard blijven.
 
 $ systemctl status rsyslog systemd-journald
 > Of de logdiensten draaien.
@@ -1477,6 +1516,7 @@ $ grep -rnE '@|@@' /etc/rsyslog.conf /etc/rsyslog.d/
 > Of logs worden doorgestuurd naar een externe syslog-server (@ = UDP, @@ = TCP).
 
 @group Bestandsrechten
+@about Rechten op bestanden en mappen controleren, vooral in de webroot en op belangrijke systeembestanden.
 
 $ ls -la /var/www/html/
 > Eigenaar en rechten van de webroot.
@@ -1495,6 +1535,7 @@ $ find / -perm -4000 -type f 2>/dev/null
 > Programma's met de SUID-bit. Onbekende SUID-programma's zijn een risico.
 
 @group Taken, opslag en back-up
+@about Geplande taken (cron en systemd-timers), gekoppelde opslag en back-ups vinden.
 
 $ crontab -l
 $ sudo crontab -l
@@ -1521,6 +1562,7 @@ $ which rsync borg restic duplicity 2>/dev/null
 > Welke back-uptools geïnstalleerd zijn.
 
 @group Samba en NFS
+@about Configuratie van bestandsdeling via Samba (SMB) en NFS controleren.
 
 $ cat /etc/samba/smb.conf
 > Samba-configuratie. Let op guest ok = yes, writable = yes en min protocol.
@@ -1533,6 +1575,7 @@ $ sudo pdbedit -L
 
 @topic tools
 @group Inventarisatie (alleen met toestemming)
+@about Met nmap en arp-scan breng je in kaart welke apparaten en poorten in een netwerk actief zijn. Gebruik dit alleen op netwerken waarvoor je schriftelijke toestemming hebt.
 
 $ nmap -sn <subnet>/24 -oN discovery.txt
 > Actieve hosts zoeken zonder poortscan en het resultaat opslaan.
@@ -1563,6 +1606,7 @@ $ nmap -sT -sV -Pn -p- <IP> -oA scan_<host>
 ! Scan alleen systemen waarvoor je schriftelijke toestemming hebt.
 
 @group Versleuteling en webservers
+@about Controleren of een webserver HTTPS gebruikt, welk certificaat en welke TLS-versies, en of er onversleuteld verkeer over het netwerk gaat.
 
 $ curl -I http://<IP>
 > Alleen de HTTP-headers ophalen: is er een doorverwijzing naar HTTPS?
@@ -1582,6 +1626,7 @@ $ sudo tcpdump -i any -A port 80 or port 21 or port 23 -c 50
 ! Kan wachtwoorden en persoonlijke gegevens tonen. Alleen op je eigen netwerk of met toestemming.
 
 @group Shares (SMB en NFS)
+@about Vanaf een andere computer controleren welke shares een server aanbiedt en of die zonder inloggen bereikbaar zijn.
 
 $ smbclient -L //<IP> -N
 > Shares tonen zonder in te loggen (anoniem).

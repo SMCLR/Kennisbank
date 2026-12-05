@@ -469,13 +469,13 @@
     const items = [], errors = [];
     const topics = {};
     COMMAND_TOPICS.forEach(function (t) { topics[t.id] = 1; });
-    let topic = '', group = '', cur = null, lineNo = 0;
+    let topic = '', group = '', about = '', cur = null, lineNo = 0;
     function flush() {
       if (!cur) return;
       if (!cur.cmd.length) errors.push('regel ' + cur.line + ': uitleg of modus zonder commando');
       else if (!cur.desc) errors.push('regel ' + cur.line + ': commando zonder uitleg (> ...)');
       else if (!topic) errors.push('regel ' + cur.line + ': geen @topic');
-      else items.push({ topic: topic, group: group, cmd: cur.cmd.join('\n'), mode: cur.mode, desc: cur.desc, warn: cur.warn });
+      else items.push({ topic: topic, group: group, about: about, cmd: cur.cmd.join('\n'), mode: cur.mode, desc: cur.desc, warn: cur.warn });
       cur = null;
     }
     String(text || '').replace(/\r\n?/g, '\n').split('\n').forEach(function (raw) {
@@ -487,12 +487,13 @@
       const k = m[1], v = m[2];
       if (k === '@') {
         flush();
-        const d = /^(topic|group) (.+)$/.exec(v.trim());
-        if (!d) { errors.push('regel ' + lineNo + ': gebruik @topic of @group'); return; }
+        const d = /^(topic|group|about) (.+)$/.exec(v.trim());
+        if (!d) { errors.push('regel ' + lineNo + ': gebruik @topic, @group of @about'); return; }
         if (d[1] === 'topic') {
           if (!topics[d[2]]) errors.push('regel ' + lineNo + ': onbekend onderwerp ' + d[2]);
-          topic = d[2]; group = '';
-        } else group = d[2].slice(0, 120);
+          topic = d[2]; group = ''; about = '';
+        } else if (d[1] === 'group') { group = d[2].slice(0, 120); about = ''; }
+        else about = d[2].slice(0, 800);
         return;
       }
       if (!cur) cur = { cmd: [], mode: '', desc: '', warn: '', line: lineNo };
@@ -505,7 +506,15 @@
       else if (k === '!') cur.warn = (cur.warn ? cur.warn + ' ' : '') + v.trim().slice(0, 400);
     });
     flush();
-    items.forEach(function (c, i) { c.id = c.topic + '-' + (i + 1); });
+    // Vaste, leesbare adressen: onderwerp + eerste regel van het commando.
+    const seen = {};
+    items.forEach(function (c) {
+      const base = c.topic + '-' + (slugify(c.cmd.split('\n')[0]) || 'commando');
+      let id = base, n = 2;
+      while (seen[id]) id = base + '-' + n++;
+      seen[id] = 1;
+      c.id = id;
+    });
     return { items: items, errors: errors };
   }
 
@@ -676,7 +685,7 @@
       case 'new': return { name: 'new', params: params };
       case 'edit': return { name: 'edit', slug: p[1], params: params };
       case 'beheer': return { name: 'manage', params: params };
-      case 'commandos': return { name: 'commands', params: params };
+      case 'commandos': return p[1] ? { name: 'command', id: p[1], params: params } : { name: 'commands', params: params };
       default: return { name: 'notfound', params: params };
     }
   }
