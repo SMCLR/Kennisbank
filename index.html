@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Offline technische kennisbank voor IT Systems and Devices.">
+<title>Technical Reference</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/secret.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Naar de inhoud</a>
+
+<header class="topbar">
+  <button type="button" id="navToggle" class="icon-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Menu openen">
+    <span class="burger" aria-hidden="true"></span>
+  </button>
+  <a class="brand" href="#/">Technical Reference</a>
+  <form id="searchForm" class="search" role="search" autocomplete="off">
+    <label for="q" class="sr-only">Zoeken in de kennisbank</label>
+    <input id="q" name="q" type="search" placeholder="Zoek op commando, foutmelding of onderwerp (Ctrl+K)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" autocomplete="off" spellcheck="false">
+    <ul id="suggest" class="suggest" role="listbox" aria-label="Zoeksuggesties" hidden></ul>
+  </form>
+  <label class="theme-control" for="themeSelect">
+    <span class="hide-sm">Stijl</span>
+    <select id="themeSelect" aria-label="Website-uiterlijk kiezen">
+      <option value="classic">Klassiek</option>
+      <option value="night">Middernacht</option>
+      <option value="ocean">Oceaan</option>
+      <option value="forest">Bos</option>
+      <option value="lilac">Sering</option>
+      <option value="sunset">Zonsondergang</option>
+      <option value="terminal">Terminal</option>
+    </select>
+  </label>
+  <div id="bell" class="bell">
+    <button type="button" id="bellBtn" class="bell-btn" aria-haspopup="true" aria-expanded="false" aria-controls="bellPanel" aria-label="Meldingen">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 16a1 1 0 0 0 .9 1.5h13.4a1 1 0 0 0 .9-1.500L18 12.600V9a6 6 0 0 0-6-6zm-2 16a2 2 0 0 0 4 0z" fill="currentColor"/></svg>
+      <span id="bellCount" class="bell-count" hidden>0</span>
+    </button>
+    <div id="bellPanel" class="bell-panel" role="region" aria-label="Nieuwe artikelen" hidden></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Navigatie"></aside>
+  <div class="content">
+    <div id="banner"></div>
+    <main id="main" tabindex="-1">
+      <noscript><p>Deze kennisbank heeft JavaScript nodig.</p></noscript>
+    </main>
+  </div>
+</div>
+<div id="scrim" class="scrim" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data/articles.js"></script>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

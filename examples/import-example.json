@@ -1,0 +1,40 @@
+{
+  "schema": "technical-reference/1",
+  "articles": [
+    {
+      "title": "IP-configuratie bekijken in Windows",
+      "slug": "voorbeeld-ip-configuratie-windows",
+      "category": "windows",
+      "subcategory": "Netwerk op de client",
+      "description": "Toont het IP-adres, de gateway en de DNS-servers van een Windows-client.",
+      "kind": "command",
+      "platform": "Windows 10/11",
+      "difficulty": "beginner",
+      "tech": ["Windows", "CMD"],
+      "tags": ["ip", "ipconfig", "netwerk"],
+      "workProcesses": ["B1-K1-W1"],
+      "verification": "unverified",
+      "errorCodes": [],
+      "relatedArticles": [],
+      "sources": [],
+      "content": "## Wanneer gebruik je dit\n\nBij een netwerkmelding wil je eerst weten welk IP-adres de client heeft.\n\n## Commando\n\n```cmd safe\nipconfig /all\n```\n\nHet commando leest alleen en wijzigt niets.\n\n> [!VERIFIEER] Dit voorbeeldartikel is niet tegen officiële documentatie gecontroleerd."
+    },
+    {
+      "title": "Netwerkinterfaces tonen in Linux",
+      "slug": "voorbeeld-netwerkinterfaces-linux",
+      "category": "linux",
+      "subcategory": "Netwerk",
+      "description": "Toont de netwerkinterfaces en adressen van een Linux-systeem met ip addr.",
+      "kind": "command",
+      "platform": "Linux",
+      "difficulty": "beginner",
+      "tech": ["Linux", "Bash"],
+      "tags": ["ip", "netwerk", "interface"],
+      "workProcesses": ["B1-K2-W2"],
+      "verification": "unverified",
+      "relatedArticles": ["voorbeeld-ip-configuratie-windows"],
+      "sources": [],
+      "content": "## Commando\n\n```bash safe\nip addr\n```\n\n| Onderdeel | Betekenis |\n|---|---|\n| `lo` | de loopback-interface |\n\n> [!INFO] Dit is een voorbeeldartikel voor de importfunctie."
+    }
+  ]
+}

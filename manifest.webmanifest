@@ -1,0 +1,14 @@
+{
+  "name": "Technical Reference",
+  "short_name": "Tech Ref",
+  "description": "Offline technische kennisbank voor IT Systems and Devices.",
+  "lang": "nl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b5cad",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

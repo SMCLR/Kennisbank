@@ -1,0 +1,16 @@
+{
+  "name": "technical-reference",
+  "version": "1.0.0",
+  "description": "Offline technische kennisbank voor IT Systems and Devices (Crebo 25606)",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs 8080",
+    "test": "node --test tests/",
+    "check": "node scripts/build.mjs && node --test tests/ && node scripts/scan-secrets.mjs",
+    "scan": "node scripts/scan-secrets.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

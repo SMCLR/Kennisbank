@@ -1,0 +1,23 @@
+# Lokale tool- en editorbestanden (bevatten lokale paden en instellingen)
+.claude/
+.impeccable/
+.vscode/
+.idea/
+
+# Geheimen en sleutels horen nooit in de repository
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Afhankelijkheden, tijdelijke bestanden en besturingssysteem
+node_modules/
+*.tmp.cjs
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
