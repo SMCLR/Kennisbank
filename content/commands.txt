@@ -1,0 +1,1599 @@
+# Commando's per onderwerp voor de pagina #/commandos.
+# Bron: commandolijsten uit github.com/alpcss/kennisbank (met toestemming), uitleg herschreven.
+#
+# Formaat (wordt gelezen door scripts/build.mjs):
+#   @topic <id>      onderwerp: cisco, windows, powershell, linux, tools
+#   @group <naam>    kopje binnen het onderwerp
+#   $ <regel>        commando; meerdere $-regels achter elkaar vormen één blok
+#   ~ <modus>        optioneel: modus of plek waar je het typt, bijv. (config)#
+#   > <tekst>        uitleg (verplicht)
+#   ! <tekst>        optioneel: waarschuwing
+#   lege regel       einde van een commando
+# Regels die met # beginnen zijn commentaar. Gebruik <...> voor eigen waarden.
+
+@topic cisco
+@group Basis en modi
+
+$ enable
+~ Router>
+> Van user EXEC naar privileged EXEC.
+
+$ configure terminal
+~ Router#
+> Naar de globale configuratiemodus.
+
+$ interface g0/1
+~ (config)#
+> Naar de configuratie van één interface.
+
+$ line console 0
+~ (config)#
+> Naar de configuratie van de consolepoort.
+
+$ exit
+> Eén configuratieniveau terug.
+
+$ end
+> In één keer terug naar privileged EXEC.
+
+$ disable
+~ Router#
+> Terug naar user EXEC.
+
+$ do show ip interface brief
+~ (config)#
+> Een show-commando uitvoeren zonder de configuratiemodus te verlaten.
+
+@group Basisconfiguratie en wachtwoorden
+
+$ hostname S1
+~ (config)#
+> Naam van het apparaat instellen.
+
+$ no ip domain-lookup
+~ (config)#
+> Voorkomt dat een typfout als hostnaam wordt opgezocht via DNS (geen wachttijd).
+
+$ banner motd #Alleen bevoegde toegang!#
+~ (config)#
+> Melding die iedereen ziet bij het verbinden. # is het begin- en eindteken.
+
+$ clock set 10:30:00 1 Dec 2026
+~ Router#
+> Klok handmatig zetten (privileged EXEC, niet in config-modus).
+
+$ enable secret <wachtwoord>
+~ (config)#
+> Versleuteld wachtwoord voor de overgang naar privileged EXEC.
+
+$ service password-encryption
+~ (config)#
+> Versleutelt platte-tekstwachtwoorden in de configuratie (zwakke type 7-versleuteling).
+
+$ security passwords min-length 10
+~ (config)#
+> Minimale wachtwoordlengte afdwingen.
+
+$ login block-for 120 attempts 3 within 60
+~ (config)#
+> Inloggen 120 seconden blokkeren na 3 mislukte pogingen binnen 60 seconden.
+
+$ line console 0
+$  password <wachtwoord>
+$  login
+$  logging synchronous
+$  exec-timeout 5 0
+~ (config)#
+> Console beveiligen met wachtwoord, meldingen niet door je invoer laten lopen en na 5 minuten automatisch uitloggen.
+
+$ line vty 0 15
+$  password <wachtwoord>
+$  login
+~ (config)#
+> Wachtwoord op de virtuele lijnen (Telnet/SSH) zetten.
+
+@group SSH
+
+$ ip domain-name <domein>
+$ crypto key generate rsa general-keys modulus 2048
+~ (config)#
+> Domeinnaam instellen en een RSA-sleutelpaar van 2048 bits maken. Beide zijn nodig voor SSH (samen met een hostname).
+
+$ username admin secret <wachtwoord>
+~ (config)#
+> Lokale gebruiker met versleuteld wachtwoord aanmaken.
+
+$ ip ssh version 2
+$ ip ssh time-out 60
+$ ip ssh authentication-retries 3
+~ (config)#
+> Alleen SSH versie 2, 60 seconden time-out en maximaal 3 inlogpogingen.
+
+$ line vty 0 15
+$  transport input ssh
+$  login local
+$  exec-timeout 6
+~ (config)#
+> Alleen SSH toestaan op de VTY-lijnen, inloggen met lokale gebruikers en na 6 minuten uitloggen.
+
+$ crypto key zeroize rsa
+~ (config)#
+> RSA-sleutels verwijderen.
+! Schakelt SSH uit. Je verliest je SSH-sessie als je zo verbonden bent.
+
+$ show ip ssh
+> SSH-versie en instellingen tonen.
+
+$ show ssh
+> Actieve SSH-sessies tonen.
+
+$ show crypto key mypubkey rsa
+> Publieke RSA-sleutel van het apparaat tonen.
+
+$ ssh -l admin 192.168.1.2
+~ Router#
+> Vanaf een router of switch met SSH verbinden met een ander apparaat.
+
+@group SVI en router-interfaces
+
+$ interface vlan 99
+$  ip address 192.168.99.2 255.255.255.0
+$  no shutdown
+$ exit
+$ ip default-gateway 192.168.99.1
+~ (config)#
+> Beheer-IP op een switch (SVI) instellen en de default gateway voor beheerverkeer.
+
+$ interface g0/0/0
+$  description Link naar LAN
+$  ip address 192.168.10.1 255.255.255.0
+$  no shutdown
+~ (config)#
+> Routerinterface een beschrijving en IP-adres geven en aanzetten.
+
+$ interface loopback 0
+$  ip address 1.1.1.1 255.255.255.255
+~ (config)#
+> Loopback-interface maken (altijd up, handig als router-ID of testadres).
+
+$ interface s0/1/0
+$  ip address 10.1.1.1 255.255.255.252
+$  clock rate 128000
+$  no shutdown
+~ (config)#
+> Seriële link instellen. clock rate alleen aan de DCE-kant van de kabel.
+
+@group Switchpoorten
+
+$ interface f0/1
+$  description Naar PC1
+$  speed 100
+$  duplex full
+$  mdix auto
+$  no shutdown
+~ (config)#
+> Snelheid, duplex en automatische kabeldetectie (Auto-MDIX) van een poort instellen.
+
+$ interface range f0/1 - 24
+~ (config)#
+> Een reeks poorten tegelijk configureren.
+
+$ interface range f0/1 - 10 , g0/1 - 2
+$  shutdown
+~ (config)#
+> Meerdere reeksen tegelijk selecteren en uitschakelen.
+! Schakelt de poorten uit. Apparaten op die poorten verliezen hun verbinding.
+
+$ show mac address-table
+> MAC-adrestabel van de switch tonen.
+
+$ show mac address-table dynamic
+> Alleen dynamisch geleerde MAC-adressen tonen.
+
+$ clear mac address-table dynamic
+~ Switch#
+> Dynamisch geleerde MAC-adressen wissen.
+
+$ show interfaces f0/1
+> Status, fouten en tellers van één interface.
+
+$ show interfaces status
+> Overzicht van alle poorten: status, VLAN, duplex en snelheid.
+
+@group VLAN's
+
+$ vlan 10
+$  name Sales
+~ (config)#
+> VLAN aanmaken en een naam geven.
+
+$ interface f0/5
+$  switchport mode access
+$  switchport access vlan 10
+~ (config)#
+> Poort als access-poort in VLAN 10 zetten.
+
+$ interface f0/6
+$  switchport mode access
+$  switchport access vlan 20
+$  mls qos trust cos
+$  switchport voice vlan 150
+~ (config)#
+> Access-poort met een extra voice-VLAN voor een IP-telefoon en vertrouwde QoS-markering.
+
+$ interface f0/5
+$  no switchport access vlan
+~ (config)#
+> Poort terugzetten naar VLAN 1.
+
+$ no vlan 10
+~ (config)#
+> VLAN verwijderen.
+! Poorten die nog in dit VLAN zitten worden inactief tot je ze aan een ander VLAN toewijst.
+
+$ delete flash:vlan.dat
+~ Switch#
+> Alle VLAN's wissen (daarna reload).
+! Verwijdert de hele VLAN-database. Alleen op een testswitch of bij een bewuste reset.
+
+$ show vlan brief
+> Alle VLAN's met hun poorten.
+
+$ show vlan id 10
+> Details van één VLAN op nummer.
+
+$ show vlan name Sales
+> Details van één VLAN op naam.
+
+$ show interfaces f0/5 switchport
+> Switchport-modus, access-VLAN, trunkinstellingen en voice-VLAN van een poort.
+
+@group Trunks en DTP
+
+$ interface g0/1
+$  switchport trunk encapsulation dot1q
+$  switchport mode trunk
+~ (config)#
+> Poort als 802.1Q-trunk instellen. De encapsulation-regel is alleen nodig op Layer 3-switches en oudere modellen.
+
+$ switchport trunk native vlan 99
+~ (config-if)#
+> Native VLAN van de trunk wijzigen (moet aan beide kanten gelijk zijn).
+
+$ switchport trunk allowed vlan 10,20,99
+~ (config-if)#
+> Alleen deze VLAN's over de trunk toestaan.
+
+$ switchport trunk allowed vlan add 30
+~ (config-if)#
+> VLAN toevoegen aan de toegestane lijst.
+
+$ switchport trunk allowed vlan remove 30
+~ (config-if)#
+> VLAN uit de toegestane lijst halen.
+
+$ switchport nonegotiate
+~ (config-if)#
+> DTP uitzetten: de poort onderhandelt niet meer automatisch over trunking.
+
+$ no switchport trunk allowed vlan
+~ (config-if)#
+> Weer alle VLAN's over de trunk toestaan.
+
+$ no switchport trunk native vlan
+~ (config-if)#
+> Native VLAN terug naar VLAN 1.
+
+$ show interfaces trunk
+> Actieve trunks, native VLAN en toegestane VLAN's.
+
+$ show dtp interface g0/1
+> DTP-status van een poort.
+
+@group Inter-VLAN routing
+
+$ interface g0/0/1.10
+$  description VLAN 10 - Sales
+$  encapsulation dot1Q 10
+$  ip address 192.168.10.1 255.255.255.0
+~ (config)#
+> Router-on-a-stick: subinterface per VLAN met tag en gateway-adres.
+
+$ interface g0/0/1.99
+$  encapsulation dot1Q 99 native
+$  ip address 192.168.99.1 255.255.255.0
+~ (config)#
+> Subinterface voor het native VLAN.
+
+$ interface g0/0/1
+$  no shutdown
+~ (config)#
+> Fysieke interface aanzetten; de subinterfaces gaan dan ook up.
+
+$ show interfaces g0/0/1.10
+> Status van een subinterface.
+
+$ ip routing
+~ (config)#
+> Routering aanzetten op een Layer 3-switch.
+
+$ interface vlan 10
+$  ip address 192.168.10.1 255.255.255.0
+$  no shutdown
+~ (config)#
+> SVI als gateway voor VLAN 10 op een Layer 3-switch.
+
+$ interface g1/0/1
+$  no switchport
+$  ip address 10.10.10.2 255.255.255.252
+~ (config)#
+> Switchpoort omzetten naar een gerouteerde poort met eigen IP-adres.
+
+@group IPv6
+
+$ ipv6 unicast-routing
+~ (config)#
+> IPv6-routering aanzetten (ook nodig om Router Advertisements te sturen).
+
+$ interface g0/0/0
+$  ipv6 address 2001:db8:acad:1::1/64
+$  ipv6 address fe80::1 link-local
+$  no shutdown
+~ (config)#
+> Global unicast-adres en een vast link-local-adres instellen.
+
+$ ipv6 address 2001:db8:acad:2::/64 eui-64
+~ (config-if)#
+> Interface-ID automatisch maken uit het MAC-adres (EUI-64).
+
+$ ipv6 enable
+~ (config-if)#
+> Alleen een automatisch link-local-adres, zonder global adres.
+
+$ sdm prefer dual-ipv4-and-ipv6 default
+~ (config)#
+> Op sommige 2960-switches nodig om IPv6 te gebruiken.
+! Werkt pas na een reload.
+
+$ ipv6 route 2001:db8:acad:3::/64 2001:db8:acad:12::2
+~ (config)#
+> Statische IPv6-route via een next-hop-adres (recursief).
+
+$ ipv6 route 2001:db8:acad:3::/64 s0/1/0
+~ (config)#
+> Statische IPv6-route via een uitgaande interface (directly connected).
+
+$ ipv6 route 2001:db8:acad:3::/64 g0/0/0 fe80::2
+~ (config)#
+> Volledig gespecificeerde route: interface plus next-hop. Verplicht als de next-hop een link-local-adres is.
+
+$ ipv6 route ::/0 2001:db8:acad:12::2
+~ (config)#
+> Standaardroute voor IPv6.
+
+$ show ipv6 interface brief
+> IPv6-adressen en status per interface.
+
+$ show ipv6 route
+> IPv6-routeringstabel.
+
+$ show ipv6 neighbors
+> IPv6-buren (de IPv6-tegenhanger van de ARP-tabel).
+
+@group SLAAC en DHCPv6
+
+$ ipv6 dhcp pool STATELESS
+$  dns-server 2001:db8:acad:1::254
+$  domain-name <domein>
+$ interface g0/0/1
+$  ipv6 nd other-config-flag
+$  ipv6 dhcp server STATELESS
+~ (config)#
+> Stateless DHCPv6: clients maken zelf hun adres (SLAAC) en halen alleen DNS-gegevens bij de router.
+
+$ ipv6 dhcp pool STATEFUL
+$  address prefix 2001:db8:acad:1::/64
+$  dns-server 2001:db8:acad:1::254
+$  domain-name <domein>
+$ interface g0/0/1
+$  ipv6 nd managed-config-flag
+$  ipv6 nd prefix default no-autoconfig
+$  ipv6 dhcp server STATEFUL
+~ (config)#
+> Stateful DHCPv6: de router deelt de adressen uit en clients gebruiken geen SLAAC.
+
+$ ipv6 address autoconfig
+~ (config-if)#
+> Router als client: adres via SLAAC.
+
+$ ipv6 address dhcp
+~ (config-if)#
+> Router als client: adres via stateful DHCPv6.
+
+$ ipv6 dhcp relay destination 2001:db8:acad:2::2 g0/0/0
+~ (config-if)#
+> DHCPv6-verzoeken doorsturen naar een server in een ander netwerk.
+
+$ show ipv6 dhcp pool
+> DHCPv6-pools tonen.
+
+$ show ipv6 dhcp binding
+> Uitgedeelde DHCPv6-adressen tonen.
+
+$ show ipv6 dhcp interface
+> Welke interfaces DHCPv6 gebruiken.
+
+@group DHCPv4
+
+$ ip dhcp excluded-address 192.168.10.1 192.168.10.10
+~ (config)#
+> Adressen uitsluiten van uitgifte (voor gateways en servers).
+
+$ ip dhcp pool VLAN10
+$  network 192.168.10.0 255.255.255.0
+$  default-router 192.168.10.1
+$  dns-server 8.8.8.8
+$  domain-name <domein>
+$  lease 7
+~ (config)#
+> DHCP-pool met netwerk, gateway, DNS, domeinnaam en een leasetijd van 7 dagen.
+
+$ interface g0/0/1
+$  ip helper-address 10.1.1.2
+~ (config)#
+> DHCP-relay: broadcasts doorsturen naar een DHCP-server in een ander netwerk.
+
+$ interface g0/0/0
+$  ip address dhcp
+$  no shutdown
+~ (config)#
+> Router als DHCP-client (bijvoorbeeld op de internetaansluiting).
+
+$ no service dhcp
+~ (config)#
+> DHCP-server en relay op de router uitzetten.
+! Clients krijgen geen nieuwe adressen meer via deze router.
+
+$ show ip dhcp binding
+> Uitgedeelde adressen met MAC-adres en leasetijd.
+
+$ show ip dhcp pool
+> Pools en hun gebruik.
+
+$ show ip dhcp conflict
+> Adressen die al in gebruik bleken.
+
+$ show ip dhcp server statistics
+> Tellers van DHCP-berichten.
+
+$ debug ip dhcp server events
+~ Router#
+> Live meldingen van DHCP-gebeurtenissen.
+! Debug belast de CPU. Zet het daarna uit met undebug all.
+
+@group Statische routes
+
+$ ip route 192.168.2.0 255.255.255.0 10.1.1.2
+~ (config)#
+> Statische route via een next-hop-adres.
+
+$ ip route 192.168.2.0 255.255.255.0 s0/1/0
+~ (config)#
+> Statische route via een uitgaande interface.
+
+$ ip route 192.168.2.0 255.255.255.0 g0/0/0 10.1.1.2
+~ (config)#
+> Volledig gespecificeerde route: interface plus next-hop.
+
+$ ip route 0.0.0.0 0.0.0.0 10.1.1.2
+~ (config)#
+> Standaardroute (default route).
+
+$ ip route 0.0.0.0 0.0.0.0 10.2.2.2 5
+~ (config)#
+> Floating static route met administratieve afstand 5: back-up die pas actief wordt als de betere route wegvalt.
+
+$ ip route 10.1.1.10 255.255.255.255 10.2.2.2
+~ (config)#
+> Hostroute naar één adres.
+
+$ no ip route 192.168.2.0 255.255.255.0 10.1.1.2
+~ (config)#
+> Statische route verwijderen.
+
+$ show ip route
+> Volledige routeringstabel.
+
+$ show ip route static
+> Alleen statische routes.
+
+$ show ip route 192.168.2.0
+> Details van de route naar één netwerk.
+
+$ show ip route | include S
+> Regels uit de routeringstabel filteren (hier: regels met een S).
+
+@group OSPF
+
+$ router ospf 10
+$  router-id 1.1.1.1
+~ (config)#
+> OSPF-proces starten en een vaste router-ID kiezen. Het procesnummer is lokaal en hoeft niet gelijk te zijn op buren.
+
+$ network 192.168.10.0 0.0.0.255 area 0
+~ (config-router)#
+> Interfaces in dit netwerk meedoen in area 0 (met wildcardmasker).
+
+$ network 10.1.1.1 0.0.0.0 area 0
+~ (config-router)#
+> Precies één interface laten meedoen.
+
+$ passive-interface g0/0/1
+~ (config-router)#
+> Geen OSPF-hello's sturen op deze interface; het netwerk wordt wel geadverteerd.
+
+$ passive-interface default
+$ no passive-interface g0/0/0
+~ (config-router)#
+> Alle interfaces passief maken, behalve de interface naar de OSPF-buur.
+
+$ default-information originate
+~ (config-router)#
+> Eigen standaardroute doorgeven aan de andere OSPF-routers.
+
+$ auto-cost reference-bandwidth 1000
+~ (config-router)#
+> Referentiebandbreedte in Mbps voor de cost-berekening. Stel op alle routers dezelfde waarde in.
+
+$ clear ip ospf process
+~ Router#
+> OSPF herstarten, bijvoorbeeld om een nieuwe router-ID te activeren.
+! Burenrelaties vallen kort weg.
+
+$ interface g0/0/0
+$  ip ospf 10 area 0
+~ (config)#
+> OSPF per interface aanzetten in plaats van met network.
+
+$ ip ospf cost 15
+~ (config-if)#
+> Cost van een interface handmatig instellen.
+
+$ bandwidth 1000000
+~ (config-if)#
+> Bandbreedte in kbps opgeven; beïnvloedt de OSPF-cost, niet de echte snelheid.
+
+$ ip ospf priority 255
+~ (config-if)#
+> Prioriteit bij de DR/BDR-verkiezing (0 = nooit DR).
+
+$ ip ospf hello-interval 5
+$ ip ospf dead-interval 20
+~ (config-if)#
+> Hello- en dead-timers aanpassen. Moeten gelijk zijn bij beide buren.
+
+$ ip ospf network point-to-point
+~ (config-if)#
+> Netwerktype point-to-point: geen DR/BDR-verkiezing.
+
+$ show ip ospf neighbor
+> OSPF-buren en hun status.
+
+$ show ip ospf interface brief
+> OSPF-interfaces met area, cost en status.
+
+$ show ip ospf
+> Algemene OSPF-gegevens, zoals router-ID.
+
+$ show ip protocols
+> Actieve routeringsprotocollen en hun instellingen.
+
+$ show ip route ospf
+> Alleen routes die via OSPF zijn geleerd.
+
+$ show ip ospf database
+> De link-state database.
+
+@group Spanning Tree
+
+$ spanning-tree mode rapid-pvst
+~ (config)#
+> Rapid PVST+ gebruiken.
+
+$ spanning-tree vlan 10 root primary
+~ (config)#
+> Switch root bridge maken voor VLAN 10 (prioriteit 24576 of lager dan de huidige root).
+
+$ spanning-tree vlan 20 root secondary
+~ (config)#
+> Switch reserve-root maken (prioriteit 28672).
+
+$ spanning-tree vlan 10 priority 4096
+~ (config)#
+> Bridge-prioriteit handmatig instellen (veelvoud van 4096).
+
+$ interface f0/5
+$  spanning-tree portfast
+$  spanning-tree bpduguard enable
+~ (config)#
+> Eindapparaatpoort direct laten doorsturen en uitschakelen als er een BPDU binnenkomt.
+
+$ spanning-tree cost 10
+~ (config-if)#
+> Poortkosten aanpassen.
+
+$ spanning-tree vlan 10 port-priority 64
+~ (config-if)#
+> Poortprioriteit per VLAN aanpassen.
+
+$ spanning-tree portfast default
+$ spanning-tree portfast bpduguard default
+~ (config)#
+> PortFast en BPDU Guard standaard aanzetten op alle access-poorten.
+
+$ show spanning-tree
+> Spanning Tree-status per VLAN.
+
+$ show spanning-tree vlan 10
+> Status van één VLAN: root, poortrollen en kosten.
+
+$ show spanning-tree summary
+> Samenvatting: modus en aantal poorten per status.
+
+$ show spanning-tree interface f0/5 detail
+> Details van één poort.
+
+@group EtherChannel
+
+$ interface range f0/1 - 2
+$  shutdown
+$  channel-group 1 mode active
+$  no shutdown
+~ (config)#
+> Poorten bundelen met LACP. Andere modi: desirable (PAgP) of on (statisch).
+
+$ interface port-channel 1
+$  switchport mode trunk
+$  switchport trunk allowed vlan 10,20,99
+~ (config)#
+> Instellingen op de logische bundel zetten.
+
+$ port-channel load-balance src-dst-ip
+~ (config)#
+> Verkeer verdelen op basis van bron- en doel-IP.
+
+$ show etherchannel summary
+> Bundels en hun status. SU = Layer 2 in gebruik, P = poort zit in de bundel.
+
+$ show etherchannel port-channel
+> Details van de port-channels.
+
+$ show interfaces port-channel 1
+> Status en tellers van de bundel.
+
+$ show interfaces f0/1 etherchannel
+> EtherChannel-gegevens van één poort.
+
+@group HSRP
+
+$ interface g0/0/1
+$  ip address 192.168.1.2 255.255.255.0
+$  standby version 2
+$  standby 1 ip 192.168.1.1
+$  standby 1 priority 150
+$  standby 1 preempt
+~ (config)#
+> HSRP v2 met virtueel gateway-adres 192.168.1.1. Hoogste prioriteit wordt actief; preempt neemt die rol terug na herstel.
+
+$ show standby
+> HSRP-status met details.
+
+$ show standby brief
+> HSRP-status in één regel per groep.
+
+@group Port Security en LAN-beveiliging
+
+$ interface f0/1
+$  switchport mode access
+$  switchport port-security
+$  switchport port-security maximum 2
+$  switchport port-security mac-address sticky
+~ (config)#
+> Port Security aan, maximaal 2 MAC-adressen, geleerde adressen bewaren in de configuratie.
+
+$ switchport port-security mac-address aaaa.bbbb.cccc
+~ (config-if)#
+> Eén MAC-adres vast toestaan.
+
+$ switchport port-security violation restrict
+~ (config-if)#
+> Bij overtreding verkeer blokkeren en loggen, zonder de poort uit te schakelen. Andere modi: protect en shutdown.
+
+$ switchport port-security aging time 10
+$ switchport port-security aging type inactivity
+~ (config-if)#
+> Geleerde adressen na 10 minuten zonder verkeer vergeten.
+
+$ interface f0/1
+$  shutdown
+$  no shutdown
+~ (config)#
+> Poort herstellen uit err-disabled.
+
+$ errdisable recovery cause psecure-violation
+$ errdisable recovery interval 300
+~ (config)#
+> Poorten die door Port Security zijn uitgeschakeld na 300 seconden automatisch herstellen.
+
+$ show port-security
+> Overzicht van Port Security per poort.
+
+$ show port-security interface f0/1
+> Instellingen en overtredingen van één poort.
+
+$ show port-security address
+> Toegestane en geleerde MAC-adressen.
+
+$ show interfaces status err-disabled
+> Poorten die in err-disabled staan.
+
+$ ip dhcp snooping
+$ ip dhcp snooping vlan 10,20
+~ (config)#
+> DHCP Snooping aanzetten voor VLAN 10 en 20 (tegen valse DHCP-servers).
+
+$ interface g0/1
+$  ip dhcp snooping trust
+~ (config)#
+> Poort naar de echte DHCP-server of uplink vertrouwen.
+
+$ interface range f0/1 - 24
+$  ip dhcp snooping limit rate 6
+~ (config)#
+> Maximaal 6 DHCP-berichten per seconde per poort.
+
+$ show ip dhcp snooping
+> Status van DHCP Snooping.
+
+$ show ip dhcp snooping binding
+> Bindingstabel: IP, MAC, VLAN en poort.
+
+$ ip arp inspection vlan 10
+$ ip arp inspection validate src-mac dst-mac ip
+~ (config)#
+> Dynamic ARP Inspection aan voor VLAN 10, met extra controles op MAC- en IP-adressen.
+
+$ interface g0/1
+$  ip arp inspection trust
+~ (config)#
+> Uplink vertrouwen voor ARP Inspection.
+
+$ interface range f0/1 - 16
+$  switchport mode access
+$  switchport nonegotiate
+~ (config)#
+> VLAN-hopping voorkomen: gebruikerspoorten vast als access, zonder DTP.
+
+$ interface range f0/17 - 24
+$  switchport access vlan 999
+$  shutdown
+~ (config)#
+> Ongebruikte poorten in een ongebruikt VLAN zetten en uitschakelen.
+
+$ interface g0/1
+$  switchport mode trunk
+$  switchport nonegotiate
+$  switchport trunk native vlan 999
+~ (config)#
+> Trunk vast instellen, zonder DTP, met een ongebruikt native VLAN.
+
+$ aaa new-model
+$ radius server RADIUS1
+$  address ipv4 192.168.1.100 auth-port 1812 acct-port 1813
+$  key <gedeelde-sleutel>
+$ aaa authentication login default group radius local
+~ (config)#
+> Inloggen via een RADIUS-server, met lokale accounts als terugval.
+
+@group ACL's
+
+$ access-list 10 remark Alleen LAN 10 toestaan
+$ access-list 10 permit 192.168.10.0 0.0.0.255
+$ access-list 10 deny any
+~ (config)#
+> Standaard genummerde ACL met een opmerking.
+
+$ interface g0/0/0
+$  ip access-group 10 out
+~ (config)#
+> ACL op een interface zetten (richting in of out).
+
+$ ip access-list standard NO_ACCESS
+$  deny host 192.168.11.10
+$  permit any
+~ (config)#
+> Standaard benoemde ACL.
+
+$ access-list 5 permit host 192.168.10.10
+$ line vty 0 15
+$  access-class 5 in
+~ (config)#
+> Toegang tot Telnet/SSH beperken tot één beheer-pc.
+
+$ access-list 110 permit tcp 192.168.10.0 0.0.0.255 any eq 80
+$ access-list 110 permit tcp 192.168.10.0 0.0.0.255 any eq 443
+$ access-list 110 permit tcp any 192.168.10.0 0.0.0.255 established
+$ access-list 110 permit icmp any any echo-reply
+~ (config)#
+> Extended genummerde ACL: web naar buiten, antwoordverkeer en ping-antwoorden terug.
+
+$ ip access-list extended SURFING
+$  10 permit tcp 192.168.10.0 0.0.0.255 any eq www
+$  20 permit tcp 192.168.10.0 0.0.0.255 any eq 443
+$  30 deny ip any any
+~ (config)#
+> Extended benoemde ACL met sequentienummers.
+
+$ ip access-list extended SURFING
+$  no 20
+$  15 permit udp any any eq 53
+~ (config)#
+> Regel 20 verwijderen en een nieuwe regel 15 tussenvoegen.
+
+$ ipv6 access-list NO-FTP
+$  deny tcp any any eq ftp
+$  permit ipv6 any any
+$ interface g0/1
+$  ipv6 traffic-filter NO-FTP in
+~ (config)#
+> IPv6-ACL maken en op een interface zetten (traffic-filter in plaats van access-group).
+
+$ no access-list 10
+~ (config)#
+> Hele ACL verwijderen.
+! Staat de ACL nog op een interface, controleer dan wat er daarna wel en niet doorkomt.
+
+$ no ip access-group 10 out
+~ (config-if)#
+> ACL van een interface halen.
+
+$ show access-lists
+> Alle ACL's met het aantal treffers per regel.
+
+$ show ip interface g0/0/1
+> Welke ACL's op een interface staan.
+
+$ show running-config | section access-list
+> ACL-regels uit de configuratie filteren.
+
+$ clear access-list counters
+~ Router#
+> Tellers van de ACL's op nul zetten.
+
+@group NAT en PAT
+
+$ interface g0/0/0
+$  ip nat inside
+$ interface s0/1/0
+$  ip nat outside
+~ (config)#
+> Binnen- en buitenkant voor NAT aanwijzen.
+
+$ ip nat inside source static 192.168.10.254 209.165.201.5
+~ (config)#
+> Statische NAT: één intern adres vast koppelen aan één publiek adres.
+
+$ access-list 1 permit 192.168.0.0 0.0.255.255
+$ ip nat pool NAT-POOL 209.165.200.226 209.165.200.240 netmask 255.255.255.224
+$ ip nat inside source list 1 pool NAT-POOL
+~ (config)#
+> Dynamische NAT met een pool publieke adressen.
+
+$ ip nat inside source list 1 pool NAT-POOL overload
+~ (config)#
+> PAT met een pool: veel interne adressen delen de publieke adressen via poortnummers.
+
+$ ip nat inside source list 1 interface s0/1/0 overload
+~ (config)#
+> PAT met het adres van de buiteninterface.
+
+$ show ip nat translations
+> Actieve NAT-vertalingen.
+
+$ show ip nat translations verbose
+> NAT-vertalingen met extra details.
+
+$ show ip nat statistics
+> NAT-tellers en instellingen.
+
+$ clear ip nat translation *
+~ Router#
+> Alle dynamische NAT-vertalingen wissen.
+! Lopende verbindingen via NAT worden verbroken.
+
+$ clear ip nat statistics
+~ Router#
+> NAT-tellers op nul zetten.
+
+$ debug ip nat
+~ Router#
+> Live NAT-vertalingen volgen.
+! Debug belast de CPU. Zet het daarna uit met undebug all.
+
+@group CDP, LLDP, NTP, Syslog en SNMP
+
+$ cdp run
+~ (config)#
+> CDP op het hele apparaat aanzetten.
+
+$ no cdp run
+~ (config)#
+> CDP op het hele apparaat uitzetten.
+
+$ interface g0/1
+$  no cdp enable
+~ (config)#
+> CDP op één interface uitzetten (bijvoorbeeld richting internet).
+
+$ show cdp neighbors
+> Direct verbonden Cisco-apparaten.
+
+$ show cdp neighbors detail
+> Buren met IP-adres en IOS-versie.
+
+$ lldp run
+~ (config)#
+> LLDP aanzetten (open standaard, ook voor andere merken).
+
+$ interface g0/1
+$  lldp transmit
+$  lldp receive
+~ (config)#
+> LLDP per interface laten zenden en ontvangen.
+
+$ show lldp neighbors detail
+> LLDP-buren met details.
+
+$ ntp server 209.165.200.225
+~ (config)#
+> Tijd ophalen bij een NTP-server.
+
+$ ntp master 3
+~ (config)#
+> Router zelf als NTP-bron gebruiken, met stratum 3.
+
+$ show ntp associations
+> NTP-bronnen en hun status.
+
+$ show ntp status
+> Of de klok gesynchroniseerd is.
+
+$ show clock detail
+> Huidige tijd en tijdbron.
+
+$ service timestamps log datetime msec
+~ (config)#
+> Datum en tijd met milliseconden bij logmeldingen.
+
+$ logging host 192.168.1.50
+$ logging trap warnings
+$ logging source-interface g0/0/1
+~ (config)#
+> Logmeldingen vanaf niveau warnings naar een syslog-server sturen, vanaf een vaste interface.
+
+$ show logging
+> Logbuffer en loginstellingen.
+
+$ snmp-server community <community> ro
+$ snmp-server location Lokaal-A1
+$ snmp-server contact <e-mailadres>
+~ (config)#
+> SNMP v2c alleen-lezen met locatie en contactpersoon.
+
+@group Configuratie opslaan en IOS-bestanden
+
+$ copy running-config startup-config
+~ Router#
+> Huidige configuratie opslaan. Kort: write memory.
+
+$ show running-config
+> Actieve configuratie.
+
+$ show startup-config
+> Opgeslagen configuratie.
+
+$ erase startup-config
+~ Router#
+> Opgeslagen configuratie wissen. Kort: write erase.
+! Na een reload start het apparaat zonder configuratie. Maak eerst een back-up.
+
+$ reload
+~ Router#
+> Apparaat herstarten.
+! Niet-opgeslagen wijzigingen gaan verloren en het netwerk valt tijdelijk weg.
+
+$ copy running-config tftp:
+~ Router#
+> Configuratie als back-up naar een TFTP-server kopiëren.
+
+$ copy tftp: running-config
+~ Router#
+> Configuratie van een TFTP-server laden.
+! Wordt samengevoegd met de actieve configuratie en werkt direct.
+
+$ copy flash: tftp:
+~ Router#
+> IOS-bestand als back-up naar TFTP kopiëren.
+
+$ copy tftp: flash:
+~ Router#
+> Nieuw IOS-bestand naar flash kopiëren (upgrade).
+! Controleer eerst of er genoeg ruimte in flash is en of het bestand bij je model past.
+
+$ boot system flash:c2900-universalk9-mz.SPA.155-3.M.bin
+~ (config)#
+> Kiezen met welk IOS-bestand het apparaat opstart.
+
+$ show flash
+> Bestanden en vrije ruimte in flash.
+
+$ show version
+> IOS-versie, uptime, hardware en het configuratieregister.
+
+$ delete flash:vlan.dat
+$ erase startup-config
+$ reload
+~ Switch#
+> Switch terugzetten naar fabrieksinstellingen.
+! Wist alle VLAN's en de configuratie. Alleen op een testswitch of bij een bewuste reset.
+
+@group Wachtwoordherstel (eigen apparatuur)
+
+$ confreg 0x2142
+$ reset
+~ rommon>
+> Wachtwoordherstel stap 1: na Ctrl+Break tijdens het opstarten de router laten opstarten zonder de opgeslagen configuratie.
+! Alleen op apparatuur die je zelf beheert. Er is fysieke toegang tot de console voor nodig.
+
+$ enable
+$ copy startup-config running-config
+$ configure terminal
+$ enable secret <nieuw-wachtwoord>
+$ config-register 0x2102
+$ end
+$ copy running-config startup-config
+~ Router>
+> Wachtwoordherstel stap 2: configuratie terugladen, nieuw wachtwoord zetten en het configuratieregister terugzetten.
+
+@group Verificatie en troubleshooting
+
+$ show ip interface brief
+> Alle interfaces met IP-adres en status in één overzicht.
+
+$ show interfaces
+> Uitgebreide status en fouttellers van alle interfaces.
+
+$ show running-config | include hostname
+> Alleen regels met een bepaald woord tonen.
+
+$ show running-config | section interface
+> Alleen de interfaceblokken uit de configuratie tonen.
+
+$ show history
+> Laatst getypte commando's.
+
+$ show arp
+> ARP-tabel van de router.
+
+$ show processes cpu
+> CPU-belasting per proces.
+
+$ ping 192.168.1.1
+> Bereikbaarheid testen.
+
+$ ping 192.168.1.1 source g0/0/1
+~ Router#
+> Ping vanaf een bepaalde interface als bronadres.
+
+$ traceroute 192.168.1.1
+> Route naar een adres volgen.
+
+$ terminal monitor
+~ Router#
+> Logmeldingen en debug-uitvoer ook in een SSH- of Telnet-sessie tonen.
+
+$ debug ip packet
+~ Router#
+> Elk IP-pakket live tonen.
+! Kan een druk apparaat zwaar belasten. Alleen in een testomgeving of kort gebruiken.
+
+$ undebug all
+~ Router#
+> Alle debug-uitvoer stoppen. Ook: no debug all.
+
+@topic windows
+@group Netwerk
+
+$ ipconfig
+> IP-adres, subnetmasker en gateway per adapter.
+
+$ ipconfig /all
+> Uitgebreid: MAC-adres, DHCP-server, DNS-servers en DNS-suffix.
+
+$ ipconfig /release
+> IP-adres via DHCP vrijgeven.
+! De verbinding valt weg tot je ipconfig /renew uitvoert. Niet doen in een sessie op afstand.
+
+$ ipconfig /renew
+> Nieuw IP-adres via DHCP aanvragen.
+
+$ ipconfig /flushdns
+> DNS-cache van de pc leegmaken.
+
+$ arp -a
+> ARP-tabel: bekende koppelingen tussen IP- en MAC-adressen.
+
+$ netsh interface ipv6 show neighbors
+> IPv6-buren van de pc.
+
+$ route print
+> Routeringstabel van de pc.
+
+$ ping 192.168.1.1
+> Bereikbaarheid testen.
+
+$ tracert 8.8.8.8
+> Route naar een adres volgen, met alle tussenliggende routers.
+
+$ nslookup www.example.com
+> Naam opzoeken via DNS.
+
+$ nslookup <IP>
+> Hostnaam bij een IP-adres opzoeken (reverse lookup).
+
+$ nbtstat -A <IP>
+> NetBIOS-naamtabel van een ander apparaat opvragen: hostnaam en werkgroep of domein.
+
+$ netstat -an
+> Alle verbindingen en luisterende poorten, met nummers.
+
+$ netstat -ano
+> Zelfde, met het proces-ID (PID) per verbinding.
+
+@group Systeem, GPO en beheerconsoles
+
+$ winver
+> Windows-versie en buildnummer in een venster.
+
+$ systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"Hotfix"
+> Besturingssysteem, versie en geïnstalleerde updates. De veldnamen zijn Engels; op een Nederlandstalig systeem heten ze anders.
+
+$ net user
+> Lokale gebruikers.
+
+$ net localgroup Administrators
+> Leden van de lokale groep Administrators.
+
+$ gpresult /r
+> Welke GPO's zijn toegepast op gebruiker en computer.
+
+$ gpresult /h C:\gpo_rapport.html
+> Volledig HTML-rapport van de toegepaste GPO-instellingen.
+
+$ gpupdate /force
+> GPO's direct opnieuw ophalen en toepassen.
+
+$ auditpol /get /category:*
+> Huidige auditinstellingen (beheerrechten nodig).
+
+$ wbadmin get versions
+> Beschikbare back-upversies van Windows Server Backup.
+
+$ gpmc.msc
+> Group Policy Management openen.
+
+$ wf.msc
+> Windows Defender Firewall met geavanceerde beveiliging openen.
+
+$ taskschd.msc
+> Taakplanner openen, bijvoorbeeld om back-upscripts te controleren.
+
+@topic powershell
+@group Netwerk
+
+$ Get-NetAdapter
+> Netwerkadapters met status en verbindingssnelheid.
+
+$ Get-NetIPConfiguration
+> IP-adres, gateway en DNS per interface.
+
+$ Get-NetRoute -AddressFamily IPv4
+> IPv4-routeringstabel.
+
+$ Get-NetIPInterface | Select InterfaceAlias, Forwarding
+> Of IP-forwarding (routering) per interface aanstaat.
+
+$ Get-Service RemoteAccess
+> Of de dienst Routing and Remote Access (RRAS) draait.
+
+$ 1..254 | ForEach-Object {
+$     $ip = "192.168.10.$_"
+$     if (Test-Connection -ComputerName $ip -Count 1 -Quiet -TimeoutSeconds 1) { $ip }
+$ }
+> Alle adressen in een /24 pingen en de bereikbare tonen. -TimeoutSeconds werkt in PowerShell 7, niet in Windows PowerShell 5.1.
+! Alleen in een netwerk waarvoor je toestemming hebt.
+
+$ Resolve-DnsName <hostnaam>
+> Naam opzoeken via DNS.
+
+@group Active Directory
+
+$ Get-ADDomain
+> Gegevens van het domein.
+
+$ Get-ADDomainController
+> Gegevens van een domeincontroller.
+
+$ Get-ADUser -Filter * -Properties Enabled, PasswordNeverExpires, LastLogonDate |
+$     Select Name, SamAccountName, Enabled, PasswordNeverExpires, LastLogonDate
+> Alle gebruikers met status, wachtwoordverloop en laatste aanmelding.
+
+$ Get-ADGroupMember -Identity "Domain Admins"
+> Leden van Domain Admins.
+
+$ Get-ADGroupMember -Identity "Administrators"
+> Leden van de ingebouwde groep Administrators.
+
+$ Get-ADDefaultDomainPasswordPolicy
+> Wachtwoordbeleid van het domein.
+
+@group DNS en DHCP
+
+$ Get-DnsServerZone
+> Forward- en reverse-lookupzones op de DNS-server.
+
+$ Get-DnsServerResourceRecord -ZoneName "<domein>.local"
+> Records in een zone.
+
+$ Get-DnsServerForwarder
+> Naar welke servers externe DNS-vragen worden doorgestuurd.
+
+$ Get-DhcpServerInDC
+> DHCP-servers die in AD zijn geautoriseerd.
+
+$ Get-DhcpServerv4Scope
+> DHCP-scopes met subnet en adresbereik.
+
+$ Get-DhcpServerv4ExclusionRange
+> Uitgesloten adressen.
+
+$ Get-DhcpServerv4OptionValue
+> Ingestelde opties zoals router (003), DNS-servers (006) en domeinnaam (015).
+
+$ Get-DhcpServerv4Lease -ScopeId <scope-id>
+> Uitgedeelde adressen in een scope.
+
+@group Firewall en poorten
+
+$ Get-NetFirewallProfile | Select Name, Enabled, DefaultInboundAction, DefaultOutboundAction
+> Status en standaardactie van de drie firewallprofielen.
+
+$ Get-NetFirewallRule -Direction Inbound -Enabled True -Action Allow |
+$     Select DisplayName, Profile | Sort DisplayName
+> Actieve inkomende regels die verkeer toestaan.
+
+$ Get-NetTCPConnection -State Listen |
+$     Select LocalAddress, LocalPort, OwningProcess, @{N='Process';E={(Get-Process -Id $_.OwningProcess).ProcessName}} |
+$     Sort LocalPort
+> Luisterende TCP-poorten met procesnaam.
+
+@group Updates, rollen en services
+
+$ Get-HotFix | Sort InstalledOn -Descending | Select -First 15
+> De 15 laatst geïnstalleerde updates.
+
+$ Get-WindowsFeature | Where-Object {$_.Installed -eq $true} | Select Name, DisplayName
+> Geïnstalleerde rollen en onderdelen (Windows Server).
+
+$ Get-Service | Where-Object {$_.Status -eq "Running"}
+> Draaiende services.
+
+@group Shares, rechten en RDP
+
+$ Get-SmbServerConfiguration | Select EnableSMB1Protocol, EnableSMB2Protocol, RequireSecuritySignature, EncryptData
+> Of SMBv1 uitstaat en of SMB-signing en -versleuteling aanstaan.
+
+$ Get-SmbShare
+> Gedeelde mappen.
+
+$ Get-SmbShareAccess -Name "<sharenaam>"
+> Wie toegang heeft tot een share.
+
+$ icacls "C:\Shares\<map>"
+> NTFS-rechten van een map.
+
+$ Get-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections
+> Of Extern bureaublad (RDP) uitstaat: 1 = uit, 0 = aan.
+
+$ Get-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" -Name UserAuthentication
+> Of Network Level Authentication (NLA) aanstaat: 1 = aan.
+
+@group Logboeken en back-up
+
+$ Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} -MaxEvents 20 |
+$     Select TimeCreated, Message
+> De laatste 20 mislukte aanmeldingen (gebeurtenis 4625). Beheerrechten nodig.
+
+$ Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4624} -MaxEvents 20 |
+$     Select TimeCreated, Message
+> De laatste 20 geslaagde aanmeldingen (gebeurtenis 4624).
+
+$ Get-WindowsFeature Windows-Server-Backup
+> Of Windows Server Backup is geïnstalleerd.
+
+$ Get-WBPolicy
+> Ingestelde back-upplanning.
+
+$ Get-WBSummary
+> Status van de laatste en volgende back-up.
+
+@topic linux
+@group Netwerk
+
+$ ip a
+> Interfaces met IP-adressen en subnet (CIDR).
+
+$ ip route
+> Routeringstabel en default gateway.
+
+$ ip neigh
+> ARP-tabel: buren op hetzelfde netwerksegment.
+
+$ traceroute -n 8.8.8.8
+> Route naar een adres volgen, zonder namen op te zoeken.
+
+$ sudo ss -tulnp
+> Luisterende TCP- en UDP-poorten met het bijbehorende proces. Ouder alternatief: netstat -tulnp.
+
+@group Gebruikers en rechten
+
+$ cat /etc/passwd | grep -vE 'nologin|false'
+> Accounts die kunnen inloggen (met een echte shell).
+
+$ sudo awk -F: '($2 == "") {print $1 " heeft GEEN wachtwoord"}' /etc/shadow
+> Accounts zonder wachtwoord vinden.
+
+$ sudo cat /etc/shadow
+> Wachtwoordhashes en accountstatus. $6$ = SHA-512, $y$ = yescrypt.
+! Bevat gevoelige gegevens. Alleen op systemen die je beheert en niet delen.
+
+$ getent group sudo
+> Leden van de groep sudo (Debian en Ubuntu).
+
+$ getent group wheel
+> Leden van de groep wheel (RHEL, Rocky, CentOS).
+
+$ sudo cat /etc/sudoers
+$ sudo ls -la /etc/sudoers.d/
+> Wie welke sudo-rechten heeft. Wijzig dit bestand alleen met visudo.
+
+$ sudo -l
+> Sudo-rechten van de huidige gebruiker.
+
+$ grep -v '^#' /etc/login.defs | grep -E 'PASS_MAX_DAYS|PASS_MIN_DAYS|PASS_MIN_LEN|PASS_WARN_AGE'
+> Standaard wachtwoordbeleid voor nieuwe accounts.
+
+$ sudo chage -l <gebruikersnaam>
+> Wachtwoordverloop van één gebruiker.
+
+$ last -n 20
+> De laatste 20 aanmeldingen.
+
+$ lastlog | grep -v "Never logged in"
+> Laatste aanmelding per account. Op nieuwere distributies vervangen door lastlog2.
+
+@group Systeem en updates
+
+$ cat /etc/os-release
+> Distributie en versie.
+
+$ uname -a
+> Kernelversie.
+
+$ sudo apt update
+$ apt list --upgradable
+> Pakketlijsten verversen en beschikbare updates tonen (Debian en Ubuntu).
+
+$ cat /etc/apt/apt.conf.d/20auto-upgrades
+> Of automatische updates (unattended-upgrades) aanstaan.
+
+$ sudo dnf check-update
+> Beschikbare updates tonen (RHEL, Rocky). Op oudere systemen: yum check-update.
+
+$ apache2 -v
+> Apache-versie (op RHEL: httpd -v).
+
+$ nginx -v
+> Nginx-versie.
+
+$ php -v
+> PHP-versie.
+
+$ mysql --version
+> MySQL- of MariaDB-versie.
+
+@group Firewall
+
+$ sudo ufw status verbose
+> UFW-status met regels en standaardbeleid (Ubuntu en Debian).
+
+$ systemctl status ufw
+> Of de UFW-dienst draait.
+
+$ sudo iptables -L -n -v
+> iptables-regels met tellers.
+
+$ sudo nft list ruleset
+> Alle nftables-regels.
+
+$ sudo firewall-cmd --state
+$ sudo firewall-cmd --list-all
+> Status en regels van firewalld (RHEL, Rocky).
+
+@group Webserver en SSH
+
+$ ls -la /etc/apache2/sites-enabled/
+> Actieve Apache-sites.
+
+$ apache2ctl -M | grep ssl
+> Of de SSL-module van Apache geladen is.
+
+$ ls -la /etc/nginx/sites-enabled/
+> Actieve Nginx-sites.
+
+$ sudo grep -iE 'Port|Protocol|PermitRootLogin|PasswordAuthentication|PermitEmptyPasswords|PubkeyAuthentication' /etc/ssh/sshd_config
+> Belangrijkste beveiligingsinstellingen van de SSH-server.
+
+@group Logboeken
+
+$ systemctl status rsyslog systemd-journald
+> Of de logdiensten draaien.
+
+$ ls -lah /var/log/
+> Logbestanden met grootte en datum.
+
+$ sudo tail -n 20 /var/log/auth.log
+> Laatste aanmeldingen en sudo-gebruik (Debian en Ubuntu; op RHEL: /var/log/secure).
+
+$ sudo tail -n 20 /var/log/apache2/access.log
+$ sudo tail -n 20 /var/log/apache2/error.log
+> Laatste regels van de Apache-logs (Nginx: /var/log/nginx/).
+
+$ cat /etc/logrotate.conf
+$ ls -la /etc/logrotate.d/
+> Hoe lang en hoe vaak logs worden geroteerd.
+
+$ grep -rnE '@|@@' /etc/rsyslog.conf /etc/rsyslog.d/
+> Of logs worden doorgestuurd naar een externe syslog-server (@ = UDP, @@ = TCP).
+
+@group Bestandsrechten
+
+$ ls -la /var/www/html/
+> Eigenaar en rechten van de webroot.
+
+$ find /var/www -type f -perm -0002 -ls
+$ find /var/www -type d -perm -0002 -ls
+> Bestanden en mappen waar iedereen naar mag schrijven.
+
+$ find /var/www -maxdepth 3 -iname "*config*" -o -iname "*.bak" -o -iname "*.sql" -o -iname ".env" -o -iname ".git"
+> Gevoelige bestanden in de webroot zoeken: configuraties, back-ups, databasedumps.
+
+$ ls -l /etc/passwd /etc/shadow /etc/sudoers /etc/ssh/sshd_config
+> Rechten van belangrijke systeembestanden.
+
+$ find / -perm -4000 -type f 2>/dev/null
+> Programma's met de SUID-bit. Onbekende SUID-programma's zijn een risico.
+
+@group Taken, opslag en back-up
+
+$ crontab -l
+$ sudo crontab -l
+$ cat /etc/crontab
+> Geplande taken van de gebruiker, van root en van het systeem.
+
+$ ls -la /etc/cron.d/ /etc/cron.daily/ /etc/cron.hourly/ /etc/cron.weekly/ /etc/cron.monthly/
+> Mappen met geplande systeemtaken.
+
+$ systemctl list-timers --all
+> systemd-timers (moderne opvolger van cron).
+
+$ mount | grep -vE 'cgroup|proc|sysfs|tmpfs|devpts'
+> Gekoppelde schijven en netwerkopslag, zonder systeemmounts.
+
+$ cat /etc/fstab
+> Schijven die bij het opstarten worden gekoppeld.
+
+$ ls -la /backup /var/backups 2>/dev/null
+$ find / -maxdepth 3 -iname "*backup*" 2>/dev/null
+> Back-upmappen en -scripts zoeken.
+
+$ which rsync borg restic duplicity 2>/dev/null
+> Welke back-uptools geïnstalleerd zijn.
+
+@group Samba en NFS
+
+$ cat /etc/samba/smb.conf
+> Samba-configuratie. Let op guest ok = yes, writable = yes en min protocol.
+
+$ cat /etc/exports
+> NFS-exports. Let op no_root_squash en exports naar iedereen (*).
+
+$ sudo pdbedit -L
+> Samba-gebruikers.
+
+@topic tools
+@group Inventarisatie (alleen met toestemming)
+
+$ nmap -sn <subnet>/24 -oN discovery.txt
+> Actieve hosts zoeken zonder poortscan en het resultaat opslaan.
+! Scan alleen netwerken waarvoor je schriftelijke toestemming hebt.
+
+$ nmap -sn -PR <subnet>/24
+> Hosts zoeken met ARP. Werkt op het eigen netwerksegment, ook als ping geblokkeerd is.
+! Scan alleen netwerken waarvoor je schriftelijke toestemming hebt.
+
+$ nmap -Pn --top-ports 20 <subnet>/24 -oN discovery_nopings.txt
+> De 20 meest gebruikte poorten scannen zonder eerst te pingen.
+! Scan alleen netwerken waarvoor je schriftelijke toestemming hebt.
+
+$ sudo arp-scan --localnet
+> Alle apparaten op het eigen netwerksegment vinden via ARP.
+! Scan alleen netwerken waarvoor je schriftelijke toestemming hebt.
+
+$ nmap -sS -sV -sC -O <IP> -oN scan_<IP>.txt
+> Top-1000 TCP-poorten met versiedetectie, standaardscripts en OS-detectie (rootrechten nodig).
+! Scan alleen systemen waarvoor je schriftelijke toestemming hebt.
+
+$ nmap -sS -p- -T4 <IP> -oN fullscan_<IP>.txt
+> Alle 65535 TCP-poorten scannen, zodat ook hoge poorten gevonden worden.
+! Scan alleen systemen waarvoor je schriftelijke toestemming hebt.
+
+$ nmap -sT -sV -Pn -p- <IP> -oA scan_<host>
+> Volledige TCP-connect-scan zonder ping, uitvoer in alle formaten. Handig onder Windows.
+! Scan alleen systemen waarvoor je schriftelijke toestemming hebt.
+
+@group Versleuteling en webservers
+
+$ curl -I http://<IP>
+> Alleen de HTTP-headers ophalen: is er een doorverwijzing naar HTTPS?
+
+$ curl -vk https://<IP>
+> HTTPS testen met details over het certificaat. -k accepteert ook ongeldige certificaten.
+
+$ openssl s_client -connect <IP>:443
+> TLS-verbinding openen en certificaat en protocolversie bekijken.
+
+$ nmap --script ssl-enum-ciphers -p 443 <IP>
+> Ondersteunde TLS-versies en ciphers tonen.
+! Scan alleen systemen waarvoor je schriftelijke toestemming hebt.
+
+$ sudo tcpdump -i any -A port 80 or port 21 or port 23 -c 50
+> 50 pakketten van HTTP, FTP en Telnet vastleggen en als tekst tonen, om onversleuteld verkeer aan te tonen.
+! Kan wachtwoorden en persoonlijke gegevens tonen. Alleen op je eigen netwerk of met toestemming.
+
+@group Shares (SMB en NFS)
+
+$ smbclient -L //<IP> -N
+> Shares tonen zonder in te loggen (anoniem).
+! Alleen op systemen waarvoor je toestemming hebt.
+
+$ smbclient //<IP>/<share> -N
+> Als gast verbinden met een share.
+! Alleen op systemen waarvoor je toestemming hebt.
+
+$ showmount -e <IP>
+> NFS-exports van een server tonen.
+
+$ nmap --script smb-protocols -p 445 <IP>
+> Welke SMB-versies een server ondersteunt (controle op SMBv1).
+! Scan alleen systemen waarvoor je schriftelijke toestemming hebt.

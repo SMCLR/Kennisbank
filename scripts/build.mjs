@@ -29,6 +29,15 @@ for (const f of files) {
 }
 KB.checkSet(articles).forEach((x) => problems.push(x));
 
+// Commandolijst voor de pagina Commando's (#/commandos)
+const cmdFile = path.join(dir, 'commands.txt');
+let commands = [];
+if (fs.existsSync(cmdFile)) {
+  const pc = KB.parseCommands(fs.readFileSync(cmdFile, 'utf8'));
+  pc.errors.forEach((e) => problems.push('commands.txt ' + e));
+  commands = pc.items;
+}
+
 articles.forEach((a) => {
   if (!a.sources.length && a.verification !== 'unverified') problems.push(`${a.slug}: geen bron en niet gemarkeerd als unverified`);
 });
@@ -59,12 +68,13 @@ const payload = {
   schema: KB.SCHEMA,
   generatedAt: new Date().toISOString(),
   version: Date.now().toString(36),
-  articles: articles.map(KB.toExport)
+  articles: articles.map(KB.toExport),
+  commands
 };
 fs.mkdirSync(path.join(root, 'data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'data', 'articles.json'), JSON.stringify(payload, null, 1));
 fs.writeFileSync(path.join(root, 'data', 'articles.js'), 'window.KB_DATA = ' + JSON.stringify(payload) + ';\n');
 const per = {};
 articles.forEach((a) => { per[a.category] = (per[a.category] || 0) + 1; });
-console.log(`OK: ${articles.length} artikelen uit ${files.length} bestanden`);
+console.log(`OK: ${articles.length} artikelen uit ${files.length} bestanden, ${commands.length} commando's`);
 console.log(per);

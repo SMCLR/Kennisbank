@@ -12,6 +12,7 @@
   var esc = KB.escapeHtml;
   var LS_THEME = 'tkb.theme', LS_HIST = 'tkb.history.v1', LS_UNLOCKED = 'tkb.unlocked.v1', LS_MORE = 'tkb.more.v1';
   var DATA = (window.KB_DATA && Array.isArray(window.KB_DATA.articles)) ? window.KB_DATA : null;
+  var CMDS = (DATA && Array.isArray(DATA.commands)) ? DATA.commands : [];
   var BUILTIN = DATA ? DATA.articles : [];
   var CATS = KB.CATEGORIES, catById = {}, wpByCode = {};
   CATS.forEach(function (c) { catById[c.id] = c; });
@@ -388,6 +389,7 @@
     CATS.forEach(function (c) {
       h += '<li>' + navLink('c:' + c.id, '#/c/' + c.id, c.letter, c.title, String(countIn(c.id))) + '</li>';
     });
+    h += '<li>' + navLink('commands', '#/commandos', 'L', 'Commando\'s', String(CMDS.length)) + '</li>';
     h += '</ul>';
     // "Meer" is verborgen tot je 8x achter elkaar op Overzicht klikt.
     if (moreVisible()) {
@@ -577,7 +579,7 @@
     var h = '<h1 data-site-name="1">' + esc(siteName()) + '</h1><p class="lead">Offline kennisbank voor IT-beheer. Zoek op commando, foutmelding of onderwerp, of blader per categorie. ' + ALL.length + ' artikelen.</p>';
     h += '<h2>Categorieën</h2><ul class="cat-list">' + CATS.map(function (c) {
       return '<li class="cat-item"><span class="count">' + countIn(c.id) + '</span><span class="letter">' + esc(c.letter) + '</span><a href="#/c/' + esc(c.id) + '">' + esc(c.title) + '</a><p>' + esc(c.description) + '</p></li>';
-    }).join('') + '</ul>';
+    }).join('') + '<li class="cat-item"><span class="count">' + CMDS.length + '</span><span class="letter">L</span><a href="#/commandos">Commando\'s</a><p>Losse commando\'s per onderwerp: Cisco IOS, Windows, PowerShell, Linux en netwerktools. Klik voor uitleg en kopieer.</p></li></ul>';
     h += '<h2>Recent bijgewerkt</h2>' + articleList(recent, true);
     if (moreVisible()) h += '<h2>Werkprocessen</h2><p>Bekijk welke artikelen bij welk werkproces (Basisdeel en Profieldeel) horen. <a href="#/wp">Naar het werkprocessen-overzicht</a></p>';
     if (hist.length) {
@@ -740,6 +742,94 @@
     download(a.slug + '.md', KB.exportMarkdown(a), 'text/markdown');
   }
 
+  /* ---------- commando's per onderwerp ---------- */
+  var CMD_TOPICS = KB.COMMAND_TOPICS;
+  function cmdHash(t, q) {
+    var p = [];
+    if (t) p.push('t=' + encodeURIComponent(t));
+    if (q) p.push('q=' + encodeURIComponent(q));
+    return '#/commandos' + (p.length ? '?' + p.join('&') : '');
+  }
+  function viewCommands(params) {
+    activeNav = 'commands';
+    var topic = params.t && CMD_TOPICS.some(function (t) { return t.id === params.t; }) ? params.t : '';
+    var q = String(params.q || '').slice(0, 200);
+    var h = '<h1>Commando\'s</h1><p class="lead">' + CMDS.length + ' commando\'s per onderwerp. Kies een onderwerp of typ om te filteren. Klik op een commando voor uitleg.</p>';
+    h += '<div class="cmd-tools"><label for="cmd-q" class="sr-only">Commando\'s filteren</label>' +
+      '<input id="cmd-q" class="cmd-q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter op commando of uitleg, bijv. vlan, ss, Get-AD" value="' + esc(q) + '">' +
+      '<div class="cmd-topics" role="group" aria-label="Onderwerp">' +
+      '<button type="button" class="cmd-chip" data-topic=""' + (topic ? '' : ' aria-pressed="true"') + '>Alle <span>' + CMDS.length + '</span></button>' +
+      CMD_TOPICS.map(function (t) {
+        var n = CMDS.filter(function (c) { return c.topic === t.id; }).length;
+        return '<button type="button" class="cmd-chip" data-topic="' + esc(t.id) + '"' + (topic === t.id ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(t.title) + ' <span>' + n + '</span></button>';
+      }).join('') + '</div></div>';
+    h += '<p class="cmd-count muted" role="status" aria-live="polite"></p>';
+    CMD_TOPICS.forEach(function (t) {
+      var list = CMDS.filter(function (c) { return c.topic === t.id; });
+      if (!list.length) return;
+      h += '<section class="cmd-topic" data-topic="' + esc(t.id) + '"><h2>' + esc(t.title) + '</h2>';
+      var groups = [];
+      list.forEach(function (c) { if (groups.indexOf(c.group) < 0) groups.push(c.group); });
+      groups.forEach(function (g) {
+        h += '<div class="cmd-group">' + (g ? '<h3>' + esc(g) + '</h3>' : '') + '<ul class="cmd-list">';
+        list.filter(function (c) { return c.group === g; }).forEach(function (c) {
+          var lines = c.cmd.split('\n');
+          var hay = KB.fold([c.cmd, c.desc, c.group, t.title, c.mode].join(' '));
+          h += '<li class="cmd-item" data-s="' + esc(hay) + '"><details><summary><code>' + esc(lines[0]) + '</code>' +
+            (lines.length > 1 ? '<span class="cmd-more">+' + (lines.length - 1) + ' regel' + (lines.length > 2 ? 's' : '') + '</span>' : '') +
+            (c.warn ? '<span class="badge b-warn" title="Let op">Let op</span>' : '') + '</summary>' +
+            '<div class="cmd-body"><p class="cmd-desc">' + esc(c.desc) + '</p>' +
+            (c.mode ? '<p class="cmd-mode">Typ in: <code>' + esc(c.mode) + '</code></p>' : '') +
+            (c.warn ? '<blockquote class="callout callout-warn"><strong class="callout-title">Let op</strong> ' + esc(c.warn) + '</blockquote>' : '') +
+            '<figure class="codeblock"><figcaption><span class="lang">' + esc(t.lang) + '</span><button type="button" class="copy" data-copy>Kopieer</button></figcaption>' +
+            '<pre tabindex="0"><code>' + KB.highlight(c.cmd, t.lang) + '</code></pre></figure></div></details></li>';
+        });
+        h += '</ul></div>';
+      });
+      h += '</section>';
+    });
+    if (!CMDS.length) h += '<p class="muted">Geen commando\'s gevonden. Draai <code>npm run build</code>.</p>';
+    return {
+      title: 'Commando\'s',
+      html: h,
+      after: function () {
+        var input = $('#cmd-q'), count = $('.cmd-count'), cur = topic;
+        function apply() {
+          var words = KB.fold(input.value).split(/\s+/).filter(Boolean), shown = 0;
+          main.querySelectorAll('.cmd-topic').forEach(function (sec) {
+            var secShown = 0;
+            var topicOk = !cur || sec.getAttribute('data-topic') === cur;
+            sec.querySelectorAll('.cmd-group').forEach(function (g) {
+              var gShown = 0;
+              g.querySelectorAll('.cmd-item').forEach(function (li) {
+                var s = li.getAttribute('data-s');
+                var ok = topicOk && words.every(function (w) { return s.indexOf(w) >= 0; });
+                li.hidden = !ok;
+                if (ok) gShown++;
+              });
+              g.hidden = !gShown;
+              secShown += gShown;
+            });
+            sec.hidden = !secShown;
+            shown += secShown;
+          });
+          count.textContent = shown === CMDS.length ? '' : shown + ' van ' + CMDS.length + ' commando\'s' + (shown ? '' : '. Probeer een ander woord of kies Alle.');
+          main.querySelectorAll('.cmd-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-topic') === cur)); });
+          var nh = cmdHash(cur, input.value.trim());
+          if (location.hash !== nh) { history.replaceState(null, '', nh); lastHash = location.hash; }
+        }
+        input.addEventListener('input', apply);
+        main.querySelector('.cmd-topics').addEventListener('click', function (e) {
+          var b = e.target.closest('.cmd-chip');
+          if (!b) return;
+          cur = b.getAttribute('data-topic');
+          apply();
+        });
+        apply();
+      }
+    };
+  }
+
   /* ---------- info en export (alleen-lezen) ---------- */
   function viewManage() {
     activeNav = 'manage';
@@ -828,6 +918,7 @@
         case 'new':
         case 'edit': activeNav = ''; v = notFound('Alleen-lezen', 'Artikelen toevoegen of bewerken kan niet in deze kennisbank. Wijzigingen lopen via de beheerder van de repository.'); break;
         case 'manage': v = viewManage(); break;
+        case 'commands': v = viewCommands(r.params); break;
         default: activeNav = ''; v = notFound('Pagina niet gevonden', 'Deze pagina bestaat niet.');
       }
     } catch (err) {
