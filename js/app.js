@@ -136,19 +136,19 @@
     wiki: 'Encyclopedie',
     sharepoint: 'Intranet'
   };
-  // Elke geheime stijl heeft een eigen sitenaam (titelbalk, kop en tabbladtitel).
+  // Elke geheime stijl heeft een eigen Engelse sitenaam (titelbalk, kop en tabbladtitel).
   var DEFAULT_SITE_NAME = 'Technical Reference';
   var SECRET_SITE_NAMES = {
-    blueprint: 'Bouwtekening IT',
-    newspaper: 'Het Technisch Dagblad',
-    cyberpunk: 'NETRUNNER//DB',
-    retro95: 'KENNIS.EXE',
-    brutalist: 'RUWE DATA',
-    gerding: 'Vluchtleiding IT',
-    bult: 'Kennis Boy',
-    leeuwarden: 'De Kennisbode',
-    wiki: 'Kennispedia',
-    sharepoint: 'Kennisplein'
+    blueprint: 'Drafting Table',
+    newspaper: 'The Morning Ledger',
+    cyberpunk: 'NEON NIGHTS',
+    retro95: 'Floppy Days',
+    brutalist: 'CONCRETE',
+    gerding: 'Starbound',
+    bult: 'Pocket Quest',
+    leeuwarden: 'The Frisian Times',
+    wiki: 'The Open Atlas',
+    sharepoint: 'Bright Harbor'
   };
   function siteName() {
     var t = document.documentElement.getAttribute('data-theme');
