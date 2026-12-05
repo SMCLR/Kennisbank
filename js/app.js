@@ -350,9 +350,13 @@
     pw.focus();
   }
 
+  // Elke keer dat je een geheime stijl opent, vraagt het inlogscherm om het wachtwoord.
+  // De sessievlag zorgt er alleen voor dat de stijl blijft staan bij herladen.
   function unlockTheme(id) {
     if (!isSecretTheme(id)) return;
-    if (!gateOk()) { openGate(function () { unlockTheme(id); }); return; }
+    openGate(function () { activateSecretTheme(id); });
+  }
+  function activateSecretTheme(id) {
     var unlocked = getUnlocked();
     var isNew = unlocked.indexOf(id) < 0;
     if (isNew) {
