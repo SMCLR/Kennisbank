@@ -1,7 +1,7 @@
 {
  "schema": "technical-reference/1",
- "generatedAt": "2026-12-05T23:18:04.162Z",
- "version": "mxb19mrm",
+ "generatedAt": "2026-12-05T23:38:09.076Z",
+ "version": "mxb1zghg",
  "articles": [
   {
    "id": "git-gitignore-patronen-en-gevolgde-bestanden",
@@ -189005,6 +189005,1286 @@
    "id": "cisco-undebug-all"
   },
   {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "access-class BEHEER-HOSTS in",
+   "mode": "(config-line)#",
+   "desc": "Past ACL BEHEER-HOSTS toe op inkomende verbindingen naar deze lijn, zoals de VTY-lijnen.",
+   "warn": "Beperkt wie op deze lijn kan verbinden; een verkeerde ACL kan je eigen toegang vanaf het netwerk blokkeren.",
+   "id": "cisco-access-class-beheer-hosts-in"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "access-class VTY-BEHEER in",
+   "mode": "(config-line)#",
+   "desc": "Past ACL VTY-BEHEER toe op inkomende verbindingen naar de VTY-lijnen.",
+   "warn": "Beperkt wie op de VTY-lijnen kan verbinden; een verkeerde ACL kan je eigen toegang op afstand blokkeren.",
+   "id": "cisco-access-class-vty-beheer-in"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "clock summer-time CEST recurring last Sun Mar 2:00 last Sun Oct 3:00",
+   "mode": "(config)#",
+   "desc": "Zet zomertijd CEST in: die start op de laatste zondag van maart om 02:00 en eindigt op de laatste zondag van oktober om 03:00.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-clock-summer-time-cest-recurring-last-sun-mar-2-00-last-sun-oct-3-00"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "clock timezone CET 1",
+   "mode": "(config)#",
+   "desc": "Stelt de tijdzone in op CET met een offset van 1 uur.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-clock-timezone-cet-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "crypto key generate rsa modulus 2048",
+   "mode": "(config)#",
+   "desc": "Genereert een RSA-sleutelpaar van 2048 bit, nodig voor SSH.",
+   "warn": "Maakt nieuwe RSA-sleutels aan; bestaande sleutels worden na bevestiging vervangen, waardoor SSH-clients mogelijk een andere hostkey zien.",
+   "id": "cisco-crypto-key-generate-rsa-modulus-2048"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "default-router 10.10.10.1",
+   "mode": "(dhcp-config)#",
+   "desc": "Geeft 10.10.10.1 door als standaardgateway aan de clients in de DHCP-pool.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-default-router-10-10-10-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "deny any log",
+   "mode": "(config-std-nacl)#",
+   "desc": "Weigert al het verkeer in deze standaard-ACL en logt de treffers.",
+   "warn": "Blokkeert al het verkeer dat niet eerder is toegestaan; plaats deze regel niet vóór de permit-regels.",
+   "id": "cisco-deny-any-log"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "deny ip any any log",
+   "mode": "(config-ext-nacl)#",
+   "desc": "Weigert al het IP-verkeer en logt de treffers. Deze regel hoort meestal als laatste in de ACL.",
+   "warn": "Blokkeert al het IP-verkeer dat niet eerder is toegestaan; plaats deze regel niet vóór de permit-regels.",
+   "id": "cisco-deny-ip-any-any-log"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "dir flash:",
+   "mode": "Router#",
+   "desc": "Toont de bestanden op het flash-geheugen van het apparaat, zoals de IOS-image. Handig om te controleren welke bestanden aanwezig zijn.",
+   "warn": "",
+   "id": "cisco-dir-flash"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "domain-name kantoor.example.local",
+   "mode": "(dhcp-config)#",
+   "desc": "Stelt de domeinnaam in die aan DHCP-clients in deze pool wordt uitgedeeld.",
+   "warn": "Wijzigt de DHCP-uitgifte; clients krijgen de nieuwe domeinnaam bij de volgende lease-vernieuwing.",
+   "id": "cisco-domain-name-kantoor-example-local"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "encapsulation dot1Q 20",
+   "mode": "(config-subif)#",
+   "desc": "Koppelt de subinterface aan VLAN 20 via 802.1Q-tagging, zoals bij router-on-a-stick.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-encapsulation-dot1q-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "exec-timeout 10 0",
+   "mode": "(config-line)#",
+   "desc": "Zet de inactiviteitstime-out van deze lijn op 10 minuten en 0 seconden. Een inactieve sessie wordt daarna afgesloten.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-exec-timeout-10-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "hostname R1",
+   "mode": "(config)#",
+   "desc": "Stelt de hostname van het apparaat in op R1.",
+   "warn": "Wijzigt de hostname van het apparaat; de prompt verandert direct.",
+   "id": "cisco-hostname-r1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "hostname SW-ACC-01",
+   "mode": "(config)#",
+   "desc": "Stelt de hostnaam van het apparaat in op SW-ACC-01.",
+   "warn": "Wijzigt de naam van het apparaat; de prompt en naamgebaseerde logs of monitoring veranderen daarmee.",
+   "id": "cisco-hostname-sw-acc-01"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "hostname SW1",
+   "mode": "(config)#",
+   "desc": "Zet de hostname van het apparaat op SW1. Die naam verschijnt daarna in de prompt.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-hostname-sw1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface FastEthernet0/1",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van interface Fa0/1. Commando's die daarna volgen gelden voor deze poort.",
+   "warn": "",
+   "id": "cisco-interface-fastethernet0-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/0",
+   "mode": "(config)#",
+   "desc": "Gaat naar de configuratiemodus van interface GigabitEthernet0/0.",
+   "warn": "",
+   "id": "cisco-interface-gigabitethernet0-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/0.10",
+   "mode": "(config)#",
+   "desc": "Gaat naar de configuratiemodus van subinterface GigabitEthernet0/0.10.",
+   "warn": "",
+   "id": "cisco-interface-gigabitethernet0-0-10"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/0.20",
+   "mode": "(config)#",
+   "desc": "Gaat naar de configuratiemodus van subinterface GigabitEthernet0/0.20.",
+   "warn": "",
+   "id": "cisco-interface-gigabitethernet0-0-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/0.30",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van subinterface Gi0/0.30. Commando's die daarna volgen gelden voor deze subinterface.",
+   "warn": "Maakt subinterface Gi0/0.30 aan als die nog niet bestaat.",
+   "id": "cisco-interface-gigabitethernet0-0-30"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/0.99",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van subinterface Gi0/0.99.",
+   "warn": "Maakt subinterface Gi0/0.99 aan als die nog niet bestaat.",
+   "id": "cisco-interface-gigabitethernet0-0-99"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/1",
+   "mode": "(config)#",
+   "desc": "Gaat naar de configuratiemodus van interface GigabitEthernet0/1.",
+   "warn": "",
+   "id": "cisco-interface-gigabitethernet0-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/2",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van interface Gi0/2. Commando's die daarna volgen gelden voor deze poort.",
+   "warn": "",
+   "id": "cisco-interface-gigabitethernet0-2"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/24",
+   "mode": "(config)#",
+   "desc": "Gaat naar de configuratiemodus van interface GigabitEthernet0/24.",
+   "warn": "",
+   "id": "cisco-interface-gigabitethernet0-24"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface GigabitEthernet0/5",
+   "mode": "(config)#",
+   "desc": "Gaat naar de configuratiemodus van interface GigabitEthernet0/5.",
+   "warn": "",
+   "id": "cisco-interface-gigabitethernet0-5"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface Port-channel1",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van de logische port-channel 1-interface voor de EtherChannel.",
+   "warn": "Maakt de port-channel-interface aan als die nog niet bestaat.",
+   "id": "cisco-interface-port-channel1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface range GigabitEthernet0/1 - 12",
+   "mode": "(config)#",
+   "desc": "Selecteert de poorten Gi0/1 tot en met Gi0/12 tegelijk. Commando's die daarna volgen gelden voor alle poorten in dit bereik.",
+   "warn": "",
+   "id": "cisco-interface-range-gigabitethernet0-1-12"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface range GigabitEthernet0/1 - 20",
+   "mode": "(config)#",
+   "desc": "Selecteert de poorten Gi0/1 tot en met Gi0/20 tegelijk. Commando's die daarna volgen gelden voor alle poorten in dit bereik.",
+   "warn": "",
+   "id": "cisco-interface-range-gigabitethernet0-1-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface range GigabitEthernet0/23 - 24",
+   "mode": "(config)#",
+   "desc": "Selecteert de interfaces GigabitEthernet0/23 tot en met 0/24 om ze samen te configureren.",
+   "warn": "",
+   "id": "cisco-interface-range-gigabitethernet0-23-24"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface Tunnel0",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van tunnelinterface Tunnel0 en maakt die aan als hij nog niet bestaat.",
+   "warn": "Als Tunnel0 nog niet bestaat, wordt die aangemaakt; instellingen die daarna volgen wijzigen het tunnelgedrag.",
+   "id": "cisco-interface-tunnel0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface vlan 20",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van de SVI voor VLAN 20 en maakt die aan als hij nog niet bestaat.",
+   "warn": "Als de SVI nog niet bestaat, wordt die aangemaakt; daarna wijzigen instellingen de bereikbaarheid van VLAN 20.",
+   "id": "cisco-interface-vlan-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "interface Vlan99",
+   "mode": "(config)#",
+   "desc": "Opent de configuratie van de SVI voor VLAN 99 en maakt die aan als hij nog niet bestaat.",
+   "warn": "Wijzigt de SVI van VLAN 99; een verkeerde instelling kan de bereikbaarheid op dit VLAN verstoren.",
+   "id": "cisco-interface-vlan99"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip access-group GAST-IN in",
+   "mode": "(config-if)#",
+   "desc": "Past ACL GAST-IN toe op het inkomende verkeer van de interface waarop je nu in config-if staat.",
+   "warn": "Filtert vanaf nu het inkomende verkeer op deze interface; een verkeerde ACL kan legitiem verkeer blokkeren.",
+   "id": "cisco-ip-access-group-gast-in-in"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip access-list extended GAST-IN",
+   "mode": "(config)#",
+   "desc": "Maakt de genoemde uitgebreide ACL GAST-IN aan, of opent die voor bewerking. Regels die daarna komen horen bij deze ACL.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ip-access-list-extended-gast-in"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip access-list standard BEHEER-HOSTS",
+   "mode": "(config)#",
+   "desc": "Maakt de genoemde standaard-ACL BEHEER-HOSTS aan, of opent die voor bewerking. Een standaard-ACL filtert alleen op bronadres.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ip-access-list-standard-beheer-hosts"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip access-list standard NAT-INSIDE",
+   "mode": "(config)#",
+   "desc": "Maakt de genoemde standaard-ACL NAT-INSIDE aan, of opent die voor bewerking. Deze ACL wordt in de NAT-configuratie gebruikt om bronadressen te selecteren.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ip-access-list-standard-nat-inside"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip access-list standard VTY-BEHEER",
+   "mode": "(config)#",
+   "desc": "Maakt de genoemde standaard-ACL VTY-BEHEER aan, of opent die voor bewerking.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ip-access-list-standard-vty-beheer"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip address 10.10.20.1 255.255.255.0",
+   "mode": "(config-if)#",
+   "desc": "Geeft de interface het IP-adres 10.10.20.1 met masker 255.255.255.0 (/24).",
+   "warn": "Wijzigt het IP-adres van de interface; een fout adres of masker verbreekt het verkeer in dit subnet.",
+   "id": "cisco-ip-address-10-10-20-1-255-255-255-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip address 192.168.10.2 255.255.255.0",
+   "mode": "(config-if)#",
+   "desc": "Geeft de interface het IP-adres 192.168.10.2 met masker 255.255.255.0 (/24).",
+   "warn": "Wijzigt het IP-adres van de interface; een fout adres of masker verbreekt het verkeer in dit subnet.",
+   "id": "cisco-ip-address-192-168-10-2-255-255-255-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip address 192.168.20.1 255.255.255.0",
+   "mode": "(config-if)#",
+   "desc": "Geeft de interface het IP-adres 192.168.20.1 met masker 255.255.255.0 (/24).",
+   "warn": "Wijzigt het IP-adres van de interface; een fout adres of masker verbreekt het verkeer in dit subnet.",
+   "id": "cisco-ip-address-192-168-20-1-255-255-255-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip address 203.0.113.2 255.255.255.252",
+   "mode": "(config-if)#",
+   "desc": "Geeft de interface het IP-adres 203.0.113.2 met masker 255.255.255.252 (/30).",
+   "warn": "Wijzigt het IP-adres van de interface; een fout adres of masker verbreekt de verbinding.",
+   "id": "cisco-ip-address-203-0-113-2-255-255-255-252"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip dhcp excluded-address 192.168.10.1 192.168.10.20",
+   "mode": "(config)#",
+   "desc": "Sluit de adressen 192.168.10.1 tot en met 192.168.10.20 uit, zodat de DHCP-server die niet uitdeelt.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ip-dhcp-excluded-address-192-168-10-1-192-168-10-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip domain-name kantoor.example.local",
+   "mode": "(config)#",
+   "desc": "Stelt de domeinnaam in op kantoor.example.local. Die naam is nodig om SSH-sleutels te genereren.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ip-domain-name-kantoor-example-local"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip domain-name kantoor.local",
+   "mode": "(config)#",
+   "desc": "Stelt de domeinnaam in op kantoor.local.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ip-domain-name-kantoor-local"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip mtu 1400",
+   "mode": "(config-if)#",
+   "desc": "Stelt de IP-MTU van deze interface in op 1400 bytes.",
+   "warn": "Wijzigt de interface-MTU; een afwijkende MTU aan de andere kant kan grote pakketten laten vallen.",
+   "id": "cisco-ip-mtu-1400"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip nat inside source list NAT-INSIDE interface GigabitEthernet0/1 overload",
+   "mode": "(config)#",
+   "desc": "Schakelt PAT in: bronadressen uit ACL NAT-INSIDE krijgen het adres van Gi0/1 en onderscheiden zich via poortnummers.",
+   "warn": "Wijzigt NAT en vertaalt het verkeer van de ACL; zonder juiste inside- en outside-markering werkt de vertaling niet.",
+   "id": "cisco-ip-nat-inside-source-list-nat-inside-interface-gigabitethernet0-1-overload"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip ospf 1 area 0",
+   "mode": "(config-if)#",
+   "desc": "Activeert OSPF-proces 1 op deze interface in area 0.",
+   "warn": "Schakelt OSPF in op deze interface; het apparaat begint daarna routes met buren uit te wisselen.",
+   "id": "cisco-ip-ospf-1-area-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+   "mode": "(config)#",
+   "desc": "Voegt een statische standaardroute toe via next hop 203.0.113.1.",
+   "warn": "Al het verkeer zonder specifiekere route gaat naar 203.0.113.1; een verkeerde next hop verstoort het verkeer naar buiten.",
+   "id": "cisco-ip-route-0-0-0-0-0-0-0-0-203-0-113-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip tcp adjust-mss 1360",
+   "mode": "(config-if)#",
+   "desc": "Stelt de TCP-MSS in op 1360 bytes voor TCP-verkeer via deze interface.",
+   "warn": "Wijzigt de TCP-MSS op deze interface; het TCP-verkeer dat erdoor gaat krijgt die limiet.",
+   "id": "cisco-ip-tcp-adjust-mss-1360"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ipv6 address 2001:db8:10::1/64",
+   "mode": "(config-if)#",
+   "desc": "Stelt het IPv6-adres 2001:db8:10::1/64 in op deze interface.",
+   "warn": "Wijzigt het IPv6-adres van deze interface, wat de bereikbaarheid van dit subnet beïnvloedt.",
+   "id": "cisco-ipv6-address-2001-db8-10-1-64"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ipv6 address fe80::2 link-local",
+   "mode": "(config-if)#",
+   "desc": "Stelt het link-local IPv6-adres fe80::2 in op deze interface.",
+   "warn": "Wijzigt het link-local adres van deze interface; routing die daarop leunt kan worden beïnvloed.",
+   "id": "cisco-ipv6-address-fe80-2-link-local"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ipv6 ospf 1 area 0",
+   "mode": "(config-if)#",
+   "desc": "Activeert OSPFv3-proces 1 op deze interface in area 0.",
+   "warn": "Activeert OSPFv3 op deze interface, waardoor buurvorming kan starten; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-ipv6-ospf-1-area-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ipv6 router ospf 1",
+   "mode": "(config)#",
+   "desc": "Start het OSPFv3-routeproces met ID 1 en opent de routeconfiguratie.",
+   "warn": "Start een routingproces dat routes uitwisselt; dit kan de routering van het netwerk beïnvloeden.",
+   "id": "cisco-ipv6-router-ospf-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "line aux 0",
+   "mode": "(config)#",
+   "desc": "Opent de configuratiemodus voor AUX-lijn 0, zodat de instellingen van die lijn aangepast kunnen worden.",
+   "warn": "",
+   "id": "cisco-line-aux-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "line vty 0 4",
+   "mode": "(config)#",
+   "desc": "Gaat naar de configuratie van de vty-lijnen 0 tot 4 voor remote toegang.",
+   "warn": "",
+   "id": "cisco-line-vty-0-4"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "logging buffered 16384 informational",
+   "mode": "(config)#",
+   "desc": "Logt meldingen tot en met severity informational (niveau 6) in de interne logbuffer van 16384 bytes.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-logging-buffered-16384-informational"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "logging host 192.168.99.10",
+   "mode": "(config)#",
+   "desc": "Stuurt logberichten naar de syslogserver op 192.168.99.10.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-logging-host-192-168-99-10"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "logging trap informational",
+   "mode": "(config)#",
+   "desc": "Stelt in welke logberichten naar de syslogserver gaan: tot en met severity informational (niveau 6).",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-logging-trap-informational"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "name Admin",
+   "mode": "(config-vlan)#",
+   "desc": "Geeft het geselecteerde VLAN de naam Admin. De naam is alleen een label en verandert het verkeer niet.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-name-admin"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "name BEHEER",
+   "mode": "(config-vlan)#",
+   "desc": "Geeft het geselecteerde VLAN de naam BEHEER. De naam is alleen een label en verandert het verkeer niet.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-name-beheer"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "name ONGEBRUIKT",
+   "mode": "(config-vlan)#",
+   "desc": "Geeft het geselecteerde VLAN de naam ONGEBRUIKT. De naam is alleen een label en verandert het verkeer niet.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-name-ongebruikt"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "name SERVERS",
+   "mode": "(config-vlan)#",
+   "desc": "Geeft het geselecteerde VLAN de naam SERVERS. De naam is alleen een label en verandert het verkeer niet.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-name-servers"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "network 10.0.12.0 0.0.0.3 area 0",
+   "mode": "(config-router)#",
+   "desc": "Activeert OSPF op interfaces waarvan het adres binnen 10.0.12.0 met wildcard 0.0.0.3 valt, en zet die in area 0.",
+   "warn": "Activeert OSPF op alle interfaces in dit bereik; een fout wildcardmasker activeert de verkeerde interfaces.",
+   "id": "cisco-network-10-0-12-0-0-0-0-3-area-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "network 10.0.23.0 0.0.0.3 area 0",
+   "mode": "(config-router)#",
+   "desc": "Activeert OSPF op interfaces waarvan het adres binnen 10.0.23.0 met wildcard 0.0.0.3 valt, en zet die in area 0.",
+   "warn": "Activeert OSPF op alle interfaces in dit bereik; een fout wildcardmasker activeert de verkeerde interfaces.",
+   "id": "cisco-network-10-0-23-0-0-0-0-3-area-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no exec",
+   "mode": "(config-line)#",
+   "desc": "Schakelt de EXEC-sessie op de geselecteerde lijn uit, waardoor er op die lijn niet meer ingelogd kan worden.",
+   "warn": "Let op: als dit de enige beheerlijn is, is het apparaat daarna niet meer via die lijn bereikbaar.",
+   "id": "cisco-no-exec"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no ip address",
+   "mode": "(config-if)#",
+   "desc": "Verwijdert het IP-adres van de interface, zodat die daarna geen IPv4-adres meer heeft.",
+   "warn": "Verwijdert het IP-adres; verkeer via deze interface valt weg tot er weer een adres is ingesteld.",
+   "id": "cisco-no-ip-address"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no ip dhcp snooping information option",
+   "mode": "(config)#",
+   "desc": "Schakelt het toevoegen van DHCP-optie 82 (relay agent information) door DHCP snooping uit.",
+   "warn": "Wijzigt DHCP snooping; in omgevingen met DHCP-relay die optie 82 verwacht kan dit DHCP-verkeer verstoren.",
+   "id": "cisco-no-ip-dhcp-snooping-information-option"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no ip http secure-server",
+   "mode": "(config)#",
+   "desc": "Schakelt de HTTPS-webserver van het apparaat uit.",
+   "warn": "Let op: beheer via de beveiligde webinterface stopt.",
+   "id": "cisco-no-ip-http-secure-server"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no ip http server",
+   "mode": "(config)#",
+   "desc": "Schakelt de HTTP-webserver van het apparaat uit.",
+   "warn": "Let op: beheer via de webinterface over HTTP stopt; tools die HTTP gebruiken werken dan niet meer.",
+   "id": "cisco-no-ip-http-server"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no ip proxy-arp",
+   "mode": "(config-if)#",
+   "desc": "Schakelt proxy-ARP uit op deze interface.",
+   "warn": "Wijzigt de interfaceconfiguratie; hosts die op proxy-ARP leunen bereiken hun bestemming dan mogelijk niet meer.",
+   "id": "cisco-no-ip-proxy-arp"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no ip redirects",
+   "mode": "(config-if)#",
+   "desc": "Schakelt het verzenden van ICMP-redirects uit op deze interface.",
+   "warn": "Wijzigt de interfaceconfiguratie; de interface stuurt daarna geen ICMP-redirects meer.",
+   "id": "cisco-no-ip-redirects"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "no service pad",
+   "mode": "(config)#",
+   "desc": "Schakelt de PAD-service (Packet Assembler/Disassembler) uit.",
+   "warn": "Wijzigt de running-config; relevant alleen als PAD-verbindingen (X.25) gebruikt worden.",
+   "id": "cisco-no-service-pad"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ntp server 192.168.99.10",
+   "mode": "(config)#",
+   "desc": "Stelt 192.168.99.10 in als NTP-server voor tijdsynchronisatie.",
+   "warn": "Wijzigt de tijdbron; de klok van het apparaat synchroniseert daarna met deze server.",
+   "id": "cisco-ntp-server-192-168-99-10"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "passive-interface GigabitEthernet0/0",
+   "mode": "(config-router)#",
+   "desc": "Zet Gi0/0 in het routingprotocol op passief, zodat er geen routingupdates via die interface worden verstuurd.",
+   "warn": "Stopt routingupdates en buurvorming op Gi0/0; een bestaande buur op die interface valt weg.",
+   "id": "cisco-passive-interface-gigabitethernet0-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "passive-interface GigabitEthernet0/1",
+   "mode": "(config-router)#",
+   "desc": "Zet Gi0/1 in het routingprotocol op passief, zodat er geen routingupdates via die interface worden verstuurd.",
+   "warn": "Stopt routingupdates en buurvorming op Gi0/1; een bestaande buur op die interface valt weg.",
+   "id": "cisco-passive-interface-gigabitethernet0-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "permit 10.10.99.0 0.0.0.255",
+   "mode": "(config-std-nacl)#",
+   "desc": "Laat verkeer toe van bronadressen in 10.10.99.0/24 (wildcard 0.0.0.255).",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-permit-10-10-99-0-0-0-0-255"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "permit 192.168.10.0 0.0.0.255",
+   "mode": "(config-std-nacl)#",
+   "desc": "Laat verkeer toe van bronadressen in 192.168.10.0/24 (wildcard 0.0.0.255).",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-permit-192-168-10-0-0-0-0-255"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "permit 192.168.99.0 0.0.0.255",
+   "mode": "(config-std-nacl)#",
+   "desc": "Laat verkeer toe van bronadressen in 192.168.99.0/24 (wildcard 0.0.0.255).",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-permit-192-168-99-0-0-0-0-255"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "permit ip any any",
+   "mode": "(config-ext-nacl)#",
+   "desc": "Laat al het IP-verkeer toe, van elk bronadres naar elk doeladres.",
+   "warn": "Een permit ip any any vóór andere regels maakt die regels nutteloos, omdat al het IP-verkeer dan wordt toegestaan.",
+   "id": "cisco-permit-ip-any-any"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ping 10.0.12.2",
+   "mode": "Router#",
+   "desc": "Stuurt ICMP-echoverzoeken naar 10.0.12.2 om te testen of dat adres bereikbaar is.",
+   "warn": "",
+   "id": "cisco-ping-10-0-12-2"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ping 192.168.30.1",
+   "mode": "Router>",
+   "desc": "Stuurt ICMP-echoverzoeken naar 192.168.30.1 om de bereikbaarheid van dat adres te testen.",
+   "warn": "",
+   "id": "cisco-ping-192-168-30-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ping 192.168.30.1 source GigabitEthernet0/0",
+   "mode": "Router#",
+   "desc": "Stuurt ICMP-echoverzoeken naar 192.168.30.1 met bronadres van interface Gi0/0, om het pad vanaf die interface te testen.",
+   "warn": "",
+   "id": "cisco-ping-192-168-30-1-source-gigabitethernet0-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ping 8.8.8.8",
+   "mode": "Router>",
+   "desc": "Stuurt ICMP-echoverzoeken naar 8.8.8.8 om de bereikbaarheid van dat adres te testen.",
+   "warn": "",
+   "id": "cisco-ping-8-8-8-8"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "reload cancel",
+   "mode": "Router#",
+   "desc": "Annuleert een eerder geplande reload van het apparaat.",
+   "warn": "Het apparaat herstart dan niet op het geplande moment; controleer of dat de bedoeling is.",
+   "id": "cisco-reload-cancel"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "router eigrp 100",
+   "mode": "(config)#",
+   "desc": "Start het EIGRP-routeproces met autonoom systeem 100 en opent de routeconfiguratie.",
+   "warn": "Start een routingproces dat routes uitwisselt; dit kan de routering van het netwerk beïnvloeden.",
+   "id": "cisco-router-eigrp-100"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "router ospf 1",
+   "mode": "(config)#",
+   "desc": "Maakt OSPF-routeringsproces 1 aan en gaat naar de routerconfiguratie.",
+   "warn": "Start OSPF-proces 1; de router gaat OSPF-routering uitvoeren voor de netwerken die in dit proces worden opgenomen.",
+   "id": "cisco-router-ospf-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "router-id 2.2.2.2",
+   "mode": "(config-router)#",
+   "desc": "Stelt de OSPF-router-id in op 2.2.2.2. Die id identificeert deze router in het OSPF-domein.",
+   "warn": "Wijzigt de OSPF-router-id; de wijziging geldt pas na een herstart van het OSPF-proces.",
+   "id": "cisco-router-id-2-2-2-2"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "service timestamps debug datetime msec localtime show-timezone",
+   "mode": "(config)#",
+   "desc": "Zet datum, tijd met milliseconden, lokale tijd en tijdzone bij debugmeldingen.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-service-timestamps-debug-datetime-msec-localtime-show-timezone"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "service timestamps log datetime msec localtime show-timezone",
+   "mode": "(config)#",
+   "desc": "Zet datum, tijd met milliseconden, lokale tijd en tijdzone bij logberichten.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-service-timestamps-log-datetime-msec-localtime-show-timezone"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show access-lists GAST-IN",
+   "mode": "Router#",
+   "desc": "Toont de regels van ACL GAST-IN, met het aantal treffers per regel.",
+   "warn": "",
+   "id": "cisco-show-access-lists-gast-in"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show clock",
+   "mode": "Router#",
+   "desc": "Toont de huidige tijd en datum van het apparaat.",
+   "warn": "",
+   "id": "cisco-show-clock"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show debugging",
+   "mode": "Router#",
+   "desc": "Toont welke debugs op dit moment actief zijn.",
+   "warn": "",
+   "id": "cisco-show-debugging"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show errdisable recovery",
+   "mode": "Switch#",
+   "desc": "Toont welke err-disable-oorzaken automatisch herstel krijgen en met welk interval.",
+   "warn": "",
+   "id": "cisco-show-errdisable-recovery"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show etherchannel load-balance",
+   "mode": "Switch#",
+   "desc": "Toont de hashmethode waarmee de EtherChannel het verkeer over de poortleden verdeelt.",
+   "warn": "",
+   "id": "cisco-show-etherchannel-load-balance"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show interfaces counters errors",
+   "mode": "Switch#",
+   "desc": "Toont per interface de foutentellers, zoals CRC-, input- en outputfouten.",
+   "warn": "",
+   "id": "cisco-show-interfaces-counters-errors"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show interfaces description",
+   "mode": "Router#",
+   "desc": "Toont per interface de ingestelde beschrijving en de status.",
+   "warn": "",
+   "id": "cisco-show-interfaces-description"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show interfaces GigabitEthernet0/1",
+   "mode": "Router#",
+   "desc": "Toont de gedetailleerde status en tellers van interface GigabitEthernet0/1.",
+   "warn": "",
+   "id": "cisco-show-interfaces-gigabitethernet0-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show interfaces GigabitEthernet0/1 switchport",
+   "mode": "Switch#",
+   "desc": "Toont de switchportinstellingen van Gi0/1, zoals de access- of trunkmodus en de VLAN's.",
+   "warn": "",
+   "id": "cisco-show-interfaces-gigabitethernet0-1-switchport"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show interfaces GigabitEthernet0/24 switchport",
+   "mode": "Switch#",
+   "desc": "Toont de switchportinstellingen van Gi0/24, zoals de access- of trunkmodus en de VLAN's.",
+   "warn": "",
+   "id": "cisco-show-interfaces-gigabitethernet0-24-switchport"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show interfaces GigabitEthernet0/5",
+   "mode": "Router#",
+   "desc": "Toont de status en tellers van interface GigabitEthernet0/5.",
+   "warn": "",
+   "id": "cisco-show-interfaces-gigabitethernet0-5"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show ip ospf interface GigabitEthernet0/1",
+   "mode": "Router#",
+   "desc": "Toont de OSPF-status van interface Gi0/1, met onder meer de DR/BDR-rol en de hello- en dead-timers.",
+   "warn": "",
+   "id": "cisco-show-ip-ospf-interface-gigabitethernet0-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show ip route 0.0.0.0",
+   "mode": "Router#",
+   "desc": "Toont of er een default route (0.0.0.0) in de routingtabel staat.",
+   "warn": "",
+   "id": "cisco-show-ip-route-0-0-0-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show ip route 192.168.30.0",
+   "mode": "Router#",
+   "desc": "Toont de route naar het netwerk 192.168.30.0 in de routingtabel.",
+   "warn": "",
+   "id": "cisco-show-ip-route-192-168-30-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show ip route 192.168.30.10",
+   "mode": "Router#",
+   "desc": "Toont welke route het apparaat voor het adres 192.168.30.10 zou gebruiken.",
+   "warn": "",
+   "id": "cisco-show-ip-route-192-168-30-10"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show ip route connected",
+   "mode": "Router#",
+   "desc": "Toont alleen de direct verbonden netwerken uit de routingtabel.",
+   "warn": "",
+   "id": "cisco-show-ip-route-connected"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show lacp neighbor",
+   "mode": "Switch#",
+   "desc": "Toont de LACP-buren die via de EtherChannel-poorten zijn gevonden.",
+   "warn": "",
+   "id": "cisco-show-lacp-neighbor"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show lldp neighbors",
+   "mode": "Switch#",
+   "desc": "Toont de LLDP-buren die het apparaat via zijn poorten ziet, met onder meer hun apparaatnaam en poort.",
+   "warn": "",
+   "id": "cisco-show-lldp-neighbors"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show mac address-table interface GigabitEthernet0/1",
+   "mode": "Switch#",
+   "desc": "Toont de MAC-adressen die via Gi0/1 zijn geleerd, uit de MAC-adrestabel.",
+   "warn": "",
+   "id": "cisco-show-mac-address-table-interface-gigabitethernet0-1"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show port-security interface GigabitEthernet0/5",
+   "mode": "Switch#",
+   "desc": "Toont de port-securitystatus van Gi0/5, zoals het maximum aantal MAC-adressen, het huidige aantal en de violation-modus.",
+   "warn": "",
+   "id": "cisco-show-port-security-interface-gigabitethernet0-5"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show running-config interface GigabitEthernet0/0.10",
+   "mode": "Router#",
+   "desc": "Toont alleen de configuratie van subinterface Gi0/0.10.",
+   "warn": "",
+   "id": "cisco-show-running-config-interface-gigabitethernet0-0-10"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show running-config interface GigabitEthernet0/24",
+   "mode": "Switch#",
+   "desc": "Toont alleen de configuratie van interface Gi0/24.",
+   "warn": "",
+   "id": "cisco-show-running-config-interface-gigabitethernet0-24"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show running-config | include ip route",
+   "mode": "Router#",
+   "desc": "Toont alleen de regels uit de running-config die ip route bevatten, dus de statische routes.",
+   "warn": "",
+   "id": "cisco-show-running-config-include-ip-route"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show running-config | include ip routing",
+   "mode": "Router#",
+   "desc": "Toont alleen de regels uit de running-config die 'ip routing' bevatten.",
+   "warn": "",
+   "id": "cisco-show-running-config-include-ip-routing"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show running-config | section line",
+   "mode": "Router#",
+   "desc": "Toont uit de running-config alleen de secties voor lijnen, zoals console en vty.",
+   "warn": "",
+   "id": "cisco-show-running-config-section-line"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show running-config | section line vty",
+   "mode": "Router#",
+   "desc": "Toont alleen het onderdeel line vty uit de actieve configuratie.",
+   "warn": "",
+   "id": "cisco-show-running-config-section-line-vty"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show spanning-tree root",
+   "mode": "Switch#",
+   "desc": "Toont de spanning-tree-rootbridge per VLAN.",
+   "warn": "",
+   "id": "cisco-show-spanning-tree-root"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show users",
+   "mode": "Router#",
+   "desc": "Toont de gebruikers die verbonden zijn met de lijnen van het apparaat.",
+   "warn": "",
+   "id": "cisco-show-users"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "show vtp status",
+   "mode": "Switch#",
+   "desc": "Toont de VTP-status van de switch, zoals de VTP-modus, het domein en het revisienummer.",
+   "warn": "",
+   "id": "cisco-show-vtp-status"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "storm-control broadcast level 20",
+   "mode": "(config-if)#",
+   "desc": "Begrenst het broadcastverkeer op de interface tot 20% van de bandbreedte.",
+   "warn": "Verkeer boven de limiet wordt tegengehouden; een te laag niveau kan legitiem broadcastverkeer blokkeren.",
+   "id": "cisco-storm-control-broadcast-level-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "switchport trunk allowed vlan 10,20",
+   "mode": "(config-if)#",
+   "desc": "Stelt de VLAN's in die over deze trunk mogen: 10 en 20.",
+   "warn": "Vervangt de volledige lijn toegestane VLAN's op deze trunk; alle andere VLAN's worden daarna niet meer doorgelaten.",
+   "id": "cisco-switchport-trunk-allowed-vlan-10-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "switchport trunk allowed vlan 10,20,30,99",
+   "mode": "(config-if)#",
+   "desc": "Stelt de VLAN's in die over deze trunk mogen: 10, 20, 30 en 99.",
+   "warn": "Vervangt de volledige lijn toegestane VLAN's op deze trunk; alle andere VLAN's worden daarna niet meer doorgelaten.",
+   "id": "cisco-switchport-trunk-allowed-vlan-10-20-30-99"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "switchport trunk native vlan 998",
+   "mode": "(config-if)#",
+   "desc": "Stelt VLAN 998 in als native VLAN op deze trunkpoort.",
+   "warn": "Wijzigt de trunk; de native VLAN moet aan beide kanten van de trunk gelijk zijn, anders ontstaat een mismatch.",
+   "id": "cisco-switchport-trunk-native-vlan-998"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "terminal length 0",
+   "mode": "Router#",
+   "desc": "Zet de paginering in deze sessie uit, zodat uitvoer niet per schermvol wordt onderbroken.",
+   "warn": "Wijzigt alleen de paginering van deze sessie; de running-config verandert niet.",
+   "id": "cisco-terminal-length-0"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "transport input none",
+   "mode": "(config-line)#",
+   "desc": "Staat geen inkomende transportprotocollen toe op de geselecteerde lijn.",
+   "warn": "Let op: inloggen op deze lijn wordt geblokkeerd; op een vty-lijn kan dat de beheertoegang afsnijden.",
+   "id": "cisco-transport-input-none"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vlan 20",
+   "mode": "(config)#",
+   "desc": "Maakt VLAN 20 aan of gaat naar de configuratie van VLAN 20.",
+   "warn": "Wijzigt de VLAN-configuratie van de switch; VLAN 20 wordt aangemaakt als die nog niet bestaat.",
+   "id": "cisco-vlan-20"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vlan 30",
+   "mode": "(config)#",
+   "desc": "Maakt VLAN 30 aan als die nog niet bestaat en opent de VLAN-configuratie.",
+   "warn": "Wijzigt de VLAN-database; poorten die later aan VLAN 30 worden gekoppeld, krijgen dit VLAN.",
+   "id": "cisco-vlan-30"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vlan 99",
+   "mode": "(config)#",
+   "desc": "Maakt VLAN 99 aan en opent de VLAN-configuratie.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-vlan-99"
+  },
+  {
+   "topic": "cisco",
+   "group": "Uit artikelen: Cisco",
+   "about": "Commando's uit de artikelen over cisco. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vlan 999",
+   "mode": "(config)#",
+   "desc": "Maakt VLAN 999 aan en opent de VLAN-configuratie.",
+   "warn": "Wijzigt de running-config; zonder write memory gaat dit verloren bij een reload.",
+   "id": "cisco-vlan-999"
+  },
+  {
    "topic": "windows",
    "group": "Netwerk",
    "about": "Netwerkcommando's in de opdrachtprompt (CMD) van Windows: IP-instellingen bekijken en vernieuwen, bereikbaarheid testen en namen opzoeken.",
@@ -189273,6 +190553,366 @@
    "desc": "Taakplanner openen, bijvoorbeeld om back-upscripts te controleren.",
    "warn": "",
    "id": "windows-taskschd-msc"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "netsh wlan show interfaces",
+   "mode": "",
+   "desc": "Toont de status van de Wi-Fi-adapters op Windows, zoals het verbonden netwerk.",
+   "warn": "",
+   "id": "windows-netsh-wlan-show-interfaces"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ping 127.0.0.1",
+   "mode": "",
+   "desc": "Stuurt ICMP-echoverzoeken naar het loopback-adres om de lokale IP-stack te testen.",
+   "warn": "",
+   "id": "windows-ping-127-0-0-1"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ping 192.168.10.1",
+   "mode": "",
+   "desc": "Stuurt ICMP-echoverzoeken naar 192.168.10.1 om te controleren of dat adres bereikbaar is.",
+   "warn": "",
+   "id": "windows-ping-192-168-10-1"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "route print -4",
+   "mode": "",
+   "desc": "Toont de IPv4-routeringstabel van Windows.",
+   "warn": "",
+   "id": "windows-route-print-4"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vssadmin list shadows",
+   "mode": "",
+   "desc": "Toont de bestaande schaduwkopieën (Volume Shadow Copies) per volume.",
+   "warn": "",
+   "id": "windows-vssadmin-list-shadows"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "DISM /Online /Cleanup-Image /RestoreHealth",
+   "mode": "",
+   "desc": "Repareert de Windows-component store van het draaiende systeem met DISM.",
+   "warn": "Kan bestanden downloaden via Windows Update en wijzigt de component store; het duurt vaak lang.",
+   "id": "windows-dism-online-cleanup-image-restorehealth"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "klist",
+   "mode": "",
+   "desc": "Toont de Kerberos-tickets van de huidige aanmelding.",
+   "warn": "",
+   "id": "windows-klist"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "net use",
+   "mode": "",
+   "desc": "Toont de verbonden netwerkstations en netwerkverbindingen van deze gebruiker.",
+   "warn": "",
+   "id": "windows-net-use"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "nslookup intranet.contoso.local",
+   "mode": "",
+   "desc": "Zoekt de DNS-naam intranet.contoso.local op om de naamresolutie te controleren.",
+   "warn": "",
+   "id": "windows-nslookup-intranet-contoso-local"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sfc /scannow",
+   "mode": "",
+   "desc": "Controleert beveiligde Windows-systeembestanden en probeert beschadigde bestanden te herstellen.",
+   "warn": "Vervangt beschadigde systeembestanden; het scannen kan lang duren en vraagt om een verhoogde opdrachtprompt.",
+   "id": "windows-sfc-scannow"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "w32tm /query /source",
+   "mode": "",
+   "desc": "Toont de tijdbron waarmee deze computer synchroniseert.",
+   "warn": "",
+   "id": "windows-w32tm-query-source"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "w32tm /query /status",
+   "mode": "",
+   "desc": "Toont de status van de Windows-tijdservice op deze computer.",
+   "warn": "",
+   "id": "windows-w32tm-query-status"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "whoami /user",
+   "mode": "",
+   "desc": "Toont de gebruikersnaam en SID van de huidige gebruiker.",
+   "warn": "",
+   "id": "windows-whoami-user"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "C:\\Windows\\System32\\Sysprep\\sysprep.exe /generalize /oobe /shutdown",
+   "mode": "",
+   "desc": "Generaliseert een Windows-installatie met Sysprep zodat die als template of image gekloond kan worden. Daarna schakelt de machine uit; bij de volgende start draait OOBE.",
+   "warn": "Wist de unieke systeemidentiteit (zoals de SID) van deze installatie en schakelt de machine uit. Gebruik dit alleen op een kopie of template, niet op een werkende machine.",
+   "id": "windows-c-windows-system32-sysprep-sysprep-exe-generalize-oobe-shutdown"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "diskpart",
+   "mode": "",
+   "desc": "Start het interactieve hulpprogramma DiskPart voor het beheer van schijven, volumes en partities.",
+   "warn": "Binnen DiskPart kunnen schijven en partities gewist of gewijzigd worden. Een verkeerde keuze kan data vernietigen.",
+   "id": "windows-diskpart"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "fsutil dirty query C:",
+   "mode": "",
+   "desc": "Controleert of volume C: als 'dirty' is gemarkeerd, wat aangeeft dat een schijfcontrole nodig kan zijn.",
+   "warn": "",
+   "id": "windows-fsutil-dirty-query-c"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "gpresult /r /scope user",
+   "mode": "",
+   "desc": "Toont een samenvatting van de groepsbeleidsobjecten (GPO's) en instellingen die voor de huidige gebruiker zijn toegepast.",
+   "warn": "",
+   "id": "windows-gpresult-r-scope-user"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "hostname",
+   "mode": "",
+   "desc": "Toont de computernaam van dit systeem.",
+   "warn": "",
+   "id": "windows-hostname"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "manage-bde -protectors -get C:",
+   "mode": "",
+   "desc": "Toont de beveiligers (protectors) van volume C:, zoals de herstelsleutel en TPM.",
+   "warn": "",
+   "id": "windows-manage-bde-protectors-get-c"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "manage-bde -status",
+   "mode": "",
+   "desc": "Toont de BitLocker-status van alle volumes, bijvoorbeeld of ze versleuteld zijn.",
+   "warn": "",
+   "id": "windows-manage-bde-status"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "mkdir C:\\Temp 2>nul",
+   "mode": "",
+   "desc": "Maakt de map C:\\Temp aan. Met 2>nul wordt de foutmelding onderdrukt als de map al bestaat.",
+   "warn": "Schrijft een nieuwe map op schijf C:. Er wordt niets verwijderd of overschreven.",
+   "id": "windows-mkdir-c-temp-2-nul"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "netsh winsock reset",
+   "mode": "",
+   "desc": "Zet de Winsock-catalogus terug naar de standaardinstellingen. Daarna is een herstart nodig om de wijziging te laten werken.",
+   "warn": "Wijzigt de netwerkstack van Windows. Software met eigen Winsock-providers, zoals VPN- of beveiligingsclients, kan daarna stoppen met werken. Een herstart is nodig.",
+   "id": "windows-netsh-winsock-reset"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "netsh wlan show networks mode=bssid",
+   "mode": "",
+   "desc": "Toont de zichtbare Wi-Fi-netwerken, inclusief de BSSID's van de access points.",
+   "warn": "",
+   "id": "windows-netsh-wlan-show-networks-mode-bssid"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "netsh wlan show profiles",
+   "mode": "",
+   "desc": "Toont de opgeslagen Wi-Fi-profielen op deze computer.",
+   "warn": "",
+   "id": "windows-netsh-wlan-show-profiles"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "netsh wlan show wlanreport",
+   "mode": "",
+   "desc": "Maakt een HTML-rapport met de Wi-Fi-verbindingsgeschiedenis van deze computer en slaat dat op als bestand.",
+   "warn": "Schrijft een rapportbestand naar de schijf. De instellingen van het systeem worden niet gewijzigd.",
+   "id": "windows-netsh-wlan-show-wlanreport"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "pnputil /enum-drivers",
+   "mode": "",
+   "desc": "Toont alle geïnstalleerde driverpakketten in het Windows-driverarchief.",
+   "warn": "",
+   "id": "windows-pnputil-enum-drivers"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "powercfg /a",
+   "mode": "",
+   "desc": "Toont welke slaapstanden het systeem ondersteunt en welke niet beschikbaar zijn.",
+   "warn": "",
+   "id": "windows-powercfg-a"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "reagentc /info",
+   "mode": "",
+   "desc": "Toont of de Windows Herstelomgeving (WinRE) is ingeschakeld en waar de herstelimage staat.",
+   "warn": "",
+   "id": "windows-reagentc-info"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "certutil -crl",
+   "mode": "",
+   "desc": "Geeft een nieuwe certificaatintrekkingslijst (CRL) uit op de certificeringsinstantie.",
+   "warn": "Publiceert een nieuwe CRL. Clients gebruiken die daarna om de intrekking van certificaten te controleren.",
+   "id": "windows-certutil-crl"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "certutil -pulse",
+   "mode": "",
+   "desc": "Activeert certificaat-autoenrollment op deze computer, zodat certificaten direct worden aangevraagd of vernieuwd.",
+   "warn": "Vraagt of vernieuwt certificaten en wijzigt daarmee de certificaatstore van de computer.",
+   "id": "windows-certutil-pulse"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "gpresult /r /scope:computer",
+   "mode": "",
+   "desc": "Toont de groepsbeleidsobjecten en instellingen die voor de computer zijn toegepast.",
+   "warn": "",
+   "id": "windows-gpresult-r-scope-computer"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "netdom query fsmo",
+   "mode": "",
+   "desc": "Toont welke domeincontroller welke FSMO-rol beheert.",
+   "warn": "",
+   "id": "windows-netdom-query-fsmo"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "nltest /dsgetdc:contoso.local",
+   "mode": "",
+   "desc": "Zoekt een domeincontroller voor het domein contoso.local en toont welke server is gevonden.",
+   "warn": "",
+   "id": "windows-nltest-dsgetdc-contoso-local"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "quit",
+   "mode": "",
+   "desc": "Verlaat de interactieve ntdsutil-sessie. Dit is een opdracht binnen ntdsutil, niet in de gewone shell.",
+   "warn": "",
+   "id": "windows-quit"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "shutdown /r /t 0",
+   "mode": "",
+   "desc": "Herstart de computer direct, zonder wachttijd.",
+   "warn": "Herstart direct. Niet-opgeslagen werk gaat verloren en de server is tijdelijk niet beschikbaar.",
+   "id": "windows-shutdown-r-t-0"
+  },
+  {
+   "topic": "windows",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vssadmin list shadowstorage",
+   "mode": "",
+   "desc": "Toont per volume hoeveel ruimte schaduwkopieën (Volume Shadow Copies) gebruiken en hoeveel maximaal is toegestaan.",
+   "warn": "",
+   "id": "windows-vssadmin-list-shadowstorage"
   },
   {
    "topic": "powershell",
@@ -189653,6 +191293,556 @@
    "desc": "Status van de laatste en volgende back-up.",
    "warn": "",
    "id": "powershell-get-wbsummary"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-DnsClientServerAddress -AddressFamily IPv4",
+   "mode": "",
+   "desc": "Toont de geconfigureerde IPv4-DNS-serveradressen per netwerkinterface.",
+   "warn": "",
+   "id": "powershell-get-dnsclientserveraddress-addressfamily-ipv4"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-NetIPAddress -AddressFamily IPv6",
+   "mode": "",
+   "desc": "Toont de IPv6-adressen van de netwerkinterfaces op Windows.",
+   "warn": "",
+   "id": "powershell-get-netipaddress-addressfamily-ipv6"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-NetNeighbor -AddressFamily IPv6",
+   "mode": "",
+   "desc": "Toont de IPv6-neighbour-cache op Windows met MAC-adressen en status.",
+   "warn": "",
+   "id": "powershell-get-netneighbor-addressfamily-ipv6"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "netsh winhttp show proxy",
+   "mode": "",
+   "desc": "Toont de WinHTTP-proxyinstelling van het systeem.",
+   "warn": "",
+   "id": "powershell-netsh-winhttp-show-proxy"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "$PSVersionTable.PSVersion",
+   "mode": "",
+   "desc": "Toont de versie van PowerShell die in de huidige sessie draait.",
+   "warn": "",
+   "id": "powershell-psversiontable-psversion"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12",
+   "mode": "",
+   "desc": "Zet het TLS-protocol voor .NET-webverbindingen in de huidige sessie op TLS 1.2.",
+   "warn": "Andere protocollen worden in deze sessie niet meer gebruikt voor .NET-webverbindingen.",
+   "id": "powershell-net-servicepointmanager-securityprotocol-net-securityprotocoltype-tls12"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-ExecutionPolicy -List",
+   "mode": "",
+   "desc": "Toont de ExecutionPolicy per scope.",
+   "warn": "",
+   "id": "powershell-get-executionpolicy-list"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Set-Acl -Path $pad -AclObject $acl",
+   "mode": "",
+   "desc": "Past het ACL-object $acl toe op het pad in $pad, waarmee de NTFS-rechten van dat pad worden vervangen.",
+   "warn": "Vervangt de NTFS-rechten van het pad; een verkeerd ACL-object kan toegang blokkeren of te ruim openzetten.",
+   "id": "powershell-set-acl-path-pad-aclobject-acl"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Set-Service -Name Spooler -StartupType Automatic",
+   "mode": "",
+   "desc": "Zet het opstarttype van de service Spooler (Print Spooler) op Automatic.",
+   "warn": "De Print Spooler start dan automatisch bij het opstarten; op servers en domeincontrollers vergroot dat het risico.",
+   "id": "powershell-set-service-name-spooler-startuptype-automatic"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Ontwerp, documentatie en beheer",
+   "about": "Commando's uit de artikelen over ontwerp, documentatie en beheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "dcdiag /q",
+   "mode": "",
+   "desc": "Voert de Active Directory-diagnose van de domeincontroller uit en toont alleen fouten (/q).",
+   "warn": "",
+   "id": "powershell-dcdiag-q"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Ontwerp, documentatie en beheer",
+   "about": "Commando's uit de artikelen over ontwerp, documentatie en beheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-NetIPAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, IPAddress, PrefixLength",
+   "mode": "",
+   "desc": "Toont per interface de IPv4-adressen met interfacenaam en prefixlengte.",
+   "warn": "",
+   "id": "powershell-get-netipaddress-addressfamily-ipv4-select-object-interfacealias-ipaddress-prefi"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-LocalGroupMember -Group \"Administrators\"",
+   "mode": "",
+   "desc": "Toont de leden van de lokale groep Administrators.",
+   "warn": "",
+   "id": "powershell-get-localgroupmember-group-administrators"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Import-Module ActiveDirectory",
+   "mode": "",
+   "desc": "Laadt de ActiveDirectory-PowerShell-module in de huidige sessie.",
+   "warn": "",
+   "id": "powershell-import-module-activedirectory"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force",
+   "mode": "",
+   "desc": "Schakelt het SMBv1-serverprotocol uit; -Force onderdrukt de bevestigingsvraag.",
+   "warn": "Oudere apparaten of software die alleen SMBv1 gebruikt, verliezen daarna toegang tot shares op deze server.",
+   "id": "powershell-set-smbserverconfiguration-enablesmb1protocol-false-force"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "winget upgrade",
+   "mode": "",
+   "desc": "Gebruikt het upgrade-subcommando van winget om updates voor geïnstalleerde pakketten te tonen of toe te passen.",
+   "warn": "Kan geïnstalleerde software bijwerken, afhankelijk van de gekozen opties; controleer vooraf welke pakketten.",
+   "id": "powershell-winget-upgrade"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "cmdkey /list",
+   "mode": "",
+   "desc": "Toont de opgeslagen inloggegevens in Credential Manager, met doelnamen en gebruikersnamen (geen wachtwoorden).",
+   "warn": "",
+   "id": "powershell-cmdkey-list"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Connect-MgGraph -Scopes \"DeviceManagementManagedDevices.Read.All\"",
+   "mode": "",
+   "desc": "Maakt verbinding met Microsoft Graph met leesrechten voor beheerde apparaten; hiervoor is een aanmelding nodig.",
+   "warn": "",
+   "id": "powershell-connect-mggraph-scopes-devicemanagementmanageddevices-read-all"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-WinUserLanguageList | Select-Object LanguageTag, InputMethodTips",
+   "mode": "",
+   "desc": "Toont de taallijst van de gebruiker, met taaltags en invoermethoden.",
+   "warn": "",
+   "id": "powershell-get-winuserlanguagelist-select-object-languagetag-inputmethodtips"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "manage-bde -status C:",
+   "mode": "",
+   "desc": "Toont de BitLocker-status van station C:.",
+   "warn": "",
+   "id": "powershell-manage-bde-status-c"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Start-Service -Name Spooler",
+   "mode": "",
+   "desc": "Start de Print Spooler-service.",
+   "warn": "Wijzigt de status van een service op deze computer; het afdrukken werkt daarna weer.",
+   "id": "powershell-start-service-name-spooler"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Servicedesk en troubleshooting",
+   "about": "Commando's uit de artikelen over servicedesk en troubleshooting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Stop-Service -Name Spooler -Force",
+   "mode": "",
+   "desc": "Stopt de Print Spooler-service; met -Force stopt PowerShell ook afhankelijke services.",
+   "warn": "Het afdrukken stopt op deze computer; lopende afdruktaken kunnen verloren gaan.",
+   "id": "powershell-stop-service-name-spooler-force"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-Datastore | Select-Object Name, FreeSpaceGB",
+   "mode": "",
+   "desc": "Haalt alle datastores op en toont de naam en vrije ruimte in GB. Dit is een VMware PowerCLI-cmdlet.",
+   "warn": "",
+   "id": "powershell-get-datastore-select-object-name-freespacegb"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Add-WindowsCapability -Online -Name 'Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0'",
+   "mode": "",
+   "desc": "Installeert de RSAT-tools voor Active Directory (DS-LDS) als Windows-mogelijkheid op deze computer.",
+   "warn": "Wijzigt de Windows-installatie door een nieuw onderdeel te installeren. Hiervoor is een werkende bron of internettoegang nodig.",
+   "id": "powershell-add-windowscapability-online-name-rsat-activedirectory-ds-lds-tools-0-0-1-0"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Clear-DnsClientCache",
+   "mode": "",
+   "desc": "Leegt de DNS-clientcache op deze computer.",
+   "warn": "Wist de lokale DNS-cache, waarna namen opnieuw worden opgezocht. Het risico is klein.",
+   "id": "powershell-clear-dnsclientcache"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Confirm-SecureBootUEFI",
+   "mode": "",
+   "desc": "Controleert of Secure Boot is ingeschakeld. Het resultaat is True of False.",
+   "warn": "",
+   "id": "powershell-confirm-securebootuefi"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, Id, CPU, WorkingSet",
+   "mode": "",
+   "desc": "Toont de tien processen met de meeste CPU-tijd, met naam, proces-ID, CPU-tijd en werkgeheugen (WorkingSet).",
+   "warn": "",
+   "id": "powershell-get-process-sort-object-cpu-descending-select-object-first-10-name-id-cpu-workin"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-Service -Name Spooler",
+   "mode": "",
+   "desc": "Toont de status van de service Spooler, de afdrukservice.",
+   "warn": "",
+   "id": "powershell-get-service-name-spooler"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Initialize-Disk -Number 1 -PartitionStyle GPT",
+   "mode": "",
+   "desc": "Initialiseert schijf 1 met de partitiestijl GPT, zodat daarna partities aangemaakt kunnen worden.",
+   "warn": "Schrijft een nieuwe partitiestijl naar schijf 1. Op een schijf met bestaande data kan dit partities en data onbruikbaar maken. Controleer eerst het schijfnummer.",
+   "id": "powershell-initialize-disk-number-1-partitionstyle-gpt"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "list disk",
+   "mode": "",
+   "desc": "DiskPart-opdracht die alle schijven van de computer toont. Typ deze in de diskpart-prompt, niet direct in PowerShell.",
+   "warn": "",
+   "id": "powershell-list-disk"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "list volume",
+   "mode": "",
+   "desc": "DiskPart-opdracht die alle volumes van de computer toont. Typ deze in de diskpart-prompt.",
+   "warn": "",
+   "id": "powershell-list-volume"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "select disk 1",
+   "mode": "",
+   "desc": "DiskPart-opdracht die schijf 1 selecteert. Volgende DiskPart-opdrachten werken op deze schijf. Typ deze in de diskpart-prompt.",
+   "warn": "",
+   "id": "powershell-select-disk-1"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Start-MpScan -ScanType QuickScan",
+   "mode": "",
+   "desc": "Start een snelle scan van Microsoft Defender Antivirus op de computer.",
+   "warn": "Scant de computer op malware; de scan kan enige tijd duren en belast het systeem. Gevonden bedreigingen worden behandeld volgens de Defender-instellingen, bijvoorbeeld in quarantaine gezet of verwijderd.",
+   "id": "powershell-start-mpscan-scantype-quickscan"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows, clients en endpoints",
+   "about": "Commando's uit de artikelen over windows, clients en endpoints. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Test-NetConnection -ComputerName SRV-01.contoso.local -Port 445",
+   "mode": "",
+   "desc": "Test of TCP-poort 445 (SMB) bereikbaar is op SRV-01.contoso.local.",
+   "warn": "",
+   "id": "powershell-test-netconnection-computername-srv-01-contoso-local-port-445"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Add-ADGroupMember -Identity \"GG_Finance\" -Members jdevries",
+   "mode": "",
+   "desc": "Voegt de gebruiker jdevries toe aan de Active Directory-groep GG_Finance.",
+   "warn": "Wijzigt het groepslidmaatschap. De gebruiker krijgt daarmee de rechten van de groep.",
+   "id": "powershell-add-adgroupmember-identity-gg-finance-members-jdevries"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "dsregcmd /status",
+   "mode": "",
+   "desc": "Toont de join-status van de computer voor Entra ID (Azure AD) en voor het domein.",
+   "warn": "",
+   "id": "powershell-dsregcmd-status"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Enable-NetFirewallRule -DisplayGroup \"Remote Desktop\"",
+   "mode": "",
+   "desc": "Schakelt de firewallregels van de groep Remote Desktop in, zodat RDP-verbindingen door de firewall kunnen.",
+   "warn": "Staat inkomend RDP-verkeer toe door de firewall. Zet dit alleen aan op servers die RDP nodig hebben.",
+   "id": "powershell-enable-netfirewallrule-displaygroup-remote-desktop"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Enable-PSRemoting -Force",
+   "mode": "",
+   "desc": "Schakelt PowerShell Remoting in: start de WinRM-service, maakt een luisteraar aan en past firewallregels aan. Met -Force wordt niet om bevestiging gevraagd.",
+   "warn": "Zet het beheer op afstand via WinRM aan op deze computer. Doe dit alleen op systemen die dat nodig hebben, omdat het extra toegang geeft.",
+   "id": "powershell-enable-psremoting-force"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-ClusterQuorum",
+   "mode": "",
+   "desc": "Toont de quorumconfiguratie van het failovercluster, zoals het type quorum en de quorumresource.",
+   "warn": "",
+   "id": "powershell-get-clusterquorum"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Get-WindowsFeature | Where-Object Installed | Select-Object Name, DisplayName",
+   "mode": "",
+   "desc": "Toont alle geïnstalleerde serverrollen en -functies met hun interne naam en weergavenaam.",
+   "warn": "",
+   "id": "powershell-get-windowsfeature-where-object-installed-select-object-name-displayname"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "gpresult /r /scope computer",
+   "mode": "",
+   "desc": "Toont de groepsbeleidsobjecten en instellingen die voor de computer zijn toegepast.",
+   "warn": "",
+   "id": "powershell-gpresult-r-scope-computer"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Import-Module ADSync",
+   "mode": "",
+   "desc": "Laadt de ADSync-module, zodat de cmdlets van Entra Connect Sync beschikbaar zijn.",
+   "warn": "",
+   "id": "powershell-import-module-adsync"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Import-Module GroupPolicy",
+   "mode": "",
+   "desc": "Laadt de GroupPolicy-module, zodat de GPO-cmdlets in PowerShell beschikbaar zijn.",
+   "warn": "",
+   "id": "powershell-import-module-grouppolicy"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Import-Module RemoteDesktop",
+   "mode": "",
+   "desc": "Laadt de RemoteDesktop-module, zodat de RDS-cmdlets in PowerShell beschikbaar zijn.",
+   "warn": "",
+   "id": "powershell-import-module-remotedesktop"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Import-Module WebAdministration",
+   "mode": "",
+   "desc": "Laadt de WebAdministration-module, zodat de IIS-cmdlets in PowerShell beschikbaar zijn.",
+   "warn": "",
+   "id": "powershell-import-module-webadministration"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools",
+   "mode": "",
+   "desc": "Installeert de rol Active Directory Domain Services met de beheertools. De server wordt hiermee nog geen domeincontroller; daarvoor is een promotie nodig, bijvoorbeeld met Install-ADDSForest.",
+   "warn": "Wijzigt de serverinstallatie door de AD DS-rol toe te voegen.",
+   "id": "powershell-install-windowsfeature-name-ad-domain-services-includemanagementtools"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Install-WindowsFeature -Name Windows-Server-Backup",
+   "mode": "",
+   "desc": "Installeert de functie Windows Server Backup op deze server.",
+   "warn": "Wijzigt het systeem door een serverfunctie te installeren.",
+   "id": "powershell-install-windowsfeature-name-windows-server-backup"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "repadmin /replsummary",
+   "mode": "",
+   "desc": "Toont een samenvatting van de AD-replicatie tussen domeincontrollers, met eventuele fouten per server.",
+   "warn": "",
+   "id": "powershell-repadmin-replsummary"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "repadmin /syncall /AdeP",
+   "mode": "",
+   "desc": "Start een synchronisatie van AD-replicatie tussen alle domeincontrollers in de hele forest, met push van wijzigingen.",
+   "warn": "Forceert direct replicatieverkeer tussen alle domeincontrollers. Dit kan het netwerk tijdelijk belasten.",
+   "id": "powershell-repadmin-syncall-adep"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Restart-Service -Name Spooler",
+   "mode": "",
+   "desc": "Herstart de printspooler-service.",
+   "warn": "Stopt en start de afdrukservice. Lopende afdruktaken kunnen verloren gaan en printers zijn kort niet bereikbaar.",
+   "id": "powershell-restart-service-name-spooler"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "select volume 1",
+   "mode": "",
+   "desc": "DiskPart-opdracht die volume 1 selecteert voor de volgende DiskPart-opdrachten. Typ deze in de diskpart-prompt.",
+   "warn": "",
+   "id": "powershell-select-volume-1"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Set-SmbShare -Name \"Afdelingen\" -FolderEnumerationMode AccessBased -Force",
+   "mode": "",
+   "desc": "Zet Access-Based Enumeration aan op de SMB-share Afdelingen, zodat gebruikers alleen mappen zien waar ze toegang toe hebben.",
+   "warn": "Wijzigt direct de instelling van de share voor alle gebruikers. Met -Force wordt de wijziging zonder vraag doorgevoerd.",
+   "id": "powershell-set-smbshare-name-afdelingen-folderenumerationmode-accessbased-force"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Start-ADSyncSyncCycle -PolicyType Delta",
+   "mode": "",
+   "desc": "Start een delta-synchronisatiecyclus van Entra Connect, zodat alleen de wijzigingen sinds de vorige cyclus worden gesynchroniseerd.",
+   "warn": "Synchroniseert wijzigingen uit Active Directory naar Microsoft Entra ID. Daarmee worden cloudobjecten gewijzigd.",
+   "id": "powershell-start-adsyncsynccycle-policytype-delta"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "Test-ComputerSecureChannel -Verbose",
+   "mode": "",
+   "desc": "Test of het beveiligde kanaal tussen deze computer en het domein werkt. Het resultaat is True of False. Zonder -Repair wordt niets hersteld.",
+   "warn": "",
+   "id": "powershell-test-computersecurechannel-verbose"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vssadmin list writers",
+   "mode": "",
+   "desc": "Toont de VSS-writers en hun status, wat handig is bij mislukte back-ups.",
+   "warn": "",
+   "id": "powershell-vssadmin-list-writers"
+  },
+  {
+   "topic": "powershell",
+   "group": "Uit artikelen: Windows Server en systeembeheer",
+   "about": "Commando's uit de artikelen over windows server en systeembeheer. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "w32tm /resync /rediscover",
+   "mode": "",
+   "desc": "Zoekt de tijdbronnen opnieuw en synchroniseert de systeemtijd direct met de tijdbron.",
+   "warn": "Past de systeemtijd direct aan. Een grote tijdafwijking kan Kerberos-aanmeldingen en certificaten laten falen.",
+   "id": "powershell-w32tm-resync-rediscover"
   },
   {
    "topic": "linux",
@@ -190203,6 +192393,1036 @@
    "desc": "Samba-gebruikers.",
    "warn": "",
    "id": "linux-sudo-pdbedit-l"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "bridge link show",
+   "mode": "",
+   "desc": "Toont de status van de bridgepoorten van de Linux-bridge.",
+   "warn": "",
+   "id": "linux-bridge-link-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "bridge vlan show",
+   "mode": "",
+   "desc": "Toont de VLAN-instellingen per poort van de Linux-bridge.",
+   "warn": "",
+   "id": "linux-bridge-vlan-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "cat /proc/net/bonding/bond0",
+   "mode": "",
+   "desc": "Leest de bondingstatus van bond0 uit /proc, inclusief de status van de onderliggende interfaces.",
+   "warn": "",
+   "id": "linux-cat-proc-net-bonding-bond0"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ethtool eth0",
+   "mode": "",
+   "desc": "Toont de linkinstellingen van interface eth0, zoals snelheid, duplex en auto-negotiation.",
+   "warn": "",
+   "id": "linux-ethtool-eth0"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip -6 addr show",
+   "mode": "",
+   "desc": "Toont de IPv6-adressen per netwerkinterface.",
+   "warn": "",
+   "id": "linux-ip-6-addr-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip -6 neigh show",
+   "mode": "",
+   "desc": "Toont de IPv6-neighbour-cache met MAC-adressen en status.",
+   "warn": "",
+   "id": "linux-ip-6-neigh-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip -6 route show",
+   "mode": "",
+   "desc": "Toont de IPv6-routeringstabel.",
+   "warn": "",
+   "id": "linux-ip-6-route-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip neigh show",
+   "mode": "",
+   "desc": "Toont de neighbour-cache met MAC-adressen en de status per adres.",
+   "warn": "",
+   "id": "linux-ip-neigh-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip route show",
+   "mode": "",
+   "desc": "Toont de IPv4-routeringstabel van Linux.",
+   "warn": "",
+   "id": "linux-ip-route-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "nmcli device status",
+   "mode": "",
+   "desc": "Toont per netwerkinterface het type, de status en de verbonden verbinding.",
+   "warn": "",
+   "id": "linux-nmcli-device-status"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo ip netns exec r sysctl -w net.ipv4.ip_forward=1",
+   "mode": "",
+   "desc": "Zet IPv4-forwarding aan binnen de network namespace r, zodat die namespace pakketten doorstuurt.",
+   "warn": "Het apparaat in namespace r stuurt daarna pakketten tussen interfaces door; controleer of dat de bedoeling is.",
+   "id": "linux-sudo-ip-netns-exec-r-sysctl-w-net-ipv4-ip-forward-1"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo nft -c -f /etc/nftables.conf",
+   "mode": "",
+   "desc": "Controleert /etc/nftables.conf op syntaxisfouten zonder de regels toe te passen (-c).",
+   "warn": "",
+   "id": "linux-sudo-nft-c-f-etc-nftables-conf"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo nft -f /etc/nftables.conf",
+   "mode": "",
+   "desc": "Laadt de firewallregels uit /etc/nftables.conf in de actieve nftables-configuratie.",
+   "warn": "Past de regels direct toe op de actieve firewall; foute regels kunnen verkeer blokkeren.",
+   "id": "linux-sudo-nft-f-etc-nftables-conf"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo nmcli connection up lan-static",
+   "mode": "",
+   "desc": "Activeert het NetworkManager-profiel lan-static met de opgeslagen IP-instellingen.",
+   "warn": "Een ander IP- of routeprofiel activeren kan de huidige netwerkverbinding tijdelijk verbreken.",
+   "id": "linux-sudo-nmcli-connection-up-lan-static"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Netwerken",
+   "about": "Commando's uit de artikelen over netwerken. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo sysctl --system",
+   "mode": "",
+   "desc": "Laadt alle sysctl-configuratiebestanden opnieuw en past de kernelparameters toe.",
+   "warn": "Past kernelinstellingen direct toe; een foutieve waarde kan netwerk- of beveiligingsgedrag wijzigen.",
+   "id": "linux-sudo-sysctl-system"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "cat /etc/resolv.conf",
+   "mode": "",
+   "desc": "Toont de resolverconfiguratie, zoals de gebruikte nameservers en zoekdomeinen.",
+   "warn": "",
+   "id": "linux-cat-etc-resolv-conf"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "cat /proc/mdstat",
+   "mode": "",
+   "desc": "Toont de status van de software-RAID-arrays (mdadm) zoals de kernel die ziet.",
+   "warn": "",
+   "id": "linux-cat-proc-mdstat"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "cat /proc/pressure/memory",
+   "mode": "",
+   "desc": "Toont de Pressure Stall Information voor geheugen, dus hoeveel tijd processen op geheugen wachten.",
+   "warn": "",
+   "id": "linux-cat-proc-pressure-memory"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "chronyc sources -v",
+   "mode": "",
+   "desc": "Toont de tijdbronnen die chrony gebruikt, met een toelichting op de kolommen.",
+   "warn": "",
+   "id": "linux-chronyc-sources-v"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "chronyc tracking",
+   "mode": "",
+   "desc": "Toont hoe chrony de systeemklok bijhoudt, zoals de offset en de referentiebron.",
+   "warn": "",
+   "id": "linux-chronyc-tracking"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "df -h",
+   "mode": "",
+   "desc": "Toont het schijfgebruik en de vrije ruimte per filesystem in leesbare eenheden.",
+   "warn": "",
+   "id": "linux-df-h"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "df -h /",
+   "mode": "",
+   "desc": "Toont het schijfgebruik van het root-filesystem (/) in leesbare eenheden.",
+   "warn": "",
+   "id": "linux-df-h-2"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "df -hT",
+   "mode": "",
+   "desc": "Toont het schijfgebruik per filesystem in leesbare eenheden, met het filesystemtype erbij.",
+   "warn": "",
+   "id": "linux-df-ht"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "df -i",
+   "mode": "",
+   "desc": "Toont het inodegebruik per filesystem.",
+   "warn": "",
+   "id": "linux-df-i"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "docker ps",
+   "mode": "",
+   "desc": "Toont de draaiende Docker-containers.",
+   "warn": "",
+   "id": "linux-docker-ps"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "findmnt",
+   "mode": "",
+   "desc": "Toont de koppelstructuur (mounts) van het systeem in een boomweergave.",
+   "warn": "",
+   "id": "linux-findmnt"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "free -h",
+   "mode": "",
+   "desc": "Toont het gebruik van fysiek geheugen en swap in leesbare eenheden.",
+   "warn": "",
+   "id": "linux-free-h"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "grep '^hosts:' /etc/nsswitch.conf",
+   "mode": "",
+   "desc": "Toont de regel 'hosts:' uit nsswitch.conf, de volgorde waarin naamresolutie wordt geprobeerd.",
+   "warn": "",
+   "id": "linux-grep-hosts-etc-nsswitch-conf"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "hostnamectl",
+   "mode": "",
+   "desc": "Toont de hostnaam en systeeminformatie, zoals besturingssysteem en kernel.",
+   "warn": "",
+   "id": "linux-hostnamectl"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "hostnamectl status",
+   "mode": "",
+   "desc": "Toont dezelfde systeeminformatie als hostnamectl, zoals hostnaam, besturingssysteem en kernel.",
+   "warn": "",
+   "id": "linux-hostnamectl-status"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip -br link",
+   "mode": "",
+   "desc": "Toont de netwerkinterfaces in beknopt formaat, met linkstatus en MAC-adres.",
+   "warn": "",
+   "id": "linux-ip-br-link"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip address show",
+   "mode": "",
+   "desc": "Toont de IP-adressen die aan de netwerkinterfaces zijn gekoppeld.",
+   "warn": "",
+   "id": "linux-ip-address-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip link show",
+   "mode": "",
+   "desc": "Toont alle netwerkinterfaces met hun linkstatus, MTU en MAC-adres.",
+   "warn": "",
+   "id": "linux-ip-link-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip route show table all",
+   "mode": "",
+   "desc": "Toont de routes uit alle routingtabellen.",
+   "warn": "",
+   "id": "linux-ip-route-show-table-all"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "journalctl --disk-usage",
+   "mode": "",
+   "desc": "Toont hoeveel schijfruimte de journal-logs gebruiken.",
+   "warn": "",
+   "id": "linux-journalctl-disk-usage"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "journalctl --list-boots",
+   "mode": "",
+   "desc": "Toont de boots die in de journal zijn vastgelegd, met hun index en tijdsbereik.",
+   "warn": "",
+   "id": "linux-journalctl-list-boots"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "journalctl -k -b --no-pager",
+   "mode": "",
+   "desc": "Toont de kernelberichten van de huidige boot, zonder pager.",
+   "warn": "",
+   "id": "linux-journalctl-k-b-no-pager"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "journalctl -p err -b",
+   "mode": "",
+   "desc": "Toont alleen logberichten met prioriteit error of hoger uit de huidige boot.",
+   "warn": "",
+   "id": "linux-journalctl-p-err-b"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "lsblk",
+   "mode": "",
+   "desc": "Toont blokapparaten en partities in een boomstructuur, met grootte, type en mountpunt.",
+   "warn": "",
+   "id": "linux-lsblk"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "lsblk -f",
+   "mode": "",
+   "desc": "Toont blokapparaten in een boomstructuur, met filesystemtype, label en UUID.",
+   "warn": "",
+   "id": "linux-lsblk-f"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "nmcli connection show",
+   "mode": "",
+   "desc": "Toont de opgeslagen NetworkManager-verbindingsprofielen met naam, UUID en type.",
+   "warn": "",
+   "id": "linux-nmcli-connection-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "nproc",
+   "mode": "",
+   "desc": "Toont het aantal processoren dat het proces kan gebruiken.",
+   "warn": "",
+   "id": "linux-nproc"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "resolvectl status",
+   "mode": "",
+   "desc": "Toont de DNS-resolverstatus van systemd-resolved, globaal en per netwerkinterface.",
+   "warn": "",
+   "id": "linux-resolvectl-status"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ss -s",
+   "mode": "",
+   "desc": "Toont een samenvatting van socketstatistieken, zoals het aantal verbindingen per status.",
+   "warn": "",
+   "id": "linux-ss-s"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo apt install nginx",
+   "mode": "",
+   "desc": "Installeert het pakket nginx via apt met rootrechten.",
+   "warn": "Installeert software op het systeem en wijzigt daarmee de geïnstalleerde pakketten.",
+   "id": "linux-sudo-apt-install-nginx"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo auditctl -s",
+   "mode": "",
+   "desc": "Toont de status van het auditsysteem, zoals of auditing is ingeschakeld.",
+   "warn": "",
+   "id": "linux-sudo-auditctl-s"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo blkid",
+   "mode": "",
+   "desc": "Toont de attributen van blokapparaten, zoals UUID, label en filesystemtype.",
+   "warn": "",
+   "id": "linux-sudo-blkid"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo certbot certificates",
+   "mode": "",
+   "desc": "Toont de Let's Encrypt-certificaten die certbot beheert, met domeinen, vervaldatum en bestandspaden.",
+   "warn": "",
+   "id": "linux-sudo-certbot-certificates"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo lsof +L1",
+   "mode": "",
+   "desc": "Toont verwijderde bestanden die nog door een proces geopend zijn en daardoor ruimte innemen.",
+   "warn": "",
+   "id": "linux-sudo-lsof-l1"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo mount -a",
+   "mode": "",
+   "desc": "Koppelt alle filesystems uit /etc/fstab die nog niet gekoppeld zijn.",
+   "warn": "Koppelt volumes volgens /etc/fstab; fouten in dat bestand kunnen koppelingen laten mislukken.",
+   "id": "linux-sudo-mount-a"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo netplan try",
+   "mode": "",
+   "desc": "Past de netplan-configuratie tijdelijk toe en vraagt om bevestiging; zonder bevestiging wordt de vorige configuratie teruggezet.",
+   "warn": "Wijzigt de netwerkinstellingen; bij een verkeerde configuratie kan de verbinding wegvallen tot het terugzetten.",
+   "id": "linux-sudo-netplan-try"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo nginx -t",
+   "mode": "",
+   "desc": "Controleert de syntaxis van de nginx-configuratie zonder de configuratie toe te passen.",
+   "warn": "",
+   "id": "linux-sudo-nginx-t"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo ss -lntup",
+   "mode": "",
+   "desc": "Toont luisterende TCP- en UDP-poorten met numerieke adressen en het bijbehorende proces (-p, met sudo).",
+   "warn": "",
+   "id": "linux-sudo-ss-lntup"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo systemctl daemon-reload",
+   "mode": "",
+   "desc": "Laadt de systemd-manager-configuratie opnieuw, zodat wijzigingen in unitbestanden worden opgepakt.",
+   "warn": "Wijzigt de actieve systemd-configuratie; een fout in een gewijzigd unitbestand wordt dan van kracht.",
+   "id": "linux-sudo-systemctl-daemon-reload"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo systemctl reload nginx",
+   "mode": "",
+   "desc": "Laadt de nginx-configuratie opnieuw in de draaiende service, zonder de service volledig te stoppen.",
+   "warn": "Past wijzigingen in de nginx-configuratie direct toe op de draaiende service.",
+   "id": "linux-sudo-systemctl-reload-nginx"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo ufw default deny incoming",
+   "mode": "",
+   "desc": "Zet het standaardbeleid van ufw voor inkomend verkeer op weigeren.",
+   "warn": "Wijzigt de firewall: inkomend verkeer zonder toegangsregel wordt geweigerd, ook beheertoegang zoals SSH. Zet eerst een regel voor SSH als je op afstand werkt.",
+   "id": "linux-sudo-ufw-default-deny-incoming"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo wg show",
+   "mode": "",
+   "desc": "Toont de status van de WireGuard-interfaces, zoals peers, handshakes en toegestane IP's.",
+   "warn": "",
+   "id": "linux-sudo-wg-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "swapon --show",
+   "mode": "",
+   "desc": "Toont de actieve swapdevices en swapbestanden met grootte en gebruik.",
+   "warn": "",
+   "id": "linux-swapon-show"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "systemctl --failed",
+   "mode": "",
+   "desc": "Toont de units die in een mislukte toestand staan.",
+   "warn": "",
+   "id": "linux-systemctl-failed"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "systemctl --failed --no-pager",
+   "mode": "",
+   "desc": "Toont systemd-units die in een mislukte status staan.",
+   "warn": "",
+   "id": "linux-systemctl-failed-no-pager"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "systemctl cat voorbeeld.service",
+   "mode": "",
+   "desc": "Toont het unitbestand van de service voorbeeld.service, inclusief eventuele drop-ins (vervang de naam door de echte servicenaam).",
+   "warn": "",
+   "id": "linux-systemctl-cat-voorbeeld-service"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "systemctl daemon-reload",
+   "mode": "",
+   "desc": "Laadt de systemd-manager-configuratie opnieuw, zodat wijzigingen in unitbestanden worden opgepakt.",
+   "warn": "Wijzigt de actieve systemd-configuratie; een fout in een gewijzigd unitbestand wordt dan van kracht.",
+   "id": "linux-systemctl-daemon-reload"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "systemctl status nginx --no-pager",
+   "mode": "",
+   "desc": "Toont de status van de nginx-service en recente logregels, zonder pager.",
+   "warn": "",
+   "id": "linux-systemctl-status-nginx-no-pager"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "systemctl status voorbeeld.service",
+   "mode": "",
+   "desc": "Toont de status van de service voorbeeld.service en recente logregels (vervang de naam door de echte servicenaam).",
+   "warn": "",
+   "id": "linux-systemctl-status-voorbeeld-service"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "timedatectl status",
+   "mode": "",
+   "desc": "Toont de systeemtijd, de tijdzone en of NTP-synchronisatie actief is.",
+   "warn": "",
+   "id": "linux-timedatectl-status"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "uname -r",
+   "mode": "",
+   "desc": "Toont de versie van de draaiende kernel.",
+   "warn": "",
+   "id": "linux-uname-r"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "uptime",
+   "mode": "",
+   "desc": "Toont hoe lang het systeem draait, het aantal ingelogde gebruikers en de load average.",
+   "warn": "",
+   "id": "linux-uptime"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vgs",
+   "mode": "",
+   "desc": "Toont een samenvatting van de LVM-volumegroepen.",
+   "warn": "",
+   "id": "linux-vgs"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Linux",
+   "about": "Commando's uit de artikelen over linux. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vmstat 1 5",
+   "mode": "",
+   "desc": "Meet vijf keer, met een seconde ertussen, de systeemstatistieken voor geheugen, swap, I/O en CPU.",
+   "warn": "",
+   "id": "linux-vmstat-1-5"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "cloud-init status --long",
+   "mode": "",
+   "desc": "Toont de uitgebreide status van cloud-init op deze machine.",
+   "warn": "",
+   "id": "linux-cloud-init-status-long"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "crontab -e",
+   "mode": "",
+   "desc": "Opent de crontab van de huidige gebruiker in een editor om geplande taken te bewerken.",
+   "warn": "Opgeslagen wijzigingen veranderen de geplande taken van deze gebruiker.",
+   "id": "linux-crontab-e"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "echo \"exit=$?\"",
+   "mode": "",
+   "desc": "Toont de exitcode van het vorige commando in de vorm exit=<code>.",
+   "warn": "",
+   "id": "linux-echo-exit"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "exit 0",
+   "mode": "",
+   "desc": "Beëindigt het script of de shell met exitcode 0.",
+   "warn": "Bij interactief uitvoeren sluit de shell of terminal zelf af.",
+   "id": "linux-exit-0"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "exit 1",
+   "mode": "",
+   "desc": "Beëindigt het script of de shell met exitcode 1.",
+   "warn": "Bij interactief uitvoeren sluit de shell of terminal zelf af.",
+   "id": "linux-exit-1"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "exit 2",
+   "mode": "",
+   "desc": "Beëindigt het script of de shell met exitcode 2.",
+   "warn": "Bij interactief uitvoeren sluit de shell of terminal zelf af.",
+   "id": "linux-exit-2"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "git diff",
+   "mode": "",
+   "desc": "Toont de wijzigingen in de werkmap die nog niet gestaged zijn.",
+   "warn": "",
+   "id": "linux-git-diff"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "git pull --ff-only origin main",
+   "mode": "",
+   "desc": "Haalt de main-branch van origin op en voegt die met fast-forward samen in de huidige branch.",
+   "warn": "Wijzigt de huidige branch en werkmap; als er geen fast-forward mogelijk is, stopt het commando met een fout.",
+   "id": "linux-git-pull-ff-only-origin-main"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "git stash pop",
+   "mode": "",
+   "desc": "Zet de laatste stash terug in de werkmap en verwijdert die uit de stashlijst.",
+   "warn": "Bij conflicten blijft de stash bewaard en kan de werkmap conflicten bevatten.",
+   "id": "linux-git-stash-pop"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "git status",
+   "mode": "",
+   "desc": "Toont de status van de werkmap: gewijzigde, gestagede en nog niet gevolgde bestanden.",
+   "warn": "",
+   "id": "linux-git-status"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "git switch main",
+   "mode": "",
+   "desc": "Wisselt de werkmap naar de branch main.",
+   "warn": "Wijzigt de bestanden in de werkmap; ongecommitte wijzigingen kunnen het wisselen blokkeren.",
+   "id": "linux-git-switch-main"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "python3 -m venv .venv",
+   "mode": "",
+   "desc": "Maakt een virtuele Python-omgeving aan in de map .venv.",
+   "warn": "Schrijft nieuwe bestanden in de map .venv in de huidige map.",
+   "id": "linux-python3-m-venv-venv"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "set -euo pipefail",
+   "mode": "",
+   "desc": "Zet de shell zo dat een script stopt bij een fout, bij een niet-gedefinieerde variabele en bij een fout in een pijp.",
+   "warn": "Bij interactief uitvoeren sluit de shell bij de eerste fout.",
+   "id": "linux-set-euo-pipefail"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "set -u",
+   "mode": "",
+   "desc": "Zet de shell zo dat een verwijzing naar een niet-gedefinieerde variabele een fout geeft.",
+   "warn": "Wijzigt een optie van de huidige shell; daarna geeft gebruik van ongedefinieerde variabelen een fout.",
+   "id": "linux-set-u"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "source .venv/bin/activate",
+   "mode": "",
+   "desc": "Activeert de virtuele omgeving in .venv voor de huidige shell.",
+   "warn": "Past de omgeving van de huidige shell aan; python en pip komen daarna uit .venv.",
+   "id": "linux-source-venv-bin-activate"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Automatisering en scripting",
+   "about": "Commando's uit de artikelen over automatisering en scripting. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ufw status numbered",
+   "mode": "",
+   "desc": "Toont de status van de ufw-firewall met de regels voorzien van nummers.",
+   "warn": "",
+   "id": "linux-ufw-status-numbered"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Applicatiebeheer en databases",
+   "about": "Commando's uit de artikelen over applicatiebeheer en databases. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "docker compose config",
+   "mode": "",
+   "desc": "Toont de samengevoegde en gecontroleerde compose-configuratie zonder containers te starten.",
+   "warn": "",
+   "id": "linux-docker-compose-config"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Applicatiebeheer en databases",
+   "about": "Commando's uit de artikelen over applicatiebeheer en databases. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "docker compose down",
+   "mode": "",
+   "desc": "Stopt de services van het compose-project en verwijdert de containers en netwerken.",
+   "warn": "Services zijn daarna niet meer beschikbaar; volumes blijven staan tenzij -v wordt meegegeven.",
+   "id": "linux-docker-compose-down"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Applicatiebeheer en databases",
+   "about": "Commando's uit de artikelen over applicatiebeheer en databases. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "docker compose ps",
+   "mode": "",
+   "desc": "Toont de status van de containers van het compose-project.",
+   "warn": "",
+   "id": "linux-docker-compose-ps"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Applicatiebeheer en databases",
+   "about": "Commando's uit de artikelen over applicatiebeheer en databases. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "docker compose up -d",
+   "mode": "",
+   "desc": "Start alle services uit het compose-bestand op de achtergrond (detached).",
+   "warn": "Maakt containers, netwerken en volumes aan als ze ontbreken en start ze; bij gewijzigde configuratie kunnen draaiende containers opnieuw worden aangemaakt.",
+   "id": "linux-docker-compose-up-d"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Applicatiebeheer en databases",
+   "about": "Commando's uit de artikelen over applicatiebeheer en databases. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo rabbitmqctl list_queues name messages_ready messages_unacknowledged consumers",
+   "mode": "",
+   "desc": "Toont per RabbitMQ-queue de naam, het aantal klaarstaande en niet-bevestigde berichten en het aantal consumers.",
+   "warn": "",
+   "id": "linux-sudo-rabbitmqctl-list-queues-name-messages-ready-messages-unacknowledged-consume"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo nginx -t && sudo systemctl reload nginx",
+   "mode": "",
+   "desc": "Test de nginx-configuratie en herlaadt nginx alleen als de test slaagt.",
+   "warn": "Herlaadt de draaiende webserver met de nieuwe configuratie; dit kan lopend verkeer beïnvloeden.",
+   "id": "linux-sudo-nginx-t-sudo-systemctl-reload-nginx"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo ss -tulpn",
+   "mode": "",
+   "desc": "Toont luisterende TCP- en UDP-poorten met het bijbehorende proces en numerieke adressen.",
+   "warn": "",
+   "id": "linux-sudo-ss-tulpn"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo sshd -t",
+   "mode": "",
+   "desc": "Controleert de sshd-configuratie op syntaxisfouten zonder de service te herladen.",
+   "warn": "",
+   "id": "linux-sudo-sshd-t"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "sudo systemctl reload ssh",
+   "mode": "",
+   "desc": "Herlaadt de SSH-service zodat wijzigingen in sshd_config actief worden.",
+   "warn": "Een foutieve sshd_config kan nieuwe SSH-verbindingen blokkeren; test vooraf met sshd -t en houd een tweede sessie open.",
+   "id": "linux-sudo-systemctl-reload-ssh"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Security en incidentrespons",
+   "about": "Commando's uit de artikelen over security en incidentrespons. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "umask 077",
+   "mode": "",
+   "desc": "Stelt het standaard-umask van de huidige shell in op 077, zodat nieuwe bestanden en mappen alleen voor de eigenaar toegankelijk zijn.",
+   "warn": "Wijzigt de rechten van nieuwe bestanden in deze shell-sessie; bestaande bestanden blijven ongewijzigd.",
+   "id": "linux-umask-077"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "docker volume ls",
+   "mode": "",
+   "desc": "Toont de Docker-volumes op deze host.",
+   "warn": "",
+   "id": "linux-docker-volume-ls"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "esxcli network nic list",
+   "mode": "",
+   "desc": "Toont de netwerkkaarten (NIC's) van de ESXi-host via esxcli.",
+   "warn": "",
+   "id": "linux-esxcli-network-nic-list"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "esxcli system version get",
+   "mode": "",
+   "desc": "Toont de versie en het buildnummer van de ESXi-host.",
+   "warn": "",
+   "id": "linux-esxcli-system-version-get"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "ip -br addr",
+   "mode": "",
+   "desc": "Toont de IP-adressen per interface in een compact overzicht.",
+   "warn": "",
+   "id": "linux-ip-br-addr"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "kubectl get events -n <namespace> --sort-by=.metadata.creationTimestamp",
+   "mode": "",
+   "desc": "Toont de Kubernetes-events in de opgegeven namespace, gesorteerd op aanmaaktijd. Vervang <namespace> door de naam van de namespace.",
+   "warn": "",
+   "id": "linux-kubectl-get-events-n-namespace-sort-by-metadata-creationtimestamp"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "lscpu | grep -i virtualization",
+   "mode": "",
+   "desc": "Filtert de lscpu-uitvoer op regels met 'virtualization', zodat je ziet of de CPU hardwarevirtualisatie ondersteunt.",
+   "warn": "",
+   "id": "linux-lscpu-grep-i-virtualization"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "pvesm status",
+   "mode": "",
+   "desc": "Toont de status en het gebruik van de opslagpools in Proxmox VE.",
+   "warn": "",
+   "id": "linux-pvesm-status"
+  },
+  {
+   "topic": "linux",
+   "group": "Uit artikelen: Virtualisatie en infrastructuur",
+   "about": "Commando's uit de artikelen over virtualisatie en infrastructuur. Klik op een commando voor de uitleg en de artikelen waarin het voorkomt.",
+   "cmd": "vim-cmd vmsvc/getallvms",
+   "mode": "",
+   "desc": "Toont op een ESXi-host alle virtuele machines met hun VM-ID en configuratiebestand.",
+   "warn": "",
+   "id": "linux-vim-cmd-vmsvc-getallvms"
   },
   {
    "topic": "tools",

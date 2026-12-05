@@ -826,6 +826,25 @@
   }
 
   /* ---------- één commando, als artikel ---------- */
+  // Index: genormaliseerde commandoregel -> artikelen waar die exact in een codeblok staat. Eén keer opbouwen.
+  var CMD_INDEX = null;
+  function normCmdLine(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function cmdArticles(line) {
+    if (!CMD_INDEX) {
+      CMD_INDEX = Object.create(null);
+      ALL.forEach(function (a) {
+        (a.commands || []).forEach(function (b) {
+          String(b.code || '').split('\n').forEach(function (l) {
+            var k = normCmdLine(l);
+            if (!k || k.charAt(0) === '#') return;
+            var list = CMD_INDEX[k] || (CMD_INDEX[k] = []);
+            if (list[list.length - 1] !== a) list.push(a);
+          });
+        });
+      });
+    }
+    return CMD_INDEX[normCmdLine(line)] || [];
+  }
   function cmdPrompt(c) {
     var m = c.mode || '';
     if (c.topic === 'cisco') return m ? (m.charAt(0) === '(' ? 'Router' + m : m) + ' ' : 'Router# ';
@@ -897,18 +916,27 @@
       }).join('') + '</ul>';
     }
 
-    var words = first.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(function (w) { return w && !/^(sudo|no|do|-.*|\d.*|\|)$/.test(w); });
-    var f = {};
-    if (c.topic === 'cisco') f.category = 'cisco';
-    var res = [];
-    if (words.length) {
-      res = KB.search(INDEX, words.slice(0, 2).join(' '), f);
-      if (!res.length && words.length > 1) res = KB.search(INDEX, words[0], f);
-    }
-    if (res.length) {
-      h += '<h2 id="h-artikelen">Meer lezen</h2><ul class="article-list">' + res.slice(0, 5).map(function (r) {
-        return '<li>' + aLink(r.article.slug, esc(r.article.title)) + '<span class="li-desc">' + esc(r.article.description) + '</span></li>';
+    // Artikelen uit alle categorieën waarin exact deze regel als commando staat (uit de data, niet verzonnen).
+    var exact = cmdArticles(first);
+    if (exact.length) {
+      var shown = exact.slice(0, 12);
+      h += '<h2 id="h-artikelen">Komt voor in artikelen</h2><p>' + exact.length + (exact.length === 1 ? ' artikel' : ' artikelen') + ' uit alle categorieën gebruiken dit commando' + (exact.length > shown.length ? ' (eerste ' + shown.length + ' getoond)' : '') + ':</p><ul class="article-list">' + shown.map(function (a) {
+        var cat = CATS.filter(function (x) { return x.id === a.category; })[0];
+        return '<li>' + aLink(a.slug, esc(a.title)) + '<span class="li-desc">' + esc(cat ? cat.letter + '. ' + cat.title : a.category) + '</span></li>';
       }).join('') + '</ul>';
+    } else {
+      // Geen exacte treffer: zoek op de belangrijkste woorden in alle categorieën.
+      var words = first.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(function (w) { return w && !/^(sudo|no|do|-.*|\d.*|\|)$/.test(w); });
+      var res = [];
+      if (words.length) {
+        res = KB.search(INDEX, words.slice(0, 2).join(' '), {});
+        if (!res.length && words.length > 1) res = KB.search(INDEX, words[0], {});
+      }
+      if (res.length) {
+        h += '<h2 id="h-artikelen">Meer lezen</h2><ul class="article-list">' + res.slice(0, 5).map(function (r) {
+          return '<li>' + aLink(r.article.slug, esc(r.article.title)) + '<span class="li-desc">' + esc(r.article.description) + '</span></li>';
+        }).join('') + '</ul>';
+      }
     }
     h += '<p class="cmd-back"><a href="' + esc(cmdHash(c.topic, '')) + '">Alle ' + esc(t.title) + '-commando\'s</a></p></article>';
     return { title: first, html: h };
