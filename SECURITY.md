@@ -57,6 +57,12 @@ Bij het opzetten was de map nog geen Git-repository, dus er is geen geschiedenis
 - De TLS-verbinding regelt de hosting. Welke sleuteluitwisseling GitHub Pages gebruikt, is **niet gecontroleerd**. Controleren kan in Chrome of Edge: DevTools > Security (of Privacy and security) > Connection. `X25519MLKEM768` betekent hybride post-quantum-sleuteluitwisseling.
 - Lokaal getest: Node.js 26.13.1 met OpenSSL 3.5.9 kan sleutels maken voor `ml-kem-768`, `ml-dsa-65` en `slh-dsa-sha2-128s`.
 
+## Wachtwoordscherm voor geheime stijlen
+
+De geheime stijlen vragen eerst een wachtwoord (inlogscherm in hackerstijl, `openGate` in `js/app.js`). Na inloggen blijft dat geldig tot de browser of het tabblad sluit (`sessionStorage`, sleutel `tkb.auth.v1`).
+
+**Dit is geen beveiliging.** De site is statisch en de code is openbaar. In de code staat alleen een FNV-1a-hash van het wachtwoord, geen leesbare tekst, maar die hash is niet cryptografisch en met een korte proef te raden. Wie de broncode leest of `sessionStorage` aanpast, komt erlangs. De geheime stijlen veranderen alleen het uiterlijk; ze geven geen toegang tot extra gegevens. Gebruik dit wachtwoord nergens anders.
+
 ## Lokale server (`scripts/serve.mjs`)
 
 Alleen bedoeld voor ontwikkelen; luistert op `127.0.0.1`.

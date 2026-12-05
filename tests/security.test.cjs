@@ -23,7 +23,7 @@ test('alleen-lezen: #/new en #/edit tonen een melding in plaats van een formulie
 
 test('alleen-lezen: lokale opslag alleen voor stijl, zoekgeschiedenis en meldingen', () => {
   const keys = new Set([...appJs.matchAll(/'(tkb\.[a-z.0-9]+)'/g)].map((m) => m[1]));
-  assert.deepEqual([...keys].sort(), ['tkb.history.v1', 'tkb.more.v1', 'tkb.probe', 'tkb.seen.v1', 'tkb.theme', 'tkb.unlocked.v1']);
+  assert.deepEqual([...keys].sort(), ['tkb.auth.v1', 'tkb.history.v1', 'tkb.more.v1', 'tkb.probe', 'tkb.seen.v1', 'tkb.theme', 'tkb.unlocked.v1']);
 });
 
 test('CSP: strikte policy zonder inline scripts of eval', () => {
