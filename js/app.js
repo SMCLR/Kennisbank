@@ -407,7 +407,7 @@
     activeNav = 'home';
     var recent = ALL.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)) || byTitle(a, b); }).slice(0, 8);
     var hist = getHist();
-    var h = '<h1 data-site-name="1">' + esc(siteName()) + '</h1><p class="lead">Offline kennisbank voor IT Systems and Devices. Zoek op commando, foutmelding of onderwerp, of blader per categorie. ' + ALL.length + ' artikelen.</p>';
+    var h = '<h1 data-site-name="1">' + esc(siteName()) + '</h1><p class="lead">Offline kennisbank voor IT-beheer. Zoek op commando, foutmelding of onderwerp, of blader per categorie. ' + ALL.length + ' artikelen.</p>';
     h += '<h2>Categorieën</h2><ul class="cat-list">' + CATS.map(function (c) {
       return '<li class="cat-item"><span class="count">' + countIn(c.id) + '</span><span class="letter">' + esc(c.letter) + '</span><a href="#/c/' + esc(c.id) + '">' + esc(c.title) + '</a><p>' + esc(c.description) + '</p></li>';
     }).join('') + '</ul>';

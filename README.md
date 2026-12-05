@@ -1,6 +1,6 @@
 # Technical Reference
 
-Statische, Nederlandstalige technische kennisbank voor IT Systems and Devices (Crebo 25606). Opzoeken van commando's, procedures en diagnosepaden voor Windows, Linux, netwerken, virtualisatie, databases, automatisering en security. Werkt zonder server, zonder account en zonder dependencies. De site is **alleen-lezen**: bezoekers kunnen lezen, zoeken, kopiëren en exporteren. Beheer loopt via de GitHub-repository; zie [SECURITY.md](SECURITY.md).
+Statische, Nederlandstalige technische kennisbank voor IT-beheer. Opzoeken van commando's, procedures en diagnosepaden voor Windows, Linux, netwerken, virtualisatie, databases, automatisering en security. Werkt zonder server, zonder account en zonder dependencies. De site is **alleen-lezen**: bezoekers kunnen lezen, zoeken, kopiëren en exporteren. Beheer loopt via de GitHub-repository; zie [SECURITY.md](SECURITY.md).
 
 ## Architectuur en waarom
 

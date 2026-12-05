@@ -1,7 +1,7 @@
 {
   "name": "technical-reference",
   "version": "1.0.0",
-  "description": "Offline technische kennisbank voor IT Systems and Devices (Crebo 25606)",
+  "description": "Offline technische kennisbank voor IT-beheer",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",

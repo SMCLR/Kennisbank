@@ -1,7 +1,7 @@
 {
   "name": "Technical Reference",
   "short_name": "Tech Ref",
-  "description": "Offline technische kennisbank voor IT Systems and Devices.",
+  "description": "Offline technische kennisbank voor IT-beheer.",
   "lang": "nl",
   "start_url": "./index.html",
   "scope": "./",
