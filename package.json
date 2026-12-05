@@ -6,8 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs 8080",
-    "test": "node --test tests/",
-    "check": "node scripts/build.mjs && node --test tests/ && node scripts/scan-secrets.mjs",
+    "test": "node --test \"tests/*.test.cjs\"",
+    "check": "node scripts/build.mjs && node --test \"tests/*.test.cjs\" && node scripts/scan-secrets.mjs",
     "scan": "node scripts/scan-secrets.mjs"
   },
   "engines": {

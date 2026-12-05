@@ -92,4 +92,4 @@ Niet uitgevoerd: branchbeveiliging, passkey en de CI-workflow op GitHub. De repo
 - **GitHub-account van de beheerder.** Wie dat account overneemt, kan de inhoud wijzigen. Gebruik een passkey en branchbeveiliging.
 - **GitHub Pages kan geen eigen headers sturen.** De CSP werkt via de meta-tag, maar `frame-ancestors` (bescherming tegen inbedden in een frame) werkt alleen als header. Het risico is klein: de site heeft geen acties die je via een frame kunt misbruiken.
 - **Inhoud en links.** Bronlinks gaan naar externe sites; die zijn niet automatisch gecontroleerd.
-- **CI-acties.** `actions/checkout@v4` en `actions/setup-node@v4` zijn op hoofdversie vastgezet, niet op een commit-hash.
+- **CI-acties.** `actions/checkout@v5` en `actions/setup-node@v5` zijn op hoofdversie vastgezet, niet op een commit-hash.

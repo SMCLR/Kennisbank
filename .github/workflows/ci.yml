@@ -12,15 +12,15 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - name: Geheimenscan
         run: node scripts/scan-secrets.mjs
       - name: Build
         run: node scripts/build.mjs
       - name: Tests
-        run: node --test tests/
+        run: node --test "tests/*.test.cjs"
