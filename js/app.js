@@ -136,6 +136,34 @@
     wiki: 'Encyclopedie',
     sharepoint: 'Intranet'
   };
+  // Elke geheime stijl heeft een eigen sitenaam (titelbalk, kop en tabbladtitel).
+  var DEFAULT_SITE_NAME = 'Technical Reference';
+  var SECRET_SITE_NAMES = {
+    blueprint: 'Bouwtekening IT',
+    newspaper: 'Het Technisch Dagblad',
+    cyberpunk: 'NETRUNNER//DB',
+    retro95: 'KENNIS.EXE',
+    brutalist: 'RUWE DATA',
+    gerding: 'Vluchtleiding IT',
+    bult: 'Kennis Boy',
+    leeuwarden: 'De Kennisbode',
+    wiki: 'Kennispedia',
+    sharepoint: 'Kennisplein'
+  };
+  function siteName() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return Object.prototype.hasOwnProperty.call(SECRET_SITE_NAMES, t) ? SECRET_SITE_NAMES[t] : DEFAULT_SITE_NAME;
+  }
+  function updateSiteName() {
+    var name = siteName();
+    var b = $('.brand');
+    if (b) b.textContent = name;
+    var h = $('#main h1[data-site-name]');
+    if (h) h.textContent = name;
+    // Tabbladtitel is "Pagina – Sitenaam" of alleen de sitenaam; vervang het deel na de laatste " – ".
+    var i = document.title.lastIndexOf(' – ');
+    document.title = i >= 0 ? document.title.slice(0, i) + ' – ' + name : name;
+  }
   var SECRET_ORDER = ['blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist', 'gerding', 'bult', 'leeuwarden', 'wiki', 'sharepoint'];
   function isSecretTheme(t) { return Object.prototype.hasOwnProperty.call(SECRET_THEMES, t); }
   function isValidTheme(t) { return Object.prototype.hasOwnProperty.call(THEME_NAMES, t) || isSecretTheme(t); }
@@ -184,6 +212,7 @@
     // Geheime stijlen staan niet in de keuzelijst; die blijft dan leeg.
     sel.value = t;
     sel.setAttribute('aria-label', isSecretTheme(t) ? 'Website-uiterlijk kiezen' : 'Website-uiterlijk kiezen; nu: ' + themeLabel(t));
+    updateSiteName();
   }
   function unlockTheme(id) {
     if (!isSecretTheme(id)) return;
@@ -378,7 +407,7 @@
     activeNav = 'home';
     var recent = ALL.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)) || byTitle(a, b); }).slice(0, 8);
     var hist = getHist();
-    var h = '<h1>Technical Reference</h1><p class="lead">Offline kennisbank voor IT Systems and Devices. Zoek op commando, foutmelding of onderwerp, of blader per categorie. ' + ALL.length + ' artikelen.</p>';
+    var h = '<h1 data-site-name="1">' + esc(siteName()) + '</h1><p class="lead">Offline kennisbank voor IT Systems and Devices. Zoek op commando, foutmelding of onderwerp, of blader per categorie. ' + ALL.length + ' artikelen.</p>';
     h += '<h2>Categorieën</h2><ul class="cat-list">' + CATS.map(function (c) {
       return '<li class="cat-item"><span class="count">' + countIn(c.id) + '</span><span class="letter">' + esc(c.letter) + '</span><a href="#/c/' + esc(c.id) + '">' + esc(c.title) + '</a><p>' + esc(c.description) + '</p></li>';
     }).join('') + '</ul>';
@@ -639,7 +668,7 @@
       v = { title: 'Fout', html: '<h1>Er ging iets mis</h1><p>' + esc(err && err.message) + '</p><p><a href="#/">Naar het overzicht</a></p>' };
     }
     main.innerHTML = v.html;
-    document.title = (v.title ? v.title + ' – ' : '') + 'Technical Reference';
+    document.title = (v.title ? v.title + ' – ' : '') + siteName();
     renderSidebar();
     qEl.value = r.name === 'search' ? (r.params.q || '') : '';
     if (v.after) v.after();
