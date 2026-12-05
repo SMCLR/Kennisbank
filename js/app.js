@@ -108,7 +108,7 @@
     if (s === ':blueprint' || s === ':blauwdruk') return 'blueprint';
     if (s === ':wiki') return 'wiki';
     if (s === '(sharepoint)' || s === '"sharepoint"') return 'sharepoint';
-    if (s === 'gerding' || s === 'bult' || s === 'leeuwarden') return s;
+    if (s === 'lester' || s === 'koekje' || s === 'friesland') return s;
     return null;
   }
   function recordHist(q) {
@@ -130,9 +130,9 @@
     cyberpunk: 'Neon Grid',
     retro95: 'Werkstation 95',
     brutalist: 'Neo-Brutalisme',
-    gerding: "Lester's Hideout",
-    bult: 'Handheld',
-    leeuwarden: 'Stadsmagazine',
+    lester: "Lester's Hideout",
+    koekje: 'Handheld',
+    friesland: 'Stadsmagazine',
     wiki: 'Encyclopedie',
     sharepoint: 'Intranet'
   };
@@ -144,9 +144,9 @@
     cyberpunk: 'NEON NIGHTS',
     retro95: 'Floppy Days',
     brutalist: 'CONCRETE',
-    gerding: "Lester's Hideout",
-    bult: 'Pocket Quest',
-    leeuwarden: 'The Frisian Times',
+    lester: "Lester's Hideout",
+    koekje: 'Pocket Quest',
+    friesland: 'The Frisian Times',
     wiki: 'The Open Atlas',
     sharepoint: 'Bright Harbor'
   };
@@ -164,7 +164,7 @@
     var i = document.title.lastIndexOf(' – ');
     document.title = i >= 0 ? document.title.slice(0, i) + ' – ' + name : name;
   }
-  var SECRET_ORDER = ['blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist', 'gerding', 'bult', 'leeuwarden', 'wiki', 'sharepoint'];
+  var SECRET_ORDER = ['blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist', 'lester', 'koekje', 'friesland', 'wiki', 'sharepoint'];
   function isSecretTheme(t) { return Object.prototype.hasOwnProperty.call(SECRET_THEMES, t); }
   function isValidTheme(t) { return Object.prototype.hasOwnProperty.call(THEME_NAMES, t) || isSecretTheme(t); }
   function themeLabel(t) { return THEME_NAMES[t] || SECRET_THEMES[t] || 'Klassiek'; }
@@ -173,7 +173,10 @@
       var arr = JSON.parse(lsGet(LS_UNLOCKED) || '[]');
       if (!Array.isArray(arr)) return [];
       var seen = {}, out = [];
+      // Oude namen van hernoemde geheime stijlen omzetten.
+      var renamed = { gerding: 'lester', bult: 'koekje', leeuwarden: 'friesland' };
       arr.forEach(function (id) {
+        if (typeof id === 'string' && Object.prototype.hasOwnProperty.call(renamed, id)) id = renamed[id];
         if (typeof id === 'string' && isSecretTheme(id) && !seen[id]) {
           seen[id] = 1;
           out.push(id);
