@@ -25,7 +25,7 @@ Je leert het actieve wachtwoordbeleid van een Windows-computer lezen en beoordel
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 net accounts
 ```
 
@@ -66,7 +66,7 @@ Je leert welke lokale accounts op een computer bestaan, of ze zijn ingeschakeld 
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 Get-LocalUser | Select-Object Name, Enabled, LastLogon
 ```
 
@@ -107,7 +107,7 @@ Je leert het wachtwoordverloop van een Linux-account lezen en vergelijken met he
 
 Vlag: safe (alleen lezen van het eigen account).
 
-```
+```text
 chage -l $USER
 ```
 
@@ -148,7 +148,7 @@ Je leert de leden van de lokale beheerdersgroep controleren, zodat alleen bevoeg
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 net localgroup Administrators
 ```
 
@@ -189,7 +189,7 @@ Je leert mislukte aanmeldingen herkennen in het Windows-beveiligingslog en begri
 
 Vlag: admin (verhoogde rechten nodig, alleen lezen).
 
-```
+```text
 Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20 | Format-Table TimeCreated, Message -Wrap
 ```
 
@@ -230,7 +230,7 @@ Je leert het systeemjournaal van Linux filteren op waarschuwingen en fouten, zod
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 journalctl --since "1 hour ago" -p warning
 ```
 
@@ -271,7 +271,7 @@ Je leert de maximale grootte en het overschrijfgedrag van het beveiligingslog le
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 Get-WinEvent -ListLog Security | Select-Object LogName, MaximumSizeInBytes, LogMode, RecordCount
 ```
 
@@ -312,7 +312,7 @@ Je leert de laatste inlogsessies van een Linux-systeem lezen en daarin afwijking
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 last -n 20
 ```
 
@@ -353,7 +353,7 @@ Je leert de drie firewallprofielen van Windows lezen en controleren of de standa
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction
 ```
 
@@ -394,7 +394,7 @@ Je leert welke poorten de eigen computer openzet en welk proces daarop luistert,
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
 ```
 
@@ -435,7 +435,7 @@ Je leert de actieve firewallregels van ufw lezen en controleren of elke opengeze
 
 Vlag: admin (verhoogde rechten nodig, alleen lezen).
 
-```
+```text
 sudo ufw status verbose
 ```
 
@@ -476,7 +476,7 @@ Je leert de luisterende poorten van een Linux-systeem vastleggen, zodat je firew
 
 Vlag: safe (alleen lezen). Zonder verhoogde rechten zijn niet alle procesnamen zichtbaar.
 
-```
+```text
 ss -tulpn
 ```
 
@@ -517,7 +517,7 @@ Je leert de recent geïnstalleerde updates van Windows lezen en bepalen hoe lang
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10 HotFixID, Description, InstalledOn
 ```
 
@@ -558,7 +558,7 @@ Je leert welke pakketten op een Debian- of Ubuntu-systeem een update wachten, zo
 
 Vlag: safe (alleen lezen, na het verversen van de bronnen).
 
-```
+```text
 apt list --upgradable
 ```
 
@@ -599,7 +599,7 @@ Je leert een softwareinventaris maken, als basis om verouderde programma's op te
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 winget list
 ```
 
@@ -710,7 +710,7 @@ Je leert actieve processen triageren, zodat je snel onderscheidt tussen normaal 
 
 Vlag: safe (alleen lezen).
 
-```
+```text
 Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, Id, CPU
 ```
 
@@ -751,7 +751,7 @@ Je leert een account snel blokkeren bij een vermoedelijk misbruik en die handeli
 
 Vlag: change en admin (wijzigt de accountstatus, alleen op het testaccount).
 
-```
+```text
 Disable-LocalUser -Name "testgebruiker"
 ```
 

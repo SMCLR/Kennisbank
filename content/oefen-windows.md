@@ -321,7 +321,7 @@ Je geeft alleen de gebruikers toegang die in de opdracht staan, zonder overbodig
 
 Een map met alleen de gevraagde rechten en een verslag van de controle.
 
-```cmd change
+```cmd safe
 icacls "C:\Werk\Gedeeld" /inheritance:r
 ```
 
@@ -392,7 +392,7 @@ Je onderzoekt waarom een computernaam niet wordt opgelost en beschrijft de oorza
 
 1. Controleer welke DNS-server de client gebruikt.
 2. Zoek de naam op met de DNS-server van de client en met een andere DNS-server.
-3. Leeg de lokale DNS-cache en test opnieuw.
+3. Bekijk de lokale DNS-cache en test opnieuw.
 4. Beschrijf de oorzaak en de oplossing.
 
 ## Beoordelingscriteria
@@ -409,8 +409,8 @@ Een verslag met de onderzoeksstappen, de uitvoer van de tests en de oorzaak.
 nslookup naam.voorbeeld.local
 ```
 
-```cmd change
-ipconfig /flushdns
+```cmd safe
+ipconfig /displaydns
 ```
 
 > [!VERIFIEER] Oefensjabloon zonder bron. Gebruik in de opdracht alleen de namen van de oefenopstelling.
@@ -451,7 +451,7 @@ Je koppelt een gedeelde map als netwerkschijf en controleert of de juiste gebrui
 
 Een gekoppelde netwerkschijf en een verslag met twee tests.
 
-```cmd change
+```cmd safe
 net use Z: \\server\gedeeld /persistent:yes
 ```
 
