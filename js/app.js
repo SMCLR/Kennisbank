@@ -170,6 +170,7 @@
     if (s === 'frosted' || s === ':frosted' || s === 'frosted apple') return 'frosted';
     if (s === 'rozekoek' || s === 'roze koek' || s === 'roze koeken' || s === ':rozekoek') return 'rozekoek';
     if (s === 'apple' || s === ':apple' || s === 'cupertino') return 'apple';
+    if (s === 'volvo' || s === ':volvo' || s === 's60r' || s === ':s60r') return 'volvo';
     if (s === 'kuuruur' || s === ':kuuruur' || s === 'kuur uur' || s === 'een kuur uur' || s === 'chemo' || s === ':chemo') return 'kuuruur';
     // Zoekterm = dubbele punt + codewoord (bijv. :net); het codevakje vraagt daarna om het codewoord zelf.
     if (s.charAt(0) === ':') return findSecretByCode(s.slice(1));
@@ -208,7 +209,8 @@
     frosted: 'Frosted Apple',
     rozekoek: 'Roze Koeken',
     apple: 'Apple',
-    kuuruur: 'Een kuur uur'
+    kuuruur: 'Een kuur uur',
+    volvo: 'Volvo S60R'
   };
   // Elke geheime stijl heeft een eigen Engelse sitenaam (titelbalk, kop en tabbladtitel).
   var DEFAULT_SITE_NAME = 'Technical Reference';
@@ -232,7 +234,8 @@
     frosted: 'FROSTED APPLE',
     rozekoek: 'GLAZE BAKERY',
     apple: 'Cupertino',
-    kuuruur: 'Een kuur uur'
+    kuuruur: 'Een kuur uur',
+    volvo: 'S60R'
   };
   function siteName() {
     var t = document.documentElement.getAttribute('data-theme');
@@ -252,7 +255,7 @@
     'blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist',
     'lester', 'koekje', 'friesland', 'wiki', 'sharepoint',
     'teletext', 'bauhaus', 'macclassic', 'hifi', 'washi', 'deco', 'frosted',
-    'rozekoek', 'apple', 'kuuruur'
+    'rozekoek', 'apple', 'kuuruur', 'volvo'
   ];
   function isSecretTheme(t) { return Object.prototype.hasOwnProperty.call(SECRET_THEMES, t); }
   function isValidTheme(t) { return Object.prototype.hasOwnProperty.call(THEME_NAMES, t) || isSecretTheme(t); }
@@ -318,7 +321,7 @@
     blueprint: '6f4b93f0', newspaper: '2d0df946', cyberpunk: '25999158', retro95: '4e4e5564',
     brutalist: '33cd5cf5', lester: 'f28d7af6', koekje: '5fb758e5', friesland: '21e2d343',
     wiki: '446af116', sharepoint: '83e11343', teletext: '5855fd17', bauhaus: 'a926ff2c',
-    macclassic: 'eca30428', hifi: '77b77ead', washi: '74305278', deco: '2f6f198a', frosted: '90f270db', rozekoek: '3f0e159c', apple: '5940e3f2', kuuruur: 'bdd207ae'
+    macclassic: 'eca30428', hifi: '77b77ead', washi: '74305278', deco: '2f6f198a', frosted: '90f270db', rozekoek: '3f0e159c', apple: '5940e3f2', kuuruur: 'bdd207ae', volvo: '9821809a'
   };
   function fnv1a(s) {
     var h = 0x811c9dc5;
