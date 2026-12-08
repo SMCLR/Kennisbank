@@ -110,12 +110,12 @@
     if (s === ':wiki') return 'wiki';
     if (s === '(sharepoint)' || s === '"sharepoint"') return 'sharepoint';
     if (s === 'lester' || s === 'koekje' || s === 'friesland') return s;
-    if (s === '888' || s === ':teletext') return 'teletext';
-    if (s === ':bauhaus' || s === 'kandinsky') return 'bauhaus';
-    if (s === '1984' || s === ':mac') return 'macclassic';
-    if (s === ':hifi' || s === 'cassette') return 'hifi';
-    if (s === ':washi' || s === 'origami') return 'washi';
-    if (s === ':deco' || s === 'gatsby') return 'deco';
+    if (s === 'teletext' || s === 'teletekst' || s === ':teletext' || s === '888') return 'teletext';
+    if (s === 'bauhaus' || s === ':bauhaus' || s === 'kandinsky') return 'bauhaus';
+    if (s === 'macclassic' || s === ':mac' || s === '1984') return 'macclassic';
+    if (s === 'hifi' || s === ':hifi' || s === 'cassette') return 'hifi';
+    if (s === 'washi' || s === ':washi' || s === 'origami') return 'washi';
+    if (s === 'artdeco' || s === ':deco' || s === 'gatsby') return 'deco';
     return null;
   }
   function recordHist(q) {
@@ -474,7 +474,7 @@
   function updateSuggest() {
     var v = qEl.value.trim();
     if (!v) { closeSuggest(); return; }
-    var res = KB.search(INDEX, v, null, { limit: 6 });
+    var res = secretSearchTheme(v) ? [] : KB.search(INDEX, v, null, { limit: 6 });
     sugItems = res.map(function (r) { return { a: r.article }; });
     sugItems.push({ all: true });
     sugEl.innerHTML = sugItems.map(function (it, i) {
