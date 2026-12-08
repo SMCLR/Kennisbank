@@ -646,7 +646,7 @@
   function snippet(article, query, len) {
     len = len || 160;
     const toks = parseQuery(query).tokens;
-    const text = article.content.replace(/```[^\n]*\n/g, '').replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ');
+    const text = String(article.content || '').replace(/```[^\n]*\n/g, '').replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ');
     const ft = fold(text);
     if (ft.length === text.length) {
       for (let k = 0; k < toks.length; k++) {

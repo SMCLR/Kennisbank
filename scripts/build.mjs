@@ -64,16 +64,107 @@ fs.mkdirSync(path.join(root, 'data'), { recursive: true });
 fs.writeFileSync(regFile, JSON.stringify(registry, null, 1) + String.fromCharCode(10));
 
 articles.sort((a, b) => a.title.localeCompare(b.title, 'nl'));
+const exported = articles.map(KB.toExport);
 const payload = {
   schema: KB.SCHEMA,
   generatedAt: new Date().toISOString(),
   version: Date.now().toString(36),
-  articles: articles.map(KB.toExport),
+  articles: exported,
   commands
 };
 fs.mkdirSync(path.join(root, 'data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'data', 'articles.json'), JSON.stringify(payload, null, 1));
 fs.writeFileSync(path.join(root, 'data', 'articles.js'), 'window.KB_DATA = ' + JSON.stringify(payload) + ';\n');
+
+// Lichtgewicht gesplitste bestanden voor snelle laadtijd op GitHub Pages / HTTP:
+// 1. data/version.json (~90 B) voor live-update polling zonder 17 MB te downloaden.
+fs.writeFileSync(path.join(root, 'data', 'version.json'), JSON.stringify({
+  schema: payload.schema,
+  generatedAt: payload.generatedAt,
+  version: payload.version,
+  articles: exported.length,
+  commands: commands.length
+}));
+
+// 2. data/index.json: alleen metadata + korte commando-regels voor startpagina, categorieën en zoeken.
+const indexArticles = exported.map((a) => {
+  const cmdLines = [];
+  const seenCmd = new Set();
+  (a.commands || []).forEach((c) => {
+    String(c.code || '').split('\n').forEach((l) => {
+      const t = l.trim();
+      if (t && t.charAt(0) !== '#' && !seenCmd.has(t)) {
+        seenCmd.add(t);
+        cmdLines.push(t);
+      }
+    });
+  });
+  return {
+    slug: a.slug,
+    title: a.title,
+    category: a.category,
+    subcategory: a.subcategory,
+    kind: a.kind,
+    platform: a.platform,
+    difficulty: a.difficulty,
+    verification: a.verification,
+    workProcesses: a.workProcesses,
+    tags: a.tags,
+    tech: a.tech,
+    errorCodes: a.errorCodes,
+    description: a.description,
+    createdAt: a.createdAt,
+    updatedAt: a.updatedAt,
+    commands: cmdLines.slice(0, 12)
+  };
+});
+fs.writeFileSync(path.join(root, 'data', 'index.json'), JSON.stringify({
+  schema: payload.schema,
+  generatedAt: payload.generatedAt,
+  version: payload.version,
+  commandsCount: commands.length,
+  articles: indexArticles
+}));
+
+// 3. data/commands.json: losse commandolijst + vooraf berekende exacte artikel-matches per commando.
+const normCmd = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const cmdToSlugs = new Map();
+exported.forEach((a) => {
+  (a.commands || []).forEach((b) => {
+    String(b.code || '').split('\n').forEach((l) => {
+      const k = normCmd(l);
+      if (!k || k.charAt(0) === '#') return;
+      let list = cmdToSlugs.get(k);
+      if (!list) { list = []; cmdToSlugs.set(k, list); }
+      if (list[list.length - 1] !== a.slug) list.push(a.slug);
+    });
+  });
+});
+const commandsWithRefs = commands.map((c) => {
+  const first = normCmd(String(c.cmd || '').split('\n')[0]);
+  const refs = cmdToSlugs.get(first);
+  return refs && refs.length ? Object.assign({}, c, { articles: refs }) : c;
+});
+fs.writeFileSync(path.join(root, 'data', 'commands.json'), JSON.stringify({
+  version: payload.version,
+  commands: commandsWithRefs
+}));
+
+// 4. data/cat/<categorie>.json: volledige artikelen per categorie (on-demand geladen bij openen artikel).
+const catDir = path.join(root, 'data', 'cat');
+fs.mkdirSync(catDir, { recursive: true });
+const byCat = {};
+exported.forEach((a) => {
+  if (!byCat[a.category]) byCat[a.category] = {};
+  byCat[a.category][a.slug] = a;
+});
+for (const [catId, map] of Object.entries(byCat)) {
+  fs.writeFileSync(path.join(catDir, catId + '.json'), JSON.stringify({
+    version: payload.version,
+    articles: map
+  }));
+}
+
 const per = {};
 articles.forEach((a) => { per[a.category] = (per[a.category] || 0) + 1; });
 console.log(`OK: ${articles.length} artikelen uit ${files.length} bestanden, ${commands.length} commando's`);

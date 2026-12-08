@@ -248,6 +248,7 @@ main { padding: 24px 32px 64px; max-width: 1180px; }
 .cat-item a { font-weight: 600; }
 .cat-item .letter { display: inline-block; min-width: 1.5em; color: var(--muted); font-weight: 700; }
 .cat-item p { margin: .35em 0 0; font-size: .9rem; color: var(--muted); }
+.article-list li, .cmd-item, .result { content-visibility: auto; contain-intrinsic-size: auto 44px; }
 .cat-item .count { float: right; font-size: .85rem; color: var(--muted); }
 .article-list { list-style: none; padding: 0; margin: 0 0 1.5em; }
 .article-list li { padding: 8px 0; border-bottom: 1px solid var(--border); }
