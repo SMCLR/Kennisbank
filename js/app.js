@@ -170,6 +170,8 @@
     if (s === 'frosted' || s === ':frosted' || s === 'frosted apple') return 'frosted';
     if (s === 'rozekoek' || s === 'roze koek' || s === 'roze koeken' || s === ':rozekoek') return 'rozekoek';
     if (s === 'apple' || s === ':apple' || s === 'cupertino') return 'apple';
+    // Zoekterm = dubbele punt + codewoord (bijv. :net); het codevakje vraagt daarna om het codewoord zelf.
+    if (s.charAt(0) === ':') return findSecretByCode(s.slice(1));
     return null;
   }
   function recordHist(q) {
@@ -310,11 +312,10 @@
   var GATE_KEY = 'tkb.auth.v1';
   // Per geheim thema een eigen code (FNV-1a-hash). De code zelf staat nergens in de code.
   var GATE_HASHES = {
-    blueprint: 'b7cbc712', newspaper: '55cbc651', cyberpunk: '48db3f45', retro95: '456040a4',
-    brutalist: 'f262f125', lester: '8ef13900', koekje: '9f3b9c3f', friesland: '4a8ded2c',
-    wiki: '4c77bdc0', sharepoint: '283d873f', teletext: '9af015a4', bauhaus: 'bd01e29e',
-    macclassic: '10bc2abf', hifi: 'ea4ab745', washi: 'ad0d3ca6', deco: '153ddef0',
-    frosted: '7e5ad97a'
+    blueprint: '6f4b93f0', newspaper: '2d0df946', cyberpunk: '25999158', retro95: '4e4e5564',
+    brutalist: '33cd5cf5', lester: 'f28d7af6', koekje: '5fb758e5', friesland: '21e2d343',
+    wiki: '446af116', sharepoint: '83e11343', teletext: '5855fd17', bauhaus: 'a926ff2c',
+    macclassic: 'eca30428', hifi: '77b77ead', washi: '74305278', deco: '2f6f198a', frosted: '90f270db', rozekoek: '3f0e159c', apple: '5940e3f2'
   };
   function fnv1a(s) {
     var h = 0x811c9dc5;
