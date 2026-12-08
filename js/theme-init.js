@@ -12,7 +12,7 @@
     try { authList = JSON.parse(sessionStorage.getItem('tkb.auth.v1') || '[]'); } catch (e) { authList = []; }
     if (!Array.isArray(authList)) authList = [];
     if (!/^(classic|night|ocean|forest|lilac|sunset|terminal)$/.test(t || '') && authList.indexOf(t) < 0) t = 'classic';
-    if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|blueprint|newspaper|cyberpunk|retro95|brutalist|lester|koekje|friesland|wiki|sharepoint|teletext|bauhaus|macclassic|hifi|washi|deco|frosted|rozekoek|apple)$/.test(t || '')) t = 'classic';
+    if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|blueprint|newspaper|cyberpunk|retro95|brutalist|lester|koekje|friesland|wiki|sharepoint|teletext|bauhaus|macclassic|hifi|washi|deco|frosted|rozekoek|apple|kuuruur)$/.test(t || '')) t = 'classic';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) { document.documentElement.setAttribute('data-theme', 'classic'); }
 })();
