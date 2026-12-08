@@ -167,6 +167,7 @@
     if (s === 'hifi' || s === ':hifi' || s === 'cassette') return 'hifi';
     if (s === 'washi' || s === ':washi' || s === 'origami') return 'washi';
     if (s === 'artdeco' || s === ':deco' || s === 'gatsby') return 'deco';
+    if (s === 'frosted' || s === ':frosted' || s === 'frosted apple' || s === ':apple') return 'frosted';
     return null;
   }
   function recordHist(q) {
@@ -198,7 +199,8 @@
     macclassic: 'Mac OS 1984',
     hifi: 'Hi-Fi Deck',
     washi: 'Washi Papier',
-    deco: 'Art Deco'
+    deco: 'Art Deco',
+    frosted: 'Frosted Apple'
   };
   // Elke geheime stijl heeft een eigen Engelse sitenaam (titelbalk, kop en tabbladtitel).
   var DEFAULT_SITE_NAME = 'Technical Reference';
@@ -218,7 +220,8 @@
     macclassic: 'System 1.0',
     hifi: 'HI-FI DECK 88',
     washi: 'WASHI FOLIO',
-    deco: 'THE METROPOLIS'
+    deco: 'THE METROPOLIS',
+    frosted: 'FROSTED APPLE'
   };
   function siteName() {
     var t = document.documentElement.getAttribute('data-theme');
@@ -237,7 +240,7 @@
   var SECRET_ORDER = [
     'blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist',
     'lester', 'koekje', 'friesland', 'wiki', 'sharepoint',
-    'teletext', 'bauhaus', 'macclassic', 'hifi', 'washi', 'deco'
+    'teletext', 'bauhaus', 'macclassic', 'hifi', 'washi', 'deco', 'frosted'
   ];
   function isSecretTheme(t) { return Object.prototype.hasOwnProperty.call(SECRET_THEMES, t); }
   function isValidTheme(t) { return Object.prototype.hasOwnProperty.call(THEME_NAMES, t) || isSecretTheme(t); }
@@ -293,17 +296,18 @@
     sel.setAttribute('aria-label', isSecretTheme(t) ? 'Website-uiterlijk kiezen' : 'Website-uiterlijk kiezen; nu: ' + themeLabel(t));
     updateSiteName();
   }
-  /* ---------- inlogscherm voor geheime stijlen ----------
+  /* ---------- code voor geheime stijlen ----------
      Let op: dit is een speels slot, geen beveiliging. De site is statisch en
      openbaar; wie de broncode leest, kan dit omzeilen. Er staat alleen een
-     niet-cryptografische hash (FNV-1a) van het wachtwoord in de code. */
+     niet-cryptografische hash (FNV-1a) van elke code in de code. */
   var GATE_KEY = 'tkb.auth.v1';
-  // Per geheim thema een eigen wachtwoord (FNV-1a-hash). Het wachtwoord zelf staat nergens in de code.
+  // Per geheim thema een eigen code (FNV-1a-hash). De code zelf staat nergens in de code.
   var GATE_HASHES = {
     blueprint: 'b7cbc712', newspaper: '55cbc651', cyberpunk: '48db3f45', retro95: '456040a4',
     brutalist: 'f262f125', lester: '8ef13900', koekje: '9f3b9c3f', friesland: '4a8ded2c',
     wiki: '4c77bdc0', sharepoint: '283d873f', teletext: '9af015a4', bauhaus: 'bd01e29e',
-    macclassic: '10bc2abf', hifi: 'ea4ab745', washi: 'ad0d3ca6', deco: '153ddef0'
+    macclassic: '10bc2abf', hifi: 'ea4ab745', washi: 'ad0d3ca6', deco: '153ddef0',
+    frosted: '7e5ad97a'
   };
   function fnv1a(s) {
     var h = 0x811c9dc5;
@@ -324,126 +328,51 @@
     mem[GATE_KEY] = a;
     try { sessionStorage.setItem(GATE_KEY, JSON.stringify(a)); } catch (e) { /* alleen in geheugen */ }
   }
-  var gateEl = null;
-  function openGate(id, onSuccess) {
-    if (gateEl) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var prevFocus = document.activeElement;
-    gateEl = document.createElement('div');
-    gateEl.className = 'hx';
-    gateEl.setAttribute('role', 'dialog');
-    gateEl.setAttribute('aria-modal', 'true');
-    gateEl.setAttribute('aria-labelledby', 'hx-title');
-    gateEl.innerHTML =
-      '<canvas class="hx-rain" aria-hidden="true"></canvas>' +
-      '<div class="hx-box">' +
-        '<div class="hx-bar" aria-hidden="true"><span></span><span></span><span></span><b>secure-shell://vault</b></div>' +
-        '<pre class="hx-log" aria-hidden="true"></pre>' +
-        '<h2 id="hx-title" class="hx-title" data-text="RESTRICTED ACCESS">RESTRICTED ACCESS</h2>' +
-        '<p class="hx-sub">Geheime zone. Voer het wachtwoord in om verder te gaan.</p>' +
-        '<form class="hx-form" autocomplete="off">' +
-          '<label for="hx-pw">password&gt;</label>' +
-          '<input id="hx-pw" type="password" spellcheck="false" autocapitalize="off" autocorrect="off" required>' +
-          '<button type="submit">ENTER</button>' +
-        '</form>' +
-        '<p class="hx-msg" role="status" aria-live="assertive"></p>' +
-        '<button type="button" class="hx-cancel">Annuleren (Esc)</button>' +
-      '</div>';
-    document.body.appendChild(gateEl);
-    document.body.classList.add('hx-open');
-    var box = gateEl.querySelector('.hx-box'), pw = gateEl.querySelector('#hx-pw'), msg = gateEl.querySelector('.hx-msg');
-    var log = gateEl.querySelector('.hx-log'), timers = [], raf = 0;
 
-    // Opstartregels typen (decoratie).
-    var lines = [
-      '> verbinding maken met vault-node 0x7F3A ...',
-      '> handshake ................................ OK',
-      '> versleutelde tunnel ...................... ACTIEF',
-      '> sessie-id ' + Math.random().toString(16).slice(2, 10).toUpperCase(),
-      '> identiteit vereist. toegang geblokkeerd.'
-    ];
-    if (reduce) log.textContent = lines.join('\n');
-    else lines.forEach(function (l, i) { timers.push(setTimeout(function () { log.textContent += (i ? '\n' : '') + l; }, 160 * i)); });
-
-    // Vallende tekens op de achtergrond.
-    var cv = gateEl.querySelector('.hx-rain'), ctx = cv.getContext && cv.getContext('2d');
-    if (ctx && !reduce) {
-      var cols = [], fs = 16, glyphs = '01ABCDEF<>/{}[]#$%&*+=SMCLR';
-      var size = function () {
-        cv.width = window.innerWidth; cv.height = window.innerHeight;
-        cols = []; for (var i = 0; i < Math.ceil(cv.width / fs); i++) cols.push(Math.random() * -50);
-      };
-      size();
-      window.addEventListener('resize', size);
-      var last = 0;
-      var draw = function (ts) {
-        raf = requestAnimationFrame(draw);
-        if (ts - last < 50) return;
-        last = ts;
-        ctx.fillStyle = 'rgba(0, 8, 2, 0.12)';
-        ctx.fillRect(0, 0, cv.width, cv.height);
-        ctx.font = fs + 'px Consolas, "Courier New", monospace';
-        for (var i = 0; i < cols.length; i++) {
-          ctx.fillStyle = Math.random() < 0.06 ? '#d6ffd9' : '#1fdc4b';
-          ctx.fillText(glyphs.charAt(Math.floor(Math.random() * glyphs.length)), i * fs, cols[i] * fs);
-          if (cols[i] * fs > cv.height && Math.random() > 0.975) cols[i] = 0;
-          cols[i]++;
-        }
-      };
-      raf = requestAnimationFrame(draw);
-      gateEl._size = size;
-    }
-
-    function close(ok) {
-      timers.forEach(clearTimeout);
-      if (raf) cancelAnimationFrame(raf);
-      if (gateEl._size) window.removeEventListener('resize', gateEl._size);
-      document.removeEventListener('keydown', onKey, true);
-      gateEl.remove();
-      gateEl = null;
-      document.body.classList.remove('hx-open');
-      if (ok) onSuccess();
-      else if (prevFocus && prevFocus.focus) prevFocus.focus();
-    }
-    function onKey(e) {
-      if (e.key === 'Escape') { e.preventDefault(); close(false); return; }
-      if (e.key === 'Tab') {
-        // Focus binnen het venster houden.
-        var f = gateEl.querySelectorAll('input, button');
-        var first = f[0], lastEl = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
-        else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
-      }
-    }
-    document.addEventListener('keydown', onKey, true);
-    gateEl.querySelector('.hx-cancel').addEventListener('click', function () { close(false); });
-    gateEl.querySelector('.hx-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (fnv1a(pw.value.trim()) === GATE_HASHES[id]) {
-        gateSet(id);
-        box.classList.remove('is-denied');
-        box.classList.add('is-granted');
-        msg.textContent = 'ACCESS GRANTED';
-        pw.disabled = true;
-        timers.push(setTimeout(function () { close(true); }, reduce ? 200 : 900));
-      } else {
-        msg.textContent = 'ACCESS DENIED';
-        box.classList.remove('is-denied');
-        void box.offsetWidth;
-        box.classList.add('is-denied');
-        pw.value = '';
-        pw.focus();
-      }
-    });
-    pw.focus();
+  // Het codevakje naast de stijlkiezer. Een zoekterm voor een geheim thema zet het vakje klaar.
+  var codeForm = $('#themeCodeForm'), codeEl = $('#themeCode');
+  var pendingTheme = null;
+  function resetCode() {
+    codeEl.value = '';
+    codeEl.classList.remove('is-wrong');
   }
-
-  // Elke keer dat je een geheime stijl opent, vraagt het inlogscherm om het wachtwoord.
-  // De sessievlag zorgt er alleen voor dat de stijl blijft staan bij herladen.
   function unlockTheme(id) {
     if (!isSecretTheme(id)) return;
-    openGate(id, function () { activateSecretTheme(id); });
+    pendingTheme = id;
+    resetCode();
+    codeEl.setAttribute('aria-label', 'Code voor ' + SECRET_THEMES[id]);
+    codeEl.focus();
+    toast('Voer de code in voor ' + SECRET_THEMES[id] + '.');
   }
+  function findSecretByCode(v) {
+    var h = fnv1a(String(v || '').trim());
+    for (var i = 0; i < SECRET_ORDER.length; i++) {
+      if (GATE_HASHES[SECRET_ORDER[i]] === h) return SECRET_ORDER[i];
+    }
+    return null;
+  }
+  codeForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = findSecretByCode(codeEl.value);
+    if (!id || (pendingTheme && id !== pendingTheme)) {
+      codeEl.classList.add('is-wrong');
+      codeEl.select();
+      toast('Onjuiste code.');
+      return;
+    }
+    pendingTheme = null;
+    resetCode();
+    codeEl.blur();
+    gateSet(id);
+    activateSecretTheme(id);
+  });
+  codeEl.addEventListener('input', function () { codeEl.classList.remove('is-wrong'); });
+  codeEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { pendingTheme = null; resetCode(); codeEl.blur(); }
+  });
+
+  // Elke keer dat je een geheime stijl kiest, moet je de code opnieuw invoeren.
+  // De sessievlag zorgt er alleen voor dat de stijl blijft staan bij herladen.
   function activateSecretTheme(id) {
     var unlocked = getUnlocked();
     var isNew = unlocked.indexOf(id) < 0;

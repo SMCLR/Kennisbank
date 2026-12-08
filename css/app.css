@@ -187,6 +187,9 @@ main:focus { outline: none; }
 .brand { font-weight: 700; color: var(--topbar-fg); text-decoration: none; white-space: nowrap; }
 .theme-control { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: .82rem; font-weight: 600; color: var(--topbar-fg); }
 .theme-control select { width: auto; min-width: 132px; height: 38px; padding: 5px 26px 5px 9px; font-size: .86rem; }
+.theme-code { flex: none; margin: 0; }
+.theme-code input { width: 74px; height: 38px; padding: 5px 9px; font-size: .86rem; }
+.theme-code input.is-wrong { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192, 57, 43, .25); }
 .search { position: relative; flex: 1; max-width: 640px; margin: 0 auto 0 8px; }
 .search input { width: 100%; height: 38px; padding: 0 12px; font: inherit; color: var(--fg); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; }
 .search input:focus { background: var(--bg); border-color: var(--accent); }
@@ -1437,70 +1440,6 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 12px
   :root[data-theme="blueprint"] .codeblock::after { display: none !important; }
 }
 
-
-/* ==========================================================================
-   Inlogscherm voor geheime stijlen (hackerstijl). Werkt in elk thema.
-   ========================================================================== */
-body.hx-open { overflow: hidden; }
-.hx {
-  position: fixed; inset: 0; z-index: 9999;
-  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; padding: 16px;
-  background: radial-gradient(ellipse at center, #031a08 0%, #000 70%);
-  color: #33ff66;
-  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
-}
-.hx::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px);
-}
-.hx-rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
-.hx-box {
-  position: relative; z-index: 1; width: min(560px, 100%); min-width: 0; max-width: 100%; box-sizing: border-box;
-  padding: 0 22px 20px; border: 1px solid #1fdc4b;
-  background: rgba(0, 12, 3, .9);
-  box-shadow: 0 0 0 1px rgba(31, 220, 75, .25), 0 0 40px rgba(31, 220, 75, .35), inset 0 0 30px rgba(31, 220, 75, .08);
-}
-.hx-bar {
-  display: flex; align-items: center; gap: 6px; margin: 0 -22px 14px; padding: 7px 12px;
-  border-bottom: 1px solid #1fdc4b; background: rgba(31, 220, 75, .12); font-size: .8rem;
-}
-.hx-bar span { width: 10px; height: 10px; border: 1px solid #1fdc4b; border-radius: 50%; }
-.hx-bar b { margin-left: auto; font-weight: 400; letter-spacing: .08em; opacity: .8; }
-.hx-log { min-height: 7.5em; margin: 0 0 12px; padding: 0; background: none; border: 0; color: #7dff9c; font: inherit; font-size: .85rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; text-shadow: 0 0 6px rgba(31, 220, 75, .6); }
-.hx-title {
-  position: relative; margin: 0 0 4px; color: #33ff66; font-family: inherit;
-  font-size: clamp(1.5rem, 6vw, 2.2rem); letter-spacing: .14em; text-transform: uppercase; border: 0;
-  text-shadow: 0 0 10px rgba(51, 255, 102, .8);
-  animation: hx-flicker 4s infinite;
-}
-.hx-title::before, .hx-title::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
-.hx-title::before { color: #ff2b55; transform: translate(-2px, 0); clip-path: inset(0 0 60% 0); opacity: .7; animation: hx-glitch 2.6s infinite steps(2); }
-.hx-title::after { color: #2bd9ff; transform: translate(2px, 0); clip-path: inset(55% 0 0 0); opacity: .7; animation: hx-glitch 3.1s infinite reverse steps(2); }
-.hx-sub { margin: 0 0 16px; color: #9dffb4; font-size: .9rem; }
-.hx-form { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #1fdc4b; background: #000; }
-.hx-form label { flex: none; color: #1fdc4b; }
-.hx-form input {
-  flex: 1; min-width: 0; padding: 4px 2px; border: 0; outline: 0; background: transparent;
-  color: #d6ffd9; font: inherit; font-size: 1.1rem; letter-spacing: .3em; caret-color: #33ff66;
-}
-.hx-form button {
-  flex: none; padding: 5px 12px; border: 1px solid #1fdc4b; background: #1fdc4b; color: #001a06;
-  font: inherit; font-weight: 700; letter-spacing: .1em; cursor: pointer;
-}
-.hx-form button:hover, .hx-form button:focus-visible { background: #7dff9c; }
-.hx-form:focus-within { box-shadow: 0 0 0 2px rgba(51, 255, 102, .5), 0 0 18px rgba(51, 255, 102, .35); }
-.hx-msg { min-height: 1.6em; margin: 12px 0 6px; font-weight: 700; letter-spacing: .25em; }
-.hx-cancel { padding: 0; border: 0; background: none; color: #5fae72; font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; }
-.hx-cancel:hover, .hx-cancel:focus-visible { color: #9dffb4; }
-.hx-box.is-denied { border-color: #ff2b55; box-shadow: 0 0 40px rgba(255, 43, 85, .45); animation: hx-shake .4s; }
-.hx-box.is-denied .hx-msg { color: #ff2b55; text-shadow: 0 0 8px rgba(255, 43, 85, .8); }
-.hx-box.is-granted .hx-msg { color: #33ff66; text-shadow: 0 0 10px rgba(51, 255, 102, .9); animation: hx-flicker .3s 3; }
-@keyframes hx-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
-@keyframes hx-flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .4; } 95% { opacity: 1; } 97% { opacity: .6; } }
-@keyframes hx-glitch { 0%, 88%, 100% { transform: translate(0, 0); } 90% { transform: translate(-3px, 1px); } 94% { transform: translate(3px, -1px); } }
-@media (prefers-reduced-motion: reduce) {
-  .hx-title, .hx-title::before, .hx-title::after, .hx-box.is-denied, .hx-box.is-granted .hx-msg { animation: none; }
-}
 
 /* ==========================================================================
    Commando's (#/commandos): filter per onderwerp, uitklappen voor uitleg.
