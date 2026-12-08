@@ -1,7 +1,7 @@
 ---
 id: oefen-wsrv-ad-gebruikers-groepen
 title: Oefenopdracht: gebruikers en groepen in Active Directory inrichten volgens een OU-structuur
-category: windows-server
+category: oefenopdrachten
 subcategory: Active Directory
 description: Oefenopdracht waarin je een OU-structuur, gebruikers en beveiligingsgroepen aanmaakt en de lidmaatschappen controleert.
 kind: template
@@ -43,7 +43,7 @@ Get-ADGroupMember -Identity 'G_Verkoop' | Select-Object Name, SamAccountName
 ---
 id: oefen-wsrv-ad-wachtwoord-verloop
 title: Oefenopdracht: verlopende wachtwoorden in Active Directory opsporen en rapporteren
-category: windows-server
+category: oefenopdrachten
 subcategory: Active Directory
 description: Oefenopdracht waarin je accounts zoekt met een wachtwoord dat binnenkort verloopt en een rapport maakt.
 kind: template
@@ -81,7 +81,7 @@ Een CSV-rapport met de verlopende accounts en een korte toelichting.
 ---
 id: oefen-wsrv-ad-beheer-delegatie
 title: Oefenopdracht: beheerrechten delegeren op een OU zonder domeinadminrechten te geven
-category: windows-server
+category: oefenopdrachten
 subcategory: Active Directory
 description: Oefenopdracht waarin je een helpdeskgroep beperkte rechten op een OU geeft en de grenzen van die rechten controleert.
 kind: template
@@ -119,7 +119,7 @@ Een delegatie op de OU en een verslag van de twee tests.
 ---
 id: oefen-wsrv-ad-replicatie-controle
 title: Oefenopdracht: replicatie tussen twee domeincontrollers controleren en een afwijking verklaren
-category: windows-server
+category: oefenopdrachten
 subcategory: Active Directory
 description: Oefenopdracht waarin je de replicatiestatus tussen domeincontrollers controleert en de uitvoer verklaart.
 kind: template
@@ -165,7 +165,7 @@ dcdiag /v
 ---
 id: oefen-wsrv-dns-zone-controle
 title: Oefenopdracht: een DNS-zone controleren en een ontbrekend record toevoegen
-category: windows-server
+category: oefenopdrachten
 subcategory: DNS en DHCP
 description: Oefenopdracht waarin je de DNS-zone van een server controleert en een ontbrekend record aanmaakt en test.
 kind: template
@@ -207,7 +207,7 @@ Get-DnsServerZone
 ---
 id: oefen-wsrv-dhcp-scope-reservering
 title: Oefenopdracht: een DHCP-scope inrichten met een reservering voor een vaste server
-category: windows-server
+category: oefenopdrachten
 subcategory: DNS en DHCP
 description: Oefenopdracht waarin je een DHCP-scope met uitsluitingen en een reservering aanmaakt en de uitgegeven adressen controleert.
 kind: template
@@ -249,7 +249,7 @@ Get-DhcpServerv4Lease
 ---
 id: oefen-wsrv-dhcp-relay-controle
 title: Oefenopdracht: DHCP-verzoeken via een relay naar een server in een ander subnet laten werken
-category: windows-server
+category: oefenopdrachten
 subcategory: DNS en DHCP
 description: Oefenopdracht waarin je controleert of een DHCP-relay op de router verzoeken doorstuurt naar de DHCP-server.
 kind: template
@@ -287,7 +287,7 @@ Een client met een adres uit de juiste scope en een verslag van de controle.
 ---
 id: oefen-wsrv-dns-forwarder-internet
 title: Oefenopdracht: een DNS-forwarder instellen en de naamresolutie naar externe namen testen
-category: windows-server
+category: oefenopdrachten
 subcategory: DNS en DHCP
 description: Oefenopdracht waarin je een DNS-server externe namen laat doorsturen naar een upstreamserver en de resolutie test.
 kind: template
@@ -329,7 +329,7 @@ nslookup www.voorbeeld.nl 192.0.2.53
 ---
 id: oefen-wsrv-dhcp-leases-analyse
 title: Oefenopdracht: DHCP-leases controleren en de scope op vrije adressen beoordelen
-category: windows-server
+category: oefenopdrachten
 subcategory: DNS en DHCP
 description: Oefenopdracht waarin je het aantal uitgegeven en vrije adressen in een scope controleert en een advies geeft over het bereik.
 kind: template
@@ -371,7 +371,7 @@ Get-DhcpServerv4ScopeStatistics
 ---
 id: oefen-wsrv-smb-share-rechten
 title: Oefenopdracht: een gedeelde map op een bestandsserver met share- en NTFS-rechten beveiligen
-category: windows-server
+category: oefenopdrachten
 subcategory: Bestandsservers en rechten
 description: Oefenopdracht waarin je een share aanmaakt waarvan de share-rechten en NTFS-rechten samen het gewenste beeld geven.
 kind: template
@@ -413,7 +413,7 @@ Get-SmbShareAccess -Name 'Afdelingen'
 ---
 id: oefen-wsrv-quota-schijfgebruik
 title: Oefenopdracht: schijfquota instellen op een bestandsserver en een gebruiksrapport maken
-category: windows-server
+category: oefenopdrachten
 subcategory: Bestandsservers en rechten
 description: Oefenopdracht waarin je een quotum instelt op een map en een rapport maakt van het gebruik.
 kind: template
@@ -451,7 +451,7 @@ Een quotum en een rapport van het gebruik.
 ---
 id: oefen-wsrv-profiel-opruimen
 title: Oefenopdracht: oude gebruikersprofielen op een terminalserver veilig opruimen
-category: windows-server
+category: oefenopdrachten
 subcategory: Bestandsservers en rechten
 description: Oefenopdracht waarin je profielen zoekt die lang niet zijn gebruikt, een lijst maakt en ze alleen na controle verwijdert.
 kind: template
@@ -489,7 +489,7 @@ Een lijst van oude profielen en een verslag van de opruiming.
 ---
 id: oefen-wsrv-share-auditing
 title: Oefenopdracht: toegang tot een gedeelde map registreren met auditing en de logs lezen
-category: windows-server
+category: oefenopdrachten
 subcategory: Bestandsservers en rechten
 description: Oefenopdracht waarin je auditing op een map instelt, testtoegang uitvoert en de gebeurtenissen in het logboek terugvindt.
 kind: template
@@ -531,7 +531,7 @@ Get-WinEvent -LogName Security -MaxEvents 20
 ---
 id: oefen-wsrv-gpo-koppelen-scope
 title: Oefenopdracht: een groepsbeleidsobject koppelen aan een OU en de werking controleren
-category: windows-server
+category: oefenopdrachten
 subcategory: Groepsbeleid (GPO)
 description: Oefenopdracht waarin je een GPO aan de juiste OU koppelt en controleert welke instellingen op een client worden toegepast.
 kind: template
@@ -573,7 +573,7 @@ gpresult /r
 ---
 id: oefen-wsrv-gpo-herstel-terugdraaien
 title: Oefenopdracht: een wijziging in een GPO terugdraaien na een verkeerde instelling
-category: windows-server
+category: oefenopdrachten
 subcategory: Groepsbeleid (GPO)
 description: Oefenopdracht waarin je een GPO-wijziging herstelt vanuit een back-up en het resultaat controleert.
 kind: template
@@ -611,7 +611,7 @@ Een hersteld GPO en een verslag van de stappen.
 ---
 id: oefen-wsrv-gpo-wachtwoordbeleid-domein
 title: Oefenopdracht: een wachtwoordbeleid voor het domein instellen en de toepassing controleren
-category: windows-server
+category: oefenopdrachten
 subcategory: Groepsbeleid (GPO)
 description: Oefenopdracht waarin je een domein-wachtwoordbeleid instelt, het beleid vergelijkt met de norm en de toepassing controleert.
 kind: template
@@ -653,7 +653,7 @@ Get-ADDefaultDomainPasswordPolicy
 ---
 id: oefen-wsrv-backup-status-versies
 title: Oefenopdracht: de back-upstatus van een server controleren en de versies van een bestand terugvinden
-category: windows-server
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefenopdracht waarin je controleert of de back-up draait en een eerdere versie van een bestand herstelt.
 kind: template
@@ -695,7 +695,7 @@ wbadmin get versions
 ---
 id: oefen-wsrv-backup-testherstel
 title: Oefenopdracht: een testherstel van een back-up uitvoeren en de hersteltijd meten
-category: windows-server
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefenopdracht waarin je een back-up test-herstelt op een aparte machine en de duur en het resultaat vastlegt.
 kind: template
@@ -733,7 +733,7 @@ Een verslag met de hersteltijd en het resultaat van de controle.
 ---
 id: oefen-wsrv-backup-bewaartermijn
 title: Oefenopdracht: een bewaarbeleid voor back-ups opstellen en de naleving controleren
-category: windows-server
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefenopdracht waarin je een bewaarbeleid met een schema en bewaartermijn opstelt en controleert of het wordt nageleefd.
 kind: template
@@ -771,7 +771,7 @@ Een bewaarbeleid en een controleverslag.
 ---
 id: oefen-wsrv-updates-onderhoudsvenster
 title: Oefenopdracht: kritieke updates op een server plannen met een herstartvenster
-category: windows-server
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefenopdracht waarin je een onderhoudsvenster plant voor het installeren van updates op een server met een terugvalplan.
 kind: template

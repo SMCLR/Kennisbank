@@ -1,7 +1,7 @@
 ---
 id: oefen-appdb-db-inventaris
 title: Oefenopdracht: Databases inventariseren op een SQL Server-instantie
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Databasebeheer
 description: Oefen het maken van een overzicht van alle databases op een SQL Server-instantie, inclusief status en herstelmodel.
 kind: template
@@ -42,7 +42,7 @@ ORDER BY name;
 ---
 id: oefen-appdb-mysql-tabellen
 title: Oefenopdracht: Tabellen per database controleren in MySQL
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Databasebeheer
 description: Oefen het opvragen van databases en tabellen in MySQL of MariaDB via de systeemtabel information_schema.
 kind: template
@@ -85,7 +85,7 @@ WHERE table_schema = 'voorbeeld';
 ---
 id: oefen-appdb-pg-groottes
 title: Oefenopdracht: Databasegroottes en eigenaren in PostgreSQL bekijken
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Databasebeheer
 description: Oefen het opvragen van de grootte en eigenaar van alle gebruikersdatabases in PostgreSQL met de systeemcatalogus.
 kind: template
@@ -127,7 +127,7 @@ WHERE datistemplate = false;
 ---
 id: oefen-appdb-sql-indexen
 title: Oefenopdracht: Indexen per tabel in SQL Server controleren
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Databasebeheer
 description: Oefen het opvragen van de indexen per tabel in een SQL Server-database via de catalogusweergaven sys.tables en sys.indexes.
 kind: template
@@ -170,7 +170,7 @@ ORDER BY t.name;
 ---
 id: oefen-appdb-sql-versie
 title: Oefenopdracht: Versie en updateniveau van SQL Server vaststellen
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Applicatie-installatie en updates
 description: Oefen het vaststellen van de productversie, het updateniveau en de editie van een SQL Server-instantie voor een updateplan.
 kind: template
@@ -211,7 +211,7 @@ SELECT SERVERPROPERTY('ProductVersion') AS versie,
 ---
 id: oefen-appdb-win-installatielog
 title: Oefenopdracht: Geinstalleerde applicaties op Windows Server vastleggen
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Applicatie-installatie en updates
 description: Oefen het vastleggen van geinstalleerde applicaties en versies op een Windows Server voor en na een installatie of update.
 kind: template
@@ -253,7 +253,7 @@ Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* |
 ---
 id: oefen-appdb-mariadb-update
 title: Oefenopdracht: Versie van MariaDB controleren voor een updatevoorbereiding
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Applicatie-installatie en updates
 description: Oefen het vaststellen van de serverversie van MySQL of MariaDB als eerste stap van een veilige update.
 kind: template
@@ -292,7 +292,7 @@ SELECT VERSION();
 ---
 id: oefen-appdb-pg-major-update
 title: Oefenopdracht: Serverversie van PostgreSQL vaststellen voor een upgradeplan
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Applicatie-installatie en updates
 description: Oefen het vaststellen van de serverversie van PostgreSQL en het opstellen van een eenvoudig plan voor een upgrade naar een nieuwe hoofdversie.
 kind: template
@@ -331,7 +331,7 @@ SHOW server_version;
 ---
 id: oefen-appdb-sql-logins
 title: Oefenopdracht: Serverlogins in SQL Server controleren
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Gebruikers en toegang in databases
 description: Oefen het opvragen van serverlogins in SQL Server en het signaleren van uitgeschakelde of verouderde accounts.
 kind: template
@@ -372,7 +372,7 @@ WHERE type IN ('S', 'U', 'G');
 ---
 id: oefen-appdb-mysql-rechten
 title: Oefenopdracht: Rechten van een MySQL-account nakijken
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Gebruikers en toegang in databases
 description: Oefen het nakijken van de rechten van een MySQL- of MariaDB-account volgens het principe van minimale rechten.
 kind: template
@@ -411,7 +411,7 @@ SHOW GRANTS FOR 'appgebruiker'@'localhost';
 ---
 id: oefen-appdb-pg-rollen
 title: Oefenopdracht: Rollen en loginrechten in PostgreSQL overzien
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Gebruikers en toegang in databases
 description: Oefen het overzien van alle rollen in PostgreSQL en het herkennen van rollen met superuserrechten of loginrechten.
 kind: template
@@ -452,7 +452,7 @@ ORDER BY rolname;
 ---
 id: oefen-appdb-sql-dbrollen
 title: Oefenopdracht: Databasegebruikers en rollen in SQL Server nakijken
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Gebruikers en toegang in databases
 description: Oefen het opvragen van databasegebruikers en databaserollen in een SQL Server-database en het controleren van het standaardschema.
 kind: template
@@ -493,7 +493,7 @@ WHERE type IN ('S', 'U', 'R');
 ---
 id: oefen-appdb-sql-backuphistorie
 title: Oefenopdracht: Back-uphistorie van SQL Server uitlezen
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefen het uitlezen van de back-uphistorie van SQL Server uit de msdb-database om te controleren of back-ups draaien.
 kind: template
@@ -534,7 +534,7 @@ ORDER BY backup_finish_date DESC;
 ---
 id: oefen-appdb-sql-restoretest
 title: Oefenopdracht: Een back-up herstellen op een testomgeving
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefen het herstellen van een SQL Server-back-up naar een testdatabase en het controleren van de integriteit van het resultaat.
 kind: template
@@ -569,7 +569,7 @@ Je hebt bewijs dat de back-up herstelbaar is, met een korte notitie over tijd en
 ---
 id: oefen-appdb-mysql-logische-backup
 title: Oefenopdracht: Logische back-up van een MySQL-database maken en controleren
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefen het maken van een logische back-up van een MySQL- of MariaDB-database en het controleren of het bestand compleet is.
 kind: template
@@ -604,7 +604,7 @@ Je hebt een logische back-up van de testdatabase, met een korte notitie over gro
 ---
 id: oefen-appdb-pg-standby
 title: Oefenopdracht: Herstelstatus van een PostgreSQL-server controleren
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Back-up en herstel
 description: Oefen het vaststellen of een PostgreSQL-server een primaire server of een standby is, als onderdeel van een herstelplan.
 kind: template
@@ -643,7 +643,7 @@ SELECT pg_is_in_recovery();
 ---
 id: oefen-appdb-sql-blokkades
 title: Oefenopdracht: Geblokkeerde sessies in SQL Server opsporen
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Prestaties en logging
 description: Oefen het opsporen van actieve requests en blokkades in SQL Server met de dynamische beheerweergave sys.dm_exec_requests.
 kind: template
@@ -684,7 +684,7 @@ WHERE session_id > 50;
 ---
 id: oefen-appdb-mysql-slowlog
 title: Oefenopdracht: Slow query log van MySQL instellen en controleren
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Prestaties en logging
 description: Oefen het controleren van de slow query log van MySQL of MariaDB om trage queries vast te leggen voor analyse.
 kind: template
@@ -724,7 +724,7 @@ SHOW VARIABLES LIKE 'long_query_time';
 ---
 id: oefen-appdb-pg-sessies
 title: Oefenopdracht: Actieve sessies en wachtgebeurtenissen in PostgreSQL bekijken
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Prestaties en logging
 description: Oefen het bekijken van actieve sessies in PostgreSQL met de systeemweergave pg_stat_activity om trage of vastgelopen queries te vinden.
 kind: template
@@ -765,7 +765,7 @@ WHERE state <> 'idle';
 ---
 id: oefen-appdb-win-eventlog
 title: Oefenopdracht: Fouten uit het Windows-eventlog voor databases nakijken
-category: applicaties-databases
+category: oefenopdrachten
 subcategory: Prestaties en logging
 description: Oefen het ophalen van de recente fouten uit het Application-eventlog van een Windows Server die bij een databaseservice horen.
 kind: template

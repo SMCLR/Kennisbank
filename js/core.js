@@ -18,7 +18,8 @@
     { id: 'security', letter: 'H', title: 'Security en incidentrespons', description: 'Principes, Zero Trust, firewalls, PKI/TLS, SPF/DKIM/DMARC, LAPS, SIEM/EDR, hardening, OWASP en incidentrespons.' },
     { id: 'servicedesk', letter: 'I', title: 'Servicedesk en troubleshooting', description: 'Diagnosepaden met beslismomenten, foutcodes, TOPdesk, ITIL 4, SLA/KPI, CMDB, kennisartikelen en documenteren.' },
     { id: 'ontwerp', letter: 'J', title: 'Ontwerp, documentatie en beheer', description: 'Netwerk- en IP-plannen, HA/SLA, cloudmodellen, OTAP, AVG/GDPR, TCO, BCP/DRP, risico\'s en overdracht.' },
-    { id: 'cisco', letter: 'K', title: 'Cisco', description: 'Cisco IOS: switching, VLAN, STP, EtherChannel, routing, OSPF, HSRP, ACL, NAT, Port Security, IPv6 en troubleshooting.' }
+    { id: 'cisco', letter: 'K', title: 'Cisco', description: 'Cisco IOS: switching, VLAN, STP, EtherChannel, routing, OSPF, HSRP, ACL, NAT, Port Security, IPv6 en troubleshooting.' },
+    { id: 'oefenopdrachten', letter: 'M', title: 'Oefenopdrachten', description: 'Uitwerkbare IT-oefenopdrachten per categorie: opdracht, beoordelingscriteria en verwachte uitkomst.' }
   ];
 
   const WORKPROCESSES = [

@@ -1,7 +1,7 @@
 ---
 id: oefen-win-unattend-installatie
 title: Oefenopdracht: Windows 11 installeren met een unattend-bestand voor 10 clients
-category: windows
+category: oefenopdrachten
 subcategory: Client-installatie
 description: Oefenopdracht waarin je een antwoordbestand schrijft zodat tien clients zonder handmatige tussenstappen worden geïnstalleerd.
 kind: template
@@ -39,7 +39,7 @@ Een werkend antwoordbestand, een testverslag van één virtuele machine en een l
 ---
 id: oefen-win-referentie-image-sysprep
 title: Oefenopdracht: een referentie-image voorbereiden met Sysprep
-category: windows
+category: oefenopdrachten
 subcategory: Client-installatie
 description: Oefenopdracht waarin je een referentiecomputer generaliseert met Sysprep, zodat hij als basis voor meerdere clients kan dienen.
 kind: template
@@ -81,7 +81,7 @@ C:\Windows\System32\Sysprep\sysprep.exe /generalize /oobe /shutdown
 ---
 id: oefen-win-activatie-controleren
 title: Oefenopdracht: Windows-activatie en productsleutel controleren op meerdere clients
-category: windows
+category: oefenopdrachten
 subcategory: Client-installatie
 description: Oefenopdracht waarin je de activatiestatus van een groep clients controleert en een afwijking verklaart.
 kind: template
@@ -123,7 +123,7 @@ slmgr /xpr
 ---
 id: oefen-win-schijf-bitlocker-laptop
 title: Oefenopdracht: schijfindeling en BitLocker inschakelen op een nieuwe laptop
-category: windows
+category: oefenopdrachten
 subcategory: Client-installatie
 description: Oefenopdracht waarin je een nieuwe laptop inricht met een juiste schijfindeling en versleuteling van de systeemschijf.
 kind: template
@@ -165,7 +165,7 @@ Get-BitLockerVolume
 ---
 id: oefen-win-lokale-gebruikers-rollen
 title: Oefenopdracht: lokale gebruikers en groepen inrichten volgens een rollenlijst
-category: windows
+category: oefenopdrachten
 subcategory: Gebruikers en profielen
 description: Oefenopdracht waarin je gebruikers en groepen aanmaakt op basis van een gegeven rollenlijst en de rechten controleert.
 kind: template
@@ -207,7 +207,7 @@ Get-LocalGroupMember -Group 'Administrators'
 ---
 id: oefen-win-profielmap-documenten
 title: Oefenopdracht: omleiding van de map Documenten instellen en controleren
-category: windows
+category: oefenopdrachten
 subcategory: Gebruikers en profielen
 description: Oefenopdracht waarin je de map Documenten van een gebruiker naar een gedeelde locatie laat wijzen en de omleiding aantoont.
 kind: template
@@ -245,7 +245,7 @@ Een werkende omleiding voor één testgebruiker en een verslag met de testresult
 ---
 id: oefen-win-wachtwoordbeleid-rapport
 title: Oefenopdracht: wachtwoordbeleid op een client controleren en rapporteren
-category: windows
+category: oefenopdrachten
 subcategory: Gebruikers en profielen
 description: Oefenopdracht waarin je het lokale wachtwoordbeleid van een client uitleest en afwijkingen van de norm in een rapport zet.
 kind: template
@@ -287,7 +287,7 @@ net accounts
 ---
 id: oefen-win-ntfs-rechten-werkstation
 title: Oefenopdracht: NTFS-rechten op een gedeelde map op een werkstation instellen
-category: windows
+category: oefenopdrachten
 subcategory: Gebruikers en profielen
 description: Oefenopdracht waarin je rechten op een map instelt volgens het principe van minste rechten en de resultaten controleert.
 kind: template
@@ -329,7 +329,7 @@ icacls "C:\Werk\Gedeeld" /inheritance:r
 ---
 id: oefen-win-statisch-ip-connectiviteit
 title: Oefenopdracht: een vast IP-adres instellen en de connectiviteit aantonen
-category: windows
+category: oefenopdrachten
 subcategory: Netwerk op de client
 description: Oefenopdracht waarin je een werkstation een vast adres geeft en de verbinding met de gateway en het netwerk aantoont.
 kind: template
@@ -371,7 +371,7 @@ ipconfig /all
 ---
 id: oefen-win-dns-storing-client
 title: Oefenopdracht: DNS-problemen op een client oplossen met nslookup en ipconfig
-category: windows
+category: oefenopdrachten
 subcategory: Netwerk op de client
 description: Oefenopdracht waarin je een naam die niet wordt opgelost systematisch onderzoekt en de oorzaak vastlegt.
 kind: template
@@ -417,7 +417,7 @@ ipconfig /displaydns
 ---
 id: oefen-win-netwerkschijf-koppelen
 title: Oefenopdracht: een netwerkschijf koppelen en de toegang testen
-category: windows
+category: oefenopdrachten
 subcategory: Netwerk op de client
 description: Oefenopdracht waarin je een gedeelde map als netwerkschijf koppelt en de toegang met verschillende accounts test.
 kind: template
@@ -459,7 +459,7 @@ net use Z: \\server\gedeeld /persistent:yes
 ---
 id: oefen-win-vpn-verbinding
 title: Oefenopdracht: een VPN-verbinding instellen en de verbinding controleren
-category: windows
+category: oefenopdrachten
 subcategory: Netwerk op de client
 description: Oefenopdracht waarin je een VPN-verbinding op een werkstation instelt en controleert of het verkeer naar het bedrijfsnetwerk loopt.
 kind: template
@@ -501,7 +501,7 @@ Get-VpnConnection
 ---
 id: oefen-win-updatering-plannen
 title: Oefenopdracht: updates controleren en een updatering plannen
-category: windows
+category: oefenopdrachten
 subcategory: Updates en beheer
 description: Oefenopdracht waarin je clients in fasen bijwerkt en een plan opstelt met een testgroep en een hersteltijd.
 kind: template
@@ -539,7 +539,7 @@ Een updateplan met ringen, planning en een beschreven terugvalroute.
 ---
 id: oefen-win-update-rapport
 title: Oefenopdracht: Windows Update-status en installatiegeschiedenis rapporteren
-category: windows
+category: oefenopdrachten
 subcategory: Updates en beheer
 description: Oefenopdracht waarin je de updatestatus van clients ophaalt en een rapport maakt van ontbrekende en mislukte updates.
 kind: template
@@ -581,7 +581,7 @@ Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10
 ---
 id: oefen-win-software-uitrollen
 title: Oefenopdracht: software uitrollen met winget of een MSI-bestand
-category: windows
+category: oefenopdrachten
 subcategory: Updates en beheer
 description: Oefenopdracht waarin je één programma op meerdere clients installeert en de installatie per client controleert.
 kind: template
@@ -623,7 +623,7 @@ winget list --name "Voorbeeld"
 ---
 id: oefen-win-beheerpakket-groep-clients
 title: Oefenopdracht: een beheerpakket maken voor een groep clients
-category: windows
+category: oefenopdrachten
 subcategory: Updates en beheer
 description: Oefenopdracht waarin je een pakket maakt dat een vaste reeks beheerstappen op een groep clients uitvoert.
 kind: template
@@ -661,7 +661,7 @@ Een script met een korte handleiding en een testverslag.
 ---
 id: oefen-win-trage-pc-onderzoek
 title: Oefenopdracht: een trage pc onderzoeken met Taakbeheer en Prestatiemonitor
-category: windows
+category: oefenopdrachten
 subcategory: Storingen oplossen
 description: Oefenopdracht waarin je de oorzaak van een trage pc onderzoekt met de ingebouwde hulpmiddelen en een advies opstelt.
 kind: template
@@ -699,7 +699,7 @@ Een verslag met metingen, de bottleneck en een advies.
 ---
 id: oefen-win-herstel-opstartprobleem
 title: Oefenopdracht: een pc die niet opstart herstellen met herstelopties
-category: windows
+category: oefenopdrachten
 subcategory: Storingen oplossen
 description: Oefenopdracht waarin je een pc die niet meer opstart herstelt met de herstelomgeving en de stappen vastlegt.
 kind: template
@@ -737,7 +737,7 @@ Een herstelde pc en een verslag van de stappen.
 ---
 id: oefen-win-gebeurtenislogboek-storing
 title: Oefenopdracht: het gebeurtenislogboek gebruiken om een storing te verklaren
-category: windows
+category: oefenopdrachten
 subcategory: Storingen oplossen
 description: Oefenopdracht waarin je het gebeurtenislogboek doorzoekt op een storing en een tijdlijn opstelt.
 kind: template
@@ -779,7 +779,7 @@ Get-WinEvent -LogName System -MaxEvents 50 | Where-Object LevelDisplayName -eq '
 ---
 id: oefen-win-schijfcontrole-sfc
 title: Oefenopdracht: een schijfcontrole en SFC-scan uitvoeren en de resultaten verklaren
-category: windows
+category: oefenopdrachten
 subcategory: Storingen oplossen
 description: Oefenopdracht waarin je systeembestanden controleert en de uitvoer van de controles verklaart.
 kind: template

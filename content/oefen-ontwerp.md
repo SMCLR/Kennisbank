@@ -1,7 +1,7 @@
 ---
 id: oefen-ont-contextdiagram
 title: "Oefenopdracht: Contextdiagram van een bestaand systeem"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Documentatie en diagrammen
 description: "Oefen het maken van een contextdiagram dat laat zien welke externe partijen en systemen met een applicatie gegevens uitwisselen."
 kind: template
@@ -36,7 +36,7 @@ Je hebt een contextdiagram van één pagina dat in een minuut uitlegt wat het sy
 ---
 id: oefen-ont-netwerkschema-locatie
 title: "Oefenopdracht: Netwerkschema van een kantoorlocatie"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Documentatie en diagrammen
 description: "Oefen het tekenen van een netwerkschema met segmenten, verbindingen en IP-adresbereiken voor een kantoorlocatie."
 kind: template
@@ -77,7 +77,7 @@ Je hebt een netwerkschema met tabel dat als basis kan dienen voor een beheerdocu
 ---
 id: oefen-ont-runbook-structuur
 title: "Oefenopdracht: Runbook opzetten voor een terugkerende handeling"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Documentatie en diagrammen
 description: "Oefen het schrijven van een runbook met vaste onderdelen zodat een collega een handeling zonder hulp kan uitvoeren."
 kind: template
@@ -117,7 +117,7 @@ Je hebt een runbook dat een nieuwe collega zonder begeleiding door de handeling 
 ---
 id: oefen-ont-sequentiediagram-aanmelding
 title: "Oefenopdracht: Sequentiediagram van een aanmeldproces"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Documentatie en diagrammen
 description: "Oefen het tekenen van een sequentiediagram dat de volgorde van berichten tussen gebruiker, webapplicatie en identiteitsdienst laat zien."
 kind: template
@@ -158,7 +158,7 @@ Je hebt een sequentiediagram dat de aanmeldstroom in een oogopslag toont en kan 
 ---
 id: oefen-ont-adr-cache-keuze
 title: "Oefenopdracht: Architectuurbesluit vastleggen voor een cachelaag"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Architectuur en besluiten
 description: "Oefen het schrijven van een architectuurbesluit met context, alternatieven en gevolgen voor de keuze van een cachelaag."
 kind: template
@@ -199,7 +199,7 @@ Je hebt een korte ADR die een nieuwe collega in vijf minuten laat begrijpen waar
 ---
 id: oefen-ont-c4-containerdiagram
 title: "Oefenopdracht: C4-containerdiagram van een klantportaal"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Architectuur en besluiten
 description: "Oefen het maken van een C4-containerdiagram dat de opbouw van een klantportaal in webapplicatie, API en databases toont."
 kind: template
@@ -240,7 +240,7 @@ Je hebt een C4-containerdiagram dat de hoofdopbouw van het portaal zichtbaar maa
 ---
 id: oefen-ont-architectuurprincipes-opstellen
 title: "Oefenopdracht: Architectuurprincipes opstellen voor een organisatie"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Architectuur en besluiten
 description: "Oefen het opstellen van een kleine set architectuurprincipes die ontwerpkeuzes in een organisatie richting geven."
 kind: template
@@ -281,7 +281,7 @@ Je hebt een set van vijf principes die als referentiekader dient voor nieuwe arc
 ---
 id: oefen-ont-integratiepatroon-kiezen
 title: "Oefenopdracht: Integratiepatroon kiezen tussen twee systemen"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Architectuur en besluiten
 description: "Oefen het kiezen tussen synchrone en asynchrone integratie tussen een ordersysteem en een magazijnsysteem."
 kind: template
@@ -322,7 +322,7 @@ Je hebt een onderbouwde keuze voor een integratiepatroon die je als ADR kunt vas
 ---
 id: oefen-ont-backup-3-2-1
 title: "Oefenopdracht: Back-upstrategie volgens de 3-2-1-regel"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Continuïteit en back-up-ontwerp
 description: "Oefen het ontwerpen van een back-upstrategie met drie kopieën op twee media en één kopie buiten de deur."
 kind: template
@@ -363,7 +363,7 @@ Je hebt een back-uptabel die aantoont dat het kantoor een locatieramp of ransomw
 ---
 id: oefen-ont-rto-rpo-bepalen
 title: "Oefenopdracht: RTO en RPO bepalen per bedrijfsproces"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Continuïteit en back-up-ontwerp
 description: "Oefen het bepalen van de maximale hersteltijd en het maximale dataverlies per bedrijfsproces als basis voor het continuïteitsontwerp."
 kind: template
@@ -405,7 +405,7 @@ Je hebt een tabel met hersteleisen die als input dient voor de keuze van back-up
 ---
 id: oefen-ont-failover-webapplicatie
 title: "Oefenopdracht: Failover-ontwerp voor een webapplicatie"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Continuïteit en back-up-ontwerp
 description: "Oefen het ontwerpen van een failover voor een webapplicatie met load balancer, meerdere instanties en een replicerende database."
 kind: template
@@ -446,7 +446,7 @@ Je hebt een failoverontwerp met een uitvoerbaar testscenario dat de beschikbaarh
 ---
 id: oefen-ont-dr-site-ontwerp
 title: "Oefenopdracht: Disaster-recoverylocatie kiezen voor een ziekenhuisafdeling"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Continuïteit en back-up-ontwerp
 description: "Oefen het kiezen tussen een warme, koude of hete uitwijklocatie op basis van hersteltijd en kosten."
 kind: template
@@ -487,7 +487,7 @@ Je hebt een onderbouwde keuze voor een DR-strategie met een testplan dat jaarlij
 ---
 id: oefen-ont-capaciteitsprognose-opslag
 title: "Oefenopdracht: Capaciteitsprognose voor opslag over drie jaar"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Capaciteit en kosten
 description: "Oefen het maken van een opslagprognose op basis van groeicijfers, bewaartermijnen en een veiligheidsmarge."
 kind: template
@@ -528,7 +528,7 @@ Je hebt een prognose die als onderbouwing dient voor een investeringsvoorstel vo
 ---
 id: oefen-ont-tco-vergelijking-cloud
 title: "Oefenopdracht: Total cost of ownership vergelijken voor on-premise en cloud"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Capaciteit en kosten
 description: "Oefen een TCO-vergelijking van een on-premise serveromgeving met een cloudoplossing over vijf jaar."
 kind: template
@@ -570,7 +570,7 @@ Je hebt een TCO-vergelijking met aannames die laat zien onder welke voorwaarden 
 ---
 id: oefen-ont-schaalbaarheid-piekbelasting
 title: "Oefenopdracht: Schaalontwerp voor een piekbelasting bij een inschrijfactie"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Capaciteit en kosten
 description: "Oefen het ontwerpen van een schaalbare opzet die een korte piek van inschrijvingen opvangt zonder de vaste kosten onnodig te verhogen."
 kind: template
@@ -610,7 +610,7 @@ Je hebt een schaalontwerp en testplan dat de piek opvangt en de kosten buiten de
 ---
 id: oefen-ont-kostenbewaking-licenties
 title: "Oefenopdracht: Licentiekosten bewaken met een maandelijks overzicht"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Capaciteit en kosten
 description: "Oefen het opzetten van een overzicht van softwarelicenties met gebruik, kosten per gebruiker en signaleringsgrenzen."
 kind: template
@@ -651,7 +651,7 @@ Je hebt een maandelijks overzicht dat direct laat zien welke licenties geen waar
 ---
 id: oefen-ont-raci-wijzigingsproces
 title: "Oefenopdracht: RACI-matrix voor een wijzigingsproces"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Beheer en processen
 description: "Oefen het toewijzen van rollen in een wijzigingsproces met een RACI-matrix die duidelijk maakt wie verantwoordelijk, eindverantwoordelijk, geraadpleegd en geïnformeerd is."
 kind: template
@@ -692,7 +692,7 @@ Je hebt een RACI-matrix die als bijlage bij het wijzigingsbeleid kan worden opge
 ---
 id: oefen-ont-servicecatalogus-opzet
 title: "Oefenopdracht: Servicecatalogus opzetten voor een interne IT-afdeling"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Beheer en processen
 description: "Oefen het opzetten van een servicecatalogus met diensten, eigenaren, servicetijden en leveringsafspraken."
 kind: template
@@ -734,7 +734,7 @@ Je hebt een servicecatalogus van vijf diensten die gebruikers in één overzicht
 ---
 id: oefen-ont-monitoring-alarmering
 title: "Oefenopdracht: Monitoring- en alarmeringsontwerp voor een database"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Beheer en processen
 description: "Oefen het kiezen van meetpunten en alarmdrempels voor een productiedatabase, met onderscheid tussen waarschuwing en kritiek alarm."
 kind: template
@@ -776,7 +776,7 @@ Je hebt een alarmeringstabel die zorgt dat de juiste persoon op het juiste momen
 ---
 id: oefen-ont-overdracht-beheer
 title: "Oefenopdracht: Overdracht van een systeem naar het beheerteam"
-category: ontwerp
+category: oefenopdrachten
 subcategory: Beheer en processen
 description: "Oefen het opstellen van een overdrachtsdocument waarmee een ontwikkelteam een systeem overdraagt aan het beheerteam."
 kind: template

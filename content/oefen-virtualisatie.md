@@ -1,7 +1,7 @@
 ---
 id: oefen-virt-hyperv-vm-aanmaken
 title: Oefenopdracht: Een VM aanmaken in Hyper-V
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Hypervisor en VM's
 description: Oefen het aanmaken van een generatie 2 virtuele machine met vaste geheugeninstellingen, een virtuele schijf en een virtuele switch.
 kind: template
@@ -42,7 +42,7 @@ De VM draait en het commando toont de naam, de status Running en generatie 2. Je
 ---
 id: oefen-virt-vmware-host-inventaris
 title: Oefenopdracht: Inventaris van ESXi-hosts in vSphere
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Hypervisor en VM's
 description: Oefen het in kaart brengen van alle ESXi-hosts in een vSphere-omgeving met verbindingsstatus en versie.
 kind: template
@@ -83,7 +83,7 @@ Je hebt een overzicht van alle hosts met status en versie. Dit overzicht is de b
 ---
 id: oefen-virt-kvm-vm-status-virsh
 title: Oefenopdracht: VM-status op een KVM-host controleren met virsh
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Hypervisor en VM's
 description: Oefen het bekijken van alle virtuele machines op een Linux KVM-host, inclusief uitgeschakelde domeinen en hun resources.
 kind: template
@@ -124,7 +124,7 @@ Je ziet welke VM's draaien en welke uitstaan. Je weet ook welke resources de gek
 ---
 id: oefen-virt-hyperv-processoren-aanpassen
 title: Oefenopdracht: Virtuele processoren van een Hyper-V-VM aanpassen
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Hypervisor en VM's
 description: Oefen het controleren en aanpassen van het aantal virtuele processoren van een Hyper-V-VM, met aandacht voor wanneer dat mag.
 kind: template
@@ -165,7 +165,7 @@ De VM heeft twee virtuele processoren en je weet wanneer een wijziging veilig is
 ---
 id: oefen-virt-vmware-snapshot-maken
 title: Oefenopdracht: Een snapshot maken en controleren in vSphere
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Opslag en snapshots
 description: Oefen het maken van een benoemde snapshot van een VMware-VM en het controleren van bestaande snapshots.
 kind: template
@@ -206,7 +206,7 @@ Je snapshot staat in de lijst met naam, datum en grootte. Je kunt uitleggen waar
 ---
 id: oefen-virt-hyperv-checkpoint-terugzetten
 title: Oefenopdracht: Een Hyper-V-checkpoint terugzetten en controleren
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Opslag en snapshots
 description: Oefen het maken van een checkpoint en het terugzetten daarvan in een testomgeving, gevolgd door een controle van de VM.
 kind: template
@@ -247,7 +247,7 @@ De VM staat weer in de situatie van het gekozen checkpoint. Je kunt het herstel 
 ---
 id: oefen-virt-kvm-snapshot-beheren
 title: Oefenopdracht: Snapshots van een KVM-VM beheren met virsh
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Opslag en snapshots
 description: Oefen het maken en bekijken van een snapshot van een Linux KVM-virtuele machine met virsh.
 kind: template
@@ -288,7 +288,7 @@ De nieuwe snapshot staat in de lijst van oefen-vm01. Je kunt onderbouwen wanneer
 ---
 id: oefen-virt-vmware-thin-thick-schijven
 title: Oefenopdracht: Thin en thick virtuele schijven vergelijken in vSphere
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Opslag en snapshots
 description: Oefen het bepalen van het type virtuele schijf per VM en het beoordelen van het opslagverbruik ten opzichte van de toegewezen capaciteit.
 kind: template
@@ -329,7 +329,7 @@ Je hebt een overzicht van de schijven met formaat en capaciteit. Je kunt een keu
 ---
 id: oefen-virt-hyperv-virtuele-switch
 title: Oefenopdracht: Een interne virtuele switch maken in Hyper-V
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Virtuele netwerken
 description: Oefen het aanmaken van een interne virtuele switch in Hyper-V en het koppelen van een VM daaraan.
 kind: template
@@ -370,7 +370,7 @@ De switch oefen-intern staat in de lijst en oefen-vm01 is eraan gekoppeld. Je ku
 ---
 id: oefen-virt-vmware-portgroep-vlan
 title: Oefenopdracht: Portgroepen en VLAN-id's controleren in vSphere
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Virtuele netwerken
 description: Oefen het bekijken van de VLAN-id's per portgroep en het aanmaken van een nieuwe portgroep met een afgesproken VLAN.
 kind: template
@@ -411,7 +411,7 @@ Je ziet per portgroep welk VLAN hoort en de nieuwe portgroep met VLAN 20 staat i
 ---
 id: oefen-virt-kvm-virtueel-netwerk
 title: Oefenopdracht: Virtuele netwerken op een KVM-host controleren
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Virtuele netwerken
 description: Oefen het bekijken van de virtuele netwerken van een Linux KVM-host, inclusief actieve status, autostart en de gebruikte bridge.
 kind: template
@@ -452,7 +452,7 @@ Je weet welke netwerken actief zijn en welke bridge de VM's gebruiken. Bij een v
 ---
 id: oefen-virt-hyperv-vlan-adapter
 title: Oefenopdracht: VLAN-instelling van een Hyper-V-netwerkadapter wijzigen
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Virtuele netwerken
 description: Oefen het instellen van een VLAN op de netwerkadapter van een Hyper-V-VM en het controleren van de instelling na het opstarten.
 kind: template
@@ -493,7 +493,7 @@ De netwerkadapter van oefen-vm01 staat op VLAN 30 en de instelling blijft na het
 ---
 id: oefen-virt-vmware-vcpu-overcommit
 title: Oefenopdracht: vCPU-overcommit berekenen in een vSphere-cluster
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Capaciteit en prestaties
 description: Oefen het berekenen van de vCPU-overcommit-ratio van een cluster door het totaal aan vCPU's af te zetten tegen de fysieke cores.
 kind: template
@@ -534,7 +534,7 @@ Je kent de overcommit-ratio van het cluster en weet waar het prestatierisico zit
 ---
 id: oefen-virt-hyperv-dynamisch-geheugen
 title: Oefenopdracht: Dynamisch geheugen instellen voor een Hyper-V-VM
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Capaciteit en prestaties
 description: Oefen het lezen en beoordelen van de geheugeninstellingen van een Hyper-V-VM met startgeheugen, minimum en maximum.
 kind: template
@@ -575,7 +575,7 @@ Je kent de drie geheugeninstellingen van oefen-vm01 en kunt er een realistisch m
 ---
 id: oefen-virt-kvm-vm-resources
 title: Oefenopdracht: Resourcegebruik van een KVM-VM vergelijken met de host
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Capaciteit en prestaties
 description: Oefen het uitlezen van CPU- en geheugeninstellingen van een KVM-VM en het vergelijken daarvan met de capaciteit van de host.
 kind: template
@@ -616,7 +616,7 @@ Je weet hoeveel resources oefen-vm01 gebruikt en hoeveel de host nog over heeft.
 ---
 id: oefen-virt-linux-host-vmstat
 title: Oefenopdracht: Prestaties van een KVM-host meten met vmstat
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Capaciteit en prestaties
 description: Oefen het lezen van vmstat-uitvoer op een Linux KVM-host terwijl een VM werkt, met aandacht voor geheugen, swap en CPU-wachttijd.
 kind: template
@@ -657,7 +657,7 @@ Je kunt een prestatiemeting op een KVM-host lezen en de uitkomst duiden. Je weet
 ---
 id: oefen-virt-hyperv-vm-export
 title: Oefenopdracht: Een Hyper-V-VM exporteren als back-up
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Back-up van VM's
 description: Oefen het controleren van VM-status, het exporteren van een VM naar een map en het beoordelen van de duur van de export.
 kind: template
@@ -698,7 +698,7 @@ Er staat een volledige export van oefen-vm01 in de exportmap. Je kunt uitleggen 
 ---
 id: oefen-virt-vmware-back-up-capaciteit
 title: Oefenopdracht: Benodigde back-upcapaciteit schatten in vSphere
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Back-up van VM's
 description: Oefen het berekenen van de ruimte die een volledige back-up van alle VM's vraagt, inclusief een retentieperiode van zeven dagen.
 kind: template
@@ -739,7 +739,7 @@ Je hebt een onderbouwde schatting van de benodigde back-upruimte. Je kunt aangev
 ---
 id: oefen-virt-kvm-schijfkopie
 title: Oefenopdracht: Een consistente kopie van een KVM-schijf maken
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Back-up van VM's
 description: Oefen het vinden van het schijfbestand van een KVM-VM, het maken van een gedateerde kopie en het controleren daarvan met een checksum.
 kind: template
@@ -780,7 +780,7 @@ Je hebt een gecontroleerde kopie van de schijf van oefen-vm01. Je weet waarom ee
 ---
 id: oefen-virt-hyperv-restore-test
 title: Oefenopdracht: Een restoretest uitvoeren voor een Hyper-V-VM
-category: virtualisatie
+category: oefenopdrachten
 subcategory: Back-up van VM's
 description: Oefen het herstellen van een VM-back-up naar een nieuwe naam op een geïsoleerd netwerk, zodat de productie-VM niet wordt overschreven.
 kind: template

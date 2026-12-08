@@ -1,7 +1,7 @@
 ---
 id: oefen-cisco-hostname-banner-basis
 title: Oefenopdracht: basisconfiguratie van een Cisco-switch met hostname, banner en beheer-IP
-category: cisco
+category: oefenopdrachten
 subcategory: Basisconfiguratie
 description: Oefenopdracht waarin je een nieuwe switch een naam, een waarschuwingsbanner en een beheeradres geeft en de instellingen controleert.
 kind: template
@@ -43,7 +43,7 @@ show running-config | include hostname|banner
 ---
 id: oefen-cisco-wachtwoorden-vty
 title: Oefenopdracht: wachtwoorden en VTY-lijnen beveiligen op een Cisco-router
-category: cisco
+category: oefenopdrachten
 subcategory: Basisconfiguratie
 description: Oefenopdracht waarin je het privilegeniveau en de VTY-lijnen beveiligt met versleutelde wachtwoorden.
 kind: template
@@ -85,7 +85,7 @@ enable secret <wachtwoord>
 ---
 id: oefen-cisco-interface-beschrijving-snelheid
 title: Oefenopdracht: interfaces documenteren met een beschrijving en vaste snelheid en duplex
-category: cisco
+category: oefenopdrachten
 subcategory: Basisconfiguratie
 description: Oefenopdracht waarin je switchpoorten van een beschrijving voorziet en de snelheid en duplex vastzet.
 kind: template
@@ -127,7 +127,7 @@ show interfaces status
 ---
 id: oefen-cisco-ssh-inrichten
 title: Oefenopdracht: SSH inschakelen op een Cisco-apparaat en telnet uitschakelen
-category: cisco
+category: oefenopdrachten
 subcategory: Basisconfiguratie
 description: Oefenopdracht waarin je versleuteld beheer via SSH inricht en onversleuteld telnet uitschakelt.
 kind: template
@@ -169,7 +169,7 @@ crypto key generate rsa modulus 2048
 ---
 id: oefen-cisco-vlan-aanmaken-namen
 title: Oefenopdracht: VLAN's aanmaken met een naam en de juiste poorten toewijzen
-category: cisco
+category: oefenopdrachten
 subcategory: VLAN en trunk
 description: Oefenopdracht waarin je VLAN's aanmaakt, benoemt en toewijst aan access-poorten van een switch.
 kind: template
@@ -211,7 +211,7 @@ show vlan brief
 ---
 id: oefen-cisco-trunk-dot1q-native
 title: Oefenopdracht: een trunk tussen twee switches inrichten met 802.1Q en een gelijk native VLAN
-category: cisco
+category: oefenopdrachten
 subcategory: VLAN en trunk
 description: Oefenopdracht waarin je een trunk configureert met vaste modus en een native VLAN dat aan beide kanten gelijk is.
 kind: template
@@ -253,7 +253,7 @@ show interfaces trunk
 ---
 id: oefen-cisco-router-on-a-stick
 title: Oefenopdracht: inter-VLAN-routing met router-on-a-stick en subinterfaces
-category: cisco
+category: oefenopdrachten
 subcategory: VLAN en trunk
 description: Oefenopdracht waarin je een router met subinterfaces laat routeren tussen twee VLAN's via één trunk.
 kind: template
@@ -295,7 +295,7 @@ show ip interface brief
 ---
 id: oefen-cisco-voice-vlan-poort
 title: Oefenopdracht: een access-poort met data- en voice-VLAN voor een IP-telefoon inrichten
-category: cisco
+category: oefenopdrachten
 subcategory: VLAN en trunk
 description: Oefenopdracht waarin je een poort instelt voor een computer achter een IP-telefoon, met een data-VLAN en een voice-VLAN.
 kind: template
@@ -337,7 +337,7 @@ show interfaces switchport
 ---
 id: oefen-cisco-statische-route-default
 title: Oefenopdracht: een statische route en een standaardroute instellen op een router
-category: cisco
+category: oefenopdrachten
 subcategory: Routing
 description: Oefenopdracht waarin je een statische route naar een netwerk en een standaardroute naar internet instelt en de routingtabel controleert.
 kind: template
@@ -379,7 +379,7 @@ show ip route
 ---
 id: oefen-cisco-floating-static
 title: Oefenopdracht: een floating static route als back-up instellen met een hogere administratieve afstand
-category: cisco
+category: oefenopdrachten
 subcategory: Routing
 description: Oefenopdracht waarin je een back-uproute instelt die alleen actief wordt als de primaire route wegvalt.
 kind: template
@@ -421,7 +421,7 @@ show ip route static
 ---
 id: oefen-cisco-ospf-basis-buren
 title: Oefenopdracht: OSPF inschakelen op drie routers en de buren en routes controleren
-category: cisco
+category: oefenopdrachten
 subcategory: Routing
 description: Oefenopdracht waarin je OSPF op een klein netwerk activeert en controleert of de buurrelaties en routes kloppen.
 kind: template
@@ -463,7 +463,7 @@ show ip ospf neighbor
 ---
 id: oefen-cisco-spanning-tree-root
 title: Oefenopdracht: een root bridge kiezen met Spanning Tree-prioriteit en de poortrollen controleren
-category: cisco
+category: oefenopdrachten
 subcategory: Routing
 description: Oefenopdracht waarin je met de bridge-prioriteit bepaalt welke switch root bridge wordt en de poortstatus controleert.
 kind: template
@@ -505,7 +505,7 @@ show spanning-tree
 ---
 id: oefen-cisco-etherchannel-lacp
 title: Oefenopdracht: twee links bundelen met EtherChannel via LACP
-category: cisco
+category: oefenopdrachten
 subcategory: Routing
 description: Oefenopdracht waarin je twee fysieke links tot één logische link bundelt en de status van de bundel controleert.
 kind: template
@@ -547,7 +547,7 @@ show etherchannel summary
 ---
 id: oefen-cisco-acl-standaard-host
 title: Oefenopdracht: een standaard ACL schrijven die één subnet toegang geeft tot de beheerinterface
-category: cisco
+category: oefenopdrachten
 subcategory: ACL en beveiliging
 description: Oefenopdracht waarin je een genummerde standaard ACL schrijft en koppelt aan de VTY-lijnen om beheer tot één subnet te beperken.
 kind: template
@@ -589,7 +589,7 @@ access-list 10 permit 10.10.10.0 0.0.0.255
 ---
 id: oefen-cisco-acl-uitgebreid-poort
 title: Oefenopdracht: een uitgebreide ACL die alleen webverkeer naar één server toestaat
-category: cisco
+category: oefenopdrachten
 subcategory: ACL en beveiliging
 description: Oefenopdracht waarin je een uitgebreide ACL schrijft met bron, bestemming en poort en de regel op de juiste interface toepast.
 kind: template
@@ -631,7 +631,7 @@ show access-lists
 ---
 id: oefen-cisco-ipv6-acl-basis
 title: Oefenopdracht: een IPv6-ACL toepassen om verkeer naar een subnet te beperken
-category: cisco
+category: oefenopdrachten
 subcategory: ACL en beveiliging
 description: Oefenopdracht waarin je een IPv6-ACL schrijft en toepast en het verschil met een IPv4-ACL beschrijft.
 kind: template
@@ -673,7 +673,7 @@ show ipv6 access-list
 ---
 id: oefen-cisco-port-security-sticky
 title: Oefenopdracht: port security instellen met een maximaal aantal MAC-adressen per poort
-category: cisco
+category: oefenopdrachten
 subcategory: ACL en beveiliging
 description: Oefenopdracht waarin je een switchpoort beperkt tot een vast aantal MAC-adressen en het gedrag bij een overschrijding test.
 kind: template
@@ -715,7 +715,7 @@ show port-security interface gigabitEthernet 0/1
 ---
 id: oefen-cisco-nat-pat-overload
 title: Oefenopdracht: PAT instellen zodat meerdere interne apparaten één publiek adres delen
-category: cisco
+category: oefenopdrachten
 subcategory: ACL en beveiliging
 description: Oefenopdracht waarin je overload-NAT instelt met een ACL die de interne adressen selecteert en de vertaling controleert.
 kind: template
@@ -757,7 +757,7 @@ show ip nat translations
 ---
 id: oefen-cisco-show-interface-storing
 title: Oefenopdracht: een interface met fouten onderzoeken met show-commando's en de oorzaak verklaren
-category: cisco
+category: oefenopdrachten
 subcategory: Troubleshooting en show-commando's
 description: Oefenopdracht waarin je met show-commando's een poort met fouten onderzoekt en een oorzaak beschrijft.
 kind: template
@@ -799,7 +799,7 @@ show interfaces gigabitEthernet 0/1
 ---
 id: oefen-cisco-show-ip-route-controle
 title: Oefenopdracht: waarom een pakket niet aankomt onderzoeken met de routingtabel en ping
-category: cisco
+category: oefenopdrachten
 subcategory: Troubleshooting en show-commando's
 description: Oefenopdracht waarin je de routingtabel en de bereikbaarheid van een bestemming controleert om een routeringsfout op te sporen.
 kind: template
@@ -841,7 +841,7 @@ traceroute 10.20.30.1
 ---
 id: oefen-cisco-logging-syslog-config
 title: Oefenopdracht: logmeldingen naar een syslog-server sturen en de ernst beperken
-category: cisco
+category: oefenopdrachten
 subcategory: Troubleshooting en show-commando's
 description: Oefenopdracht waarin je een syslog-server instelt, de ernst van meldingen bepaalt en de instelling controleert.
 kind: template
@@ -883,7 +883,7 @@ show logging
 ---
 id: oefen-cisco-config-opslaan-backup
 title: Oefenopdracht: de running-config opslaan, een back-up maken en het verschil controleren
-category: cisco
+category: oefenopdrachten
 subcategory: Troubleshooting en show-commando's
 description: Oefenopdracht waarin je de configuratie opslaat, een back-up maakt en wijzigingen na een aanpassing vergelijkt.
 kind: template

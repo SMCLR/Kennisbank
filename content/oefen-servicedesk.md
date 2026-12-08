@@ -1,7 +1,7 @@
 ---
 id: oefen-sd-prioriteit-p1-p4
 title: Oefenopdracht: Prioriteit bepalen van een incident (P1 tot P4)
-category: servicedesk
+category: oefenopdrachten
 subcategory: Incidentafhandeling
 description: Oefen het bepalen van de prioriteit van een incident op basis van impact en urgentie.
 kind: template
@@ -46,7 +46,7 @@ Je hebt vijf meldingen met een onderbouwde prioriteit. Je kunt uitleggen waarom 
 ---
 id: oefen-sd-eerste-triage-melding
 title: Oefenopdracht: Eerste triage van een binnengekomen melding
-category: servicedesk
+category: oefenopdrachten
 subcategory: Incidentafhandeling
 description: Oefen de eerste beoordeling van een nieuwe melding zodat de juiste afhandelaar snel aan de slag kan.
 kind: template
@@ -81,7 +81,7 @@ De melding staat in de juiste categorie, heeft een heldere samenvatting en wordt
 ---
 id: oefen-sd-escalatie-naar-tweede-lijn
 title: Oefenopdracht: Escalatie naar de tweede lijn
-category: servicedesk
+category: oefenopdrachten
 subcategory: Incidentafhandeling
 description: Oefen wanneer en hoe je een incident overdraagt aan de tweede lijn, met een overdracht die niet opnieuw uitgevraagd hoeft te worden.
 kind: template
@@ -125,7 +125,7 @@ De tweede lijn kan het incident oppakken met een complete notitie. De melder wee
 ---
 id: oefen-sd-incident-registratie
 title: Oefenopdracht: Incident registreren en koppelen aan een storingsnummer
-category: servicedesk
+category: oefenopdrachten
 subcategory: Incidentafhandeling
 description: Oefen het vastleggen van een incident in het ticketsysteem en het koppelen van losse meldingen aan één storingsnummer.
 kind: template
@@ -160,7 +160,7 @@ Vijf meldingen zijn gekoppeld aan één incident met een helder storingsnummer. 
 ---
 id: oefen-sd-statusupdate-klant
 title: Oefenopdracht: Statusupdate naar een klant tijdens een storing
-category: servicedesk
+category: oefenopdrachten
 subcategory: Klantcommunicatie
 description: Oefen het schrijven van een korte, eerlijke statusupdate zolang een storing nog loopt.
 kind: template
@@ -204,7 +204,7 @@ De klant weet waar de storing staat, wat er gebeurt en wanneer hij de volgende u
 ---
 id: oefen-sd-verwachtingen-hersteltijd
 title: Oefenopdracht: Verwachtingen over hersteltijd communiceren
-category: servicedesk
+category: oefenopdrachten
 subcategory: Klantcommunicatie
 description: Oefen het geven van een realistische hersteltijd zonder beloftes te doen die je niet kunt waarmaken.
 kind: template
@@ -239,7 +239,7 @@ De klant heeft een realistisch beeld van de hersteltijd en weet wanneer hij weer
 ---
 id: oefen-sd-slecht-nieuws-brengen
 title: Oefenopdracht: Slecht nieuws brengen aan een gebruiker
-category: servicedesk
+category: oefenopdrachten
 subcategory: Klantcommunicatie
 description: Oefen het overbrengen van een afwijzing of een langere wachttijd op een manier die duidelijk en respectvol blijft.
 kind: template
@@ -274,7 +274,7 @@ De medewerker begrijpt het besluit, kent het alternatief en weet waar hij terech
 ---
 id: oefen-sd-afsluitmail-incident
 title: Oefenopdracht: Afsluitbericht na een opgelost incident
-category: servicedesk
+category: oefenopdrachten
 subcategory: Klantcommunicatie
 description: Oefen het schrijven van een afsluitbericht dat de oorzaak, de oplossing en de vervolgstap helder samenvat.
 kind: template
@@ -309,7 +309,7 @@ De gebruiker krijgt een kort, begrijpelijk afsluitbericht en kan zelf bevestigen
 ---
 id: oefen-sd-wachtwoord-reset-afstand
 title: Oefenopdracht: Wachtwoord resetten via een ondersteuningssessie
-category: servicedesk
+category: oefenopdrachten
 subcategory: Gebruikersondersteuning op afstand
 description: Oefen het veilig verifiëren van een gebruiker en het resetten van een wachtwoord zonder het wachtwoord zelf te zien.
 kind: template
@@ -344,7 +344,7 @@ De gebruiker kan weer inloggen met een eigen wachtwoord. Het ticket laat zien da
 ---
 id: oefen-sd-remote-sessie-toestemming
 title: Oefenopdracht: Remote-sessie starten met toestemming van de gebruiker
-category: servicedesk
+category: oefenopdrachten
 subcategory: Gebruikersondersteuning op afstand
 description: Oefen het starten van een externe ondersteuningssessie waarbij de gebruiker vooraf toestemt en het zelf kan afbreken.
 kind: template
@@ -379,7 +379,7 @@ De remote-sessie is met toestemming gestart, beperkt gehouden en netjes afgeslot
 ---
 id: oefen-sd-printer-koppelen-afstand
 title: Oefenopdracht: Printer koppelen op afstand
-category: servicedesk
+category: oefenopdrachten
 subcategory: Gebruikersondersteuning op afstand
 description: Oefen het op afstand koppelen van een netwerkprinter aan een Windows-werkstation en het controleren van de testpagina.
 kind: template
@@ -414,7 +414,7 @@ De printer staat op het werkstation en drukt af. De gebruiker weet welke printer
 ---
 id: oefen-sd-vpn-verbinding-afstand
 title: Oefenopdracht: VPN-verbinding controleren op afstand
-category: servicedesk
+category: oefenopdrachten
 subcategory: Gebruikersondersteuning op afstand
 description: Oefen het systematisch controleren van een mislukte VPN-verbinding vanaf de werkplek van de gebruiker.
 kind: template
@@ -449,7 +449,7 @@ Je weet of het probleem bij de internetverbinding, de client of het serveradres 
 ---
 id: oefen-sd-kennisbankartikel-schrijven
 title: Oefenopdracht: Een kennisbankartikel schrijven van een opgelost probleem
-category: servicedesk
+category: oefenopdrachten
 subcategory: Problemen en kennisbank
 description: Oefen het omzetten van een opgelost ticket in een herbruikbaar kennisbankartikel dat collega's zelfstandig kunnen volgen.
 kind: template
@@ -493,7 +493,7 @@ Er ligt een concept-artikel klaar dat een collega zonder jouw hulp kan volgen. H
 ---
 id: oefen-sd-terugkerend-probleem-herkennen
 title: Oefenopdracht: Terugkerende problemen herkennen en koppelen
-category: servicedesk
+category: oefenopdrachten
 subcategory: Problemen en kennisbank
 description: Oefen het herkennen van een patroon in losse tickets en het koppelen daarvan aan één problem record.
 kind: template
@@ -528,7 +528,7 @@ Er is een problemrecord met een onderbouwd patroon en een gerichte vraag aan de 
 ---
 id: oefen-sd-root-cause-analyse
 title: Oefenopdracht: Root cause analyse met de vijf-waaromvraag
-category: servicedesk
+category: oefenopdrachten
 subcategory: Problemen en kennisbank
 description: Oefen het stap voor stap achterhalen van de werkelijke oorzaak van een storing met de vijf-waaromvraag.
 kind: template
@@ -572,7 +572,7 @@ Je hebt een onderbouwde oorzaak en een concrete verbetering. Het problemrecord i
 ---
 id: oefen-sd-zoekopdracht-kennisbank
 title: Oefenopdracht: Kennisbank doorzoeken en resultaten beoordelen
-category: servicedesk
+category: oefenopdrachten
 subcategory: Problemen en kennisbank
 description: Oefen het effectief zoeken in de kennisbank en het beoordelen of een gevonden artikel bij de situatie past.
 kind: template
@@ -607,7 +607,7 @@ Je vindt het passende artikel binnen een paar minuten en weet waarom het past. J
 ---
 id: oefen-sd-rfc-opstellen
 title: Oefenopdracht: Een request for change opstellen
-category: servicedesk
+category: oefenopdrachten
 subcategory: Change-management
 description: Oefen het opstellen van een complete request for change met doel, reikwijdte, planning en impact.
 kind: template
@@ -652,7 +652,7 @@ Er ligt een complete RFC klaar die beoordeeld kan worden zonder aanvullende vrag
 ---
 id: oefen-sd-change-risicobeoordeling
 title: Oefenopdracht: Risico-inschatting van een wijziging
-category: servicedesk
+category: oefenopdrachten
 subcategory: Change-management
 description: Oefen het inschatten van het risico van een wijziging door kans en gevolg te combineren en afhankelijkheden mee te nemen.
 kind: template
@@ -687,7 +687,7 @@ Je hebt een onderbouwd risico met de benodigde goedkeuring. Het moment van uitvo
 ---
 id: oefen-sd-change-terugvalplan
 title: Oefenopdracht: Terugvalplan (rollback) beschrijven voor een wijziging
-category: servicedesk
+category: oefenopdrachten
 subcategory: Change-management
 description: Oefen het schrijven van een terugvalplan dat binnen een afgesproken tijd uitvoerbaar is als de wijziging mislukt.
 kind: template
@@ -722,7 +722,7 @@ Er ligt een terugvalplan klaar dat binnen de afgesproken tijd uitvoerbaar is. Ie
 ---
 id: oefen-sd-change-advisory-overleg
 title: Oefenopdracht: Wijziging voorbereiden voor het Change Advisory Board
-category: servicedesk
+category: oefenopdrachten
 subcategory: Change-management
 description: Oefen het voorbereiden van een wijziging voor het Change Advisory Board met een beknopte samenvatting en heldere beslispunten.
 kind: template

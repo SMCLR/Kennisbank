@@ -1,7 +1,7 @@
 ---
 id: oefen-lnx-gebruiker-aanmaken
 title: Oefenopdracht: Gebruiker aanmaken en groepslidmaatschap controleren
-category: linux
+category: oefenopdrachten
 subcategory: Gebruikers en rechten
 description: Oefen het aanmaken van een systeemgebruiker en controleer daarna de groepen en het login-account.
 kind: template
@@ -42,7 +42,7 @@ De uitvoer van `id oefenuser` toont een uid, een gid en de groep `users`. De geb
 ---
 id: oefen-lnx-bestandsrechten
 title: Oefenopdracht: Bestandsrechten instellen met chmod en chown
-category: linux
+category: oefenopdrachten
 subcategory: Gebruikers en rechten
 description: Oefen het lezen en aanpassen van bestandsrechten en eigenaarschap met chmod en chown in een eigen testmap.
 kind: template
@@ -83,7 +83,7 @@ Het testbestand heeft de modus 640. De eigenaar kan lezen en schrijven, de groep
 ---
 id: oefen-lnx-sudo-beleid
 title: Oefenopdracht: Sudo-rechten controleren met visudo en sudo -l
-category: linux
+category: oefenopdrachten
 subcategory: Gebruikers en rechten
 description: Oefen het controleren van sudo-regels en de syntaxis van het sudoers-bestand zonder het bestand zelf aan te passen.
 kind: template
@@ -124,7 +124,7 @@ Bewerk het sudoers-bestand nooit direct met een gewone editor. Gebruik altijd `v
 ---
 id: oefen-lnx-accountverloop
 title: Oefenopdracht: Accountverloop en wachtwoordbeleid controleren met chage
-category: linux
+category: oefenopdrachten
 subcategory: Gebruikers en rechten
 description: Oefen het uitlezen van het wachtwoordbeleid en de verloopdatum van een gebruikersaccount met chage.
 kind: template
@@ -165,7 +165,7 @@ Je hebt een overzicht van de wachtwoorddatums van de testgebruiker. Voor een nie
 ---
 id: oefen-lnx-service-status
 title: Oefenopdracht: Actieve services bekijken met systemctl
-category: linux
+category: oefenopdrachten
 subcategory: Services en systemd
 description: Oefen het bekijken van draaiende services en hun status met systemctl, zonder iets te wijzigen.
 kind: template
@@ -206,7 +206,7 @@ Je hebt een lijst van draaiende services en de status van één gekozen service.
 ---
 id: oefen-lnx-service-herstarten
 title: Oefenopdracht: Service herstarten en het effect controleren
-category: linux
+category: oefenopdrachten
 subcategory: Services en systemd
 description: Oefen het veilig herstarten van een testservice en het controleren van het resultaat in status en logboek.
 kind: template
@@ -247,7 +247,7 @@ De service draait weer met een nieuwe PID en de status is `active (running)`. He
 ---
 id: oefen-lnx-unit-bestand
 title: Oefenopdracht: Unit-bestand van een service lezen met systemctl cat
-category: linux
+category: oefenopdrachten
 subcategory: Services en systemd
 description: Oefen het lezen van een systemd unit-bestand en het herkennen van de secties Unit, Service en Install.
 kind: template
@@ -288,7 +288,7 @@ Je hebt het unit-bestand van de journal-service gelezen en kunt in je eigen woor
 ---
 id: oefen-lnx-opstarten-beheren
 title: Oefenopdracht: Service bij opstarten in- en uitschakelen
-category: linux
+category: oefenopdrachten
 subcategory: Services en systemd
 description: Oefen het controleren van het opstartgedrag van een service en het uitschakelen daarvan op een testsysteem.
 kind: template
@@ -329,7 +329,7 @@ Na de oefening staat de service weer op het oorspronkelijke niveau. Je kunt de w
 ---
 id: oefen-lnx-ip-adressen
 title: Oefenopdracht: IP-adressen en routes van een server bekijken
-category: linux
+category: oefenopdrachten
 subcategory: Netwerk en firewall
 description: Oefen het lezen van netwerkinterfaces, ip-adressen en de standaardroute op een Linux-server.
 kind: template
@@ -370,7 +370,7 @@ Je hebt een overzicht van de interfaces, hun adressen en de standaardgateway. Je
 ---
 id: oefen-lnx-open-poorten
 title: Oefenopdracht: Luisterende poorten controleren met ss
-category: linux
+category: oefenopdrachten
 subcategory: Netwerk en firewall
 description: Oefen het vinden van open luisterpoorten en het koppelen daarvan aan het proces dat ze gebruikt.
 kind: template
@@ -411,7 +411,7 @@ Je hebt een lijst van luisterende poorten met de bijbehorende processen. Je kunt
 ---
 id: oefen-lnx-ufw-regels
 title: Oefenopdracht: UFW-firewallregels controleren op Ubuntu
-category: linux
+category: oefenopdrachten
 subcategory: Netwerk en firewall
 description: Oefen het lezen van de UFW-status en de regels op een Ubuntu-systeem, zonder de firewall te wijzigen.
 kind: template
@@ -452,7 +452,7 @@ Je hebt de actieve UFW-status en de regels overgenomen. Je kunt aangeven welke p
 ---
 id: oefen-lnx-firewalld-zones
 title: Oefenopdracht: firewalld-zone en services controleren op RHEL
-category: linux
+category: oefenopdrachten
 subcategory: Netwerk en firewall
 description: Oefen het lezen van de actieve firewalld-zone, toegestane services en poorten op een RHEL- of Rocky-systeem.
 kind: template
@@ -493,7 +493,7 @@ Je hebt een overzicht van de actieve zone en de toegestane services en poorten. 
 ---
 id: oefen-lnx-journal-filteren
 title: Oefenopdracht: Journal filteren op unit, prioriteit en tijd
-category: linux
+category: oefenopdrachten
 subcategory: Logboeken en storing
 description: Oefen het filteren van het systemd-journaal op een service, een tijdsbereik en een fouttype.
 kind: template
@@ -534,7 +534,7 @@ Je hebt een gefilterde lijst met fouten van het opstartmoment. Je kunt het tijds
 ---
 id: oefen-lnx-schijf-vol
 title: Oefenopdracht: Schijfgebruik nagaan bij een storing
-category: linux
+category: oefenopdrachten
 subcategory: Logboeken en storing
 description: Oefen het controleren van vrije schijfruimte en het vinden van de grootste mappen bij een volle schijf.
 kind: template
@@ -575,7 +575,7 @@ Je hebt een overzicht van de schijfruimte en de grootste logmap. Je kunt aangeve
 ---
 id: oefen-lnx-logbericht-maken
 title: Oefenopdracht: Eigen logbericht schrijven en terugvinden
-category: linux
+category: oefenopdrachten
 subcategory: Logboeken en storing
 description: Oefen het schrijven van een testbericht naar het systeemlogboek met logger en het terugvinden ervan in het journaal.
 kind: template
@@ -616,7 +616,7 @@ Het journaal toont de logregel met je testtekst en de tag `oefening`. Je weet ho
 ---
 id: oefen-lnx-inlogpogingen
 title: Oefenopdracht: Recente inlogpogingen nagaan met last
-category: linux
+category: oefenopdrachten
 subcategory: Logboeken en storing
 description: Oefen het lezen van de inloggeschiedenis van een server met last en het herkennen van ongewone inlogmomenten.
 kind: template
@@ -657,7 +657,7 @@ Je hebt een overzicht van de laatste inlogsessies en de mislukte pogingen. Je ku
 ---
 id: oefen-lnx-tar-archief
 title: Oefenopdracht: Tar-archief maken en de inhoud controleren
-category: linux
+category: oefenopdrachten
 subcategory: Back-up en cron
 description: Oefen het maken van een gecomprimeerd tar-archief van een testmap en het controleren van de inhoud daarvan.
 kind: template
@@ -698,7 +698,7 @@ Het archief bestaat en de lijst met bestanden toont alle testbestanden uit de br
 ---
 id: oefen-lnx-rsync-droogloop
 title: Oefenopdracht: Synchronisatie met rsync testen met een droogloop
-category: linux
+category: oefenopdrachten
 subcategory: Back-up en cron
 description: Oefen het controleren van een rsync-synchronisatie met de optie dry-run voordat er bestanden worden gekopieerd.
 kind: template
@@ -739,7 +739,7 @@ De uitvoer toont welke bestanden rsync zou kopiëren, en de doelmap blijft leeg.
 ---
 id: oefen-lnx-cron-taak
 title: Oefenopdracht: Cron-taak bekijken en de planning begrijpen
-category: linux
+category: oefenopdrachten
 subcategory: Back-up en cron
 description: Oefen het lezen van geplande taken met crontab en het begrijpen van de vijf tijdvelden van een cron-regel.
 kind: template
@@ -780,7 +780,7 @@ Je hebt een overzicht van de geplande taken van je account en de systeemmap. Je 
 ---
 id: oefen-lnx-checksum-controle
 title: Oefenopdracht: Checksums maken en een back-up verifiëren
-category: linux
+category: oefenopdrachten
 subcategory: Back-up en cron
 description: Oefen het maken van een SHA-256-checksum van een back-upbestand en het later controleren op onverwachte wijzigingen.
 kind: template

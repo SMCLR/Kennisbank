@@ -1,7 +1,7 @@
 ---
 id: oefen-net-subnet-24
 title: "Oefenopdracht: Subnetten berekenen met een /24-netwerk"
-category: netwerken
+category: oefenopdrachten
 subcategory: IP-adressering en subnetten
 description: Leer uit een /24-adres het subnetmasker, het netwerkadres, het broadcastadres en het aantal bruikbare hosts bepalen.
 kind: template
@@ -36,7 +36,7 @@ Je kunt bij elk /24-netwerk binnen een paar minuten het netwerkadres, het broadc
 ---
 id: oefen-net-cidr-hosts
 title: "Oefenopdracht: Aantal hosts bepalen bij CIDR-notatie"
-category: netwerken
+category: oefenopdrachten
 subcategory: IP-adressering en subnetten
 description: Bereken het aantal bruikbare hosts voor de prefixlengtes /26 tot en met /30 en kies het juiste subnet voor een gegeven aantal apparaten.
 kind: template
@@ -71,7 +71,7 @@ Je hebt een overzicht van de vijf prefixlengtes met hun aantal hosts. Je kunt da
 ---
 id: oefen-net-privaat-ip
 title: "Oefenopdracht: Privé-IP-adressen herkennen en indelen"
-category: netwerken
+category: oefenopdrachten
 subcategory: IP-adressering en subnetten
 description: Herken de privé-adresbereiken uit RFC 1918 en leg uit waarom deze adressen niet direct op het internet worden gerouteerd.
 kind: template
@@ -106,7 +106,7 @@ Je kunt bij een willekeurig IPv4-adres bepalen of het privé is. Je kunt ook een
 ---
 id: oefen-net-statisch-ip
 title: "Oefenopdracht: Statisch IP-adres instellen op Windows"
-category: netwerken
+category: oefenopdrachten
 subcategory: IP-adressering en subnetten
 description: Stel op een Windows-pc handmatig een IP-adres, subnetmasker, gateway en DNS-server in en controleer of de nieuwe waarden actief zijn.
 kind: template
@@ -145,7 +145,7 @@ De pc gebruikt het handmatig ingestelde adres en bereikt de gateway. Je weet ook
 ---
 id: oefen-net-vlan-aanmaken
 title: "Oefenopdracht: VLAN aanmaken en poorten toewijzen"
-category: netwerken
+category: oefenopdrachten
 subcategory: Switching en VLAN's
 description: Maak op een Cisco-switch een VLAN aan, geef het een naam en wijs twee switchpoorten toe als access-poort in dat VLAN.
 kind: template
@@ -184,7 +184,7 @@ De switch toont VLAN 20 met de twee poorten erin. Verkeer van die poorten blijft
 ---
 id: oefen-net-trunk
 title: "Oefenopdracht: Trunkpoort tussen twee switches inrichten"
-category: netwerken
+category: oefenopdrachten
 subcategory: Switching en VLAN's
 description: Richt een trunkverbinding tussen twee switches in met 802.1Q en controleer welke VLAN's over de verbinding mogen.
 kind: template
@@ -223,7 +223,7 @@ De uplink draagt VLAN 10 en VLAN 20 getagd. De uitvoer van show interfaces trunk
 ---
 id: oefen-net-mac-tabel
 title: "Oefenopdracht: MAC-adrestabel van een switch uitlezen"
-category: netwerken
+category: oefenopdrachten
 subcategory: Switching en VLAN's
 description: Lees de MAC-adrestabel van een switch uit en koppel de geleerde adressen aan de juiste switchpoorten.
 kind: template
@@ -262,7 +262,7 @@ Je kunt bij elk MAC-adres aangeven op welke switchpoort het apparaat zit.
 ---
 id: oefen-net-vlan-scheiden
 title: "Oefenopdracht: Gasten- en personeelsnetwerk scheiden met VLAN's"
-category: netwerken
+category: oefenopdrachten
 subcategory: Switching en VLAN's
 description: Ontwerp op één switch een scheiding tussen een gastennetwerk en een personeelsnetwerk met twee VLAN's en beschrijf de toegestane verkeersstromen.
 kind: template
@@ -297,7 +297,7 @@ Je hebt een schema waarin twee gescheiden netwerken op één switch werken, met 
 ---
 id: oefen-net-default-route
 title: "Oefenopdracht: Standaardroute instellen op een router"
-category: netwerken
+category: oefenopdrachten
 subcategory: Routing
 description: Stel een standaardroute in op een router, zodat al het verkeer naar onbekende netwerken naar de provider wordt gestuurd.
 kind: template
@@ -336,7 +336,7 @@ De router stuurt verkeer voor onbekende bestemmingen naar de provider. De uitvoe
 ---
 id: oefen-net-statische-route
 title: "Oefenopdracht: Statische route toevoegen aan de routetabel"
-category: netwerken
+category: oefenopdrachten
 subcategory: Routing
 description: Voeg een statische route toe naar een netwerk dat niet direct is aangesloten en controleer of de route in de routetabel verschijnt.
 kind: template
@@ -375,7 +375,7 @@ Router A kent het netwerk 10.10.0.0/16 en stuurt verkeer naar het juiste volgend
 ---
 id: oefen-net-routetabel-lezen
 title: "Oefenopdracht: Routetabel van een Windows-pc lezen"
-category: netwerken
+category: oefenopdrachten
 subcategory: Routing
 description: Lees de IPv4-routetabel van een Windows-pc uit en leg uit welke route het verkeer naar internet en naar het eigen subnet kiest.
 kind: template
@@ -414,7 +414,7 @@ Je kunt in de routetabel van de pc aanwijzen waar internetverkeer naartoe gaat e
 ---
 id: oefen-net-inter-vlan
 title: "Oefenopdracht: Routering tussen twee VLAN's met een router"
-category: netwerken
+category: oefenopdrachten
 subcategory: Routing
 description: Laat verkeer tussen twee VLAN's lopen via subinterfaces op één routerpoort met 802.1Q-tagging en test de verbinding.
 kind: template
@@ -449,7 +449,7 @@ Verkeer tussen VLAN 10 en VLAN 20 loopt via de router en de ping slaagt.
 ---
 id: oefen-net-ping-test
 title: "Oefenopdracht: Verbinding testen met ping"
-category: netwerken
+category: oefenopdrachten
 subcategory: Netwerkdiagnose
 description: Test stap voor stap de verbinding van een pc met de gateway, een extern IP-adres en een domeinnaam, zodat je het laag in het netwerkpad kunt aanwijzen.
 kind: template
@@ -488,7 +488,7 @@ Je wijst met vier pingtests de laag aan waarop de verbinding faalt.
 ---
 id: oefen-net-tracert
 title: "Oefenopdracht: Pad naar een server volgen met tracert"
-category: netwerken
+category: oefenopdrachten
 subcategory: Netwerkdiagnose
 description: Volg met tracert het pad van je pc naar een extern adres en herken het knooppunt waar de vertraging of de time-outs optreden.
 kind: template
@@ -527,7 +527,7 @@ Je hebt een overzicht van het pad met de tijd per hop, en je kunt een verdacht k
 ---
 id: oefen-net-dns-nslookup
 title: "Oefenopdracht: DNS-problemen opsporen met nslookup"
-category: netwerken
+category: oefenopdrachten
 subcategory: Netwerkdiagnose
 description: Controleer met nslookup of een domeinnaam correct wordt omgezet naar een IP-adres en vergelijk het antwoord van de eigen DNS-server met dat van een publieke server.
 kind: template
@@ -566,7 +566,7 @@ Je kunt aangeven of de naamomzetting op de eigen DNS-server faalt, of dat het ne
 ---
 id: oefen-net-poorten-netstat
 title: "Oefenopdracht: Open verbindingen controleren met netstat"
-category: netwerken
+category: oefenopdrachten
 subcategory: Netwerkdiagnose
 description: Bekijk met netstat welke luisterpoorten en verbindingen op een pc actief zijn en koppel de poorten aan het programma dat ze gebruikt.
 kind: template
@@ -605,7 +605,7 @@ Je hebt een lijst van luisterpoorten met bijbehorende programma's, en een oordee
 ---
 id: oefen-net-wifi-status
 title: "Oefenopdracht: Wifi-verbinding en signaalsterkte controleren"
-category: netwerken
+category: oefenopdrachten
 subcategory: Draadloos netwerk
 description: Controleer met netsh of de pc verbonden is met het juiste draadloze netwerk en hoe sterk het signaal is.
 kind: template
@@ -644,7 +644,7 @@ Je ziet in één opdracht of de pc verbonden is, met welk netwerk, en hoe sterk 
 ---
 id: oefen-net-wifi-profiel
 title: "Oefenopdracht: Opgeslagen wifi-profielen bekijken op Windows"
-category: netwerken
+category: oefenopdrachten
 subcategory: Draadloos netwerk
 description: Bekijk welke wifi-netwerken een Windows-pc heeft opgeslagen en controleer het beveiligingstype van een profiel, zonder het wachtwoord te tonen.
 kind: template
@@ -683,7 +683,7 @@ Je hebt een overzicht van de opgeslagen wifi-netwerken en weet welke beveiliging
 ---
 id: oefen-net-ssid-kanaal
 title: "Oefenopdracht: Kanaalkeuze van een draadloos netwerk beoordelen"
-category: netwerken
+category: oefenopdrachten
 subcategory: Draadloos netwerk
 description: Beoordeel met netsh welke kanalen in de omgeving bezet zijn en bepaal welk kanaal voor een access point het minst storing geeft.
 kind: template
@@ -722,7 +722,7 @@ Je hebt een onderbouwde kanaalkeuze voor een access point, met een korte uitleg 
 ---
 id: oefen-net-wifi-beveiliging
 title: "Oefenopdracht: Beveiliging van een wifi-netwerk beoordelen"
-category: netwerken
+category: oefenopdrachten
 subcategory: Draadloos netwerk
 description: Beoordeel de beveiligingsinstellingen van een wifi-netwerk op versleuteling, WPS, wachtwoordsterkte en een apart gastennetwerk.
 kind: template

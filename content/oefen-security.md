@@ -1,7 +1,7 @@
 ---
 id: oefen-sec-wachtwoordbeleid-win
 title: "Oefenopdracht: Wachtwoordbeleid controleren op Windows"
-category: security
+category: oefenopdrachten
 subcategory: Wachtwoorden en accounts
 description: Leer het actieve wachtwoordbeleid van een Windows-computer lezen en vergelijken met de eisen van je organisatie.
 kind: template
@@ -42,7 +42,7 @@ Je hebt een korte lijst met afwijkingen van het wachtwoordbeleid, klaar om met e
 ---
 id: oefen-sec-lokale-accounts
 title: "Oefenopdracht: Lokale gebruikersaccounts inventariseren"
-category: security
+category: oefenopdrachten
 subcategory: Wachtwoorden en accounts
 description: Maak een overzicht van de lokale accounts op een Windows-computer en beoordeel welke ongebruikt of onbekend zijn.
 kind: template
@@ -83,7 +83,7 @@ Je hebt een inventarislijst van lokale accounts met een korte beoordeling per ac
 ---
 id: oefen-sec-wachtwoord-leeftijd-linux
 title: "Oefenopdracht: Wachtwoordverloop van een Linux-account controleren"
-category: security
+category: oefenopdrachten
 subcategory: Wachtwoorden en accounts
 description: Lees bij een Linux-account wanneer het wachtwoord is gewijzigd en wanneer het verloopt, en beoordeel of dat past bij het beleid.
 kind: template
@@ -124,7 +124,7 @@ Je hebt een korte vergelijking van het wachtwoordverloop met het beleid, en een 
 ---
 id: oefen-sec-beheerders-groep
 title: "Oefenopdracht: Ledenlijst van de beheerdersgroep controleren"
-category: security
+category: oefenopdrachten
 subcategory: Wachtwoorden en accounts
 description: Controleer op een Windows-computer welke accounts lokale beheerdersrechten hebben en of elk lid daar recht op heeft.
 kind: template
@@ -165,7 +165,7 @@ Je hebt een overzicht van beheerdersaccounts met een oordeel per account, klaar 
 ---
 id: oefen-sec-mislukte-aanmeldingen
 title: "Oefenopdracht: Mislukte aanmeldingen in het Windows-beveiligingslog lezen"
-category: security
+category: oefenopdrachten
 subcategory: Logging en detectie
 description: Lees recente mislukte aanmeldingen uit het Windows-beveiligingslog en beschrijf wat ze betekenen voor je detectie.
 kind: template
@@ -206,7 +206,7 @@ Je kunt een reeks mislukte aanmeldingen lezen en hebt een eerste alarmregel gefo
 ---
 id: oefen-sec-linux-journal
 title: "Oefenopdracht: Waarschuwingen en fouten uit het Linux-journaal filteren"
-category: security
+category: oefenopdrachten
 subcategory: Logging en detectie
 description: Filter recente waarschuwingen en fouten uit het systeemjournaal van Linux en beoordeel welke daarvan aandacht vragen.
 kind: template
@@ -247,7 +247,7 @@ Je hebt een beknopt overzicht van waarschuwingen met twee concrete vervolgstappe
 ---
 id: oefen-sec-logcapaciteit
 title: "Oefenopdracht: Grootte en bewaarbeleid van het Windows-beveiligingslog controleren"
-category: security
+category: oefenopdrachten
 subcategory: Logging en detectie
 description: Controleer hoe groot het Windows-beveiligingslog mag worden en hoe het vol raakt, zodat relevante gebeurtenissen niet verloren gaan.
 kind: template
@@ -288,7 +288,7 @@ Je weet hoeveel historie het beveiligingslog bewaart en hebt een advies voor de 
 ---
 id: oefen-sec-laatste-aanmeldingen
 title: "Oefenopdracht: Laatste inlogsessies op een Linux-systeem vastleggen"
-category: security
+category: oefenopdrachten
 subcategory: Logging en detectie
 description: Maak een overzicht van de laatste inlogsessies op een Linux-systeem en herken sessies die buiten de normale tijden vallen.
 kind: template
@@ -329,7 +329,7 @@ Je hebt een tijdlijn van recente inlogsessies met een lijst van afwijkingen die 
 ---
 id: oefen-sec-firewallprofielen
 title: "Oefenopdracht: Windows-firewallprofielen en standaardacties controleren"
-category: security
+category: oefenopdrachten
 subcategory: Firewall en poorten
 description: Controleer of het Windows-firewallprofiel actief is en welke standaardactie inkomend verkeer krijgt.
 kind: template
@@ -370,7 +370,7 @@ Je hebt een overzicht van de firewallprofielen met een lijst van afwijkingen voo
 ---
 id: oefen-sec-luisterende-poorten
 title: "Oefenopdracht: Luisterende poorten op de eigen computer inventariseren"
-category: security
+category: oefenopdrachten
 subcategory: Firewall en poorten
 description: Maak een lijst van poorten waarop de eigen Windows-computer luistert en koppel elke poort aan het proces dat hem gebruikt.
 kind: template
@@ -411,7 +411,7 @@ Je hebt een lijst van luisterende poorten met de programma's erbij, en een lijst
 ---
 id: oefen-sec-ufw-regels
 title: "Oefenopdracht: Ufw-regels op een Linux-firewall controleren"
-category: security
+category: oefenopdrachten
 subcategory: Firewall en poorten
 description: Lees de actieve ufw-firewallregels op een Linux-systeem en beoordeel of elke open poort nodig is.
 kind: template
@@ -452,7 +452,7 @@ Je hebt een beoordeeld overzicht van de ufw-regels met een lijst van regels om t
 ---
 id: oefen-sec-ss-poorten
 title: "Oefenopdracht: Open TCP- en UDP-poorten op Linux documenteren"
-category: security
+category: oefenopdrachten
 subcategory: Firewall en poorten
 description: Leg vast welke TCP- en UDP-poorten een Linux-systeem open heeft en welke dienst erop draait, als basis voor firewallbeleid.
 kind: template
@@ -493,7 +493,7 @@ Je hebt een documentatietabel van open poorten die je als basis voor het firewal
 ---
 id: oefen-sec-updatehistorie
 title: "Oefenopdracht: Recente Windows-updates controleren"
-category: security
+category: oefenopdrachten
 subcategory: Kwetsbaarheden en patchen
 description: Controleer welke beveiligingsupdates een Windows-computer recent heeft gekregen en wanneer, zodat je achterstand zichtbaar wordt.
 kind: template
@@ -534,7 +534,7 @@ Je weet hoe actueel de computer is en of de patchtermijn wordt gehaald.
 ---
 id: oefen-sec-apt-updates
 title: "Oefenopdracht: Beschikbare beveiligingsupdates op Debian of Ubuntu controleren"
-category: security
+category: oefenopdrachten
 subcategory: Kwetsbaarheden en patchen
 description: Lijst de pakketten met beschikbare updates op een Debian- of Ubuntu-systeem en bepaal welke beveiligingsupdates eerst moeten.
 kind: template
@@ -575,7 +575,7 @@ Je hebt een geprioriteerde lijst van pakketupdates, met de beveiligingsupdates e
 ---
 id: oefen-sec-software-inventaris
 title: "Oefenopdracht: Softwareinventaris van een Windows-computer maken"
-category: security
+category: oefenopdrachten
 subcategory: Kwetsbaarheden en patchen
 description: Maak een lijst van geïnstalleerde software op een Windows-computer, zodat verouderde programma's met kwetsbaarheden zichtbaar worden.
 kind: template
@@ -616,7 +616,7 @@ Je hebt een vergelijkbare softwareinventaris en een korte lijst van programma's 
 ---
 id: oefen-sec-kwetsbaarheden-prioriteren
 title: "Oefenopdracht: Kwetsbaarheden prioriteren op ernst en bereik"
-category: security
+category: oefenopdrachten
 subcategory: Kwetsbaarheden en patchen
 description: Rangschik gevonden kwetsbaarheden op ernst en bereikbaarheid, zodat patches eerst gaan waar het risico het grootst is.
 kind: template
@@ -651,7 +651,7 @@ Je hebt een geprioriteerde patchlijst waarin bereikbaarheid en ernst samen zijn 
 ---
 id: oefen-sec-incident-logboek
 title: "Oefenopdracht: Een incidentlogboek opstellen tijdens een beveiligingsincident"
-category: security
+category: oefenopdrachten
 subcategory: Incidentrespons
 description: Leg tijdens een beveiligingsincident elke gebeurtenis, beslissing en handeling vast in een logboek met tijdstempels.
 kind: template
@@ -686,7 +686,7 @@ Je hebt een sluitende tijdlijn van een fictief incident die je als sjabloon voor
 ---
 id: oefen-sec-processen-triage
 title: "Oefenopdracht: Verdachte processen op een Windows-computer triageren"
-category: security
+category: oefenopdrachten
 subcategory: Incidentrespons
 description: Bekijk de processen met het hoogste verbruik op een Windows-computer en bepaal of een proces onderzocht moet worden, zonder het te stoppen.
 kind: template
@@ -727,7 +727,7 @@ Je hebt een triagelijst van processen met een onderscheid tussen bekend, onbeken
 ---
 id: oefen-sec-testaccount-blokkeren
 title: "Oefenopdracht: Een testaccount tijdelijk blokkeren bij een vermoedelijk misbruik"
-category: security
+category: oefenopdrachten
 subcategory: Incidentrespons
 description: Oefen het blokkeren van een account op een eigen testcomputer, inclusief het controleren van het resultaat en het terugdraaien.
 kind: template
@@ -768,7 +768,7 @@ Je hebt een account geblokkeerd en hersteld, en weet hoe je dat in een echt inci
 ---
 id: oefen-sec-back-up-herstel
 title: "Oefenopdracht: Herstel van een back-up als onderdeel van incidentrespons"
-category: security
+category: oefenopdrachten
 subcategory: Incidentrespons
 description: Controleer of een back-up na een incident bruikbaar is door een herstel op een apart testsysteem uit te voeren en het resultaat vast te leggen.
 kind: template

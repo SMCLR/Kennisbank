@@ -1,7 +1,7 @@
 ---
 id: oefen-auto-ps-schijfruimte
 title: "Oefenopdracht: schijfruimte rapporteren met PowerShell"
-category: automatisering
+category: oefenopdrachten
 subcategory: PowerShell-scripts
 description: "Je schrijft een kort PowerShell-script dat de vrije en totale ruimte van alle vaste schijven in gigabytes toont."
 kind: template
@@ -43,7 +43,7 @@ Get-CimInstance -ClassName Win32_LogicalDisk -Filter "DriveType=3" |
 ---
 id: oefen-auto-ps-services
 title: "Oefenopdracht: services controleren en exporteren met PowerShell"
-category: automatisering
+category: oefenopdrachten
 subcategory: PowerShell-scripts
 description: "Je filtert Windows-services op status en starttype en slaat het overzicht op als CSV-bestand."
 kind: template
@@ -85,7 +85,7 @@ Get-Service |
 ---
 id: oefen-auto-ps-functies
 title: "Oefenopdracht: een herbruikbare functie met parameters schrijven"
-category: automatisering
+category: oefenopdrachten
 subcategory: PowerShell-scripts
 description: "Je bouwt een PowerShell-functie met een verplichte parameter die het aantal bestanden in een map teruggeeft."
 kind: template
@@ -133,7 +133,7 @@ Get-BestandsAantal -Pad "$env:USERPROFILE\Documents"
 ---
 id: oefen-auto-ps-logging
 title: "Oefenopdracht: logging toevoegen aan een PowerShell-script"
-category: automatisering
+category: oefenopdrachten
 subcategory: PowerShell-scripts
 description: "Je voegt een eenvoudige logfunctie toe aan een PowerShell-script zodat je later kunt nagaan wat er is gebeurd."
 kind: template
@@ -180,7 +180,7 @@ Write-Log -Bericht 'Script gestart'
 ---
 id: oefen-auto-bash-schijfruimte
 title: "Oefenopdracht: schijfgebruik controleren met een Bash-script"
-category: automatisering
+category: oefenopdrachten
 subcategory: Bash-scripts
 description: "Je schrijft een Bash-script dat waarschuwt wanneer een bestandssysteem boven een ingestelde drempel komt."
 kind: template
@@ -228,7 +228,7 @@ done
 ---
 id: oefen-auto-bash-argumenten
 title: "Oefenopdracht: argumenten en foutafhandeling in een Bash-script"
-category: automatisering
+category: oefenopdrachten
 subcategory: Bash-scripts
 description: "Je leest een mapnaam als argument, controleert de invoer en geeft bij fouten een duidelijke exitcode terug."
 kind: template
@@ -280,7 +280,7 @@ echo "Map $1 bevat $(ls -1 "$1" | wc -l) items"
 ---
 id: oefen-auto-bash-logbestanden
 title: "Oefenopdracht: oude logbestanden zoeken met find"
-category: automatisering
+category: oefenopdrachten
 subcategory: Bash-scripts
 description: "Je zoekt met find naar logbestanden die ouder zijn dan dertig dagen, zonder ze te verwijderen."
 kind: template
@@ -319,7 +319,7 @@ find /var/log -type f -name "*.log" -mtime +30 -print
 ---
 id: oefen-auto-bash-lussen
 title: "Oefenopdracht: bestanden verwerken met een lus in Bash"
-category: automatisering
+category: oefenopdrachten
 subcategory: Bash-scripts
 description: "Je loopt met een for-lus over tekstbestanden in je thuismap en toont het aantal regels per bestand."
 kind: template
@@ -365,7 +365,7 @@ done
 ---
 id: oefen-auto-task-schtasks
 title: "Oefenopdracht: een geplande taak inspecteren met schtasks"
-category: automatisering
+category: oefenopdrachten
 subcategory: Taakplanning
 description: "Je leest met schtasks de instellingen en de volgende starttijd van geplande taken op Windows uit."
 kind: template
@@ -406,7 +406,7 @@ schtasks /Query /FO LIST /V |
 ---
 id: oefen-auto-task-aanmaken
 title: "Oefenopdracht: een dagelijkse taak aanmaken en controleren"
-category: automatisering
+category: oefenopdrachten
 subcategory: Taakplanning
 description: "Je maakt met schtasks een dagelijkse taak die een PowerShell-script start en controleert of de taak bestaat."
 kind: template
@@ -445,7 +445,7 @@ schtasks /Create /TN "OefenSchijfcheck" /TR "powershell.exe -NoProfile -File C:\
 ---
 id: oefen-auto-cron-overzicht
 title: "Oefenopdracht: cron-taken lezen en beoordelen"
-category: automatisering
+category: oefenopdrachten
 subcategory: Taakplanning
 description: "Je leest de cron-tabel van een Linux-gebruiker en leert de vijf tijdvelden te ontcijferen."
 kind: template
@@ -484,7 +484,7 @@ crontab -l
 ---
 id: oefen-auto-task-logs
 title: "Oefenopdracht: uitvoer van een geplande taak vastleggen"
-category: automatisering
+category: oefenopdrachten
 subcategory: Taakplanning
 description: "Je legt met Start-Transcript de uitvoer van een geplande PowerShell-taak vast in een logbestand."
 kind: template
@@ -526,7 +526,7 @@ Stop-Transcript
 ---
 id: oefen-auto-api-get
 title: "Oefenopdracht: gegevens ophalen uit een REST-API met PowerShell"
-category: automatisering
+category: oefenopdrachten
 subcategory: API's en JSON
 description: "Je haalt met Invoke-RestMethod gegevens op uit een REST-API en toont de eerste vijf resultaten."
 kind: template
@@ -566,7 +566,7 @@ $antwoord | Select-Object -First 5
 ---
 id: oefen-auto-json-powershell
 title: "Oefenopdracht: JSON-bestand inlezen en filteren met PowerShell"
-category: automatisering
+category: oefenopdrachten
 subcategory: API's en JSON
 description: "Je leest een JSON-configuratiebestand in met PowerShell en filtert de ingeschakelde onderdelen."
 kind: template
@@ -608,7 +608,7 @@ $config.services |
 ---
 id: oefen-auto-json-jq
 title: "Oefenopdracht: JSON-antwoord filteren met jq"
-category: automatisering
+category: oefenopdrachten
 subcategory: API's en JSON
 description: "Je filtert een JSON-bestand met jq zodat alleen de naam en status per item overblijven."
 kind: template
@@ -647,7 +647,7 @@ jq '.[] | {naam: .name, status: .status}' items.json
 ---
 id: oefen-auto-api-foutcodes
 title: "Oefenopdracht: HTTP-statuscodes controleren bij een API-aanroep"
-category: automatisering
+category: oefenopdrachten
 subcategory: API's en JSON
 description: "Je vangt fouten van een API-aanroep af met try en catch en toont de HTTP-statuscode in je script."
 kind: template
@@ -692,7 +692,7 @@ catch {
 ---
 id: oefen-auto-config-git
 title: "Oefenopdracht: configuratiewijzigingen bijhouden met Git"
-category: automatisering
+category: oefenopdrachten
 subcategory: Configuratiebeheer
 description: "Je zet een configuratiemap onder versiebeheer met Git en legt je eerste wijziging vast in een commit."
 kind: template
@@ -733,7 +733,7 @@ git commit -m "Basisconfiguratie vastgelegd"
 ---
 id: oefen-auto-config-vergelijken
 title: "Oefenopdracht: twee configuratiebestanden vergelijken"
-category: automatisering
+category: oefenopdrachten
 subcategory: Configuratiebeheer
 description: "Je vergelijkt een oud en een nieuw configuratiebestand regel voor regel en leest het verschil af."
 kind: template
@@ -772,7 +772,7 @@ diff -u oud.conf nieuw.conf
 ---
 id: oefen-auto-config-hash
 title: "Oefenopdracht: integriteit van configuratiebestanden controleren met hashes"
-category: automatisering
+category: oefenopdrachten
 subcategory: Configuratiebeheer
 description: "Je berekent een SHA256-hash van een configuratiebestand en vergelijkt die later om wijzigingen te ontdekken."
 kind: template
@@ -811,7 +811,7 @@ Get-FileHash -Algorithm SHA256 -Path '.\app.config' | Format-List Algorithm, Has
 ---
 id: oefen-auto-config-baseline
 title: "Oefenopdracht: een configuratiebaseline vastleggen en terugzetten"
-category: automatisering
+category: oefenopdrachten
 subcategory: Configuratiebeheer
 description: "Je legt een werkende configuratie vast als Git-tag en zet een bestand daarna terug naar die versie."
 kind: template
