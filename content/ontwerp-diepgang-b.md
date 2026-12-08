@@ -922,7 +922,7 @@ De klant moet na de presentatie begrijpen wat er gebeurt, wat het oplevert, wat 
 ## Wanneer gebruik je dit?
 
 - Bij de oplevering of een adviespresentatie aan een directie, afdelingshoofd of eigenaar van een klein bedrijf.
-- Bij een examenpresentatie waarin je een oplossing toelicht aan een niet-technische beoordelaar.
+- Bij een presentatie waarin je een oplossing toelicht aan een niet-technische beoordelaar.
 
 ## Voorbereiding
 
@@ -1239,7 +1239,7 @@ Een wijzigingskalender toont alle geplande wijzigingen en onderhoudsvensters op 
 ## Wanneer gebruik je dit?
 
 - Meerdere teams voeren wijzigingen uit op dezelfde omgeving.
-- Er zijn vaste piekmomenten (maandafsluiting, jaarafsluiting, verkoopactie, examens).
+- Er zijn vaste piekmomenten (maandafsluiting, jaarafsluiting, verkoopactie, toetsen).
 - Een eerdere wijziging ging mis doordat een andere wijziging tegelijk liep.
 
 ## Wat staat in de kalender

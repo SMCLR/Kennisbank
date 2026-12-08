@@ -324,7 +324,7 @@ Selecteer per project de relevante kwaliteitsattributen en maak elke eis SMART (
 | Uitwisselbaarheid / Compatibiliteit | Co-existentie, interoperabiliteit | "Moet koppelen met onze AD" | Authenticatie ondersteunt SAML 2.0 en OpenID Connect tegen Entra ID / ADFS |
 | Overdraagbaarheid / Flexibiliteit | Installeerbaarheid, vervangbaarheid, schaalbaarheid | "Moet later kunnen meegroeien" | Horizontaal schaalbaar van 2 naar 6 applicatie-nodes zonder herontwerp van netwerk of opslag |
 
-> [!VERIFIEER] In de herziene editie ISO/IEC 25010:2023 zijn enkele benamingen aangescherpt (zoals *Interaction capability* in plaats van *Usability*, *Flexibility* naast schaalbaarheid en toevoeging van *Safety* als negende hoofdcategorie); stem af welke editie jouw organisatie of examenopdracht hanteert.
+> [!VERIFIEER] In de herziene editie ISO/IEC 25010:2023 zijn enkele benamingen aangescherpt (zoals *Interaction capability* in plaats van *Usability*, *Flexibility* naast schaalbaarheid en toevoeging van *Safety* als negende hoofdcategorie); stem af welke editie jouw organisatie of oefenopdracht hanteert.
 
 ### Herbruikbaar NFR-sjabloon voor technisch ontwerp
 

@@ -1102,7 +1102,7 @@ Daarvoor schakel je **Loopback Processing** in op een GPO gekoppeld aan de **com
 
 | Modus | Gedrag | Wanneer gebruiken? |
 | --- | --- | --- |
-| **Replace** | Negeert de normale gebruikers-GPO's uit de gebruikers-OU volledig; alleen de *User Configuration* van GPO's op de computer-OU wordt toegepast. | Kiosk-pc's, examen- of vergadercomputers en streng afgeschermde RDS-servers waar geen normale kantoor-GPO's mogen lekken. |
+| **Replace** | Negeert de normale gebruikers-GPO's uit de gebruikers-OU volledig; alleen de *User Configuration* van GPO's op de computer-OU wordt toegepast. | Kiosk-pc's, toets- of vergadercomputers en streng afgeschermde RDS-servers waar geen normale kantoor-GPO's mogen lekken. |
 | **Merge** | Past eerst de normale gebruikers-GPO's toe en daarna de *User Configuration* van de computer-OU. Bij conflicten wint de computer-OU. | RDS-servers waar gebruikers hun reguliere instellingen behouden, aangevuld met enkele specifieke RDS-aanpassingen. |
 
 ## WMI-filters bouwen en vooraf testen

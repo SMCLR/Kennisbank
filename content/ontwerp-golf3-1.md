@@ -340,7 +340,7 @@ source: ISO/IEC 25010 Softwarekwaliteitsmodel | https://www.iso.org | unverified
 
 ## Doel
 
-Gebruik dit sjabloon wanneer je voor een organisatie of examenopdracht meerdere softwarepakketten objectief moet vergelijken en een onderbouwd keuzeadvies moet schrijven. Door de vergelijking direct te koppelen aan het Programma van Eisen (PvE) voorkom je subjectieve keuzes op basis van verkooppraatjes of alleen de laagste aanschafprijs.
+Gebruik dit sjabloon wanneer je voor een organisatie of oefenopdracht meerdere softwarepakketten objectief moet vergelijken en een onderbouwd keuzeadvies moet schrijven. Door de vergelijking direct te koppelen aan het Programma van Eisen (PvE) voorkom je subjectieve keuzes op basis van verkooppraatjes of alleen de laagste aanschafprijs.
 
 ## Stappen en gewogen beslissingsmatrix
 

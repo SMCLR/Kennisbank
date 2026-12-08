@@ -521,7 +521,7 @@ source: Cisco IOS Configuration Guides (LAN Switching, IP Addressing, NAT en Sec
 
 ## Doel
 
-Dit sjabloon biedt een volledig, samenhangend startpunt voor een klein kantoornetwerk met één Cisco-router (`R1-KANTOOR`) en één Cisco Catalyst Layer 2-switch (`SW1-KANTOOR`). Je gebruikt dit sjabloon in practica, examencases of bij het inrichten van een kleine vestiging door de adressen, hostnamen en wachtwoorden aan te passen aan je eigen IP-plan.
+Dit sjabloon biedt een volledig, samenhangend startpunt voor een klein kantoornetwerk met één Cisco-router (`R1-KANTOOR`) en één Cisco Catalyst Layer 2-switch (`SW1-KANTOOR`). Je gebruikt dit sjabloon in practica, toetscases of bij het inrichten van een kleine vestiging door de adressen, hostnamen en wachtwoorden aan te passen aan je eigen IP-plan.
 
 ## Voorbeeldtopologie en IP-plan
 

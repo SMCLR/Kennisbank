@@ -2643,7 +2643,7 @@ Normaliseren is het opdelen van gegevens in tabellen zodat elk feit maar op een 
 
 ## Wanneer gebruik je dit?
 
-- Je oefent voor een opdracht of examen over datamodellen.
+- Je oefent voor een opdracht of toets over datamodellen.
 - Je beoordeelt of een bestaande tabel te veel herhaalt.
 - Je zet een Excel-lijst om naar een database.
 

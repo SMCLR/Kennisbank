@@ -110,6 +110,12 @@
     if (s === ':wiki') return 'wiki';
     if (s === '(sharepoint)' || s === '"sharepoint"') return 'sharepoint';
     if (s === 'lester' || s === 'koekje' || s === 'friesland') return s;
+    if (s === '888' || s === ':teletext') return 'teletext';
+    if (s === ':bauhaus' || s === 'kandinsky') return 'bauhaus';
+    if (s === '1984' || s === ':mac') return 'macclassic';
+    if (s === ':hifi' || s === 'cassette') return 'hifi';
+    if (s === ':washi' || s === 'origami') return 'washi';
+    if (s === ':deco' || s === 'gatsby') return 'deco';
     return null;
   }
   function recordHist(q) {
@@ -135,7 +141,13 @@
     koekje: 'Handheld',
     friesland: 'Stadsmagazine',
     wiki: 'Encyclopedie',
-    sharepoint: 'Intranet'
+    sharepoint: 'Intranet',
+    teletext: 'Teletekst',
+    bauhaus: 'Bauhaus',
+    macclassic: 'Mac OS 1984',
+    hifi: 'Hi-Fi Deck',
+    washi: 'Washi Papier',
+    deco: 'Art Deco'
   };
   // Elke geheime stijl heeft een eigen Engelse sitenaam (titelbalk, kop en tabbladtitel).
   var DEFAULT_SITE_NAME = 'Technical Reference';
@@ -149,7 +161,13 @@
     koekje: 'Pocket Quest',
     friesland: 'The Frisian Times',
     wiki: 'The Open Atlas',
-    sharepoint: 'Bright Harbor'
+    sharepoint: 'Bright Harbor',
+    teletext: 'TELETEXT 101',
+    bauhaus: 'BAUHAUS ARCHIV',
+    macclassic: 'System 1.0',
+    hifi: 'HI-FI DECK 88',
+    washi: 'WASHI FOLIO',
+    deco: 'THE METROPOLIS'
   };
   function siteName() {
     var t = document.documentElement.getAttribute('data-theme');
@@ -165,7 +183,11 @@
     var i = document.title.lastIndexOf(' – ');
     document.title = i >= 0 ? document.title.slice(0, i) + ' – ' + name : name;
   }
-  var SECRET_ORDER = ['blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist', 'lester', 'koekje', 'friesland', 'wiki', 'sharepoint'];
+  var SECRET_ORDER = [
+    'blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist',
+    'lester', 'koekje', 'friesland', 'wiki', 'sharepoint',
+    'teletext', 'bauhaus', 'macclassic', 'hifi', 'washi', 'deco'
+  ];
   function isSecretTheme(t) { return Object.prototype.hasOwnProperty.call(SECRET_THEMES, t); }
   function isValidTheme(t) { return Object.prototype.hasOwnProperty.call(THEME_NAMES, t) || isSecretTheme(t); }
   function themeLabel(t) { return THEME_NAMES[t] || SECRET_THEMES[t] || 'Klassiek'; }

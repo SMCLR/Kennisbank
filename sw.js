@@ -1,5 +1,5 @@
 /* Service worker: network-first met cache-fallback voor same-origin GET. */
-var CACHE = 'tkb-shell-v27';
+var CACHE = 'tkb-shell-v28';
 var SHELL = [
   './', './index.html', './css/app.css', './css/secret.css', './js/core.js', './js/app.js', './js/theme-init.js',
   './data/articles.js', './manifest.webmanifest', './icons/icon.svg'

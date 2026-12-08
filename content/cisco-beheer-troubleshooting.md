@@ -3201,7 +3201,7 @@ source: Algemene netwerkterminologie en Cisco-documentatie | https://www.cisco.c
 
 ## Doel
 
-Een snelle naslag voor afkortingen die je tegenkomt in Cisco-documentatie, CLI-uitvoer en examens.
+Een snelle naslag voor afkortingen die je tegenkomt in Cisco-documentatie, CLI-uitvoer en toetsen.
 
 ## Lijst
 
@@ -3362,13 +3362,13 @@ id: cisco-certificeringen-overzicht
 title: Cisco-certificeringen: algemeen overzicht van niveaus
 category: cisco
 subcategory: Naslag
-description: Feitelijk, algemeen overzicht van de Cisco-certificeringsniveaus (Associate, Professional, Expert) en waar je voor actuele examens en voorwaarden terecht kunt.
+description: Feitelijk, algemeen overzicht van de Cisco-certificeringsniveaus (Associate, Professional, Expert) en waar je voor actuele toetsen en voorwaarden terecht kunt.
 kind: reference
 platform: Algemeen
 version: Algemeen; certificeringsstructuur wijzigt periodiek
 difficulty: beginner
 tech: [Cisco]
-tags: [cisco, certificering, certificeringen, ccna, ccnp, ccie, cct, examen, associate, professional, expert, studiepad, loopbaan, 200-301]
+tags: [cisco, certificering, certificeringen, ccna, ccnp, ccie, cct, toets, associate, professional, expert, studiepad, loopbaan, 200-301]
 wp: [B1-K1-W2]
 related: [cisco-woordenlijst-afkortingen, cisco-lab-sjabloon-vlsm-ip-plan, cisco-ios-switch-basis]
 rights: Geen
@@ -3379,9 +3379,9 @@ source: Cisco Learning and Certifications | https://www.cisco.com/ | unverified 
 
 ## Doel
 
-Een korte, algemene oriëntatie op de Cisco-certificeringsniveaus. De exacte examens, codes, voorwaarden en kosten wijzigen regelmatig. Raadpleeg daarom altijd de actuele officiële pagina van Cisco.
+Een korte, algemene oriëntatie op de Cisco-certificeringsniveaus. De exacte toetsen, codes, voorwaarden en kosten wijzigen regelmatig. Raadpleeg daarom altijd de actuele officiële pagina van Cisco.
 
-> [!VERIFIEER] Dit artikel beschrijft alleen de algemene structuur. Examencodes, examenonderwerpen, geldigheidsduur en prijzen zijn niet gecontroleerd tegen de actuele bron. Controleer ze op de officiële Cisco-site voordat je een studiepad kiest.
+> [!VERIFIEER] Dit artikel beschrijft alleen de algemene structuur. Toetscodes, toetsonderwerpen, geldigheidsduur en prijzen zijn niet gecontroleerd tegen de actuele bron. Controleer ze op de officiële Cisco-site voordat je een studiepad kiest.
 
 ## Niveaus in grote lijnen
 
@@ -3390,7 +3390,7 @@ Een korte, algemene oriëntatie op de Cisco-certificeringsniveaus. De exacte exa
 | Entry | Basisvaardigheden voor technici | Eerste stappen in IT-support of installatie |
 | Associate (CCNA) | Brede basis in netwerken: switching, routing, IP-diensten, beveiliging, automatisering | Netwerkbeheerders en studenten in opleiding |
 | Professional (CCNP) | Verdieping op een specialisatie, bijvoorbeeld enterprise-netwerken, beveiliging, datacenter of service provider | Ervaren netwerkbeheerders en engineers |
-| Expert (CCIE) | Hoogste technisch niveau met een praktijkexamen op een specialisatie | Senior-engineers en architecten |
+| Expert (CCIE) | Hoogste technisch niveau met een praktijktoets op een specialisatie | Senior-engineers en architecten |
 
 ## CCNA in de praktijk
 
@@ -3399,10 +3399,10 @@ Het CCNA-niveau dekt de onderwerpen waar deze kennisbank veel over bevat: IP-adr
 ## Werkwijze voor een studiepad
 
 1. Bepaal je doel: beheer, ontwerp of beveiliging.
-2. Controleer op de officiële site welke examens daarbij horen en wat het examenprofiel is.
+2. Controleer op de officiële site welke toetsen daarbij horen en wat het toetsprofiel is.
 3. Bouw ervaring met labs in een simulator of op fysieke apparatuur.
 4. Maak oefentoetsen en noteer zwakke onderwerpen.
-5. Plan het examen en controleer de voorwaarden (identiteitsbewijs, examencentrum, online toezicht).
+5. Plan het toets en controleer de voorwaarden (identiteitsbewijs, testcentrum, online toezicht).
 
 ## Controle achteraf
 
@@ -3410,7 +3410,7 @@ Houd de geldigheidsdatum van je certificering bij en plan tijdig verlenging of e
 
 ## Veelvoorkomende fouten
 
-- Een studieboek van een oudere examenversie gebruiken zonder te controleren wat er is veranderd.
+- Een studieboek van een oudere versie gebruiken zonder te controleren wat er is veranderd.
 - Alleen theorie leren en niet oefenen in een lab.
 - Aannemen dat een certificaat een vervanging is voor praktijkervaring: beide vullen elkaar aan.
-- Informatie over examenvoorwaarden van een niet-officiële bron overnemen.
+- Informatie over toetsvoorwaarden van een niet-officiële bron overnemen.

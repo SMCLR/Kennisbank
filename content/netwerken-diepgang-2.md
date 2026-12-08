@@ -22,7 +22,7 @@ Encapsulatie is het inpakken van data: elke laag voegt een eigen header toe (Eth
 
 - Je moet uitleggen waarom een pakket in Wireshark meerdere headers heeft.
 - Je zoekt een fout en wilt weten op welke laag een adres of poort thuishoort (MAC op laag 2, IP op laag 3, poort op laag 4).
-- Je beantwoordt examenvragen over PDU-namen.
+- Je beantwoordt oefenvragen over PDU-namen.
 
 ## De PDU-namen
 
@@ -34,7 +34,7 @@ Encapsulatie is het inpakken van data: elke laag voegt een eigen header toe (Eth
 | 2 Datalink | Netwerktoegang | frame | MAC-adres |
 | 1 Fysiek | Netwerktoegang | bits | geen |
 
-> [!INFO] De naamgeving is niet overal strikt. In dagelijks gebruik zegt men "pakket" voor bijna alles. In examens en documentatie hoort bij laag 4 "segment" (TCP) en bij laag 2 "frame".
+> [!INFO] De naamgeving is niet overal strikt. In dagelijks gebruik zegt men "pakket" voor bijna alles. In toetsen en documentatie hoort bij laag 4 "segment" (TCP) en bij laag 2 "frame".
 
 ## Voorbeeld: een HTTP-verzoek over Ethernet
 
@@ -795,7 +795,7 @@ kind: reference
 platform: Algemeen
 difficulty: beginner
 tech: [IPv4, CIDR]
-tags: [adresklassen, classful, klasse a, klasse b, klasse c, klasse d, klasse e, standaardmasker, cidr, classless, 127, loopback, multicast, experimenteel, ip-adres, examen]
+tags: [adresklassen, classful, klasse a, klasse b, klasse c, klasse d, klasse e, standaardmasker, cidr, classless, 127, loopback, multicast, experimenteel, ip-adres, toets]
 wp: [B1-K1-W1, B1-K2-W1]
 related: [subnetting-cidr, ip-bereiken-rfc1918-apipa-loopback, subnetting-oefenreeks-met-antwoorden, multicast-broadcast-unicast-uitleg]
 status: official
@@ -859,7 +859,7 @@ Controleer van elk adres in een ontwerp het prefix expliciet (`/24`, `/22`) en n
 
 ## Waarschuwingen
 
-> [!INFO] Gebruik de klasse alleen voor examenvragen of het lezen van oude documentatie, niet voor het ontwerpen van nieuwe netwerken.
+> [!INFO] Gebruik de klasse alleen voor oefenvragen of het lezen van oude documentatie, niet voor het ontwerpen van nieuwe netwerken.
 ---
 id: special-use-ipv4-adressen-overzicht
 title: Special-use IPv4-adressen: documentatie-, test- en gereserveerde bereiken
@@ -3031,7 +3031,7 @@ source: IEEE 802.3 Ethernet (CSMA/CD in half-duplex) | https://www.ieee802.org/3
 ---
 ## Doel
 
-Twee begrippen die vaak in examens en bij netwerkontwerp terugkomen: het collision domain (waar frames kunnen botsen) en het broadcast domain (waar een broadcast binnenkomt).
+Twee begrippen die vaak in toetsen en bij netwerkontwerp terugkomen: het collision domain (waar frames kunnen botsen) en het broadcast domain (waar een broadcast binnenkomt).
 
 ## Begrippen
 
@@ -3056,7 +3056,7 @@ Een netwerk: een router met twee interfaces; aan elke interface een switch met 4
 - Broadcast domains: 2 (een per routerinterface).
 - Collision domains: elke koppeling is een eigen domein, dus 4 computers + 1 routerpoort per switch = 5 per switch, samen 10 (de router- en switchpoort van dezelfde koppeling tellen als 1).
 
-> [!INFO] Tellen wisselt per bron (sommige tellen een koppeling als 1, anderen niet). Controleer de tel-regel van je cursus of examen.
+> [!INFO] Tellen wisselt per bron (sommige tellen een koppeling als 1, anderen niet). Controleer de tel-regel van je cursus of toets.
 
 ## Waarom het ertoe doet
 

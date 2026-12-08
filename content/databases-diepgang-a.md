@@ -3196,7 +3196,7 @@ kind: procedure
 platform: MySQL / MariaDB, SQL Server
 difficulty: gemiddeld
 tech: [SQL, MySQL, T-SQL]
-tags: [oefenen, oefenschema, oefenvragen, sql oefeningen, klanten orders producten, join, group by, having, subquery, window function, oefenopdrachten, voorbeelddatabase, sql leren, examenvoorbereiding, uitwerking]
+tags: [oefenen, oefenschema, oefenvragen, sql oefeningen, klanten orders producten, join, group by, having, subquery, window function, oefenopdrachten, voorbeelddatabase, sql leren, toetsvoorbereiding, uitwerking]
 wp: [P2-K1-W3, B1-K2-W2]
 related: [sql-select-basis, sql-join-group-by-having, sql-subqueries-cte-window-functions, sql-exists-in-anti-join-vergelijking, sql-case-expressies, sql-aggregaties-string-agg-rollup]
 status: general

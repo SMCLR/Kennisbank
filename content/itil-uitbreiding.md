@@ -600,7 +600,7 @@ Alle geplande wijzigingen komen samen in het **Change Schedule** (wijzigingskale
 1. **Conflicten voorkomen**: niet tegelijk de core-switch herstarten terwijl het databaseteam een migratie uitvoert.
 2. **Transparantie voor de servicedesk**: als er maandagochtend storingen binnenkomen, ziet de 1e lijn direct welke wijzigingen in het weekend zijn doorgevoerd.
 
-Tijdens bedrijfskritieke momenten (zoals financiële jaarafsluiting, piekverkoop of examenweken) kan een **Change Freeze** gelden: alleen noodwijzigingen zijn dan nog toegestaan.
+Tijdens bedrijfskritieke momenten (zoals financiële jaarafsluiting, piekverkoop of piekweken) kan een **Change Freeze** gelden: alleen noodwijzigingen zijn dan nog toegestaan.
 
 ## Risico-inschatting en backoutplan
 

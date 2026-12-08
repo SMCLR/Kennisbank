@@ -3459,7 +3459,7 @@ platform: Cisco IOS / IOS XE of Packet Tracer
 version: Labopdrachten; interfacenamen aanpassen aan het model
 difficulty: gemiddeld
 tech: [Cisco IOS, Routing, Lab]
-tags: [oefenopdrachten, lab, ccna, routing oefenen, packet tracer, statische routes, ospf lab, cost, floating static, fouten zoeken, opdrachten, oefening, examen voorbereiding]
+tags: [oefenopdrachten, lab, ccna, routing oefenen, packet tracer, statische routes, ospf lab, cost, floating static, fouten zoeken, opdrachten, oefening, toets voorbereiding]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [cisco-routing-lab-topologie, cisco-statische-routes-default-route, cisco-ospfv2-single-area-config, cisco-ospf-cost-reference-bandwidth, cisco-floating-static-route, cisco-routing-diagnosepad]
 rights: Privileged EXEC en global configuration op labapparatuur

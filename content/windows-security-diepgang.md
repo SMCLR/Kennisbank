@@ -1035,7 +1035,7 @@ Een standaard Windows-installatie is afgestemd op brede compatibiliteit, niet op
 
 - Bij het opzetten of aanscherpen van een centrale beveiligingsstandaard voor Windows 10/11-werkplekken en Windows-servers.
 - Wanneer je bestaande (historisch gegroeide) GPO's wilt vergelijken met de actuele aanbevelingen van Microsoft.
-- Bij het documenteren en verantwoorden van bewuste afwijkingen (uitzonderingen) voor een audit of examenopdracht.
+- Bij het documenteren en verantwoorden van bewuste afwijkingen (uitzonderingen) voor een audit of oefenopdracht.
 
 ## Wat zijn Microsoft Security Baselines, Policy Analyzer en LGPO?
 

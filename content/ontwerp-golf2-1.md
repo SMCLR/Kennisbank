@@ -66,7 +66,7 @@ identity_architecture:
     auth_method_break_glass: FIDO2 hardware key
 ```
 
-> [!VERIFIEER] Functies zoals Conditional Access, geautomatiseerde SCIM-provisioning en Entra ID Protection vereisen specifieke licenties (zoals Entra ID P1 of P2). Controleer vooraf welke licentietier in de klant- of examenomgeving beschikbaar is.
+> [!VERIFIEER] Functies zoals Conditional Access, geautomatiseerde SCIM-provisioning en Entra ID Protection vereisen specifieke licenties (zoals Entra ID P1 of P2). Controleer vooraf welke licentietier in de klant- of toetsomgeving beschikbaar is.
 
 ## Voorbeeld
 

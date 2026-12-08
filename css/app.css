@@ -157,7 +157,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light; -webkit-text-size-adjust: 100%; }
-:root[data-theme="night"], :root[data-theme="terminal"], :root[data-theme="blueprint"], :root[data-theme="cyberpunk"] { color-scheme: dark; }
+:root[data-theme="night"], :root[data-theme="terminal"], :root[data-theme="blueprint"], :root[data-theme="cyberpunk"], :root[data-theme="teletext"], :root[data-theme="deco"] { color-scheme: dark; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font); transition: background-color .18s ease, color .18s ease; }
 ::selection { background: var(--accent); color: var(--accent-fg); }

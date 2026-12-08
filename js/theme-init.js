@@ -11,7 +11,7 @@
     var authed = false;
     try { authed = sessionStorage.getItem('tkb.auth.v1') === '1'; } catch (e) { authed = false; }
     if (!authed && !/^(classic|night|ocean|forest|lilac|sunset|terminal)$/.test(t || '')) t = 'classic';
-    if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|blueprint|newspaper|cyberpunk|retro95|brutalist|lester|koekje|friesland|wiki|sharepoint)$/.test(t || '')) t = 'classic';
+    if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|blueprint|newspaper|cyberpunk|retro95|brutalist|lester|koekje|friesland|wiki|sharepoint|teletext|bauhaus|macclassic|hifi|washi|deco)$/.test(t || '')) t = 'classic';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) { document.documentElement.setAttribute('data-theme', 'classic'); }
 })();

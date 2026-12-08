@@ -662,7 +662,7 @@ source: Netgate pfSense Documentation | https://docs.netgate.com/pfsense/en/late
 
 ## Doel
 
-OPNsense en pfSense zijn veelgebruikte open-source firewalls gebaseerd op FreeBSD en het stateful packetfilter **pf**. Ze draaien zowel op fysieke appliances als in virtuele machines (Hyper-V, VMware, Proxmox) en zijn ideaal voor mkb-netwerken, filialen en realistische stage- en examenoefenomgevingen. Deze procedure brengt een vers geïnstalleerde firewall naar een veilige, werkbare basisconfiguratie met WAN, LAN en een gesegmenteerde DMZ.
+OPNsense en pfSense zijn veelgebruikte open-source firewalls gebaseerd op FreeBSD en het stateful packetfilter **pf**. Ze draaien zowel op fysieke appliances als in virtuele machines (Hyper-V, VMware, Proxmox) en zijn ideaal voor mkb-netwerken, filialen en realistische stage- en toetsoefenomgevingen. Deze procedure brengt een vers geïnstalleerde firewall naar een veilige, werkbare basisconfiguratie met WAN, LAN en een gesegmenteerde DMZ.
 
 ## Wanneer gebruik je dit?
 
@@ -1176,7 +1176,7 @@ Een **Autonomous System (AS)** is een verzameling netwerken onder één technisc
 - **Metriek**: aantal hops (routers), met een hard maximum van **15 hops** (`16` betekent onbereikbaar).
 - **Updates**: stuurt periodiek (elke 30 seconden) routes naar buren (RIPv2 via multicast `224.0.0.9`, UDP poort `520`).
 - **Luspreventie**: **Split Horizon** (stuur een geleerde route niet terug over dezelfde interface), **Route Poisoning** (markeer uitgevallen route met hop count 16), **Poison Reverse** en **Hold-down timers**.
-- **Praktijk**: trage convergentie en beperkte schaal; in moderne netwerken vrijwel volledig vervangen door OSPF, maar belangrijk voor examenkennis en legacy-apparatuur.
+- **Praktijk**: trage convergentie en beperkte schaal; in moderne netwerken vrijwel volledig vervangen door OSPF, maar belangrijk voor kennis en legacy-apparatuur.
 
 ### 2. OSPF (Link-State)
 

@@ -8,7 +8,7 @@ kind: template
 platform: Windows 10/11, Windows Server, Linux
 difficulty: gemiddeld
 tech: [PowerShell, Bash, CSV]
-tags: [oefenopdracht, oefening, examen, gebruikers aanmaken, csv, import-csv, new-localuser, useradd, whatif, dry-run, validatie, beoordelingscriteria, exercise, bulk user creation, scripting opdracht, idempotent]
+tags: [oefenopdracht, oefening, toets, gebruikers aanmaken, csv, import-csv, new-localuser, useradd, whatif, dry-run, validatie, beoordelingscriteria, exercise, bulk user creation, scripting opdracht, idempotent]
 wp: [B1-K1-W3, B1-K2-W2]
 related: [powershell-gebruikers-uit-csv, powershell-shouldprocess-wijzigingen-veilig-uitvoeren, powershell-csv-json-xml-verwerken, csv-parsen-problemen-delimiter-encoding-bom]
 rights: Lokale beheerder (PowerShell) of root/sudo (Bash)
@@ -22,7 +22,7 @@ Dit is een oefenopdracht met volledige uitwerking. Je leert een CSV-bestand veil
 
 ## Wanneer gebruik je dit?
 
-- Je oefent voor een praktijkopdracht of examen waarin je een script moet schrijven en verdedigen.
+- Je oefent voor een praktijkopdracht of toets waarin je een script moet schrijven en verdedigen.
 - Je wilt een herbruikbaar patroon voor elke bulkimport: lezen, valideren, dry-run, uitvoeren, rapporteren.
 
 ## De opdracht
@@ -3572,7 +3572,7 @@ kind: template
 platform: Windows, Linux
 difficulty: gemiddeld
 tech: [PowerShell, Bash, systemd, webhook]
-tags: [oefenopdracht, oefening, examen, service monitor, monitoring, alert, webhook, get-service, systemctl is-active, statebestand, alertspam, exitcode, herstart, invoke-restmethod, curl, exercise, service check, melding, notificatie]
+tags: [oefenopdracht, oefening, toets, service monitor, monitoring, alert, webhook, get-service, systemctl is-active, statebestand, alertspam, exitcode, herstart, invoke-restmethod, curl, exercise, service check, melding, notificatie]
 wp: [B1-K1-W3, B1-K2-W2]
 related: [powershell-service-controle, bash-systeem-healthcheck-script-schijf-geheugen-load, bash-logfunctie-syslog-mail-alert-bij-fout, webhooks-event-driven-automatisering, monitoring-alerts-ontwerpen-ruis]
 rights: Rechten om services te lezen; herstarten vraagt beheerder of root
@@ -3746,7 +3746,7 @@ kind: template
 platform: Windows, Linux
 difficulty: gemiddeld
 tech: [PowerShell, CIM, Bash, CSV]
-tags: [oefenopdracht, oefening, examen, inventaris, csv export, get-ciminstance, win32_operatingsystem, win32_computersystem, win32_bios, export-csv, os-release, free, df, uptime, hardware inventaris, asset, exercise, computer inventarisatie, per computer foutafhandeling]
+tags: [oefenopdracht, oefening, toets, inventaris, csv export, get-ciminstance, win32_operatingsystem, win32_computersystem, win32_bios, export-csv, os-release, free, df, uptime, hardware inventaris, asset, exercise, computer inventarisatie, per computer foutafhandeling]
 wp: [B1-K1-W3, B1-K2-W2]
 related: [powershell-cim-wmi-systeeminventaris, linux-os-release-hostinventaris, powershell-pscustomobject-rapporten-bouwen, csv-parsen-problemen-delimiter-encoding-bom]
 rights: Leesrechten op de doelcomputers; voor remote CIM beheerrechten en WinRM
@@ -3884,7 +3884,7 @@ kind: template
 platform: Windows, Linux
 difficulty: gemiddeld
 tech: [PowerShell, Bash, find]
-tags: [oefenopdracht, oefening, examen, opschonen, cleanup, bestanden verwijderen, remove-item, find -delete, dry-run, whatif, vangrails, guardrails, symlink, junction, bestandsleeftijd, mtime, logging, exercise, veilig verwijderen, rm -rf risico]
+tags: [oefenopdracht, oefening, toets, opschonen, cleanup, bestanden verwijderen, remove-item, find -delete, dry-run, whatif, vangrails, guardrails, symlink, junction, bestandsleeftijd, mtime, logging, exercise, veilig verwijderen, rm -rf risico]
 wp: [B1-K1-W3, B1-K2-W2]
 related: [powershell-oude-bestanden-opruimen-whatif, powershell-shouldprocess-wijzigingen-veilig-uitvoeren, datum-en-tijd-in-scripts-iso-8601-tijdzones, oefening-back-up-met-rotatie]
 rights: Schrijfrechten op de doelmap
@@ -4041,7 +4041,7 @@ kind: template
 platform: Windows Server (AD), Linux
 difficulty: gemiddeld
 tech: [PowerShell, Active Directory, Bash, chage]
-tags: [oefenopdracht, oefening, examen, wachtwoord verloopt, password expiry, get-aduser, msDS-UserPasswordExpiryTimeComputed, passwordneverexpires, passwordlastset, chage -l, rapport, csv, fine-grained password policy, verlopen accounts, exercise, wachtwoord verloop rapport]
+tags: [oefenopdracht, oefening, toets, wachtwoord verloopt, password expiry, get-aduser, msDS-UserPasswordExpiryTimeComputed, passwordneverexpires, passwordlastset, chage -l, rapport, csv, fine-grained password policy, verlopen accounts, exercise, wachtwoord verloop rapport]
 wp: [B1-K1-W3, B1-K2-W2]
 related: [powershell-ad-rapportage-script, ad-laatste-logon-lastlogondate-lastlogontimestamp, linux-ops-account-expiry-exception, powershell-pscustomobject-rapporten-bouwen, datum-en-tijd-in-scripts-iso-8601-tijdzones]
 rights: Leesrechten in AD en de module ActiveDirectory (RSAT); root voor chage -l van andere gebruikers
@@ -4183,7 +4183,7 @@ kind: template
 platform: Windows, Linux
 difficulty: gemiddeld
 tech: [PowerShell, Python, REST, JSON, CSV]
-tags: [oefenopdracht, oefening, examen, rest api, invoke-restmethod, requests, json naar csv, token, bearer, time-out, retry, statuscode, 429, rapport, python http.server, mock api, exercise, api rapportage, validatie]
+tags: [oefenopdracht, oefening, toets, rest api, invoke-restmethod, requests, json naar csv, token, bearer, time-out, retry, statuscode, 429, rapport, python http.server, mock api, exercise, api rapportage, validatie]
 wp: [B1-K1-W3, B1-K2-W2]
 related: [powershell-rest-json, python-venv-pip-requests-json, api-paginering-beheerintegraties, python-http-retries-timeouts, http-statuscodes-rest]
 rights: Leestoegang tot de API met een token
