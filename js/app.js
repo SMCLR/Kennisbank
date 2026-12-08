@@ -336,10 +336,17 @@
     codeEl.value = '';
     codeEl.classList.remove('is-wrong');
   }
+  function hideCode() {
+    pendingTheme = null;
+    resetCode();
+    codeForm.hidden = true;
+    codeEl.blur();
+  }
   function unlockTheme(id) {
     if (!isSecretTheme(id)) return;
     pendingTheme = id;
     resetCode();
+    codeForm.hidden = false;
     codeEl.setAttribute('aria-label', 'Code voor ' + SECRET_THEMES[id]);
     codeEl.focus();
     toast('Voer de code in voor ' + SECRET_THEMES[id] + '.');
@@ -360,15 +367,13 @@
       toast('Onjuiste code.');
       return;
     }
-    pendingTheme = null;
-    resetCode();
-    codeEl.blur();
+    hideCode();
     gateSet(id);
     activateSecretTheme(id);
   });
   codeEl.addEventListener('input', function () { codeEl.classList.remove('is-wrong'); });
   codeEl.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { pendingTheme = null; resetCode(); codeEl.blur(); }
+    if (e.key === 'Escape') hideCode();
   });
 
   // Elke keer dat je een geheime stijl kiest, moet je de code opnieuw invoeren.
