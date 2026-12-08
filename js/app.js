@@ -13,7 +13,12 @@
   var LS_THEME = 'tkb.theme', LS_HIST = 'tkb.history.v1', LS_UNLOCKED = 'tkb.unlocked.v1', LS_MORE = 'tkb.more.v1';
   var DATA = (window.KB_DATA && Array.isArray(window.KB_DATA.articles)) ? window.KB_DATA : null;
   var CMDS = (DATA && Array.isArray(DATA.commands)) ? DATA.commands : [];
+  var CMDS_COUNT = DATA ? (typeof DATA.commandsCount === 'number' ? DATA.commandsCount : CMDS.length) : 0;
+  var CMDS_LOADED = !!(DATA && Array.isArray(DATA.commands));
+  var FULL_LOADED = !!(window.KB_DATA && Array.isArray(window.KB_DATA.articles));
+  var CAT_CACHE = Object.create(null);
   var BUILTIN = DATA ? DATA.articles : [];
+  var DATA_READY = !!DATA;
   var CATS = KB.CATEGORIES, catById = {}, wpByCode = {};
   CATS.forEach(function (c) { catById[c.id] = c; });
   KB.WORKPROCESSES.forEach(function (w) { wpByCode[w.code] = w; });
@@ -45,16 +50,62 @@
   // opslag van eigen, bewerkte of verborgen artikelen meer. Wijzigen gebeurt in content/ (zie SECURITY.md).
 
   /* ---------- afgeleide gegevens ---------- */
-  var ALL = [], BYSLUG = {}, INDEX = [];
+  var ALL = [], BYSLUG = {}, INDEX = null;
   var activeNav = '';
+  function getIndex() {
+    if (!INDEX) INDEX = KB.buildIndex(ALL);
+    return INDEX;
+  }
   function recompute() {
     var map = {};
     BUILTIN.forEach(function (a) { if (a && a.slug) map[a.slug] = a; });
     BYSLUG = map;
     ALL = Object.keys(map).map(function (s) { return map[s]; });
-    INDEX = KB.buildIndex(ALL);
+    INDEX = null;
+    CMD_INDEX = null;
     renderSidebar();
     if (typeof updateBell === 'function') updateBell();
+  }
+  function loadCategory(catId) {
+    if (FULL_LOADED || CAT_CACHE[catId] === true) return Promise.resolve();
+    if (CAT_CACHE[catId]) return CAT_CACHE[catId];
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return Promise.resolve();
+    var p = fetch('data/cat/' + encodeURIComponent(catId) + '.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var map = j && j.articles;
+      if (map) {
+        Object.keys(map).forEach(function (slug) {
+          if (BYSLUG[slug]) Object.assign(BYSLUG[slug], map[slug]);
+        });
+      }
+      CAT_CACHE[catId] = true;
+    }).catch(function () {
+      delete CAT_CACHE[catId];
+    });
+    CAT_CACHE[catId] = p;
+    return p;
+  }
+  var cmdsPromise = null;
+  function loadCommands() {
+    if (CMDS_LOADED) return Promise.resolve();
+    if (cmdsPromise) return cmdsPromise;
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) { CMDS_LOADED = true; return Promise.resolve(); }
+    cmdsPromise = fetch('data/commands.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (j && Array.isArray(j.commands)) {
+        CMDS = j.commands;
+        CMDS_COUNT = CMDS.length;
+      }
+      CMDS_LOADED = true;
+      cmdsPromise = null;
+    }).catch(function () {
+      cmdsPromise = null;
+    });
+    return cmdsPromise;
   }
   function byTitle(a, b) { return a.title.localeCompare(b.title, 'nl'); }
   function countIn(catId) { return ALL.filter(function (a) { return a.category === catId; }).length; }
@@ -215,7 +266,7 @@
     if (t === 'dark') { t = 'night'; lsSet(LS_THEME, t); }
     if (isSecretTheme(t)) {
       // Niet ingelogd in deze browsersessie: eerst de gewone stijl tonen.
-      if (!gateOk()) return 'classic';
+      if (!gateOk(t)) return 'classic';
       var ul = getUnlocked();
       if (ul.indexOf(t) < 0) {
         ul.push(t);
@@ -246,21 +297,35 @@
      Let op: dit is een speels slot, geen beveiliging. De site is statisch en
      openbaar; wie de broncode leest, kan dit omzeilen. Er staat alleen een
      niet-cryptografische hash (FNV-1a) van het wachtwoord in de code. */
-  var GATE_KEY = 'tkb.auth.v1', GATE_HASH = '64951850';
+  var GATE_KEY = 'tkb.auth.v1';
+  // Per geheim thema een eigen wachtwoord (FNV-1a-hash). Het wachtwoord zelf staat nergens in de code.
+  var GATE_HASHES = {
+    blueprint: 'b7cbc712', newspaper: '55cbc651', cyberpunk: '48db3f45', retro95: '456040a4',
+    brutalist: 'f262f125', lester: '8ef13900', koekje: '9f3b9c3f', friesland: '4a8ded2c',
+    wiki: '4c77bdc0', sharepoint: '283d873f', teletext: '9af015a4', bauhaus: 'bd01e29e',
+    macclassic: '10bc2abf', hifi: 'ea4ab745', washi: 'ad0d3ca6', deco: '153ddef0'
+  };
   function fnv1a(s) {
     var h = 0x811c9dc5;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return h.toString(16);
   }
-  function gateOk() {
-    try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) { return mem[GATE_KEY] === '1'; }
+  function gateList() {
+    try {
+      var raw = sessionStorage.getItem(GATE_KEY);
+      var a = raw ? JSON.parse(raw) : (mem[GATE_KEY] || []);
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return Array.isArray(mem[GATE_KEY]) ? mem[GATE_KEY] : []; }
   }
-  function gateSet() {
-    mem[GATE_KEY] = '1';
-    try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) { /* alleen in geheugen */ }
+  function gateOk(id) { return gateList().indexOf(id) >= 0; }
+  function gateSet(id) {
+    var a = gateList();
+    if (a.indexOf(id) < 0) a.push(id);
+    mem[GATE_KEY] = a;
+    try { sessionStorage.setItem(GATE_KEY, JSON.stringify(a)); } catch (e) { /* alleen in geheugen */ }
   }
   var gateEl = null;
-  function openGate(onSuccess) {
+  function openGate(id, onSuccess) {
     if (gateEl) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var prevFocus = document.activeElement;
@@ -354,8 +419,8 @@
     gateEl.querySelector('.hx-cancel').addEventListener('click', function () { close(false); });
     gateEl.querySelector('.hx-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      if (fnv1a(pw.value.trim()) === GATE_HASH) {
-        gateSet();
+      if (fnv1a(pw.value.trim()) === GATE_HASHES[id]) {
+        gateSet(id);
         box.classList.remove('is-denied');
         box.classList.add('is-granted');
         msg.textContent = 'ACCESS GRANTED';
@@ -377,7 +442,7 @@
   // De sessievlag zorgt er alleen voor dat de stijl blijft staan bij herladen.
   function unlockTheme(id) {
     if (!isSecretTheme(id)) return;
-    openGate(function () { activateSecretTheme(id); });
+    openGate(id, function () { activateSecretTheme(id); });
   }
   function activateSecretTheme(id) {
     var unlocked = getUnlocked();
@@ -411,7 +476,7 @@
     CATS.forEach(function (c) {
       h += '<li>' + navLink('c:' + c.id, '#/c/' + c.id, c.letter, c.title, String(countIn(c.id))) + '</li>';
     });
-    h += '<li>' + navLink('commands', '#/commandos', 'L', 'Commando\'s', String(CMDS.length)) + '</li>';
+    h += '<li>' + navLink('commands', '#/commandos', 'L', 'Commando\'s', String(CMDS_COUNT || CMDS.length)) + '</li>';
     h += '</ul>';
     // "Meer" is verborgen tot je 8x achter elkaar op Overzicht klikt.
     if (moreVisible()) {
@@ -474,7 +539,7 @@
   function updateSuggest() {
     var v = qEl.value.trim();
     if (!v) { closeSuggest(); return; }
-    var res = secretSearchTheme(v) ? [] : KB.search(INDEX, v, null, { limit: 6 });
+    var res = secretSearchTheme(v) ? [] : KB.search(getIndex(), v, null, { limit: 6 });
     sugItems = res.map(function (r) { return { a: r.article }; });
     sugItems.push({ all: true });
     sugEl.innerHTML = sugItems.map(function (it, i) {
@@ -601,7 +666,7 @@
     var h = '<h1 data-site-name="1">' + esc(siteName()) + '</h1><p class="lead">Offline kennisbank voor IT-beheer. Zoek op commando, foutmelding of onderwerp, of blader per categorie. ' + ALL.length + ' artikelen.</p>';
     h += '<h2>Categorieën</h2><ul class="cat-list">' + CATS.map(function (c) {
       return '<li class="cat-item"><span class="count">' + countIn(c.id) + '</span><span class="letter">' + esc(c.letter) + '</span><a href="#/c/' + esc(c.id) + '">' + esc(c.title) + '</a><p>' + esc(c.description) + '</p></li>';
-    }).join('') + '<li class="cat-item"><span class="count">' + CMDS.length + '</span><span class="letter">L</span><a href="#/commandos">Commando\'s</a><p>Losse commando\'s per onderwerp: Cisco IOS, Windows, PowerShell, Linux en netwerktools. Klik voor uitleg en kopieer.</p></li></ul>';
+    }).join('') + '<li class="cat-item"><span class="count">' + (CMDS_COUNT || CMDS.length) + '</span><span class="letter">L</span><a href="#/commandos">Commando\'s</a><p>Losse commando\'s per onderwerp: Cisco IOS, Windows, PowerShell, Linux en netwerktools. Klik voor uitleg en kopieer.</p></li></ul>';
     h += '<h2>Recent bijgewerkt</h2>' + articleList(recent, true);
     if (moreVisible()) h += '<h2>Werkprocessen</h2><p>Bekijk welke artikelen bij welk werkproces (Basisdeel en Profieldeel) horen. <a href="#/wp">Naar het werkprocessen-overzicht</a></p>';
     if (hist.length) {
@@ -636,6 +701,13 @@
     var a = BYSLUG[slug];
     activeNav = '';
     if (!a) return notFound('Artikel niet gevonden', 'Er bestaat geen artikel met de naam “' + esc(slug || '') + '”.');
+    if (typeof a.content !== 'string') {
+      loadCategory(a.category).then(function () {
+        var cur = KB.parseRoute(location.hash);
+        if (cur.name === 'article' && cur.slug === slug && typeof BYSLUG[slug].content === 'string') render();
+      });
+      return { title: a.title, html: '<h1>' + esc(a.title) + '</h1><p class="muted">Artikel laden…</p>' };
+    }
     var cat = catById[a.category], md = KB.renderMarkdown(a.content);
     var h = '<nav class="breadcrumb" aria-label="Broodkruimel"><ol><li><a href="#/">Start</a></li><li><a href="#/c/' + esc(a.category) + '">' + esc(catLabel(a.category)) + '</a></li><li aria-current="page">' + esc(a.title) + '</li></ol></nav>';
     h += '<div class="article-layout"><article class="article"><h1>' + esc(a.title) + '</h1><p class="article-desc">' + esc(a.description) + '</p>';
@@ -679,7 +751,7 @@
     activeNav = '';
     var q = (params.q || '').trim(), f = {};
     ['os', 'category', 'difficulty', 'tech', 'kind'].forEach(function (k) { if (params[k]) f[k] = params[k]; });
-    var res = KB.search(INDEX, q, f);
+    var res = KB.search(getIndex(), q, f);
     var hasFilter = Object.keys(f).length > 0;
     var osOrder = ['Windows', 'Linux', 'Cisco', 'VMware', 'Databases', 'Platformonafhankelijk'], osSet = {}, techSet = {};
     ALL.forEach(function (a) {
@@ -761,6 +833,12 @@
   function exportOneMd(slug) {
     var a = BYSLUG[slug];
     if (!a) return;
+    if (typeof a.content !== 'string') {
+      loadCategory(a.category).then(function () {
+        if (typeof BYSLUG[slug].content === 'string') download(a.slug + '.md', KB.exportMarkdown(BYSLUG[slug]), 'text/markdown');
+      });
+      return;
+    }
     download(a.slug + '.md', KB.exportMarkdown(a), 'text/markdown');
   }
 
@@ -774,6 +852,12 @@
   }
   function viewCommands(params) {
     activeNav = 'commands';
+    if (!CMDS_LOADED) {
+      loadCommands().then(function () {
+        if (KB.parseRoute(location.hash).name === 'commands') render();
+      });
+      return { title: 'Commando\'s', html: '<h1>Commando\'s</h1><p class="muted">Commando\'s laden…</p>' };
+    }
     var topic = params.t && CMD_TOPICS.some(function (t) { return t.id === params.t; }) ? params.t : '';
     var q = String(params.q || '').slice(0, 200);
     var h = '<h1>Commando\'s</h1><p class="lead">' + CMDS.length + ' commando\'s per onderwerp. Kies een onderwerp of typ om te filteren. Klik op een commando voor uitleg.</p>';
@@ -909,6 +993,13 @@
   }
   function viewCommand(id) {
     activeNav = 'commands';
+    if (!CMDS_LOADED) {
+      loadCommands().then(function () {
+        var cur = KB.parseRoute(location.hash);
+        if (cur.name === 'command' && cur.id === id) render();
+      });
+      return { title: 'Commando', html: '<h1>Commando</h1><p class="muted">Commando laden…</p>' };
+    }
     var c = null;
     for (var i = 0; i < CMDS.length; i++) if (CMDS[i].id === id) { c = CMDS[i]; break; }
     if (!c) return notFound('Commando niet gevonden', 'Dit commando bestaat niet (meer). <a href="#/commandos">Naar alle commando\'s</a>.');
@@ -939,7 +1030,9 @@
     }
 
     // Artikelen uit alle categorieën waarin exact deze regel als commando staat (uit de data, niet verzonnen).
-    var exact = cmdArticles(first);
+    var exact = Array.isArray(c.articles)
+      ? c.articles.map(function (s) { return BYSLUG[s]; }).filter(Boolean)
+      : cmdArticles(first);
     if (exact.length) {
       var shown = exact.slice(0, 12);
       h += '<h2 id="h-artikelen">Komt voor in artikelen</h2><p>' + exact.length + (exact.length === 1 ? ' artikel' : ' artikelen') + ' uit alle categorieën gebruiken dit commando' + (exact.length > shown.length ? ' (eerste ' + shown.length + ' getoond)' : '') + ':</p><ul class="article-list">' + shown.map(function (a) {
@@ -951,8 +1044,8 @@
       var words = first.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(function (w) { return w && !/^(sudo|no|do|-.*|\d.*|\|)$/.test(w); });
       var res = [];
       if (words.length) {
-        res = KB.search(INDEX, words.slice(0, 2).join(' '), {});
-        if (!res.length && words.length > 1) res = KB.search(INDEX, words[0], {});
+        res = KB.search(getIndex(), words.slice(0, 2).join(' '), {});
+        if (!res.length && words.length > 1) res = KB.search(getIndex(), words[0], {});
       }
       if (res.length) {
         h += '<h2 id="h-artikelen">Meer lezen</h2><ul class="article-list">' + res.slice(0, 5).map(function (r) {
@@ -1011,9 +1104,26 @@
 
   function manageAction(act) {
     var stamp = today();
+    function exportFull(asMd) {
+      if (FULL_LOADED) {
+        var list = ALL.slice().sort(byTitle);
+        if (asMd) download('technical-reference-alles-' + stamp + '.md', list.map(function (a) { return KB.exportMarkdown(a); }).join('\n'), 'text/markdown');
+        else download('technical-reference-alles-' + stamp + '.json', KB.exportJson(list), 'application/json');
+        return;
+      }
+      toast('Volledige export voorbereiden…');
+      fetch('data/articles.json').then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        var list = (j && Array.isArray(j.articles) ? j.articles : []).slice().sort(byTitle);
+        if (asMd) download('technical-reference-alles-' + stamp + '.md', list.map(function (a) { return KB.exportMarkdown(a); }).join('\n'), 'text/markdown');
+        else download('technical-reference-alles-' + stamp + '.json', KB.exportJson(list), 'application/json');
+      }).catch(function () { toast('Export mislukt: kon data/articles.json niet laden.'); });
+    }
     switch (act) {
-      case 'exp-all': download('technical-reference-alles-' + stamp + '.json', KB.exportJson(ALL.slice().sort(byTitle)), 'application/json'); break;
-      case 'exp-all-md': download('technical-reference-alles-' + stamp + '.md', ALL.slice().sort(byTitle).map(function (a) { return KB.exportMarkdown(a); }).join('\n'), 'text/markdown'); break;
+      case 'exp-all': exportFull(false); break;
+      case 'exp-all-md': exportFull(true); break;
       case 'exp-one': exportOneMd($('#exp-article').value); break;
     }
   }
@@ -1124,26 +1234,37 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('#bell')) toggleBell(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#bellPanel').hidden) { toggleBell(false); $('#bellBtn').focus(); } });
 
-  /* live-update: elke minuut data/articles.json ophalen (alleen via http/https) */
+  /* live-update: elke minuut data/version.json (~90 B) controleren (alleen via http/https) */
   function pollUpdates() {
-    if (polling || !/^https?:$/.test(location.protocol) || !window.fetch) return;
+    if (polling || !DATA_READY || !/^https?:$/.test(location.protocol) || !window.fetch) return;
     polling = true;
-    fetch('data/articles.json?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+    fetch('data/version.json?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    }).then(function (j) {
+    }).then(function (v) {
       lastCheck = new Date();
-      if (j && Array.isArray(j.articles) && j.version && j.version !== dataVersion) {
-        var before = {};
-        BUILTIN.forEach(function (x) { before[x.slug] = 1; });
-        var added = j.articles.filter(function (x) { return x && x.slug && !before[x.slug]; }).length;
-        dataVersion = j.version;
-        BUILTIN.length = 0;
-        j.articles.forEach(function (x) { BUILTIN.push(x); });
-        recompute();
-        if (added) toast(added + ' nieuw' + (added === 1 ? '' : 'e') + ' artikel' + (added === 1 ? '' : 'en') + ' toegevoegd.');
-        if (!location.hash || location.hash === "#/") render();
-      } else updateBell();
+      if (!v || !v.version || v.version === dataVersion) { updateBell(); return; }
+      return fetch('data/index.json?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (j && Array.isArray(j.articles)) {
+          var before = {};
+          BUILTIN.forEach(function (x) { before[x.slug] = 1; });
+          var added = j.articles.filter(function (x) { return x && x.slug && !before[x.slug]; }).length;
+          DATA = j;
+          dataVersion = j.version || v.version;
+          BUILTIN.length = 0;
+          j.articles.forEach(function (x) { BUILTIN.push(x); });
+          if (typeof j.commandsCount === 'number') CMDS_COUNT = j.commandsCount;
+          CAT_CACHE = Object.create(null);
+          FULL_LOADED = false;
+          CMDS_LOADED = false;
+          recompute();
+          if (added) toast(added + ' nieuw' + (added === 1 ? '' : 'e') + ' artikel' + (added === 1 ? '' : 'en') + ' toegevoegd.');
+          render();
+        } else updateBell();
+      });
     }).catch(function () { lastCheck = new Date(); updateBell(); }).then(function () { polling = false; });
   }
   setInterval(pollUpdates, 60000);
@@ -1217,12 +1338,65 @@
   });
 
   /* ---------- start ---------- */
+  function finishBoot() {
+    DATA_READY = true;
+    dataVersion = DATA ? (DATA.version || '') : '';
+    updateBanner();
+    recompute();
+    window.addEventListener('hashchange', render);
+    render();
+  }
   var initTheme = getTheme();
   applyTheme(initTheme);
-  updateBanner();
-  recompute();
-  window.addEventListener('hashchange', render);
-  render();
+  if (DATA) {
+    finishBoot();
+  } else if (/^https?:$/.test(location.protocol) && window.fetch) {
+    main.innerHTML = '<h1>' + esc(siteName()) + '</h1><p class="muted">Kennisbank laden…</p>';
+    fetch('data/index.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (j && Array.isArray(j.articles)) {
+        DATA = j;
+        BUILTIN = j.articles;
+        CMDS_COUNT = typeof j.commandsCount === 'number' ? j.commandsCount : 0;
+        CMDS_LOADED = false;
+        FULL_LOADED = false;
+      }
+      finishBoot();
+    }).catch(function () {
+      // Fallback naar het volledige bestand als data/index.json ontbreekt.
+      fetch('data/articles.json').then(function (r) { return r.json(); }).then(function (j) {
+        if (j && Array.isArray(j.articles)) {
+          DATA = j;
+          BUILTIN = j.articles;
+          CMDS = Array.isArray(j.commands) ? j.commands : [];
+          CMDS_COUNT = CMDS.length;
+          CMDS_LOADED = true;
+          FULL_LOADED = true;
+        }
+        finishBoot();
+      }).catch(function () { finishBoot(); });
+    });
+  } else {
+    // Direct geopend via file:// — laad data/articles.js als klassiek script.
+    main.innerHTML = '<h1>' + esc(siteName()) + '</h1><p class="muted">Kennisbank laden…</p>';
+    var s = document.createElement('script');
+    s.src = 'data/articles.js';
+    s.onload = function () {
+      if (window.KB_DATA && Array.isArray(window.KB_DATA.articles)) {
+        DATA = window.KB_DATA;
+        BUILTIN = DATA.articles;
+        CMDS = Array.isArray(DATA.commands) ? DATA.commands : [];
+        CMDS_COUNT = CMDS.length;
+        CMDS_LOADED = true;
+        FULL_LOADED = true;
+      }
+      finishBoot();
+    };
+    s.onerror = finishBoot;
+    document.body.appendChild(s);
+  }
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () {

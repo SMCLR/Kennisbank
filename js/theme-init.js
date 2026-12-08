@@ -8,9 +8,10 @@
       localStorage.setItem('tkb.theme', t);
     }
     // Geheime stijlen alleen na inloggen in deze browsersessie (zie openGate in app.js).
-    var authed = false;
-    try { authed = sessionStorage.getItem('tkb.auth.v1') === '1'; } catch (e) { authed = false; }
-    if (!authed && !/^(classic|night|ocean|forest|lilac|sunset|terminal)$/.test(t || '')) t = 'classic';
+    var authList = [];
+    try { authList = JSON.parse(sessionStorage.getItem('tkb.auth.v1') || '[]'); } catch (e) { authList = []; }
+    if (!Array.isArray(authList)) authList = [];
+    if (!/^(classic|night|ocean|forest|lilac|sunset|terminal)$/.test(t || '') && authList.indexOf(t) < 0) t = 'classic';
     if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|blueprint|newspaper|cyberpunk|retro95|brutalist|lester|koekje|friesland|wiki|sharepoint|teletext|bauhaus|macclassic|hifi|washi|deco)$/.test(t || '')) t = 'classic';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) { document.documentElement.setAttribute('data-theme', 'classic'); }

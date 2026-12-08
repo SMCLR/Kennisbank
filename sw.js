@@ -1,8 +1,8 @@
-/* Service worker: network-first met cache-fallback voor same-origin GET. */
-var CACHE = 'tkb-shell-v31';
+/* Service worker: stale-while-revalidate voor shell/data, network-first voor HTML & versiecheck. */
+var CACHE = 'tkb-shell-v32';
 var SHELL = [
   './', './index.html', './css/app.css', './css/secret.css', './js/core.js', './js/app.js', './js/theme-init.js',
-  './data/articles.js', './manifest.webmanifest', './icons/icon.svg'
+  './data/index.json', './manifest.webmanifest', './icons/icon.svg'
 ];
 
 self.addEventListener('install', function (event) {
@@ -27,23 +27,38 @@ self.addEventListener('fetch', function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
-  // cache: 'no-cache' laat de browser altijd bij de server navragen of er een nieuwere versie is,
-  // ook als de host (zoals GitHub Pages) max-age=600 meestuurt. Zo zie je een update direct.
-  var fresh;
-  try { fresh = new Request(req, { cache: 'no-cache' }); } catch (e) { fresh = req; }
-  event.respondWith(
-    fetch(fresh).then(function (res) {
+  // Versiecheck en cache-bustende requests altijd rechtstreeks via netwerk.
+  if (url.pathname.endsWith('/version.json') || url.search.indexOf('_=') >= 0) return;
+
+  function fetchAndCache() {
+    return fetch(req).then(function (res) {
       if (res && res.ok && res.type === 'basic') {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { return c.put(req, copy); }).catch(function () {});
       }
       return res;
-    }).catch(function () {
-      return caches.match(req).then(function (hit) {
-        if (hit) return hit;
-        if (req.mode === 'navigate') return caches.match('./index.html');
-        return Response.error();
-      });
+    });
+  }
+
+  // Navigatie (index.html): network-first met snelle cache-fallback.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetchAndCache().catch(function () {
+        return caches.match('./index.html').then(function (hit) { return hit || Response.error(); });
+      })
+    );
+    return;
+  }
+
+  // Statische assets en data-chunks: direct uit cache, en op de achtergrond verversen.
+  event.respondWith(
+    caches.match(req).then(function (cached) {
+      var net = fetchAndCache().catch(function () { return cached || Response.error(); });
+      if (cached) {
+        event.waitUntil(net);
+        return cached;
+      }
+      return net;
     })
   );
 });
