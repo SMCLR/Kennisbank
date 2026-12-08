@@ -167,7 +167,9 @@
     if (s === 'hifi' || s === ':hifi' || s === 'cassette') return 'hifi';
     if (s === 'washi' || s === ':washi' || s === 'origami') return 'washi';
     if (s === 'artdeco' || s === ':deco' || s === 'gatsby') return 'deco';
-    if (s === 'frosted' || s === ':frosted' || s === 'frosted apple' || s === ':apple') return 'frosted';
+    if (s === 'frosted' || s === ':frosted' || s === 'frosted apple') return 'frosted';
+    if (s === 'rozekoek' || s === 'roze koek' || s === 'roze koeken' || s === ':rozekoek') return 'rozekoek';
+    if (s === 'apple' || s === ':apple' || s === 'cupertino') return 'apple';
     return null;
   }
   function recordHist(q) {
@@ -200,7 +202,9 @@
     hifi: 'Hi-Fi Deck',
     washi: 'Washi Papier',
     deco: 'Art Deco',
-    frosted: 'Frosted Apple'
+    frosted: 'Frosted Apple',
+    rozekoek: 'Roze Koeken',
+    apple: 'Apple'
   };
   // Elke geheime stijl heeft een eigen Engelse sitenaam (titelbalk, kop en tabbladtitel).
   var DEFAULT_SITE_NAME = 'Technical Reference';
@@ -221,7 +225,9 @@
     hifi: 'HI-FI DECK 88',
     washi: 'WASHI FOLIO',
     deco: 'THE METROPOLIS',
-    frosted: 'FROSTED APPLE'
+    frosted: 'FROSTED APPLE',
+    rozekoek: 'GLAZE BAKERY',
+    apple: 'Cupertino'
   };
   function siteName() {
     var t = document.documentElement.getAttribute('data-theme');
@@ -240,7 +246,8 @@
   var SECRET_ORDER = [
     'blueprint', 'newspaper', 'cyberpunk', 'retro95', 'brutalist',
     'lester', 'koekje', 'friesland', 'wiki', 'sharepoint',
-    'teletext', 'bauhaus', 'macclassic', 'hifi', 'washi', 'deco', 'frosted'
+    'teletext', 'bauhaus', 'macclassic', 'hifi', 'washi', 'deco', 'frosted',
+    'rozekoek', 'apple'
   ];
   function isSecretTheme(t) { return Object.prototype.hasOwnProperty.call(SECRET_THEMES, t); }
   function isValidTheme(t) { return Object.prototype.hasOwnProperty.call(THEME_NAMES, t) || isSecretTheme(t); }
