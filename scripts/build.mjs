@@ -73,7 +73,7 @@ const payload = {
   commands
 };
 fs.mkdirSync(path.join(root, 'data'), { recursive: true });
-fs.writeFileSync(path.join(root, 'data', 'articles.json'), JSON.stringify(payload, null, 1));
+fs.writeFileSync(path.join(root, 'data', 'articles.json'), JSON.stringify(payload));
 fs.writeFileSync(path.join(root, 'data', 'articles.js'), 'window.KB_DATA = ' + JSON.stringify(payload) + ';\n');
 
 // Lichtgewicht gesplitste bestanden voor snelle laadtijd op GitHub Pages / HTTP:
@@ -115,7 +115,7 @@ const indexArticles = exported.map((a) => {
     description: a.description,
     createdAt: a.createdAt,
     updatedAt: a.updatedAt,
-    commands: cmdLines.slice(0, 12)
+    commands: cmdLines.slice(0, 12).map((l) => (l.length > 160 ? l.slice(0, 160) : l))
   };
 });
 fs.writeFileSync(path.join(root, 'data', 'index.json'), JSON.stringify({
