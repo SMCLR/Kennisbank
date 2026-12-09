@@ -3834,5 +3834,17 @@
  "python-subnetcalculator-ipaddress": "2026-12-09T21:58:43.573Z",
  "python-poortcheck-meerdere-hosts": "2026-12-09T21:58:43.573Z",
  "bash-ping-sweep-subnet": "2026-12-09T21:58:43.573Z",
- "powershell-dns-vergelijken-meerdere-servers": "2026-12-09T21:58:43.573Z"
+ "powershell-dns-vergelijken-meerdere-servers": "2026-12-09T21:58:43.573Z",
+ "sjabloon-vlan-en-ip-plan": "2026-12-09T22:01:03.997Z",
+ "sjabloon-firewallregel-aanvraag": "2026-12-09T22:01:03.997Z",
+ "sjabloon-netwerkchange-aanvraag": "2026-12-09T22:01:03.997Z",
+ "sjabloon-overdrachtsdocument-netwerk": "2026-12-09T22:01:03.997Z",
+ "bash-dns-check-script": "2026-12-09T22:01:03.997Z",
+ "powershell-netwerkadapter-inventaris": "2026-12-09T22:01:03.997Z",
+ "python-firewalllog-top-talkers": "2026-12-09T22:01:03.999Z",
+ "diagnosepad-wel-netwerk-geen-internet": "2026-12-09T22:01:03.999Z",
+ "diagnosepad-een-website-onbereikbaar": "2026-12-09T22:01:03.999Z",
+ "diagnosepad-apipa-169-254-adres": "2026-12-09T22:01:03.999Z",
+ "diagnosepad-dubbel-ip-adres-conflict": "2026-12-09T22:01:03.999Z",
+ "diagnosepad-voip-eenrichtingsgeluid": "2026-12-09T22:01:03.999Z"
 }
