@@ -1,131 +1,1206 @@
 [
-  {"term": "ACL", "uitleg": "Access Control List. Lijst met regels die bepaalt welke gebruikers of groepen toegang hebben tot een map of bestand."},
-  {"term": "Active Directory", "uitleg": "Directoryservice van Microsoft waarin gebruikers computers en groepen centraal worden beheerd. Authenticatie en autorisatie in een Windows-domein verlopen grotendeels via deze dienst."},
-  {"term": "Antivirus", "uitleg": "Software die schadelijke programma's en bestanden opspoort en blokkeert. Werkt op basis van signatures en gedragsanalyse."},
-  {"term": "API", "uitleg": "Application Programming Interface. Vaste manier waarop software met andere software gegevens uitwisselt."},
-  {"term": "ARP", "uitleg": "Address Resolution Protocol. Koppelt een IPv4-adres aan een MAC-adres binnen het lokale netwerk."},
-  {"term": "Backup", "uitleg": "Kopie van gegevens die na verlies of beschadiging teruggezet kan worden. Hoort bij een herstelplan."},
-  {"term": "Bash", "uitleg": "Standaard shell op veel Linux-systemen. Hiermee voer je opdrachten uit en maak je scripts."},
-  {"term": "BitLocker", "uitleg": "Versleutelingsfunctie van Windows die schijven beschermt tegen onbevoegde toegang bij diefstal of verlies."},
-  {"term": "Broadcast", "uitleg": "Bericht dat tegelijk naar alle apparaten in een netwerksegment wordt gestuurd. Wordt onder meer gebruikt voor ARP-verzoeken en DHCP-discovery."},
-  {"term": "Certificaat", "uitleg": "Digitaal document dat de identiteit van een server of organisatie bevestigt. Maakt versleutelde verbindingen met TLS mogelijk."},
-  {"term": "chmod", "uitleg": "Linux-opdracht om bestandsrechten te wijzigen voor de eigenaar, de groep en overige gebruikers."},
-  {"term": "chown", "uitleg": "Linux-opdracht om de eigenaar en de groep van een bestand of map te wijzigen."},
-  {"term": "CIDR", "uitleg": "Classless Inter-Domain Routing. Schrijfwijze voor een IP-adres met subnetmasker, bijvoorbeeld 192.168.1.0/24."},
-  {"term": "Cisco IOS", "uitleg": "Besturingssysteem van de meeste Cisco-routers en -switches. Configuratie gebeurt meestal via de command line."},
-  {"term": "Client", "uitleg": "Apparaat of programma dat diensten opvraagt bij een server. Een werkstation is meestal een client."},
-  {"term": "Cloud", "uitleg": "Gebruik van IT-diensten, opslag of rekenkracht via internet bij een externe aanbieder. Schaalt meestal mee met de behoefte."},
-  {"term": "Container", "uitleg": "Lichtgewicht geïsoleerde omgeving waarin een applicatie met zijn afhankelijkheden draait. Deelt de kernel van het onderliggende systeem."},
-  {"term": "CPU", "uitleg": "Central Processing Unit. Rekenkern van een computer die de instructies van programma's uitvoert."},
-  {"term": "Cron", "uitleg": "Taakplanner in Linux die opdrachten automatisch op vaste tijden of intervallen uitvoert."},
-  {"term": "DFS", "uitleg": "Distributed File System. Bundelt gedeelde mappen op meerdere servers onder een logische naam."},
-  {"term": "DHCP", "uitleg": "Dynamic Host Configuration Protocol. Deelt automatisch IP-adressen en andere netwerkinstellingen uit aan apparaten."},
-  {"term": "DMZ", "uitleg": "Demilitarized zone. Netwerksegment tussen het interne netwerk en internet voor diensten die van buitenaf bereikbaar moeten zijn."},
-  {"term": "DNS", "uitleg": "Domain Name System. Vertaalt leesbare domeinnamen naar IP-adressen."},
-  {"term": "Domein", "uitleg": "Logische groep computers en gebruikers die centraal wordt beheerd. In Windows gebeurt dat via Active Directory."},
-  {"term": "Domeincontroller", "uitleg": "Server die Active Directory-diensten levert en het inloggen van gebruikers afhandelt."},
-  {"term": "Encryptie", "uitleg": "Versleutelen van gegevens zodat alleen wie de juiste sleutel heeft ze kan lezen."},
-  {"term": "Escalatie", "uitleg": "Doorgeven van een melding aan een hoger niveau of een specialist als de eerste lijn het probleem niet kan oplossen."},
-  {"term": "Event Viewer", "uitleg": "Windows-hulpmiddel waarmee gebeurtenislogboeken van het systeem en van programma's worden bekeken."},
-  {"term": "Failover cluster", "uitleg": "Groep servers die elkaars taken overnemen als een van de servers uitvalt."},
-  {"term": "Firewall", "uitleg": "Systeem dat netwerkverkeer filtert op basis van regels voor bron, bestemming en poort."},
-  {"term": "FTP", "uitleg": "File Transfer Protocol. Protocol voor het overzetten van bestanden tussen computers. De basisvariant is onversleuteld."},
-  {"term": "GPO", "uitleg": "Group Policy Object. Instellingen in Active Directory die via groepsbeleid naar gebruikers of computers worden toegepast."},
-  {"term": "GPT", "uitleg": "GUID Partition Table. Partitieschema voor schijven dat de opvolger is van MBR en grote schijven ondersteunt."},
-  {"term": "Hash", "uitleg": "Vaste reeks tekens die uit gegevens wordt berekend. Wordt gebruikt om te controleren of gegevens onveranderd zijn."},
-  {"term": "HTTP", "uitleg": "HyperText Transfer Protocol. Protocol voor communicatie tussen webbrowsers en webservers."},
-  {"term": "HTTPS", "uitleg": "HTTP met versleuteling via TLS. Standaard voor veilige webverbindingen."},
-  {"term": "Hyper-V", "uitleg": "Virtualisatieplatform van Microsoft dat onderdeel is van Windows Server."},
-  {"term": "Hypervisor", "uitleg": "Software die virtuele machines beheert en de hardware van de host verdeelt over die machines."},
-  {"term": "ICMP", "uitleg": "Internet Control Message Protocol. Gebruikt voor foutmeldingen en diagnose, bijvoorbeeld bij ping."},
-  {"term": "IDS", "uitleg": "Intrusion Detection System. Bewaakt netwerk of systemen op verdachte activiteit en meldt die."},
-  {"term": "IIS", "uitleg": "Internet Information Services. Webserver van Microsoft voor Windows Server."},
-  {"term": "IMAP", "uitleg": "Internet Message Access Protocol. Protocol om e-mail op een server te benaderen en te beheren."},
-  {"term": "Incident", "uitleg": "Ongeplande onderbreking of verslechtering van een IT-dienst. Wordt geregistreerd en opgelost door de servicedesk."},
-  {"term": "IP-adres", "uitleg": "Logisch adres dat een apparaat identificeert binnen een IP-netwerk."},
-  {"term": "ipconfig", "uitleg": "Windows-opdracht die de IP-instellingen van netwerkadapters toont."},
-  {"term": "IPS", "uitleg": "Intrusion Prevention System. Herkent verdachte netwerkactiviteit en blokkeert die actief."},
-  {"term": "IPsec", "uitleg": "Set protocollen voor versleuteling en authenticatie van IP-verkeer. Wordt vaak gebruikt in VPN-verbindingen."},
-  {"term": "IPv4", "uitleg": "Versie 4 van het Internet Protocol met adressen van 32 bits."},
-  {"term": "IPv6", "uitleg": "Versie 6 van het Internet Protocol met adressen van 128 bits."},
-  {"term": "Kennisbankartikel", "uitleg": "Gedocumenteerde oplossing voor een veelvoorkomend probleem die de servicedesk gebruikt en onderhoudt."},
-  {"term": "Kerberos", "uitleg": "Authenticatieprotocol dat gebruikers met tickets toegang geeft tot netwerkdiensten. Active Directory gebruikt dit protocol."},
-  {"term": "Kernel", "uitleg": "Kern van een besturingssysteem die de hardware aanstuurt en processen en geheugen beheert."},
-  {"term": "LAN", "uitleg": "Local Area Network. Netwerk binnen een beperkt gebied, zoals een kantoor of gebouw."},
-  {"term": "LDAP", "uitleg": "Lightweight Directory Access Protocol. Protocol voor het opvragen en wijzigen van directorygegevens."},
-  {"term": "Least privilege", "uitleg": "Principe dat gebruikers en programma's alleen de rechten krijgen die zij voor hun taak nodig hebben."},
-  {"term": "Load balancer", "uitleg": "Verdeelt verkeer over meerdere servers om de belasting te spreiden en de beschikbaarheid te verhogen."},
-  {"term": "Logbestand", "uitleg": "Bestand waarin een systeem of programma gebeurtenissen en meldingen vastlegt."},
-  {"term": "MAC-adres", "uitleg": "Uniek hardware-adres van een netwerkkaart dat op het lokale netwerk wordt gebruikt."},
-  {"term": "Malware", "uitleg": "Verzamelnaam voor schadelijke software. Voorbeelden zijn virussen en spyware."},
-  {"term": "MBR", "uitleg": "Master Boot Record. Opstartsector van een schijf met de partitietabel. Oudere schijfindeling die is vervangen door GPT."},
-  {"term": "MFA", "uitleg": "Multi-Factor Authentication. Inloggen met meer dan een bewijs, zoals een wachtwoord en een eenmalige code."},
-  {"term": "NAT", "uitleg": "Network Address Translation. Vertaalt privé-IP-adressen naar een publiek adres bij het verlaten van het netwerk."},
-  {"term": "Normalisatie", "uitleg": "Structureren van een database om dubbele gegevens te beperken en de consistentie te verbeteren."},
-  {"term": "NoSQL", "uitleg": "Databases die niet op vaste tabelstructuren zijn gebouwd. Voorbeelden zijn document- en sleutel-waardedatabases."},
-  {"term": "NTFS", "uitleg": "Bestandssysteem van Windows met ondersteuning voor rechten, quota en versleuteling."},
-  {"term": "NTP", "uitleg": "Network Time Protocol. Synchroniseert de klok van apparaten met een betrouwbare tijdbron."},
-  {"term": "Patch", "uitleg": "Update die fouten of beveiligingslekken in software verhelpt."},
-  {"term": "Patchmanagement", "uitleg": "Proces van het plannen, testen en uitrollen van patches binnen een organisatie."},
-  {"term": "Penetratietest", "uitleg": "Gecontroleerde test waarbij een specialist probeert in te breken om zwakke plekken te vinden."},
-  {"term": "Phishing", "uitleg": "Misleidende berichten die gebruikers proberen te verleiden tot het prijsgeven van gegevens of het openen van schadelijke bijlagen."},
-  {"term": "Ping", "uitleg": "Opdracht die ICMP-echoverzoeken stuurt om te controleren of een host bereikbaar is."},
-  {"term": "Poort", "uitleg": "Nummer dat een specifieke dienst op een apparaat aanduidt, zoals 443 voor HTTPS."},
-  {"term": "PowerShell", "uitleg": "Shell en scripttaal van Windows voor beheer via opdrachten en scripts."},
-  {"term": "Primaire sleutel", "uitleg": "Kolom of combinatie van kolommen die elke rij in een tabel uniek identificeert."},
-  {"term": "Proxy", "uitleg": "Tussenserver die verzoeken van clients doorstuurt en daarbij kan filteren of cachen."},
-  {"term": "Query", "uitleg": "Verzoek aan een database om gegevens op te vragen of te wijzigen."},
-  {"term": "RAID", "uitleg": "Redundant Array of Independent Disks. Combineert schijven voor betere prestaties of meer redundantie."},
-  {"term": "RAM", "uitleg": "Random Access Memory. Snel werkgeheugen van een computer dat leeg raakt bij uitschakelen."},
-  {"term": "Ransomware", "uitleg": "Schadelijke software die bestanden versleutelt en losgeld eist voor de sleutel."},
-  {"term": "RBAC", "uitleg": "Role-Based Access Control. Toegang wordt toegekend via rollen in plaats van via losse gebruikers."},
-  {"term": "RDP", "uitleg": "Remote Desktop Protocol. Protocol om een Windows-computer op afstand te bedienen."},
-  {"term": "Registry", "uitleg": "Windows-register. Centrale database met configuratie-instellingen van Windows en van programma's."},
-  {"term": "Replicatie", "uitleg": "Synchronisatie van directorygegevens tussen domeincontrollers binnen Active Directory."},
-  {"term": "Root", "uitleg": "Beheerdersaccount op Linux met volledige rechten over het systeem."},
-  {"term": "Router", "uitleg": "Apparaat dat verkeer tussen netwerken doorstuurt op basis van IP-adressen."},
-  {"term": "Sandbox", "uitleg": "Afgeschermde omgeving waarin software veilig kan worden getest zonder het productiesysteem te raken."},
-  {"term": "Servicedesk", "uitleg": "Eerste aanspreekpunt voor gebruikers bij IT-vragen en storingen."},
-  {"term": "Shell", "uitleg": "Programma waarmee een gebruiker opdrachten invoert op een systeem, zoals Bash of PowerShell."},
-  {"term": "SLA", "uitleg": "Service Level Agreement. Afspraken over de kwaliteit en beschikbaarheid van een IT-dienst."},
-  {"term": "SMB", "uitleg": "Server Message Block. Protocol voor het delen van bestanden en printers in Windows-netwerken."},
-  {"term": "SMTP", "uitleg": "Simple Mail Transfer Protocol. Protocol voor het verzenden van e-mail tussen servers."},
-  {"term": "Snapshot", "uitleg": "Momentopname van een virtuele machine of volume waarmee teruggerold kan worden naar die staat."},
-  {"term": "SNMP", "uitleg": "Simple Network Management Protocol. Protocol om netwerkapparaten te bewaken en te beheren."},
-  {"term": "Social engineering", "uitleg": "Misbruik van menselijk vertrouwen om toegang of gegevens te verkrijgen."},
-  {"term": "SQL", "uitleg": "Structured Query Language. Taal om gegevens in relationele databases op te vragen en te beheren."},
-  {"term": "SSD", "uitleg": "Solid State Drive. Opslag zonder bewegende delen die sneller is dan een traditionele harde schijf."},
-  {"term": "SSH", "uitleg": "Secure Shell. Versleuteld protocol om systemen op afstand via de command line te beheren."},
-  {"term": "SSID", "uitleg": "Naam van een draadloos netwerk zoals die door apparaten wordt getoond."},
-  {"term": "Stored procedure", "uitleg": "Opgeslagen reeks SQL-opdrachten in de database die herhaaldelijk kan worden aangeroepen."},
-  {"term": "Subnet", "uitleg": "Logisch deel van een netwerk met een eigen adresbereik."},
-  {"term": "Subnetmasker", "uitleg": "Bepaalt welk deel van een IP-adres het netwerk aangeeft en welk deel de apparaten binnen dat netwerk."},
-  {"term": "Sudo", "uitleg": "Linux-opdracht waarmee een gewone gebruiker tijdelijk opdrachten als root uitvoert."},
-  {"term": "Switch", "uitleg": "Apparaat dat verkeer binnen een netwerk doorstuurt op basis van MAC-adressen."},
-  {"term": "Syslog", "uitleg": "Standaard voor het verzenden van logberichten naar een centrale server."},
-  {"term": "systemctl", "uitleg": "Linux-opdracht om systemd-services te starten, te stoppen en hun status te controleren."},
-  {"term": "systemd", "uitleg": "Init-systeem van veel Linux-distributies dat services en processen beheert."},
-  {"term": "Tabel", "uitleg": "Verzameling rijen en kolommen waarin gegevens in een relationele database zijn opgeslagen."},
-  {"term": "Task Scheduler", "uitleg": "Taakplanner van Windows waarmee taken automatisch worden gestart op een vast moment of bij een gebeurtenis."},
-  {"term": "TCP", "uitleg": "Transmission Control Protocol. Betrouwbaar transportprotocol dat de ontvangst van pakketten bevestigt."},
-  {"term": "Telnet", "uitleg": "Onversleuteld protocol om apparaten op afstand te beheren. Is vervangen door SSH."},
-  {"term": "Ticket", "uitleg": "Registratie van een melding, vraag of storing in een ticketsysteem."},
-  {"term": "TLS", "uitleg": "Transport Layer Security. Versleutelingsprotocol voor veilige verbindingen en opvolger van SSL."},
-  {"term": "Traceroute", "uitleg": "Opdracht die het pad van pakketten naar een bestemming in kaart brengt."},
-  {"term": "Transactie", "uitleg": "Groep databasebewerkingen die samen slagen of samen worden teruggedraaid."},
-  {"term": "UAC", "uitleg": "User Account Control. Windows-functie die bevestiging vraagt voordat een programma beheerrechten krijgt."},
-  {"term": "UDP", "uitleg": "User Datagram Protocol. Snel transportprotocol zonder bevestiging van ontvangst."},
-  {"term": "UNC-pad", "uitleg": "Universal Naming Convention. Notatie voor netwerkpaden met een servernaam en een gedeelde map."},
-  {"term": "UPS", "uitleg": "Uninterruptible Power Supply. Noodvoeding die bij stroomuitval kort stroom levert."},
-  {"term": "Virtualisatie", "uitleg": "Techniek waarbij meerdere virtuele systemen op een fysieke machine draaien."},
-  {"term": "VLAN", "uitleg": "Virtual Local Area Network. Logisch gescheiden netwerk op een fysieke switch."},
-  {"term": "VM", "uitleg": "Virtuele machine. Softwarematige computer die op een hypervisor draait."},
-  {"term": "VPN", "uitleg": "Virtual Private Network. Versleutelde verbinding over een openbaar netwerk naar een ander netwerk."},
-  {"term": "Vreemde sleutel", "uitleg": "Kolom in een tabel die verwijst naar de primaire sleutel van een andere tabel en zo een relatie vastlegt."},
-  {"term": "Wachtwoordbeleid", "uitleg": "Set regels voor wachtwoorden, zoals minimale lengte en wijzigingstermijn."},
-  {"term": "WAN", "uitleg": "Wide Area Network. Netwerk dat locaties over grote afstanden met elkaar verbindt."},
-  {"term": "Wi-Fi", "uitleg": "Draadloze netwerktechniek op basis van de IEEE 802.11-standaarden."},
-  {"term": "WPA2", "uitleg": "Beveiligingsstandaard voor draadloze netwerken die het verkeer versleutelt."},
-  {"term": "WSUS", "uitleg": "Windows Server Update Services. Server die Windows-updates beheert en verdeelt binnen een organisatie."},
-  {"term": "Zero-day", "uitleg": "Kwetsbaarheid waarvoor nog geen patch of oplossing van de leverancier bestaat."}
+  {
+    "term": "802.1Q",
+    "uitleg": "IEEE-standaard voor VLAN-tagging: een extra veld van 4 bytes in het Ethernet-frame geeft aan bij welk VLAN het frame hoort."
+  },
+  {
+    "term": "802.1X",
+    "uitleg": "Standaard voor netwerktoegang op poortniveau: een apparaat krijgt pas toegang tot het (draadloze of bekabelde) netwerk na aanmelding via een RADIUS-server."
+  },
+  {
+    "term": "AAA",
+    "uitleg": "Authentication, Authorization en Accounting: vaststellen wie iemand is, wat diegene mag en vastleggen wat diegene heeft gedaan."
+  },
+  {
+    "term": "Access point",
+    "uitleg": "Apparaat dat draadloze clients met het bekabelde netwerk verbindt en een of meer SSID's uitzendt."
+  },
+  {
+    "term": "Access-poort",
+    "uitleg": "Switchpoort die bij één VLAN hoort en frames zonder VLAN-tag naar het eindapparaat stuurt."
+  },
+  {
+    "term": "ACL",
+    "uitleg": "Access Control List. Lijst met regels die bepaalt welke gebruikers of groepen toegang hebben tot een map of bestand."
+  },
+  {
+    "term": "Active Directory",
+    "uitleg": "Directoryservice van Microsoft waarin gebruikers computers en groepen centraal worden beheerd. Authenticatie en autorisatie in een Windows-domein verlopen grotendeels via deze dienst."
+  },
+  {
+    "term": "Antivirus",
+    "uitleg": "Software die schadelijke programma's en bestanden opspoort en blokkeert. Werkt op basis van signatures en gedragsanalyse."
+  },
+  {
+    "term": "Anycast",
+    "uitleg": "Hetzelfde IP-adres wordt op meerdere locaties aangeboden; het netwerk stuurt verkeer naar de dichtstbijzijnde locatie. Veel gebruikt voor DNS en CDN's."
+  },
+  {
+    "term": "API",
+    "uitleg": "Application Programming Interface. Vaste manier waarop software met andere software gegevens uitwisselt."
+  },
+  {
+    "term": "APIPA",
+    "uitleg": "Automatic Private IP Addressing: een adres in 169.254.0.0/16 dat Windows zichzelf geeft als er geen DHCP-server antwoordt."
+  },
+  {
+    "term": "ARP",
+    "uitleg": "Address Resolution Protocol. Koppelt een IPv4-adres aan een MAC-adres binnen het lokale netwerk."
+  },
+  {
+    "term": "ARP-spoofing",
+    "uitleg": "Aanval waarbij een apparaat valse ARP-antwoorden stuurt om verkeer voor een ander IP-adres naar zichzelf te laten lopen."
+  },
+  {
+    "term": "Auto-negotiation",
+    "uitleg": "Mechanisme waarmee twee Ethernet-apparaten automatisch de hoogste gezamenlijke snelheid en duplexmodus afspreken."
+  },
+  {
+    "term": "Autonomous System",
+    "uitleg": "Een netwerk onder één beheer met een eigen AS-nummer, dat met BGP routes uitwisselt met andere netwerken op internet."
+  },
+  {
+    "term": "Backup",
+    "uitleg": "Kopie van gegevens die na verlies of beschadiging teruggezet kan worden. Hoort bij een herstelplan."
+  },
+  {
+    "term": "Bandbreedte",
+    "uitleg": "De maximale hoeveelheid data die per seconde over een verbinding kan, meestal uitgedrukt in Mbit/s of Gbit/s."
+  },
+  {
+    "term": "Baseline",
+    "uitleg": "Vastgelegde normale situatie (bijvoorbeeld gemiddelde belasting en latency) waarmee je later afwijkingen kunt herkennen."
+  },
+  {
+    "term": "Bash",
+    "uitleg": "Standaard shell op veel Linux-systemen. Hiermee voer je opdrachten uit en maak je scripts."
+  },
+  {
+    "term": "Bastion host",
+    "uitleg": "Speciaal beveiligde server die als enige toegang geeft tot een beheernetwerk; beheerders loggen eerst daarop in. Ook wel jumpserver."
+  },
+  {
+    "term": "BGP",
+    "uitleg": "Border Gateway Protocol: het routeringsprotocol waarmee netwerken op internet onderling bereikbaarheidsinformatie uitwisselen."
+  },
+  {
+    "term": "BIOS",
+    "uitleg": "Oudere firmware van een pc die bij het opstarten de hardware test en het besturingssysteem laadt; opgevolgd door UEFI."
+  },
+  {
+    "term": "BitLocker",
+    "uitleg": "Versleutelingsfunctie van Windows die schijven beschermt tegen onbevoegde toegang bij diefstal of verlies."
+  },
+  {
+    "term": "Bluescreen",
+    "uitleg": "Foutscherm van Windows na een ernstige systeemfout. De stopcode en het dumpbestand helpen bij het vinden van de oorzaak."
+  },
+  {
+    "term": "Bonding",
+    "uitleg": "Linux-term voor het bundelen van meerdere netwerkkaarten tot één logische interface, voor redundantie of meer doorvoer."
+  },
+  {
+    "term": "BPDU",
+    "uitleg": "Bridge Protocol Data Unit: bericht dat switches uitwisselen voor het Spanning Tree Protocol."
+  },
+  {
+    "term": "Bring Your Own Device",
+    "uitleg": "BYOD: medewerkers of studenten gebruiken een eigen apparaat op het netwerk van de organisatie, meestal in een apart netwerksegment."
+  },
+  {
+    "term": "Broadcast",
+    "uitleg": "Bericht dat tegelijk naar alle apparaten in een netwerksegment wordt gestuurd. Wordt onder meer gebruikt voor ARP-verzoeken en DHCP-discovery."
+  },
+  {
+    "term": "Broadcastdomein",
+    "uitleg": "Het deel van een netwerk waarin een broadcast alle apparaten bereikt; een router of VLAN-grens beëindigt het."
+  },
+  {
+    "term": "Bufferbloat",
+    "uitleg": "Extra vertraging doordat netwerkapparatuur te grote wachtrijen gebruikt; merkbaar als hoge latency tijdens drukke overdrachten."
+  },
+  {
+    "term": "CAM-tabel",
+    "uitleg": "Tabel in een switch die bijhoudt achter welke poort elk MAC-adres zit. Ook wel MAC-adrestabel."
+  },
+  {
+    "term": "Captive portal",
+    "uitleg": "Webpagina die een gebruiker eerst ziet op een gast- of hotelnetwerk, bijvoorbeeld om voorwaarden te accepteren of in te loggen."
+  },
+  {
+    "term": "CDN",
+    "uitleg": "Content Delivery Network: netwerk van servers op veel locaties dat websites en bestanden dicht bij de gebruiker aanbiedt."
+  },
+  {
+    "term": "Certificaat",
+    "uitleg": "Digitaal document dat de identiteit van een server of organisatie bevestigt. Maakt versleutelde verbindingen met TLS mogelijk."
+  },
+  {
+    "term": "Certificaatautoriteit",
+    "uitleg": "Organisatie of server (CA) die digitale certificaten uitgeeft en ondertekent, zodat anderen kunnen vertrouwen dat een sleutel bij een naam hoort."
+  },
+  {
+    "term": "Change",
+    "uitleg": "Geplande wijziging in de IT-omgeving die wordt aangevraagd, beoordeeld, goedgekeurd en vastgelegd."
+  },
+  {
+    "term": "chmod",
+    "uitleg": "Linux-opdracht om bestandsrechten te wijzigen voor de eigenaar, de groep en overige gebruikers."
+  },
+  {
+    "term": "chown",
+    "uitleg": "Linux-opdracht om de eigenaar en de groep van een bestand of map te wijzigen."
+  },
+  {
+    "term": "CI/CD",
+    "uitleg": "Continuous Integration en Continuous Delivery: code wordt automatisch gebouwd, getest en uitgerold na elke wijziging."
+  },
+  {
+    "term": "CIDR",
+    "uitleg": "Classless Inter-Domain Routing. Schrijfwijze voor een IP-adres met subnetmasker, bijvoorbeeld 192.168.1.0/24."
+  },
+  {
+    "term": "Cisco IOS",
+    "uitleg": "Besturingssysteem van de meeste Cisco-routers en -switches. Configuratie gebeurt meestal via de command line."
+  },
+  {
+    "term": "Client",
+    "uitleg": "Apparaat of programma dat diensten opvraagt bij een server. Een werkstation is meestal een client."
+  },
+  {
+    "term": "Cloud",
+    "uitleg": "Gebruik van IT-diensten, opslag of rekenkracht via internet bij een externe aanbieder. Schaalt meestal mee met de behoefte."
+  },
+  {
+    "term": "CMDB",
+    "uitleg": "Configuration Management Database: overzicht van IT-onderdelen (configuratie-items) en hun onderlinge relaties."
+  },
+  {
+    "term": "CNAME",
+    "uitleg": "DNS-record dat een naam doorverwijst naar een andere naam (een alias)."
+  },
+  {
+    "term": "Collision domain",
+    "uitleg": "Netwerkdeel waarin gelijktijdig versturende apparaten met elkaar kunnen botsen; bij moderne full-duplex switches is elke poort een eigen domein."
+  },
+  {
+    "term": "Conntrack",
+    "uitleg": "Connection tracking: de Linux-kernel houdt per verbinding de status bij, nodig voor stateful firewalls en NAT."
+  },
+  {
+    "term": "Container",
+    "uitleg": "Lichtgewicht geïsoleerde omgeving waarin een applicatie met zijn afhankelijkheden draait. Deelt de kernel van het onderliggende systeem."
+  },
+  {
+    "term": "CPU",
+    "uitleg": "Central Processing Unit. Rekenkern van een computer die de instructies van programma's uitvoert."
+  },
+  {
+    "term": "CRC-fout",
+    "uitleg": "Frame met een ongeldige controlesom; wijst meestal op een slechte kabel, connector of storing op de fysieke laag."
+  },
+  {
+    "term": "Cron",
+    "uitleg": "Taakplanner in Linux die opdrachten automatisch op vaste tijden of intervallen uitvoert."
+  },
+  {
+    "term": "Cron-job",
+    "uitleg": "Taak die op Linux volgens een schema automatisch wordt uitgevoerd, vastgelegd in een crontab."
+  },
+  {
+    "term": "CVE",
+    "uitleg": "Common Vulnerabilities and Exposures: uniek nummer voor een publiek bekende kwetsbaarheid, zoals CVE-2024-12345."
+  },
+  {
+    "term": "Daemon",
+    "uitleg": "Programma dat op de achtergrond draait zonder gebruikersinterface, zoals sshd of cron; op Windows heet dat een service."
+  },
+  {
+    "term": "Default gateway",
+    "uitleg": "De router waar een apparaat verkeer naartoe stuurt voor adressen buiten het eigen subnet."
+  },
+  {
+    "term": "DFS",
+    "uitleg": "Distributed File System. Bundelt gedeelde mappen op meerdere servers onder een logische naam."
+  },
+  {
+    "term": "DHCP",
+    "uitleg": "Dynamic Host Configuration Protocol. Deelt automatisch IP-adressen en andere netwerkinstellingen uit aan apparaten."
+  },
+  {
+    "term": "DHCP-relay",
+    "uitleg": "Functie op een router of switch die DHCP-broadcasts uit een subnet doorstuurt naar een centrale DHCP-server. Op Cisco heet dit ip helper-address."
+  },
+  {
+    "term": "DHCP-snooping",
+    "uitleg": "Switchfunctie die alleen DHCP-antwoorden van vertrouwde poorten toestaat en zo nep-DHCP-servers tegenhoudt."
+  },
+  {
+    "term": "Disaster recovery",
+    "uitleg": "Plan en maatregelen om IT-diensten na een grote storing of ramp weer op te starten, vaak op een andere locatie."
+  },
+  {
+    "term": "DKIM",
+    "uitleg": "DomainKeys Identified Mail: digitale handtekening in een e-mail waarmee de ontvanger kan controleren dat het bericht van het domein komt en onderweg niet is gewijzigd."
+  },
+  {
+    "term": "DMARC",
+    "uitleg": "DNS-beleid dat aangeeft wat een ontvanger moet doen met e-mail die niet door de SPF- of DKIM-controle komt, en waar rapporten heen gaan."
+  },
+  {
+    "term": "DMZ",
+    "uitleg": "Demilitarized zone. Netwerksegment tussen het interne netwerk en internet voor diensten die van buitenaf bereikbaar moeten zijn."
+  },
+  {
+    "term": "DNS",
+    "uitleg": "Domain Name System. Vertaalt leesbare domeinnamen naar IP-adressen."
+  },
+  {
+    "term": "DNSSEC",
+    "uitleg": "Uitbreiding van DNS met digitale handtekeningen, zodat een resolver kan controleren dat een antwoord echt en ongewijzigd is."
+  },
+  {
+    "term": "Docker",
+    "uitleg": "Platform om applicaties in containers te bouwen en te draaien, met een eigen image-formaat en tooling."
+  },
+  {
+    "term": "Domein",
+    "uitleg": "Logische groep computers en gebruikers die centraal wordt beheerd. In Windows gebeurt dat via Active Directory."
+  },
+  {
+    "term": "Domeincontroller",
+    "uitleg": "Server die Active Directory-diensten levert en het inloggen van gebruikers afhandelt."
+  },
+  {
+    "term": "DoS",
+    "uitleg": "Denial of Service: aanval die een dienst onbereikbaar maakt door hem te overbelasten. Bij een DDoS komt het verkeer van veel bronnen tegelijk."
+  },
+  {
+    "term": "Dual-stack",
+    "uitleg": "Een apparaat of netwerk gebruikt tegelijk IPv4 en IPv6."
+  },
+  {
+    "term": "Duplex",
+    "uitleg": "Of een verbinding tegelijk kan zenden en ontvangen (full duplex) of om de beurt (half duplex)."
+  },
+  {
+    "term": "Dynamische routering",
+    "uitleg": "Routers leren routes automatisch van elkaar met een routeringsprotocol zoals OSPF of BGP, in plaats van handmatig ingestelde routes."
+  },
+  {
+    "term": "EDR",
+    "uitleg": "Endpoint Detection and Response: beveiligingssoftware op apparaten die verdacht gedrag detecteert, vastlegt en kan blokkeren."
+  },
+  {
+    "term": "Egress-filtering",
+    "uitleg": "Uitgaand verkeer beperken tot wat nodig is, zodat malware minder makkelijk naar buiten kan communiceren."
+  },
+  {
+    "term": "Encryptie",
+    "uitleg": "Versleutelen van gegevens zodat alleen wie de juiste sleutel heeft ze kan lezen."
+  },
+  {
+    "term": "Endpoint",
+    "uitleg": "Eindapparaat in het netwerk, zoals een laptop, telefoon, server of printer."
+  },
+  {
+    "term": "Escalatie",
+    "uitleg": "Doorgeven van een melding aan een hoger niveau of een specialist als de eerste lijn het probleem niet kan oplossen."
+  },
+  {
+    "term": "EtherChannel",
+    "uitleg": "Cisco-term voor het bundelen van meerdere fysieke links tot één logische link, vaak met LACP."
+  },
+  {
+    "term": "Ethernet",
+    "uitleg": "De standaardtechniek voor bekabelde lokale netwerken (IEEE 802.3), met frames die MAC-adressen gebruiken."
+  },
+  {
+    "term": "Event Viewer",
+    "uitleg": "Windows-hulpmiddel waarmee gebeurtenislogboeken van het systeem en van programma's worden bekeken."
+  },
+  {
+    "term": "Failover",
+    "uitleg": "Automatisch overschakelen naar een reservesysteem of -verbinding als het primaire onderdeel uitvalt."
+  },
+  {
+    "term": "Failover cluster",
+    "uitleg": "Groep servers die elkaars taken overnemen als een van de servers uitvalt."
+  },
+  {
+    "term": "Firewall",
+    "uitleg": "Systeem dat netwerkverkeer filtert op basis van regels voor bron, bestemming en poort."
+  },
+  {
+    "term": "FQDN",
+    "uitleg": "Fully Qualified Domain Name: de volledige naam van een host inclusief domein, zoals srv01.example.local."
+  },
+  {
+    "term": "Frame",
+    "uitleg": "De eenheid van data op laag 2 (datalinklaag), bijvoorbeeld een Ethernet-frame met MAC-adressen."
+  },
+  {
+    "term": "FTP",
+    "uitleg": "File Transfer Protocol. Protocol voor het overzetten van bestanden tussen computers. De basisvariant is onversleuteld."
+  },
+  {
+    "term": "Full tunnel",
+    "uitleg": "VPN-instelling waarbij al het verkeer van de client, ook naar internet, door de tunnel gaat."
+  },
+  {
+    "term": "Gastnetwerk",
+    "uitleg": "Apart netwerk voor bezoekers dat alleen internettoegang geeft en geen toegang tot het interne netwerk."
+  },
+  {
+    "term": "Git",
+    "uitleg": "Versiebeheersysteem dat wijzigingen in bestanden bijhoudt, zodat je kunt samenwerken en terug kunt naar een eerdere versie."
+  },
+  {
+    "term": "Glasvezel",
+    "uitleg": "Kabel die data met licht verstuurt; geschikt voor grote afstanden en hoge snelheden en ongevoelig voor elektrische storing."
+  },
+  {
+    "term": "GPO",
+    "uitleg": "Group Policy Object. Instellingen in Active Directory die via groepsbeleid naar gebruikers of computers worden toegepast."
+  },
+  {
+    "term": "GPT",
+    "uitleg": "GUID Partition Table. Partitieschema voor schijven dat de opvolger is van MBR en grote schijven ondersteunt."
+  },
+  {
+    "term": "Hardening",
+    "uitleg": "Een systeem veiliger maken door onnodige diensten uit te zetten, standaardwachtwoorden te wijzigen en instellingen aan te scherpen."
+  },
+  {
+    "term": "Hash",
+    "uitleg": "Vaste reeks tekens die uit gegevens wordt berekend. Wordt gebruikt om te controleren of gegevens onveranderd zijn."
+  },
+  {
+    "term": "Heartbeat",
+    "uitleg": "Regelmatig signaal tussen systemen om te controleren of de andere kant nog werkt; gebruikt in clusters en monitoring."
+  },
+  {
+    "term": "Hop",
+    "uitleg": "Eén stap van router naar router op het pad van een pakket naar zijn bestemming."
+  },
+  {
+    "term": "Hostname",
+    "uitleg": "De naam van een apparaat in het netwerk, zoals pc-balie01 of srv-file01."
+  },
+  {
+    "term": "Hosts-bestand",
+    "uitleg": "Lokaal tekstbestand dat namen aan IP-adressen koppelt en voorrang krijgt op DNS."
+  },
+  {
+    "term": "HSRP",
+    "uitleg": "Hot Standby Router Protocol: Cisco-protocol waarmee twee routers één virtuele standaardgateway delen voor redundantie."
+  },
+  {
+    "term": "HTTP",
+    "uitleg": "HyperText Transfer Protocol. Protocol voor communicatie tussen webbrowsers en webservers."
+  },
+  {
+    "term": "HTTPS",
+    "uitleg": "HTTP met versleuteling via TLS. Standaard voor veilige webverbindingen."
+  },
+  {
+    "term": "Hyper-V",
+    "uitleg": "Virtualisatieplatform van Microsoft dat onderdeel is van Windows Server."
+  },
+  {
+    "term": "Hypervisor",
+    "uitleg": "Software die virtuele machines beheert en de hardware van de host verdeelt over die machines."
+  },
+  {
+    "term": "IaaS",
+    "uitleg": "Infrastructure as a Service: clouddienst waarbij je virtuele servers, opslag en netwerken huurt en zelf het besturingssysteem beheert."
+  },
+  {
+    "term": "ICMP",
+    "uitleg": "Internet Control Message Protocol. Gebruikt voor foutmeldingen en diagnose, bijvoorbeeld bij ping."
+  },
+  {
+    "term": "IDS",
+    "uitleg": "Intrusion Detection System. Bewaakt netwerk of systemen op verdachte activiteit en meldt die."
+  },
+  {
+    "term": "IGMP",
+    "uitleg": "Internet Group Management Protocol: hiermee melden apparaten zich aan voor een multicastgroep."
+  },
+  {
+    "term": "IIS",
+    "uitleg": "Internet Information Services. Webserver van Microsoft voor Windows Server."
+  },
+  {
+    "term": "Image",
+    "uitleg": "Kopie of sjabloon van een besturingssysteem of container waarmee je snel nieuwe systemen uitrolt."
+  },
+  {
+    "term": "IMAP",
+    "uitleg": "Internet Message Access Protocol. Protocol om e-mail op een server te benaderen en te beheren."
+  },
+  {
+    "term": "Incident",
+    "uitleg": "Ongeplande onderbreking of verslechtering van een IT-dienst. Wordt geregistreerd en opgelost door de servicedesk."
+  },
+  {
+    "term": "Infrastructure as Code",
+    "uitleg": "Infrastructuur (servers, netwerken, instellingen) vastleggen in bestanden en automatisch uitrollen, bijvoorbeeld met Ansible of Terraform."
+  },
+  {
+    "term": "Interface",
+    "uitleg": "Een netwerkaansluiting van een apparaat, fysiek (zoals een Ethernet-poort) of virtueel (zoals een VLAN- of loopback-interface)."
+  },
+  {
+    "term": "IoT",
+    "uitleg": "Internet of Things: apparaten zoals camera's, sensoren en slimme thermostaten met een netwerkaansluiting. Meestal in een apart VLAN geplaatst."
+  },
+  {
+    "term": "IP-adres",
+    "uitleg": "Logisch adres dat een apparaat identificeert binnen een IP-netwerk."
+  },
+  {
+    "term": "IPAM",
+    "uitleg": "IP Address Management: centraal beheer van IP-adressen, subnetten en reserveringen, bijvoorbeeld met phpIPAM of NetBox."
+  },
+  {
+    "term": "ipconfig",
+    "uitleg": "Windows-opdracht die de IP-instellingen van netwerkadapters toont."
+  },
+  {
+    "term": "IPS",
+    "uitleg": "Intrusion Prevention System. Herkent verdachte netwerkactiviteit en blokkeert die actief."
+  },
+  {
+    "term": "IPsec",
+    "uitleg": "Set protocollen voor versleuteling en authenticatie van IP-verkeer. Wordt vaak gebruikt in VPN-verbindingen."
+  },
+  {
+    "term": "IPv4",
+    "uitleg": "Versie 4 van het Internet Protocol met adressen van 32 bits."
+  },
+  {
+    "term": "IPv6",
+    "uitleg": "Versie 6 van het Internet Protocol met adressen van 128 bits."
+  },
+  {
+    "term": "ISP",
+    "uitleg": "Internet Service Provider: bedrijf dat de internetverbinding levert."
+  },
+  {
+    "term": "Jitter",
+    "uitleg": "Variatie in de vertraging tussen opeenvolgende pakketten; belangrijk voor spraak en video."
+  },
+  {
+    "term": "Jumbo frame",
+    "uitleg": "Ethernet-frame groter dan de standaard 1500 bytes payload, meestal 9000 bytes; alleen bruikbaar als het hele pad het ondersteunt."
+  },
+  {
+    "term": "Kennisbankartikel",
+    "uitleg": "Gedocumenteerde oplossing voor een veelvoorkomend probleem die de servicedesk gebruikt en onderhoudt."
+  },
+  {
+    "term": "Kerberos",
+    "uitleg": "Authenticatieprotocol dat gebruikers met tickets toegang geeft tot netwerkdiensten. Active Directory gebruikt dit protocol."
+  },
+  {
+    "term": "Kernel",
+    "uitleg": "Kern van een besturingssysteem die de hardware aanstuurt en processen en geheugen beheert."
+  },
+  {
+    "term": "Kubernetes",
+    "uitleg": "Platform dat containers over meerdere servers verdeelt, schaalt en automatisch herstart."
+  },
+  {
+    "term": "LACP",
+    "uitleg": "Link Aggregation Control Protocol (802.3ad/802.1AX): protocol waarmee twee apparaten afspreken welke links samen één bundel vormen."
+  },
+  {
+    "term": "LAN",
+    "uitleg": "Local Area Network. Netwerk binnen een beperkt gebied, zoals een kantoor of gebouw."
+  },
+  {
+    "term": "Latency",
+    "uitleg": "De vertraging die een pakket onderweg oploopt, meestal gemeten als round-trip-tijd in milliseconden."
+  },
+  {
+    "term": "Layer 3-switch",
+    "uitleg": "Switch die naast switchen op laag 2 ook kan routeren tussen VLAN's."
+  },
+  {
+    "term": "LDAP",
+    "uitleg": "Lightweight Directory Access Protocol. Protocol voor het opvragen en wijzigen van directorygegevens."
+  },
+  {
+    "term": "Lease",
+    "uitleg": "De periode waarin een apparaat een door DHCP uitgedeeld IP-adres mag gebruiken."
+  },
+  {
+    "term": "Least privilege",
+    "uitleg": "Principe dat gebruikers en programma's alleen de rechten krijgen die zij voor hun taak nodig hebben."
+  },
+  {
+    "term": "Link-local",
+    "uitleg": "Adres dat alleen binnen het eigen netwerksegment geldig is, zoals fe80::/10 bij IPv6 en 169.254.0.0/16 bij IPv4."
+  },
+  {
+    "term": "LLDP",
+    "uitleg": "Link Layer Discovery Protocol: open protocol waarmee apparaten hun naam, poort en mogelijkheden aan buren doorgeven."
+  },
+  {
+    "term": "Load balancer",
+    "uitleg": "Verdeelt verkeer over meerdere servers om de belasting te spreiden en de beschikbaarheid te verhogen."
+  },
+  {
+    "term": "Logbestand",
+    "uitleg": "Bestand waarin een systeem of programma gebeurtenissen en meldingen vastlegt."
+  },
+  {
+    "term": "Loopback",
+    "uitleg": "Virtuele interface die naar het apparaat zelf verwijst, zoals 127.0.0.1 of ::1."
+  },
+  {
+    "term": "MAB",
+    "uitleg": "MAC Authentication Bypass: toegang op basis van het MAC-adres voor apparaten die geen 802.1X ondersteunen, zoals printers."
+  },
+  {
+    "term": "MAC-adres",
+    "uitleg": "Uniek hardware-adres van een netwerkkaart dat op het lokale netwerk wordt gebruikt."
+  },
+  {
+    "term": "Malware",
+    "uitleg": "Verzamelnaam voor schadelijke software. Voorbeelden zijn virussen en spyware."
+  },
+  {
+    "term": "Managed switch",
+    "uitleg": "Switch die je kunt configureren, bijvoorbeeld met VLAN's, monitoring en beveiligingsfuncties."
+  },
+  {
+    "term": "Management-VLAN",
+    "uitleg": "Apart VLAN voor het beheer van netwerkapparatuur, zodat gewone gebruikers de beheerinterfaces niet bereiken."
+  },
+  {
+    "term": "MBR",
+    "uitleg": "Master Boot Record. Opstartsector van een schijf met de partitietabel. Oudere schijfindeling die is vervangen door GPT."
+  },
+  {
+    "term": "MDM",
+    "uitleg": "Mobile Device Management: centraal beheer van telefoons, tablets en laptops, bijvoorbeeld met Intune."
+  },
+  {
+    "term": "Mesh-wifi",
+    "uitleg": "Wifi-systeem met meerdere access points die draadloos met elkaar verbonden zijn om een groter gebied te dekken."
+  },
+  {
+    "term": "Metric",
+    "uitleg": "Waarde waarmee een router of besturingssysteem kiest tussen meerdere routes naar dezelfde bestemming; de laagste waarde wint meestal."
+  },
+  {
+    "term": "MFA",
+    "uitleg": "Multi-Factor Authentication. Inloggen met meer dan een bewijs, zoals een wachtwoord en een eenmalige code."
+  },
+  {
+    "term": "MPLS",
+    "uitleg": "Multiprotocol Label Switching: techniek waarbij providers pakketten op basis van labels door hun netwerk sturen; gebruikt voor zakelijke WAN's."
+  },
+  {
+    "term": "MSS",
+    "uitleg": "Maximum Segment Size: de grootste hoeveelheid TCP-data in één segment, afgeleid van de MTU."
+  },
+  {
+    "term": "MTTR",
+    "uitleg": "Mean Time To Repair: de gemiddelde tijd om een storing op te lossen."
+  },
+  {
+    "term": "MTU",
+    "uitleg": "Maximum Transmission Unit: het grootste pakket dat zonder fragmentatie over een verbinding kan, bij Ethernet meestal 1500 bytes."
+  },
+  {
+    "term": "Multicast",
+    "uitleg": "Verkeer van één afzender naar een groep ontvangers die zich daarvoor hebben aangemeld."
+  },
+  {
+    "term": "MX-record",
+    "uitleg": "DNS-record dat aangeeft welke mailserver e-mail voor een domein ontvangt."
+  },
+  {
+    "term": "NAC",
+    "uitleg": "Network Access Control: controleert apparaten voordat ze toegang krijgen tot het netwerk, bijvoorbeeld met 802.1X."
+  },
+  {
+    "term": "NAS",
+    "uitleg": "Network Attached Storage: opslagapparaat dat bestanden via het netwerk aanbiedt, bijvoorbeeld met SMB of NFS."
+  },
+  {
+    "term": "NAT",
+    "uitleg": "Network Address Translation. Vertaalt privé-IP-adressen naar een publiek adres bij het verlaten van het netwerk."
+  },
+  {
+    "term": "Native VLAN",
+    "uitleg": "Het VLAN waarvan het verkeer op een 802.1Q-trunk zonder tag wordt verstuurd."
+  },
+  {
+    "term": "Neighbor Discovery",
+    "uitleg": "IPv6-protocol (NDP) voor het vinden van MAC-adressen, routers en dubbele adressen; de opvolger van ARP."
+  },
+  {
+    "term": "NetFlow",
+    "uitleg": "Techniek waarmee routers samenvattingen van verkeersstromen (wie, met wie, hoeveel) naar een collector sturen."
+  },
+  {
+    "term": "Netwerksegmentatie",
+    "uitleg": "Het netwerk opdelen in afzonderlijke delen (bijvoorbeeld VLAN's) met regels voor het verkeer ertussen."
+  },
+  {
+    "term": "NFS",
+    "uitleg": "Network File System: protocol om mappen via het netwerk te delen, vooral gebruikt tussen Linux- en Unix-systemen."
+  },
+  {
+    "term": "NIC",
+    "uitleg": "Network Interface Card: de netwerkkaart van een computer of server."
+  },
+  {
+    "term": "Normalisatie",
+    "uitleg": "Structureren van een database om dubbele gegevens te beperken en de consistentie te verbeteren."
+  },
+  {
+    "term": "NoSQL",
+    "uitleg": "Databases die niet op vaste tabelstructuren zijn gebouwd. Voorbeelden zijn document- en sleutel-waardedatabases."
+  },
+  {
+    "term": "nslookup",
+    "uitleg": "Commando om DNS-servers te bevragen, beschikbaar op Windows en Linux."
+  },
+  {
+    "term": "NTFS",
+    "uitleg": "Bestandssysteem van Windows met ondersteuning voor rechten, quota en versleuteling."
+  },
+  {
+    "term": "NTP",
+    "uitleg": "Network Time Protocol. Synchroniseert de klok van apparaten met een betrouwbare tijdbron."
+  },
+  {
+    "term": "Octet",
+    "uitleg": "Groep van 8 bits; een IPv4-adres bestaat uit vier octetten, zoals 192.168.1.10."
+  },
+  {
+    "term": "OSI-model",
+    "uitleg": "Referentiemodel dat netwerkcommunicatie opdeelt in zeven lagen, van fysiek (laag 1) tot applicatie (laag 7)."
+  },
+  {
+    "term": "OSPF",
+    "uitleg": "Open Shortest Path First: link-state routeringsprotocol dat binnen een organisatie de kortste paden berekent."
+  },
+  {
+    "term": "OUI",
+    "uitleg": "Organizationally Unique Identifier: de eerste drie bytes van een MAC-adres, die de fabrikant aanduiden."
+  },
+  {
+    "term": "Out-of-band management",
+    "uitleg": "Beheer via een aparte verbinding (zoals een console-server of iLO/iDRAC), zodat je ook bij een netwerkstoring bij apparaten kunt."
+  },
+  {
+    "term": "PaaS",
+    "uitleg": "Platform as a Service: clouddienst waarbij de leverancier het platform beheert en jij alleen de applicatie aanlevert."
+  },
+  {
+    "term": "Packet capture",
+    "uitleg": "Vastleggen van netwerkpakketten voor analyse, bijvoorbeeld met Wireshark of tcpdump."
+  },
+  {
+    "term": "Pakketverlies",
+    "uitleg": "Pakketten die onderweg verloren gaan, uitgedrukt in procenten; al een klein percentage maakt TCP-verkeer merkbaar trager."
+  },
+  {
+    "term": "PAT",
+    "uitleg": "Port Address Translation: vorm van NAT waarbij veel interne adressen via één publiek adres naar buiten gaan, onderscheiden op poortnummer."
+  },
+  {
+    "term": "Patch",
+    "uitleg": "Update die fouten of beveiligingslekken in software verhelpt."
+  },
+  {
+    "term": "Patchmanagement",
+    "uitleg": "Proces van het plannen, testen en uitrollen van patches binnen een organisatie."
+  },
+  {
+    "term": "Patchpaneel",
+    "uitleg": "Paneel in een netwerkkast waarop de vaste bekabeling naar de wandcontactdozen uitkomt."
+  },
+  {
+    "term": "Penetratietest",
+    "uitleg": "Gecontroleerde test waarbij een specialist probeert in te breken om zwakke plekken te vinden."
+  },
+  {
+    "term": "Phishing",
+    "uitleg": "Misleidende berichten die gebruikers proberen te verleiden tot het prijsgeven van gegevens of het openen van schadelijke bijlagen."
+  },
+  {
+    "term": "Ping",
+    "uitleg": "Opdracht die ICMP-echoverzoeken stuurt om te controleren of een host bereikbaar is."
+  },
+  {
+    "term": "PoE",
+    "uitleg": "Power over Ethernet: stroomvoorziening via de netwerkkabel, bijvoorbeeld voor access points, IP-telefoons en camera's."
+  },
+  {
+    "term": "Poort",
+    "uitleg": "Nummer dat een specifieke dienst op een apparaat aanduidt, zoals 443 voor HTTPS."
+  },
+  {
+    "term": "Port forwarding",
+    "uitleg": "Regel op een router of firewall die verkeer op een externe poort doorstuurt naar een intern apparaat."
+  },
+  {
+    "term": "Port mirroring",
+    "uitleg": "Switchfunctie die verkeer van een of meer poorten kopieert naar een andere poort voor analyse. Bij Cisco heet dit SPAN."
+  },
+  {
+    "term": "Port-security",
+    "uitleg": "Switchfunctie die per poort beperkt welke of hoeveel MAC-adressen er mogen communiceren."
+  },
+  {
+    "term": "PowerShell",
+    "uitleg": "Shell en scripttaal van Windows voor beheer via opdrachten en scripts."
+  },
+  {
+    "term": "Prefix",
+    "uitleg": "Het netwerkdeel van een IP-adres, aangeduid met een slash-notatie zoals /24 of /64."
+  },
+  {
+    "term": "Primaire sleutel",
+    "uitleg": "Kolom of combinatie van kolommen die elke rij in een tabel uniek identificeert."
+  },
+  {
+    "term": "Probleembeheer",
+    "uitleg": "ITIL-proces dat de onderliggende oorzaak van terugkerende incidenten zoekt en wegneemt."
+  },
+  {
+    "term": "Proxy",
+    "uitleg": "Tussenserver die verzoeken van clients doorstuurt en daarbij kan filteren of cachen."
+  },
+  {
+    "term": "PTR-record",
+    "uitleg": "DNS-record voor reverse lookup: koppelt een IP-adres aan een naam."
+  },
+  {
+    "term": "PXE",
+    "uitleg": "Preboot Execution Environment: een computer start via het netwerk op, bijvoorbeeld om automatisch Windows te installeren."
+  },
+  {
+    "term": "QoS",
+    "uitleg": "Quality of Service: verkeer een prioriteit geven, zodat bijvoorbeeld spraak voorgaat op downloads."
+  },
+  {
+    "term": "Query",
+    "uitleg": "Verzoek aan een database om gegevens op te vragen of te wijzigen."
+  },
+  {
+    "term": "RADIUS",
+    "uitleg": "Protocol voor centrale authenticatie en autorisatie, bijvoorbeeld voor wifi met 802.1X of voor VPN-aanmeldingen."
+  },
+  {
+    "term": "RAID",
+    "uitleg": "Redundant Array of Independent Disks. Combineert schijven voor betere prestaties of meer redundantie."
+  },
+  {
+    "term": "RAM",
+    "uitleg": "Random Access Memory. Snel werkgeheugen van een computer dat leeg raakt bij uitschakelen."
+  },
+  {
+    "term": "Ransomware",
+    "uitleg": "Schadelijke software die bestanden versleutelt en losgeld eist voor de sleutel."
+  },
+  {
+    "term": "RBAC",
+    "uitleg": "Role-Based Access Control. Toegang wordt toegekend via rollen in plaats van via losse gebruikers."
+  },
+  {
+    "term": "RDP",
+    "uitleg": "Remote Desktop Protocol. Protocol om een Windows-computer op afstand te bedienen."
+  },
+  {
+    "term": "Recursieve resolver",
+    "uitleg": "DNS-server die namens de client de hele DNS-boom bevraagt en het eindantwoord teruggeeft en cachet."
+  },
+  {
+    "term": "Redundantie",
+    "uitleg": "Dubbel uitvoeren van onderdelen (zoals voedingen, verbindingen of servers) zodat één storing de dienst niet stopt."
+  },
+  {
+    "term": "Registry",
+    "uitleg": "Windows-register. Centrale database met configuratie-instellingen van Windows en van programma's."
+  },
+  {
+    "term": "Replicatie",
+    "uitleg": "Synchronisatie van directorygegevens tussen domeincontrollers binnen Active Directory."
+  },
+  {
+    "term": "Reverse proxy",
+    "uitleg": "Server die verzoeken van buiten ontvangt en doorstuurt naar interne servers, vaak met TLS-afhandeling en load balancing."
+  },
+  {
+    "term": "RFC",
+    "uitleg": "Request for Comments: document van de IETF waarin internetprotocollen en standaarden zijn beschreven."
+  },
+  {
+    "term": "Rogue access point",
+    "uitleg": "Niet-toegestaan access point in het netwerk, geplaatst door een gebruiker of aanvaller."
+  },
+  {
+    "term": "Rollback",
+    "uitleg": "Een wijziging terugdraaien naar de vorige werkende situatie."
+  },
+  {
+    "term": "Root",
+    "uitleg": "Beheerdersaccount op Linux met volledige rechten over het systeem."
+  },
+  {
+    "term": "Round-trip-tijd",
+    "uitleg": "RTT: de tijd die een pakket nodig heeft om heen en terug te gaan, zoals ping die meet."
+  },
+  {
+    "term": "Router",
+    "uitleg": "Apparaat dat verkeer tussen netwerken doorstuurt op basis van IP-adressen."
+  },
+  {
+    "term": "Routeringstabel",
+    "uitleg": "Lijst met netwerken en de volgende stap (next hop) waarmee een router of computer bepaalt waarheen een pakket gaat."
+  },
+  {
+    "term": "RPO",
+    "uitleg": "Recovery Point Objective: hoeveel dataverlies (gemeten in tijd) maximaal acceptabel is na een storing."
+  },
+  {
+    "term": "RTO",
+    "uitleg": "Recovery Time Objective: hoe snel een dienst na een storing maximaal weer moet werken."
+  },
+  {
+    "term": "SaaS",
+    "uitleg": "Software as a Service: software die je via internet gebruikt, zoals Microsoft 365, zonder zelf servers te beheren."
+  },
+  {
+    "term": "SAN",
+    "uitleg": "Storage Area Network: apart, snel netwerk dat servers verbindt met gedeelde opslag op blokniveau."
+  },
+  {
+    "term": "Sandbox",
+    "uitleg": "Afgeschermde omgeving waarin software veilig kan worden getest zonder het productiesysteem te raken."
+  },
+  {
+    "term": "SD-WAN",
+    "uitleg": "Software-defined WAN: verbindt locaties over verschillende internetlijnen en kiest automatisch het beste pad per toepassing."
+  },
+  {
+    "term": "Segment",
+    "uitleg": "De eenheid van data op laag 4, zoals een TCP-segment; ook gebruikt voor een afgebakend deel van een netwerk."
+  },
+  {
+    "term": "Servicedesk",
+    "uitleg": "Eerste aanspreekpunt voor gebruikers bij IT-vragen en storingen."
+  },
+  {
+    "term": "SFP",
+    "uitleg": "Small Form-factor Pluggable: verwisselbare module in een switchpoort voor glasvezel- of koperverbindingen."
+  },
+  {
+    "term": "Shell",
+    "uitleg": "Programma waarmee een gebruiker opdrachten invoert op een systeem, zoals Bash of PowerShell."
+  },
+  {
+    "term": "SIEM",
+    "uitleg": "Security Information and Event Management: systeem dat logs uit veel bronnen verzamelt, correleert en alarmen geeft bij verdachte patronen."
+  },
+  {
+    "term": "Single point of failure",
+    "uitleg": "Onderdeel waarvan de uitval de hele dienst stopt, omdat er geen reserve is."
+  },
+  {
+    "term": "SLA",
+    "uitleg": "Service Level Agreement. Afspraken over de kwaliteit en beschikbaarheid van een IT-dienst."
+  },
+  {
+    "term": "SLAAC",
+    "uitleg": "Stateless Address Autoconfiguration: IPv6-apparaten maken zelf een adres aan op basis van het prefix dat de router aankondigt."
+  },
+  {
+    "term": "SMB",
+    "uitleg": "Server Message Block. Protocol voor het delen van bestanden en printers in Windows-netwerken."
+  },
+  {
+    "term": "SMTP",
+    "uitleg": "Simple Mail Transfer Protocol. Protocol voor het verzenden van e-mail tussen servers."
+  },
+  {
+    "term": "Snapshot",
+    "uitleg": "Momentopname van een virtuele machine of volume waarmee teruggerold kan worden naar die staat."
+  },
+  {
+    "term": "SNMP",
+    "uitleg": "Simple Network Management Protocol. Protocol om netwerkapparaten te bewaken en te beheren."
+  },
+  {
+    "term": "Social engineering",
+    "uitleg": "Misbruik van menselijk vertrouwen om toegang of gegevens te verkrijgen."
+  },
+  {
+    "term": "Socket",
+    "uitleg": "Combinatie van IP-adres, protocol en poortnummer die één eindpunt van een verbinding aanduidt."
+  },
+  {
+    "term": "SPAN",
+    "uitleg": "Switched Port Analyzer: Cisco-functie om verkeer van poorten te kopiëren naar een analysepoort."
+  },
+  {
+    "term": "Spanning Tree",
+    "uitleg": "Protocol (STP/RSTP) dat lussen in een geschakeld netwerk voorkomt door overbodige paden te blokkeren."
+  },
+  {
+    "term": "SPF",
+    "uitleg": "Sender Policy Framework: DNS-record dat aangeeft welke servers e-mail namens een domein mogen versturen."
+  },
+  {
+    "term": "Split DNS",
+    "uitleg": "Dezelfde naam geeft intern een ander antwoord dan extern, bijvoorbeeld een intern adres voor medewerkers op kantoor."
+  },
+  {
+    "term": "Split tunnel",
+    "uitleg": "VPN-instelling waarbij alleen verkeer naar het bedrijfsnetwerk door de tunnel gaat en ander verkeer rechtstreeks naar internet."
+  },
+  {
+    "term": "SQL",
+    "uitleg": "Structured Query Language. Taal om gegevens in relationele databases op te vragen en te beheren."
+  },
+  {
+    "term": "SSD",
+    "uitleg": "Solid State Drive. Opslag zonder bewegende delen die sneller is dan een traditionele harde schijf."
+  },
+  {
+    "term": "SSH",
+    "uitleg": "Secure Shell. Versleuteld protocol om systemen op afstand via de command line te beheren."
+  },
+  {
+    "term": "SSID",
+    "uitleg": "Naam van een draadloos netwerk zoals die door apparaten wordt getoond."
+  },
+  {
+    "term": "SSL-inspectie",
+    "uitleg": "Een firewall of proxy ontsleutelt versleuteld verkeer om het te controleren en versleutelt het daarna opnieuw. Ook TLS-inspectie."
+  },
+  {
+    "term": "Stateful firewall",
+    "uitleg": "Firewall die de status van verbindingen bijhoudt en antwoordverkeer automatisch toestaat bij een toegestane verbinding."
+  },
+  {
+    "term": "Statische route",
+    "uitleg": "Handmatig ingestelde route naar een netwerk, die niet automatisch verandert."
+  },
+  {
+    "term": "Stored procedure",
+    "uitleg": "Opgeslagen reeks SQL-opdrachten in de database die herhaaldelijk kan worden aangeroepen."
+  },
+  {
+    "term": "Storm control",
+    "uitleg": "Switchfunctie die broadcast-, multicast- of onbekend unicastverkeer begrenst om netwerkstormen te voorkomen."
+  },
+  {
+    "term": "Subnet",
+    "uitleg": "Logisch deel van een netwerk met een eigen adresbereik."
+  },
+  {
+    "term": "Subnetmasker",
+    "uitleg": "Bepaalt welk deel van een IP-adres het netwerk aangeeft en welk deel de apparaten binnen dat netwerk."
+  },
+  {
+    "term": "Sudo",
+    "uitleg": "Linux-opdracht waarmee een gewone gebruiker tijdelijk opdrachten als root uitvoert."
+  },
+  {
+    "term": "SVI",
+    "uitleg": "Switched Virtual Interface: virtuele interface voor een VLAN op een switch, gebruikt voor beheer of routering."
+  },
+  {
+    "term": "Switch",
+    "uitleg": "Apparaat dat verkeer binnen een netwerk doorstuurt op basis van MAC-adressen."
+  },
+  {
+    "term": "Syslog",
+    "uitleg": "Standaard voor het verzenden van logberichten naar een centrale server."
+  },
+  {
+    "term": "systemctl",
+    "uitleg": "Linux-opdracht om systemd-services te starten, te stoppen en hun status te controleren."
+  },
+  {
+    "term": "systemd",
+    "uitleg": "Init-systeem van veel Linux-distributies dat services en processen beheert."
+  },
+  {
+    "term": "Tabel",
+    "uitleg": "Verzameling rijen en kolommen waarin gegevens in een relationele database zijn opgeslagen."
+  },
+  {
+    "term": "TACACS+",
+    "uitleg": "Protocol voor centrale authenticatie en autorisatie van beheerders op netwerkapparatuur, met aparte logging van commando's."
+  },
+  {
+    "term": "Task Scheduler",
+    "uitleg": "Taakplanner van Windows waarmee taken automatisch worden gestart op een vast moment of bij een gebeurtenis."
+  },
+  {
+    "term": "TCP",
+    "uitleg": "Transmission Control Protocol. Betrouwbaar transportprotocol dat de ontvangst van pakketten bevestigt."
+  },
+  {
+    "term": "TCP-handshake",
+    "uitleg": "Driestapsopbouw van een TCP-verbinding: SYN, SYN-ACK, ACK."
+  },
+  {
+    "term": "Telnet",
+    "uitleg": "Onversleuteld protocol om apparaten op afstand te beheren. Is vervangen door SSH."
+  },
+  {
+    "term": "Thin client",
+    "uitleg": "Eenvoudig apparaat dat vooral een sessie op een centrale server of in de cloud weergeeft."
+  },
+  {
+    "term": "Throughput",
+    "uitleg": "De werkelijk behaalde doorvoer van data over een verbinding, meestal lager dan de nominale bandbreedte."
+  },
+  {
+    "term": "Ticket",
+    "uitleg": "Registratie van een melding, vraag of storing in een ticketsysteem."
+  },
+  {
+    "term": "TLS",
+    "uitleg": "Transport Layer Security. Versleutelingsprotocol voor veilige verbindingen en opvolger van SSL."
+  },
+  {
+    "term": "Topologie",
+    "uitleg": "De opbouw van een netwerk: hoe apparaten fysiek of logisch met elkaar verbonden zijn, zoals ster of mesh."
+  },
+  {
+    "term": "Traceroute",
+    "uitleg": "Opdracht die het pad van pakketten naar een bestemming in kaart brengt."
+  },
+  {
+    "term": "Transactie",
+    "uitleg": "Groep databasebewerkingen die samen slagen of samen worden teruggedraaid."
+  },
+  {
+    "term": "Trunk",
+    "uitleg": "Verbinding tussen switches of naar een router die verkeer van meerdere VLAN's tegelijk draagt, herkenbaar aan VLAN-tags."
+  },
+  {
+    "term": "TTL",
+    "uitleg": "Time To Live: teller in een IP-pakket die bij elke router met één afneemt, zodat pakketten niet eeuwig rondgaan. Bij DNS: hoe lang een antwoord in de cache mag blijven."
+  },
+  {
+    "term": "UAC",
+    "uitleg": "User Account Control. Windows-functie die bevestiging vraagt voordat een programma beheerrechten krijgt."
+  },
+  {
+    "term": "UDP",
+    "uitleg": "User Datagram Protocol. Snel transportprotocol zonder bevestiging van ontvangst."
+  },
+  {
+    "term": "UEFI",
+    "uitleg": "Moderne firmware die het BIOS vervangt, met ondersteuning voor grote schijven (GPT) en Secure Boot."
+  },
+  {
+    "term": "UNC-pad",
+    "uitleg": "Universal Naming Convention. Notatie voor netwerkpaden met een servernaam en een gedeelde map."
+  },
+  {
+    "term": "Unicast",
+    "uitleg": "Verkeer van één afzender naar precies één ontvanger."
+  },
+  {
+    "term": "Uplink",
+    "uitleg": "Verbinding van een switch naar een hoger niveau in het netwerk, zoals een distributieswitch of router."
+  },
+  {
+    "term": "UPS",
+    "uitleg": "Uninterruptible Power Supply. Noodvoeding die bij stroomuitval kort stroom levert."
+  },
+  {
+    "term": "Uptime",
+    "uitleg": "De tijd dat een systeem of dienst ononderbroken beschikbaar is."
+  },
+  {
+    "term": "UTP",
+    "uitleg": "Unshielded Twisted Pair: de gebruikelijke koperen netwerkkabel met getwiste aderparen, zoals Cat6."
+  },
+  {
+    "term": "Virtualisatie",
+    "uitleg": "Techniek waarbij meerdere virtuele systemen op een fysieke machine draaien."
+  },
+  {
+    "term": "VLAN",
+    "uitleg": "Virtual Local Area Network. Logisch gescheiden netwerk op een fysieke switch."
+  },
+  {
+    "term": "VM",
+    "uitleg": "Virtuele machine. Softwarematige computer die op een hypervisor draait."
+  },
+  {
+    "term": "VPN",
+    "uitleg": "Virtual Private Network. Versleutelde verbinding over een openbaar netwerk naar een ander netwerk."
+  },
+  {
+    "term": "Vreemde sleutel",
+    "uitleg": "Kolom in een tabel die verwijst naar de primaire sleutel van een andere tabel en zo een relatie vastlegt."
+  },
+  {
+    "term": "VRRP",
+    "uitleg": "Virtual Router Redundancy Protocol: open standaard waarmee meerdere routers één virtuele gateway delen."
+  },
+  {
+    "term": "Vulnerability scan",
+    "uitleg": "Automatische controle van systemen op bekende kwetsbaarheden, zoals ontbrekende patches of zwakke instellingen."
+  },
+  {
+    "term": "Wachtwoordbeleid",
+    "uitleg": "Set regels voor wachtwoorden, zoals minimale lengte en wijzigingstermijn."
+  },
+  {
+    "term": "WAN",
+    "uitleg": "Wide Area Network. Netwerk dat locaties over grote afstanden met elkaar verbindt."
+  },
+  {
+    "term": "Wi-Fi",
+    "uitleg": "Draadloze netwerktechniek op basis van de IEEE 802.11-standaarden."
+  },
+  {
+    "term": "WireGuard",
+    "uitleg": "Modern, eenvoudig VPN-protocol met vaste, sterke cryptografie, ingebouwd in de Linux-kernel."
+  },
+  {
+    "term": "Wireshark",
+    "uitleg": "Programma om netwerkverkeer vast te leggen en per pakket en protocol te analyseren."
+  },
+  {
+    "term": "WPA2",
+    "uitleg": "Beveiligingsstandaard voor draadloze netwerken die het verkeer versleutelt."
+  },
+  {
+    "term": "WPA3",
+    "uitleg": "Nieuwste wifi-beveiligingsstandaard, met sterkere bescherming tegen het raden van wachtwoorden (SAE)."
+  },
+  {
+    "term": "WSUS",
+    "uitleg": "Windows Server Update Services. Server die Windows-updates beheert en verdeelt binnen een organisatie."
+  },
+  {
+    "term": "Zero trust",
+    "uitleg": "Beveiligingsprincipe waarbij geen gebruiker of apparaat automatisch wordt vertrouwd; elke toegang wordt gecontroleerd."
+  },
+  {
+    "term": "Zero-day",
+    "uitleg": "Kwetsbaarheid waarvoor nog geen patch of oplossing van de leverancier bestaat."
+  },
+  {
+    "term": "Zone",
+    "uitleg": "Bij DNS: het deel van de naamruimte dat één server beheert. Bij firewalls: een groep interfaces of netwerken met hetzelfde vertrouwensniveau."
+  }
 ]

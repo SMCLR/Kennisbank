@@ -1522,6 +1522,12 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 12px
 }
 
 /* Woordenlijst en leerpaden */
+.gloss-search { margin: 18px 0 8px; }
+.gloss-search label { display: block; font-weight: 600; margin-bottom: 6px; }
+.gloss-search input { width: 100%; max-width: 520px; height: 40px; padding: 0 12px; font: inherit; color: var(--fg); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; }
+.gloss-search input:focus { background: var(--bg); border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+.gloss-search p { margin: 6px 0 0; }
+.gloss-item[hidden] { display: none; }
 .gloss-list dt { font-weight: 700; margin-top: 14px; }
 .gloss-list dd { margin: 2px 0 0 0; }
 .path { margin: 26px 0; }

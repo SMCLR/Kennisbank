@@ -717,10 +717,39 @@
       return { title: 'Woordenlijst', html: '<h1>Woordenlijst</h1><p class="muted">Laden…</p>' };
     }
     var list = glossCache.slice().sort(function (a, b) { return a.term.localeCompare(b.term, 'nl'); });
-    var h = '<h1>Woordenlijst</h1><p class="lead">Korte uitleg van begrippen die in de artikelen voorkomen.</p><dl class="gloss-list">' +
-      list.map(function (x) { return '<dt>' + esc(x.term) + '</dt><dd>' + esc(x.uitleg) + '</dd>'; }).join('') + '</dl>';
+    var h = '<h1>Woordenlijst</h1><p class="lead">Korte uitleg van begrippen die in de artikelen voorkomen.</p>' +
+      '<div class="gloss-search"><label for="gloss-q">Zoek in de woordenlijst</label>' +
+      '<input type="search" id="gloss-q" autocomplete="off" spellcheck="false" placeholder="Typ een begrip, bijvoorbeeld DNS of VLAN">' +
+      '<p class="muted small" id="gloss-count" aria-live="polite">' + list.length + ' begrippen</p></div>' +
+      '<dl class="gloss-list" id="gloss-list">' +
+      list.map(function (x) {
+        var key = esc(glossFold(x.term + ' ' + x.uitleg));
+        return '<div class="gloss-item" data-key="' + key + '"><dt>' + esc(x.term) + '</dt><dd>' + esc(x.uitleg) + '</dd></div>';
+      }).join('') + '</dl><p class="muted" id="gloss-none" hidden>Geen begrippen gevonden.</p>';
     return { title: 'Woordenlijst', html: h };
   }
+  function glossFold(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+  function glossFilter(q) {
+    var list = document.getElementById('gloss-list');
+    if (!list) return;
+    var words = glossFold(q).split(/\s+/).filter(Boolean), shown = 0;
+    Array.prototype.forEach.call(list.querySelectorAll('.gloss-item'), function (el) {
+      var key = el.getAttribute('data-key') || '';
+      var hit = words.every(function (w) { return key.indexOf(w) >= 0; });
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    var total = list.querySelectorAll('.gloss-item').length;
+    var cnt = document.getElementById('gloss-count');
+    if (cnt) cnt.textContent = words.length ? shown + ' van ' + total + ' begrippen' : total + ' begrippen';
+    var none = document.getElementById('gloss-none');
+    if (none) none.hidden = shown > 0;
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'gloss-q') glossFilter(e.target.value);
+  });
   function viewPaths() {
     activeNav = 'paths';
     if (!pathCache) {
