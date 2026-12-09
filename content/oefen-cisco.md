@@ -9,6 +9,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS, CLI]
 tags: [oefenopdracht, oefening, cisco, hostname, banner, beheer-ip, svi, basisconfiguratie]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-switch met console- of SSH-toegang, Adressenplan met hostnaam en beheer-IP]
 wp: []
 related: []
 status: unverified
@@ -51,6 +52,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS, enable secret, line vty]
 tags: [oefenopdracht, oefening, cisco, enable secret, vty, wachtwoord, beveiliging, console]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-router met console- en VTY-lijnen, Telnet- of SSH-client op een Windows 11 client VM]
 wp: []
 related: []
 status: unverified
@@ -93,6 +95,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS, interface, description]
 tags: [oefenopdracht, oefening, cisco, interface, beschrijving, snelheid, duplex, documentatie]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-switch met een server op een poort, Poortenlijst met beschrijvingen uit de opdracht]
 wp: []
 related: []
 status: unverified
@@ -135,6 +138,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, SSH, line vty]
 tags: [oefenopdracht, oefening, cisco, ssh, telnet, versleuteling, vty, beheer op afstand]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-router of -switch met SSH-ondersteuning, SSH-client zoals PuTTY op een Windows 11 client VM]
 wp: []
 related: []
 status: unverified
@@ -177,6 +181,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS, VLAN, switchport]
 tags: [oefenopdracht, oefening, cisco, vlan, access, switchport, naam, toewijzing]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 1 switch en 2 pc's, VLAN-plan met nummers en namen]
 wp: []
 related: []
 status: unverified
@@ -219,6 +224,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, trunk, 802.1Q]
 tags: [oefenopdracht, oefening, cisco, trunk, 802.1q, native vlan, allowed vlan, dtp]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 2 switches en een trunkverbinding, VLAN-plan met toegestane VLAN's en native VLAN]
 wp: []
 related: []
 status: unverified
@@ -261,6 +267,7 @@ platform: Cisco IOS
 difficulty: gevorderd
 tech: [Cisco IOS, subinterface, dot1Q, inter-VLAN]
 tags: [oefenopdracht, oefening, cisco, router on a stick, subinterface, inter-vlan, dot1q, gateway]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 1 router 1 switch en 2 VLAN's, Subinterface-plan met VLAN-nummers en gateway-adressen, Twee pc's één per VLAN]
 wp: []
 related: []
 status: unverified
@@ -303,6 +310,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, voice VLAN, access]
 tags: [oefenopdracht, oefening, cisco, voice vlan, ip-telefoon, access, data vlan, poort]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-switch met een IP-telefoon en een pc, VLAN-plan met data-VLAN en voice-VLAN]
 wp: []
 related: []
 status: unverified
@@ -345,6 +353,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS, ip route, routingtabel]
 tags: [oefenopdracht, oefening, cisco, statische route, default route, routingtabel, ip route]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 2 routers en een uplink, Adressenplan met netwerken en next-hop-adressen]
 wp: []
 related: []
 status: unverified
@@ -387,6 +396,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, floating static, administratieve afstand]
 tags: [oefenopdracht, oefening, cisco, floating static, back-up route, administratieve afstand, failover]
+labs: [Cisco Packet Tracer (.pkt-bestand), Router met primaire link en back-uplink, Adressenplan met primaire en back-up next-hop]
 wp: []
 related: []
 status: unverified
@@ -429,6 +439,7 @@ platform: Cisco IOS
 difficulty: gevorderd
 tech: [Cisco IOS, OSPF, router-id]
 tags: [oefenopdracht, oefening, cisco, ospf, buren, router-id, routing, area 0]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 3 routers, Router-id-plan en adressenplan voor area 0]
 wp: []
 related: []
 status: unverified
@@ -471,6 +482,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, Spanning Tree, RSTP]
 tags: [oefenopdracht, oefening, cisco, spanning tree, root bridge, prioriteit, rstp, poortrol]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 3 switches en redundante verbindingen, Plan met gewenste root bridge en prioriteit]
 wp: []
 related: []
 status: unverified
@@ -513,6 +525,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, EtherChannel, LACP]
 tags: [oefenopdracht, oefening, cisco, etherchannel, lacp, port-channel, bundel, redundantie]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 2 switches en 2 parallelle links, Plan met poortnummers voor de port-channel]
 wp: []
 related: []
 status: unverified
@@ -555,6 +568,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, standard ACL, access-class]
 tags: [oefenopdracht, oefening, cisco, acl, standaard, access-class, vty, subnet]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-router met VTY-toegang, Beheerplan met het toegestane subnet, Pc's binnen en buiten het subnet]
 wp: []
 related: []
 status: unverified
@@ -597,6 +611,7 @@ platform: Cisco IOS
 difficulty: gevorderd
 tech: [Cisco IOS, extended ACL, wildcard mask]
 tags: [oefenopdracht, oefening, cisco, acl, uitgebreid, poort, wildcard, webverkeer]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met router webserver en pc, Lijst met bron- bestemmings- en poortgegevens]
 wp: []
 related: []
 status: unverified
@@ -639,6 +654,7 @@ platform: Cisco IOS
 difficulty: gevorderd
 tech: [Cisco IOS, IPv6, ipv6 access-list]
 tags: [oefenopdracht, oefening, cisco, ipv6, acl, subnet, beperken, interface]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-router met IPv6-ondersteuning, IPv6-adressenplan van het te beperken subnet]
 wp: []
 related: []
 status: unverified
@@ -681,6 +697,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, port security, sticky MAC]
 tags: [oefenopdracht, oefening, cisco, port security, sticky, mac-adres, maximum, violation]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-switch met een pc en een tweede apparaat, Plan met het maximum aantal MAC-adressen per poort]
 wp: []
 related: []
 status: unverified
@@ -723,6 +740,7 @@ platform: Cisco IOS
 difficulty: gevorderd
 tech: [Cisco IOS, NAT, PAT, overload]
 tags: [oefenopdracht, oefening, cisco, nat, pat, overload, publiek adres, vertaling]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met router interne pc's en een server als internetdoel, Adressenplan met binnen- en buitenadressen]
 wp: []
 related: []
 status: unverified
@@ -765,6 +783,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, show interfaces, troubleshooting]
 tags: [oefenopdracht, oefening, cisco, show interfaces, fouten, troubleshooting, duplex, crc]
+labs: [Cisco Packet Tracer (.pkt-bestand) of echte Cisco-switch, Switch met een poort die fouten geeft, Terminal met toegang tot de CLI]
 wp: []
 related: []
 status: unverified
@@ -807,6 +826,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, show ip route, ping, traceroute]
 tags: [oefenopdracht, oefening, cisco, routingtabel, ping, traceroute, storing, bereikbaarheid]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met meerdere routers en een storing, Pc of router om ping en traceroute uit te voeren]
 wp: []
 related: []
 status: unverified
@@ -849,6 +869,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS, syslog, logging]
 tags: [oefenopdracht, oefening, cisco, syslog, logging, ernst, server, meldingen]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-router of -switch met syslog-ondersteuning, Syslog-server in een Ubuntu Server 22.04 VM]
 wp: []
 related: []
 status: unverified
@@ -891,6 +912,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS, write memory, running-config, startup-config]
 tags: [oefenopdracht, oefening, cisco, running-config, startup-config, back-up, vergelijken, wijziging]
+labs: [Cisco Packet Tracer (.pkt-bestand), Cisco-router of -switch met een configuratie, TFTP-server of back-upmap buiten het apparaat]
 wp: []
 related: []
 status: unverified

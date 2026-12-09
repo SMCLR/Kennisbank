@@ -9,6 +9,7 @@ platform: Hyper-V
 difficulty: beginner
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, virtuele machine, generatie 2, virtuele schijf, virtuele switch, sjabloon]
+labs: [Hyper-V host, PowerShell als beheerder, Bestaande virtuele switch]
 wp: []
 related: []
 status: unverified
@@ -50,6 +51,7 @@ platform: VMware vSphere
 difficulty: beginner
 tech: [VMware vSphere, PowerCLI]
 tags: [oefenopdracht, oefening, ESXi, vSphere, PowerCLI, inventaris, versiebeheer, sjabloon]
+labs: [VMware vCenter Server, VMware ESXi host, PowerCLI]
 wp: []
 related: []
 status: unverified
@@ -91,6 +93,7 @@ platform: Linux KVM
 difficulty: beginner
 tech: [Linux KVM, virsh]
 tags: [oefenopdracht, oefening, KVM, libvirt, virsh, domein, status, sjabloon]
+labs: [Linux KVM host, Libvirt-VM oefen-vm01, virsh]
 wp: []
 related: []
 status: unverified
@@ -132,6 +135,7 @@ platform: Hyper-V
 difficulty: gemiddeld
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, virtuele processor, CPU, Set-VMProcessor, capaciteit, sjabloon]
+labs: [Hyper-V host, Hyper-V-VM oefen-vm01, PowerShell als beheerder]
 wp: []
 related: []
 status: unverified
@@ -173,6 +177,7 @@ platform: VMware vSphere
 difficulty: beginner
 tech: [VMware vSphere, PowerCLI]
 tags: [oefenopdracht, oefening, snapshot, vSphere, PowerCLI, herstelpunt, opslag, sjabloon]
+labs: [VMware vCenter Server, VMware ESXi VM oefen-vm01, PowerCLI]
 wp: []
 related: []
 status: unverified
@@ -214,6 +219,7 @@ platform: Hyper-V
 difficulty: gemiddeld
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, checkpoint, herstel, Get-VMSnapshot, testomgeving, sjabloon]
+labs: [Hyper-V host, Hyper-V-VM oefen-vm01, Testomgeving]
 wp: []
 related: []
 status: unverified
@@ -255,6 +261,7 @@ platform: Linux KVM
 difficulty: gemiddeld
 tech: [Linux KVM, virsh]
 tags: [oefenopdracht, oefening, KVM, virsh, snapshot, libvirt, herstelpunt, sjabloon]
+labs: [Linux KVM host, Libvirt-VM oefen-vm01, virsh]
 wp: []
 related: []
 status: unverified
@@ -296,6 +303,7 @@ platform: VMware vSphere
 difficulty: gevorderd
 tech: [VMware vSphere, PowerCLI]
 tags: [oefenopdracht, oefening, thin provisioning, thick provisioning, vSphere, PowerCLI, opslag, sjabloon]
+labs: [VMware vCenter Server, VMware ESXi VM oefen-vm01, PowerCLI]
 wp: []
 related: []
 status: unverified
@@ -337,6 +345,7 @@ platform: Hyper-V
 difficulty: beginner
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, virtuele switch, intern netwerk, netwerkadapter, Get-VMSwitch, sjabloon]
+labs: [Hyper-V host, Hyper-V-VM oefen-vm01, PowerShell als beheerder]
 wp: []
 related: []
 status: unverified
@@ -378,6 +387,7 @@ platform: VMware vSphere
 difficulty: gemiddeld
 tech: [VMware vSphere, PowerCLI]
 tags: [oefenopdracht, oefening, portgroep, VLAN, vSphere, PowerCLI, virtueel netwerk, sjabloon]
+labs: [VMware vCenter Server, VMware ESXi host, PowerCLI]
 wp: []
 related: []
 status: unverified
@@ -419,6 +429,7 @@ platform: Linux KVM
 difficulty: beginner
 tech: [Linux KVM, virsh]
 tags: [oefenopdracht, oefening, KVM, libvirt, virtueel netwerk, bridge, virsh, sjabloon]
+labs: [Linux KVM host, Libvirt-netwerk, virsh]
 wp: []
 related: []
 status: unverified
@@ -460,6 +471,7 @@ platform: Hyper-V
 difficulty: gevorderd
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, VLAN, netwerkadapter, toegangsmodus, Get-VMNetworkAdapterVlan, sjabloon]
+labs: [Hyper-V host, Hyper-V-VM oefen-vm01, Virtuele switch met VLAN-ondersteuning]
 wp: []
 related: []
 status: unverified
@@ -501,6 +513,7 @@ platform: VMware vSphere
 difficulty: gemiddeld
 tech: [VMware vSphere, PowerCLI]
 tags: [oefenopdracht, oefening, vCPU, overcommit, capaciteit, vSphere, PowerCLI, sjabloon]
+labs: [VMware vCenter Server, VMware ESXi cluster, PowerCLI]
 wp: []
 related: []
 status: unverified
@@ -542,6 +555,7 @@ platform: Hyper-V
 difficulty: gemiddeld
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, dynamisch geheugen, geheugen, capaciteit, Get-VMMemory, sjabloon]
+labs: [Hyper-V host, Hyper-V-VM oefen-vm01, PowerShell als beheerder]
 wp: []
 related: []
 status: unverified
@@ -583,6 +597,7 @@ platform: Linux KVM
 difficulty: beginner
 tech: [Linux KVM, virsh]
 tags: [oefenopdracht, oefening, KVM, virsh, resources, geheugen, CPU, capaciteit, sjabloon]
+labs: [Linux KVM host, Libvirt-VM oefen-vm01, virsh]
 wp: []
 related: []
 status: unverified
@@ -624,6 +639,7 @@ platform: Linux KVM
 difficulty: gemiddeld
 tech: [Linux KVM, vmstat]
 tags: [oefenopdracht, oefening, vmstat, Linux, KVM, prestaties, swap, CPU, sjabloon]
+labs: [Linux KVM host, Libvirt-VM met zware taak, vmstat]
 wp: []
 related: []
 status: unverified
@@ -665,6 +681,7 @@ platform: Hyper-V
 difficulty: gemiddeld
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, export, back-up, Export-VM, exportmap, sjabloon]
+labs: [Hyper-V host, Hyper-V-VM oefen-vm01, Exportmap op aparte schijf]
 wp: []
 related: []
 status: unverified
@@ -706,6 +723,7 @@ platform: VMware vSphere
 difficulty: beginner
 tech: [VMware vSphere, PowerCLI]
 tags: [oefenopdracht, oefening, back-up, capaciteit, retentie, vSphere, PowerCLI, datastore, sjabloon]
+labs: [VMware vCenter Server, VMware ESXi datastore, PowerCLI]
 wp: []
 related: []
 status: unverified
@@ -747,6 +765,7 @@ platform: Linux KVM
 difficulty: gemiddeld
 tech: [Linux KVM, virsh]
 tags: [oefenopdracht, oefening, KVM, schijfkopie, checksum, back-up, virsh, sjabloon]
+labs: [Linux KVM host, Libvirt-VM oefen-vm01, Back-upmap]
 wp: []
 related: []
 status: unverified
@@ -788,6 +807,7 @@ platform: Hyper-V
 difficulty: gevorderd
 tech: [Hyper-V, PowerShell]
 tags: [oefenopdracht, oefening, Hyper-V, restore, herstel, back-up, geïsoleerd netwerk, sjabloon]
+labs: [Hyper-V host, Back-upbestand van oefen-vm01, Geïsoleerd virtueel netwerk]
 wp: []
 related: []
 status: unverified

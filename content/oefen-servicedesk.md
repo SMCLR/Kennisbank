@@ -9,6 +9,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Prioriteitsmatrix, ITIL-incidentproces]
 tags: [oefenopdracht, oefening, incident, prioriteit, impact, urgentie, servicedesk, storing]
+labs: [Vijf voorbeeldmeldingen van de docent, Prioriteitsmatrix met impact en urgentie, Ticketsysteem of spreadsheet voor de oefening]
 wp: []
 related: []
 status: unverified
@@ -54,6 +55,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Triage, Ticketregistratie]
 tags: [oefenopdracht, oefening, triage, melding, ticket, servicedesk, classificatie, afhandeling]
+labs: [Ticketsysteem met categorieen en groepen, Voorbeeldmelding over Outlook die niet start, Lijst met categorieen en doorzetgroepen]
 wp: []
 related: []
 status: unverified
@@ -89,6 +91,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Escalatieprocedure, Overdrachtsnotitie]
 tags: [oefenopdracht, oefening, escalatie, tweede lijn, overdracht, incident, servicedesk, kennisoverdracht]
+labs: [Incident over het boekhoudpakket met notities, Escalatieprocedure naar de tweede lijn, Ticketsysteem met escalatiefunctie, Medestudent als tweede lijn]
 wp: []
 related: []
 status: unverified
@@ -133,6 +136,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Ticketsysteem, Incidentkoppeling]
 tags: [oefenopdracht, oefening, storingsnummer, registratie, koppeling, ticketsysteem, servicedesk, incident]
+labs: [Ticketsysteem met incidentregistratie, Vijf voorbeeldmeldingen over het trage netwerk, Koppelfunctie voor storingsnummers]
 wp: []
 related: []
 status: unverified
@@ -168,6 +172,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Statusupdate, Communicatiesjabloon]
 tags: [oefenopdracht, oefening, statusupdate, klant, storing, communicatie, servicedesk, transparantie]
+labs: [Fictieve storing met een lopende tijdlijn, Statusupdate-sjabloon, Medestudent als klant in rollenspel]
 wp: []
 related: []
 status: unverified
@@ -212,6 +217,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Verwachtingsmanagement, Hersteltijd]
 tags: [oefenopdracht, oefening, hersteltijd, verwachting, klant, communicatie, servicedesk, planning]
+labs: [Fictieve serverstoring met bekende oorzaak, Herstelprocedure met een tijdsbandbreedte, Agenda voor het vervolgmoment]
 wp: []
 related: []
 status: unverified
@@ -247,6 +253,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Gespreksstructuur, Schriftelijke communicatie]
 tags: [oefenopdracht, oefening, slecht nieuws, gebruiker, empathie, communicatie, servicedesk, afwijzing]
+labs: [Verzoek om beheerdersrecht als casus, Beleidsdocument met het besluit, Medestudent als medewerker in rollenspel]
 wp: []
 related: []
 status: unverified
@@ -282,6 +289,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Afsluitbericht, Ticketafsluiting]
 tags: [oefenopdracht, oefening, afsluiting, incident, bericht, klant, servicedesk, nazorg]
+labs: [Opgelost incident met behandelaarnotities, Ticketsysteem met afsluitfunctie, Mailprogramma voor het afsluitbericht]
 wp: []
 related: []
 status: unverified
@@ -317,6 +325,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Identiteitscontrole, Self-service wachtwoordreset]
 tags: [oefenopdracht, oefening, wachtwoord, reset, identiteit, verificatie, afstand, beveiliging]
+labs: [Windows 10 of 11 werkstation, Testgebruikersaccount in Active Directory, Beheerconsole voor een tijdelijk wachtwoord, Self-service resetpagina van de testomgeving, Helpdesk-rollenspel met een medestudent]
 wp: []
 related: []
 status: unverified
@@ -352,6 +361,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Remote-ondersteuning, Toestemmingsvastlegging]
 tags: [oefenopdracht, oefening, remote, sessie, toestemming, afstand, ondersteuning, privacy]
+labs: [Windows 10 of 11 client VM, Remote-ondersteuningsprogramma, Testgebruiker die toestemming geeft, Helpdesk-rollenspel met een medestudent]
 wp: []
 related: []
 status: unverified
@@ -387,6 +397,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Netwerkprinter, Printerbeheer]
 tags: [oefenopdracht, oefening, printer, netwerk, windows, afstand, driver, ondersteuning]
+labs: [Windows 10 of 11 client VM, Netwerkprinter of printersimulatie, Beheerconsole met printerstatus, Goedgekeurd printerdriverpakket, Testdocument om af te drukken]
 wp: []
 related: []
 status: unverified
@@ -422,6 +433,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [VPN-client, Logbestanden]
 tags: [oefenopdracht, oefening, vpn, verbinding, logging, netwerk, afstand, diagnose]
+labs: [Windows 10 of 11 client VM, VPN-client met logbestand, VPN-serveradres van de testomgeving, Werkende internetverbinding op de werkplek]
 wp: []
 related: []
 status: unverified
@@ -457,6 +469,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Kennisbankstructuur, Schrijfrichtlijnen]
 tags: [oefenopdracht, oefening, kennisbank, artikel, documentatie, ticket, servicedesk, herbruikbaar]
+labs: [Opgelost ticket over een printerprobleem, Kennisbanksjabloon of wiki, Ticketsysteem met koppelfunctie]
 wp: []
 related: []
 status: unverified
@@ -501,6 +514,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Trendanalyse, Problemrecord]
 tags: [oefenopdracht, oefening, terugkerend, patroon, problem, trend, servicedesk, analyse]
+labs: [Export van dertig dagen aan tickets, Spreadsheet of ticketrapportage, Problemrecord-sjabloon]
 wp: []
 related: []
 status: unverified
@@ -536,6 +550,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Vijf-waaromvraag, Problem management]
 tags: [oefenopdracht, oefening, root cause, oorzaak, analyse, problem management, servicedesk, verbetering]
+labs: [Storingsbeschrijving van het klantportaal, Vijf-waaromschema, Toegang tot de serverlogs van het portaal, Problemrecord voor het verbeteroverleg]
 wp: []
 related: []
 status: unverified
@@ -580,6 +595,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Zoektermen, Relevantiebeoordeling]
 tags: [oefenopdracht, oefening, zoeken, kennisbank, relevantie, zoektermen, servicedesk, artikel]
+labs: [Kennisbank met zoekfunctie, Casus over Outlook die steeds om een wachtwoord vraagt, Lijst met zoektermen]
 wp: []
 related: []
 status: unverified
@@ -615,6 +631,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Request for change, Impactanalyse]
 tags: [oefenopdracht, oefening, change, rfc, wijziging, planning, servicedesk, impact]
+labs: [Ticketsysteem of change-tool, RFC-sjabloon, Testdomein met Active Directory]
 wp: []
 related: []
 status: unverified
@@ -660,6 +677,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Risicomatrix, Afhankelijkheidsanalyse]
 tags: [oefenopdracht, oefening, risico, change, afhankelijkheden, impact, servicedesk, beoordeling]
+labs: [Risicomatrix van de organisatie, Overzicht van mailserver-afhankelijkheden, Change-kalender]
 wp: []
 related: []
 status: unverified
@@ -695,6 +713,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Rollback, Testomgeving]
 tags: [oefenopdracht, oefening, rollback, terugvalplan, wijziging, herstel, servicedesk, risico]
+labs: [Testomgeving met kopie van de database, Back-up van het databaseschema, Rollback-sjabloon, Beslisverantwoordelijke met tijdsgrens]
 wp: []
 related: []
 status: unverified
@@ -730,6 +749,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Change Advisory Board, Planning van wijzigingen]
 tags: [oefenopdracht, oefening, cab, wijziging, planning, besluit, servicedesk, overleg]
+labs: [RFC van normale klasse, Risico-inschatting uit een eerdere oefening, Overzicht van wijzigingen in de kalender, Agenda van het CAB]
 wp: []
 related: []
 status: unverified

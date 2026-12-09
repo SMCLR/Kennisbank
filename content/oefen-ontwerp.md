@@ -9,6 +9,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Visio, draw.io]
 tags: [oefenopdracht, oefening, contextdiagram, systeemgrens, interfaces, externe-partijen, documentatie, ontwerp]
+labs: [Tekenprogramma of diagramtool, Lege tekening of document, Beschrijving van de gekozen applicatie, Overzicht van externe partijen en systemen, Lijst met uitgewisselde gegevens]
 wp: []
 related: []
 status: unverified
@@ -44,6 +45,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [draw.io, IP-adresplan]
 tags: [oefenopdracht, oefening, netwerkschema, vlan, ip-adressering, segmentatie, documentatie, ontwerp]
+labs: [Tekenprogramma of diagramtool, Adresplan met IP-bereiken, Lijst met apparaten en verbindingssnelheden, Spreadsheet voor de segmenttabel]
 wp: []
 related: []
 status: unverified
@@ -85,6 +87,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Runbook, Markdown]
 tags: [oefenopdracht, oefening, runbook, procedure, werkinstructie, onderhoud, documentatie, ontwerp]
+labs: [Tekstverwerker of Markdown-editor, Toegang tot een testomgeving, Lijst met vereiste beheerrechten, Voorbeeld van een bestaande werkinstructie]
 wp: []
 related: []
 status: unverified
@@ -125,6 +128,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [PlantUML, Mermaid]
 tags: [oefenopdracht, oefening, sequentiediagram, aanmelden, single-sign-on, oauth, documentatie, ontwerp]
+labs: [Sequentiediagramtool zoals PlantUML of Mermaid, Beschrijving van het aanmeldproces, Voorbeeld van een SSO-stroom, Webbrowser om de stroom te bekijken]
 wp: []
 related: []
 status: unverified
@@ -166,6 +170,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [ADR, Markdown]
 tags: [oefenopdracht, oefening, architectuurbesluit, adr, caching, alternatieven, afwegingen, ontwerp]
+labs: [Tekstverwerker of Markdown-editor, Overzicht van cachetechnieken, Gegevens over budget en beheercapaciteit, Voorbeeld van een bestaande ADR]
 wp: []
 related: []
 status: unverified
@@ -207,6 +212,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [C4-model, draw.io]
 tags: [oefenopdracht, oefening, c4-model, containers, architectuur, api, database, ontwerp]
+labs: [Tekenprogramma of diagramtool, Richtlijnen van het C4-model, Beschrijving van het klantportaal, Lijst met technologieën per container]
 wp: []
 related: []
 status: unverified
@@ -248,6 +254,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Architectuurprincipes, ADR]
 tags: [oefenopdracht, oefening, architectuurprincipes, richtlijnen, standaardisatie, governance, besluitvorming, ontwerp]
+labs: [Tekstverwerker of Markdown-editor, Profiel van een organisatie van 300 medewerkers, Overzicht van bestaande cloud- en on-premise-systemen, Voorbeeld van een principelijst]
 wp: []
 related: []
 status: unverified
@@ -289,6 +296,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Integratiepatronen, ADR]
 tags: [oefenopdracht, oefening, integratie, asynchroon, synchroon, berichtenwachtrij, koppeling, ontwerp]
+labs: [Tekstverwerker of Markdown-editor, Beschrijving van het order- en magazijnsysteem, Overzicht van integratiepatronen, ADR-sjabloon]
 wp: []
 related: []
 status: unverified
@@ -330,6 +338,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [3-2-1-regel, Back-upontwerp]
 tags: [oefenopdracht, oefening, back-up, 3-2-1-regel, herstel, offsite, bewaartermijn, ontwerp]
+labs: [Spreadsheet voor de back-uptabel, Overzicht van datasets en omvang, Notitie met bewaartermijnen en frequenties, Voorbeeld van een 3-2-1-schema]
 wp: []
 related: []
 status: unverified
@@ -371,6 +380,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [RTO, RPO]
 tags: [oefenopdracht, oefening, rto, rpo, continuiteit, bedrijfsimpact, herstel, ontwerp]
+labs: [Spreadsheet of tabelprogramma, Lijst met vier bedrijfsprocessen, Beschrijving van de bedrijfsimpact per proces, Voorbeeld van een hersteleistabel]
 wp: []
 related: []
 status: unverified
@@ -413,6 +423,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Load balancer, Databasereplicatie]
 tags: [oefenopdracht, oefening, failover, load-balancer, replicatie, hoge-beschikbaarheid, herstel, ontwerp]
+labs: [Tekenprogramma of diagramtool, Beschrijving van de webapplicatie, Overzicht van RTO- en RPO-eisen, Documentatie van de load balancer, Testomgeving voor het testscenario]
 wp: []
 related: []
 status: unverified
@@ -454,6 +465,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [DR-strategie, Kostenafweging]
 tags: [oefenopdracht, oefening, disaster-recovery, uitwijklocatie, warme-standby, koude-standby, kosten, ontwerp]
+labs: [Spreadsheet voor de kostenvergelijking, Overzicht van hersteleisen RTO en RPO, Beschrijving van het patiëntenregistratiesysteem, Prijsindicatie van uitwijklocaties, Testplan voor de uitwijklocatie]
 wp: []
 related: []
 status: unverified
@@ -495,6 +507,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Excel, Capaciteitsplanning]
 tags: [oefenopdracht, oefening, capaciteit, opslag, groeiprognose, bewaartermijn, veiligheidsmarge, ontwerp]
+labs: [Spreadsheet zoals Excel, Historische groeicijfers van het bestand, Overzicht van bewaartermijnen, Notitie met groeibeperkende maatregelen]
 wp: []
 related: []
 status: unverified
@@ -536,6 +549,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [TCO-model, Excel]
 tags: [oefenopdracht, oefening, tco, cloudkosten, on-premise, afschrijving, licenties, ontwerp]
+labs: [Spreadsheet zoals Excel, Prijslijst van hardware en cloudcompute, Overzicht van licentiekosten, Gegevens over stroom, koeling en beheeruren]
 wp: []
 related: []
 status: unverified
@@ -578,6 +592,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Autoscaling, Load testing]
 tags: [oefenopdracht, oefening, schaalbaarheid, piekbelasting, autoscaling, load-test, wachtrij, ontwerp]
+labs: [Tekenprogramma of diagramtool, Beschrijving van de inschrijfsite, Load-testtool, Overzicht van schaalregels en drempelwaarden, Monitoringdashboard met latency en foutpercentage]
 wp: []
 related: []
 status: unverified
@@ -618,6 +633,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Excel, Licentiebeheer]
 tags: [oefenopdracht, oefening, licenties, kostenbewaking, softwarebeheer, gebruik, signalering, ontwerp]
+labs: [Spreadsheet zoals Excel, Overzicht van softwarepakketten en licenties, Gebruiksrapportage per pakket, Lijst met prijzen per licentie]
 wp: []
 related: []
 status: unverified
@@ -659,6 +675,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [RACI, ITIL-wijzigingsbeheer]
 tags: [oefenopdracht, oefening, raci, wijzigingsbeheer, rollen, verantwoordelijkheden, proces, ontwerp]
+labs: [Spreadsheet of tabelprogramma, Beschrijving van het wijzigingsproces, Lijst met rollen en verantwoordelijkheden, Voorbeeld van een RACI-matrix]
 wp: []
 related: []
 status: unverified
@@ -700,6 +717,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Servicecatalogus, ITIL]
 tags: [oefenopdracht, oefening, servicecatalogus, dienstverlening, servicetijden, sla, eigenaarschap, ontwerp]
+labs: [Tekstverwerker of spreadsheet, Overzicht van IT-diensten, Gegevens over servicetijden en levertijden, Lijst met meetbare doelstellingen]
 wp: []
 related: []
 status: unverified
@@ -742,6 +760,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Monitoring, Alarmering]
 tags: [oefenopdracht, oefening, monitoring, alarmering, drempelwaarde, databasebeheer, meetpunten, ontwerp]
+labs: [Monitoringtool of dashboard, Overzicht van de productiedatabase, Lijst met meetpunten en drempelwaarden, Rooster van dienstdoende beheerders]
 wp: []
 related: []
 status: unverified
@@ -784,6 +803,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Overdrachtsdocument, Checklist]
 tags: [oefenopdracht, oefening, overdracht, beheer, kennisoverdracht, checklist, verantwoordelijkheid, ontwerp]
+labs: [Tekstverwerker of Markdown-editor, Checklist voor overdracht, Toegang tot het beheerportaal, Overzicht van architectuur en afhankelijkheden, Planning van de overgangsperiode]
 wp: []
 related: []
 status: unverified

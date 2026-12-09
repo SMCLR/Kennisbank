@@ -9,6 +9,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, Unattend.xml]
 tags: [oefenopdracht, oefening, unattend, antwoordbestand, installatie, geautomatiseerd, windows 11]
+labs: [Windows 11 installatie-ISO, Virtuele machine voor de testinstallatie, Teksteditor voor unattend.xml, Lijst van de tien clients]
 wp: []
 related: []
 status: unverified
@@ -47,6 +48,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [Windows, Sysprep, DISM]
 tags: [oefenopdracht, oefening, sysprep, referentie-image, generaliseren, imaging, dism]
+labs: [Windows 10/11 client VM, Snapshot of kopie van de VM, Sysprep (ingebouwd in Windows)]
 wp: []
 related: []
 status: unverified
@@ -89,6 +91,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, CMD, PowerShell]
 tags: [oefenopdracht, oefening, activatie, licentie, productsleutel, slmgr, controle]
+labs: [Windows 10/11 client VM, Lijst van meerdere clients, Beheerdersaccount op elke client]
 wp: []
 related: []
 status: unverified
@@ -131,6 +134,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, BitLocker, Schijfbeheer]
 tags: [oefenopdracht, oefening, bitlocker, versleuteling, schijf, laptop, herstelsleutel]
+labs: [Windows 10/11 Pro of Enterprise VM, Virtuele schijf met systeempartitie, Virtuele TPM-chip]
 wp: []
 related: []
 status: unverified
@@ -173,6 +177,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, PowerShell, Lokale gebruikers]
 tags: [oefenopdracht, oefening, gebruikers, groepen, rollen, rechten, lokale accounts]
+labs: [Windows 10/11 client VM, Rollenlijst met gebruikers en groepen, Beheerdersaccount op de client]
 wp: []
 related: []
 status: unverified
@@ -215,6 +220,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [Windows, Mapomleiding, SMB]
 tags: [oefenopdracht, oefening, profiel, mapomleiding, documenten, smb share, gedeelde map]
+labs: [Windows Server met bestandsshare, Windows 10/11 client VM, Testgebruiker, Gedeelde map met NTFS-rechten]
 wp: []
 related: []
 status: unverified
@@ -253,6 +259,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, CMD, Accountbeleid]
 tags: [oefenopdracht, oefening, wachtwoordbeleid, accountbeleid, rapport, norm, controle]
+labs: [Windows 10/11 client VM, Norm voor het wachtwoordbeleid, Beheerdersaccount op de client]
 wp: []
 related: []
 status: unverified
@@ -295,6 +302,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, NTFS, icacls]
 tags: [oefenopdracht, oefening, ntfs, rechten, icacls, minste rechten, map]
+labs: [Windows 10/11 client VM, Twee testgebruikers, Map met testbestand]
 wp: []
 related: []
 status: unverified
@@ -337,6 +345,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, TCP/IP, CMD]
 tags: [oefenopdracht, oefening, ip-adres, statisch, gateway, ping, connectiviteit]
+labs: [Windows 10/11 client VM, Adresplan met IP-adressen, Gateway in het netwerk, Tweede apparaat in het netwerk]
 wp: []
 related: []
 status: unverified
@@ -379,6 +388,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, DNS, nslookup, ipconfig]
 tags: [oefenopdracht, oefening, dns, nslookup, ipconfig, flushdns, oplossen, storing]
+labs: [Windows 10/11 client VM, Netwerk met DNS-server, Tweede DNS-server ter vergelijking]
 wp: []
 related: []
 status: unverified
@@ -425,6 +435,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, SMB, net use]
 tags: [oefenopdracht, oefening, netwerkschijf, net use, smb, toegang, map koppelen]
+labs: [Windows 10/11 client VM, Gedeelde map op een server, Twee testaccounts met verschillende rechten]
 wp: []
 related: []
 status: unverified
@@ -467,6 +478,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [Windows, VPN, PowerShell]
 tags: [oefenopdracht, oefening, vpn, verbinding, tunnel, controle, remote werken]
+labs: [Windows 10/11 client VM, VPN-gegevens uit de opdracht, Interne testserver]
 wp: []
 related: []
 status: unverified
@@ -509,6 +521,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows Update, Groepsbeleid, Updatering]
 tags: [oefenopdracht, oefening, updates, updatering, testgroep, fasering, patchen]
+labs: [Overzicht van de clients, Testgroep van clients, Windows Update-instellingen of Groepsbeleid]
 wp: []
 related: []
 status: unverified
@@ -547,6 +560,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, PowerShell, Updates]
 tags: [oefenopdracht, oefening, updatestatus, rapport, geschiedenis, hotfix, mislukt]
+labs: [Windows 10/11 client VM, PowerShell als beheerder, Map voor het CSV-bestand]
 wp: []
 related: []
 status: unverified
@@ -589,6 +603,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, winget, MSI]
 tags: [oefenopdracht, oefening, software, uitrollen, winget, msi, installatie, controle]
+labs: [Windows 10/11 client VM, winget of MSI-bestand, Lijst met clients]
 wp: []
 related: []
 status: unverified
@@ -631,6 +646,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [Windows, PowerShell, Beheerscript]
 tags: [oefenopdracht, oefening, beheerpakket, script, groep clients, herhaalbaar, idempotent]
+labs: [Windows 10/11 client VM, PowerShell-editor, Testclient]
 wp: []
 related: []
 status: unverified
@@ -669,6 +685,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, Taakbeheer, Prestatiemonitor]
 tags: [oefenopdracht, oefening, trage pc, prestaties, cpu, geheugen, schijf, taakbeheer]
+labs: [Windows 10/11 client VM, Taakbeheer en Prestatiemonitor, Schrijfbare map voor het verslag]
 wp: []
 related: []
 status: unverified
@@ -707,6 +724,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, Herstelomgeving, Opstartherstel]
 tags: [oefenopdracht, oefening, opstartprobleem, herstel, herstelomgeving, opstartherstel, storing]
+labs: [Windows 10/11 VM met opstartprobleem, Herstelschijf of installatie-ISO, Back-up van de gegevens]
 wp: []
 related: []
 status: unverified
@@ -745,6 +763,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, Gebeurtenislogboek, PowerShell]
 tags: [oefenopdracht, oefening, gebeurtenislogboek, event log, tijdlijn, storing, analyse]
+labs: [Windows 10/11 client VM, Gebeurtenislogboek met het tijdvak, PowerShell]
 wp: []
 related: []
 status: unverified
@@ -787,6 +806,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, SFC, DISM, CHKDSK]
 tags: [oefenopdracht, oefening, sfc, dism, chkdsk, systeembestanden, schijfcontrole, herstel]
+labs: [Windows 10/11 client VM, Beheerderscommandoprompt, Installatie-ISO voor DISM]
 wp: []
 related: []
 status: unverified

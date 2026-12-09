@@ -1520,3 +1520,9 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 12px
   .codeblock { border: 1px solid #999 !important; break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
 }
+
+/* Woordenlijst en leerpaden */
+.gloss-list dt { font-weight: 700; margin-top: 14px; }
+.gloss-list dd { margin: 2px 0 0 0; }
+.path { margin: 26px 0; }
+.path-steps li { margin: 4px 0; }

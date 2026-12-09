@@ -165,6 +165,16 @@ for (const [catId, map] of Object.entries(byCat)) {
   }));
 }
 
+// Woordenlijst en leerpaden: losse JSON uit content/, gecontroleerd tegen de artikelen.
+const slugSet = new Set(articles.map((a) => a.slug));
+const gloss = JSON.parse(fs.readFileSync(path.join(root, "content", "woordenlijst.json"), "utf8"));
+if (!Array.isArray(gloss) || gloss.some((x) => !x || !x.term || !x.uitleg)) problems.push("woordenlijst.json: elk item heeft term en uitleg nodig");
+const paths = JSON.parse(fs.readFileSync(path.join(root, "content", "leerpaden.json"), "utf8"));
+if (!Array.isArray(paths)) problems.push("leerpaden.json: moet een array zijn");
+else paths.forEach((p) => (p.stappen || []).forEach((st) => { if (!slugSet.has(st)) problems.push("leerpaden.json: onbekend artikel " + st); }));
+fs.writeFileSync(path.join(root, "data", "woordenlijst.json"), JSON.stringify(gloss));
+fs.writeFileSync(path.join(root, "data", "leerpaden.json"), JSON.stringify(paths));
+
 const per = {};
 articles.forEach((a) => { per[a.category] = (per[a.category] || 0) + 1; });
 console.log(`OK: ${articles.length} artikelen uit ${files.length} bestanden, ${commands.length} commando's`);

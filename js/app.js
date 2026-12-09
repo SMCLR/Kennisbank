@@ -418,6 +418,7 @@
     });
     h += '<li>' + navLink('commands', '#/commandos', 'L', 'Commando\'s', String(CMDS_COUNT || CMDS.length)) + '</li>';
     h += '</ul>';
+    h += '<p class="nav-heading">Naslag</p><ul class="nav-list"><li>' + navLink('glossary', '#/woordenlijst', '', 'Woordenlijst', '') + '</li><li>' + navLink('paths', '#/leerpaden', '', 'Leerpaden', '') + '</li></ul>';
     // "Meer" is verborgen tot je 8x achter elkaar op Overzicht klikt.
     if (moreVisible()) {
       h += '<p class="nav-heading">Meer</p><ul class="nav-list">';
@@ -683,6 +684,7 @@
       ['Verificatie', vBadge(a.verification)]
     ];
     if (a.errorCodes && a.errorCodes.length) rows.push(['Foutcodes', a.errorCodes.map(function (c) { return '<code>' + esc(c) + '</code>'; }).join(' ')]);
+    if (a.labs && a.labs.length) rows.push(['Benodigd', esc(a.labs.join(', '))]);
     rows.push(['Toegevoegd', esc(fmtTime(a.createdAt))], ['Bijgewerkt', esc(fmtTime(a.updatedAt))]);
     h += '<div class="table-wrap"><table class="meta-table"><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table></div>';
     var hasToc = md.toc.length >= 3;
@@ -704,6 +706,38 @@
     return { title: a.title, html: h };
   }
 
+  var glossCache = null, pathCache = null;
+  function fetchJson(file) {
+    return fetch('data/' + file).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function viewGlossary() {
+    activeNav = 'glossary';
+    if (!glossCache) {
+      fetchJson('woordenlijst.json').then(function (j) { glossCache = Array.isArray(j) ? j : []; render(); }, function () { glossCache = []; render(); });
+      return { title: 'Woordenlijst', html: '<h1>Woordenlijst</h1><p class="muted">Laden…</p>' };
+    }
+    var list = glossCache.slice().sort(function (a, b) { return a.term.localeCompare(b.term, 'nl'); });
+    var h = '<h1>Woordenlijst</h1><p class="lead">Korte uitleg van begrippen die in de artikelen voorkomen.</p><dl class="gloss-list">' +
+      list.map(function (x) { return '<dt>' + esc(x.term) + '</dt><dd>' + esc(x.uitleg) + '</dd>'; }).join('') + '</dl>';
+    return { title: 'Woordenlijst', html: h };
+  }
+  function viewPaths() {
+    activeNav = 'paths';
+    if (!pathCache) {
+      fetchJson('leerpaden.json').then(function (j) { pathCache = Array.isArray(j) ? j : []; render(); }, function () { pathCache = []; render(); });
+      return { title: 'Leerpaden', html: '<h1>Leerpaden</h1><p class="muted">Laden…</p>' };
+    }
+    var h = '<h1>Leerpaden</h1><p class="lead">Volg de artikelen in deze volgorde.</p>';
+    pathCache.forEach(function (p) {
+      h += '<section class="path"><h2>' + esc(p.titel) + ' <span class="muted small">(' + esc(p.niveau) + ')</span></h2><p>' + esc(p.beschrijving) + '</p><ol class="path-steps">';
+      (p.stappen || []).forEach(function (s) {
+        var a = BYSLUG[s];
+        h += '<li>' + (a ? '<a href="#/a/' + esc(encodeURIComponent(s)) + '">' + esc(a.title) + '</a>' : '<span class="muted">' + esc(s) + ' (niet gevonden)</span>') + '</li>';
+      });
+      h += '</ol></section>';
+    });
+    return { title: 'Leerpaden', html: h };
+  }
   function viewCompare(sa, sb) {
     activeNav = '';
     var A = BYSLUG[sa], B = BYSLUG[sb];
@@ -1102,6 +1136,8 @@
         case 'commands': v = viewCommands(r.params); break;
         case 'command': v = viewCommand(r.id); break;
         case 'compare': v = viewCompare(r.a, r.b); break;
+        case 'glossary': v = viewGlossary(); break;
+        case 'paths': v = viewPaths(); break;
         default: activeNav = ''; v = notFound('Pagina niet gevonden', 'Deze pagina bestaat niet.');
       }
     } catch (err) {

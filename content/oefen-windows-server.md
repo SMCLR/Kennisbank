@@ -9,6 +9,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, Active Directory, PowerShell]
 tags: [oefenopdracht, oefening, active directory, ou, beveiligingsgroep, gebruikers, lidmaatschap]
+labs: [Windows Server 2022 VM, Domeincontroller met Active Directory, Ontwerp van de OU-structuur, Lijst met gebruikers en afdelingen]
 wp: []
 related: []
 status: unverified
@@ -51,6 +52,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, Active Directory, PowerShell]
 tags: [oefenopdracht, oefening, wachtwoord, verloop, active directory, rapport, csv]
+labs: [Domeincontroller VM, Active Directory met testgebruikers, Map voor het CSV-bestand, Wachtwoordbeleid van het domein]
 wp: []
 related: []
 status: unverified
@@ -89,6 +91,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, Active Directory, Delegatie]
 tags: [oefenopdracht, oefening, delegatie, helpdesk, ou, rechten, minste rechten]
+labs: [Domeincontroller VM, OU met testgebruikers, Helpdeskaccount zonder domeinadminrechten, Windows 10/11 client VM]
 wp: []
 related: []
 status: unverified
@@ -127,6 +130,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, Active Directory, repadmin, dcdiag]
 tags: [oefenopdracht, oefening, replicatie, domeincontroller, repadmin, dcdiag, storing]
+labs: [Twee domeincontroller VM, Replicatie tussen de domeincontrollers, Beheerdersaccount op beide servers]
 wp: []
 related: []
 status: unverified
@@ -173,6 +177,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, DNS, PowerShell]
 tags: [oefenopdracht, oefening, dns, zone, record, a-record, controle]
+labs: [Windows Server 2022 VM, DNS-serverrol, Zone met ontbrekend record]
 wp: []
 related: []
 status: unverified
@@ -215,6 +220,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, DHCP, PowerShell]
 tags: [oefenopdracht, oefening, dhcp, scope, reservering, uitsluiting, lease]
+labs: [Windows Server 2022 VM, DHCP-serverrol, Adresplan met scope en reservering, MAC-adres van de server]
 wp: []
 related: []
 status: unverified
@@ -257,6 +263,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, DHCP, Relay, Netwerk]
 tags: [oefenopdracht, oefening, dhcp relay, ip helper, subnet, dhcp-server, controle]
+labs: [Windows Server 2022 DHCP-server, Netwerk met twee subnetten, Router met DHCP-relay, Windows 10/11 client VM]
 wp: []
 related: []
 status: unverified
@@ -295,6 +302,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, DNS, Forwarder, nslookup]
 tags: [oefenopdracht, oefening, dns, forwarder, upstream, resolutie, nslookup]
+labs: [Windows Server 2022 VM met DNS-rol, Upstream DNS-server, Interne testnaam, Externe testnaam]
 wp: []
 related: []
 status: unverified
@@ -337,6 +345,7 @@ platform: Windows Server 2019/2022
 difficulty: beginner
 tech: [Windows Server, DHCP, PowerShell]
 tags: [oefenopdracht, oefening, dhcp, lease, scope, capaciteit, vrije adressen]
+labs: [Windows Server 2022 VM met DHCP-rol, DHCP-scope met leases, Groeiplan van het netwerk]
 wp: []
 related: []
 status: unverified
@@ -379,6 +388,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, SMB, NTFS, PowerShell]
 tags: [oefenopdracht, oefening, share, smb, ntfs, rechten, bestandsserver]
+labs: [Windows Server 2022 VM, Bestandsserver met NTFS-rechten, Testgebruikers in verschillende groepen, Windows 10/11 client VM]
 wp: []
 related: []
 status: unverified
@@ -421,6 +431,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, FSRM, Schijfquota]
 tags: [oefenopdracht, oefening, quota, fsrm, schijfgebruik, rapport, bestandsserver]
+labs: [Windows Server 2022 VM, FSRM-rol, Gedeelde map met testbestanden, Limiet uit de opdracht]
 wp: []
 related: []
 status: unverified
@@ -459,6 +470,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, PowerShell, Profielen]
 tags: [oefenopdracht, oefening, profiel, opruimen, terminalserver, dry-run, verwijderen]
+labs: [Windows Server 2022 VM als terminalserver, Testmap met oude profielen, Lijst van actieve profielen, Back-up van de profielen]
 wp: []
 related: []
 status: unverified
@@ -497,6 +509,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, Auditing, Gebeurtenislogboek]
 tags: [oefenopdracht, oefening, auditing, logging, bestandsserver, gebeurtenis, toegang]
+labs: [Windows Server 2022 VM, Auditingbeleid, Gedeelde map met testbestand, Testgebruikeraccount]
 wp: []
 related: []
 status: unverified
@@ -539,6 +552,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, Groepsbeleid, gpresult]
 tags: [oefenopdracht, oefening, gpo, groepsbeleid, koppelen, ou, gpresult, toepassing]
+labs: [Domeincontroller VM, Windows 10/11 client VM, OU met testgebruiker, Groepsbeleidsbeheer (GPMC)]
 wp: []
 related: []
 status: unverified
@@ -581,6 +595,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, Groepsbeleid, Back-up]
 tags: [oefenopdracht, oefening, gpo, herstel, terugdraaien, back-up, versiebeheer]
+labs: [Domeincontroller VM, Groepsbeleidsbeheer (GPMC), Back-upmap voor GPO-back-ups, Windows 10/11 client VM]
 wp: []
 related: []
 status: unverified
@@ -619,6 +634,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, Active Directory, Wachtwoordbeleid]
 tags: [oefenopdracht, oefening, wachtwoordbeleid, domein, norm, toepassing, controle]
+labs: [Domeincontroller VM, Norm voor het wachtwoordbeleid, Windows 10/11 client VM, Testdomein]
 wp: []
 related: []
 status: unverified
@@ -661,6 +677,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, Windows Server Backup, wbadmin]
 tags: [oefenopdracht, oefening, back-up, herstel, wbadmin, versie, bestand]
+labs: [Windows Server 2022 VM, Windows Server Backup, Back-upopslag, Testbestand met meerdere versies]
 wp: []
 related: []
 status: unverified
@@ -703,6 +720,7 @@ platform: Windows Server 2019/2022
 difficulty: gevorderd
 tech: [Windows Server, Back-up, Herstel]
 tags: [oefenopdracht, oefening, testherstel, hersteltijd, rto, back-up, controle]
+labs: [Back-up van de server, Aparte herstelomgeving VM, Windows Server Backup, Tijdmeting van het herstel]
 wp: []
 related: []
 status: unverified
@@ -741,6 +759,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, Back-up, Bewaarbeleid]
 tags: [oefenopdracht, oefening, bewaartermijn, schema, naleving, back-up, beleid]
+labs: [Windows Server 2022 VM, Windows Server Backup, Eisen voor de bewaartermijn, Back-upschema]
 wp: []
 related: []
 status: unverified
@@ -779,6 +798,7 @@ platform: Windows Server 2019/2022
 difficulty: gemiddeld
 tech: [Windows Server, Updates, Onderhoud]
 tags: [oefenopdracht, oefening, updates, onderhoudsvenster, herstart, terugvalplan, server]
+labs: [Windows Server 2022 VM, Domeincontroller VM, Back-up van de server, Onderhoudsvenster uit de opdracht]
 wp: []
 related: []
 status: unverified

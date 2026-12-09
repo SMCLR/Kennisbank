@@ -9,6 +9,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [PowerShell, CIM]
 tags: [oefenopdracht, oefening, powershell, schijfruimte, windows, cim, monitoring, beheer]
+labs: [Windows 10 of 11 client, PowerShell, Computer met minstens een vaste schijf]
 wp: []
 related: []
 status: unverified
@@ -51,6 +52,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [PowerShell, CSV]
 tags: [oefenopdracht, oefening, powershell, services, windows, export, csv, beheer]
+labs: [Windows 10 of 11 client, PowerShell, Map Documenten voor de CSV-export]
 wp: []
 related: []
 status: unverified
@@ -93,6 +95,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [PowerShell]
 tags: [oefenopdracht, oefening, powershell, functies, parameters, scripting, bestanden, herbruikbaar]
+labs: [Windows 10 of 11 client, PowerShell, Eigen map met bestanden]
 wp: []
 related: []
 status: unverified
@@ -141,6 +144,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [PowerShell, logbestand]
 tags: [oefenopdracht, oefening, powershell, logging, logbestand, scripting, foutopsporing, beheer]
+labs: [Windows 10 of 11 client, PowerShell, Eigen testscript]
 wp: []
 related: []
 status: unverified
@@ -188,6 +192,7 @@ platform: Linux
 difficulty: beginner
 tech: [Bash, df]
 tags: [oefenopdracht, oefening, bash, schijfruimte, linux, monitoring, drempelwaarde, shell]
+labs: [Ubuntu Server 22.04 VM, Bash, Terminal met df]
 wp: []
 related: []
 status: unverified
@@ -236,6 +241,7 @@ platform: Linux
 difficulty: beginner
 tech: [Bash]
 tags: [oefenopdracht, oefening, bash, argumenten, exitcode, foutafhandeling, shell, scripting]
+labs: [Ubuntu Server 22.04 VM, Bash, Eigen testmap en testbestand]
 wp: []
 related: []
 status: unverified
@@ -288,6 +294,7 @@ platform: Linux
 difficulty: gemiddeld
 tech: [Bash, find]
 tags: [oefenopdracht, oefening, bash, find, logbestanden, opschonen, linux, onderhoud]
+labs: [Ubuntu Server 22.04 VM, Bash met find, Leesrechten op /var/log]
 wp: []
 related: []
 status: unverified
@@ -327,6 +334,7 @@ platform: Linux
 difficulty: beginner
 tech: [Bash]
 tags: [oefenopdracht, oefening, bash, lussen, bestanden, wc, shell, scripting]
+labs: [Ubuntu Server 22.04 VM, Bash, Eigen thuismap met tekstbestanden]
 wp: []
 related: []
 status: unverified
@@ -373,6 +381,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [schtasks, PowerShell]
 tags: [oefenopdracht, oefening, taakplanning, schtasks, windows, geplande-taken, inspectie, beheer]
+labs: [Windows 10 of 11 client, PowerShell, Bestaande geplande taken]
 wp: []
 related: []
 status: unverified
@@ -414,6 +423,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [schtasks, PowerShell]
 tags: [oefenopdracht, oefening, taakplanning, schtasks, dagelijks, windows, automatisering, controle]
+labs: [Windows 10 of 11 client, PowerShell, Testscript schijfcheck.ps1 in map Scripts]
 wp: []
 related: []
 status: unverified
@@ -453,6 +463,7 @@ platform: Linux
 difficulty: beginner
 tech: [cron, Bash]
 tags: [oefenopdracht, oefening, taakplanning, cron, linux, crontab, planning, shell]
+labs: [Ubuntu Server 22.04 VM, Terminal met crontab, Eigen gebruikersaccount]
 wp: []
 related: []
 status: unverified
@@ -492,6 +503,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [PowerShell, Taakplanner]
 tags: [oefenopdracht, oefening, taakplanning, logging, transcript, windows, powershell, foutopsporing]
+labs: [Windows 10 of 11 client met beheerdersrechten, PowerShell, Logmap Logs op de C-schijf]
 wp: []
 related: []
 status: unverified
@@ -534,6 +546,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [PowerShell, REST]
 tags: [oefenopdracht, oefening, api, rest, powershell, json, invoke-restmethod, ophalen]
+labs: [Internettoegang, PowerShell, Publieke test-API met GET-eindpunt]
 wp: []
 related: []
 status: unverified
@@ -574,6 +587,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [PowerShell, JSON]
 tags: [oefenopdracht, oefening, json, powershell, configuratie, filteren, convertfrom-json, bestanden]
+labs: [Windows 10 of 11 client, PowerShell, Eigen config.json]
 wp: []
 related: []
 status: unverified
@@ -616,6 +630,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [jq, JSON]
 tags: [oefenopdracht, oefening, jq, json, filteren, command-line, api, shell]
+labs: [Ubuntu Server 22.04 VM, jq geinstalleerd, Eigen items.json]
 wp: []
 related: []
 status: unverified
@@ -655,6 +670,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [PowerShell, HTTP]
 tags: [oefenopdracht, oefening, api, http, statuscode, foutafhandeling, powershell, rest]
+labs: [PowerShell, Internettoegang, Bestaand en niet-bestaand API-eindpunt]
 wp: []
 related: []
 status: unverified
@@ -700,6 +716,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Git]
 tags: [oefenopdracht, oefening, git, configuratiebeheer, versiebeheer, commit, wijzigingen, documentatie]
+labs: [Git geinstalleerd, Lege testmap, Eigen nginx.conf]
 wp: []
 related: []
 status: unverified
@@ -741,6 +758,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [diff, Bash]
 tags: [oefenopdracht, oefening, configuratie, diff, vergelijken, wijzigingen, linux, controle]
+labs: [Ubuntu Server 22.04 VM, Terminal met diff, Twee eigen testbestanden]
 wp: []
 related: []
 status: unverified
@@ -780,6 +798,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [PowerShell, SHA256]
 tags: [oefenopdracht, oefening, hash, sha256, integriteit, configuratie, controle, beveiliging]
+labs: [Windows 10 of 11 client, PowerShell, Eigen app.config testbestand]
 wp: []
 related: []
 status: unverified
@@ -819,6 +838,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [Git]
 tags: [oefenopdracht, oefening, git, baseline, tag, terugzetten, configuratiebeheer, herstel]
+labs: [Git geinstalleerd, Eigen testrepository met nginx.conf, Terminal met git]
 wp: []
 related: []
 status: unverified

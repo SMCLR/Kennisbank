@@ -9,6 +9,7 @@ platform: SQL Server
 difficulty: beginner
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, databasebeheer, inventarisatie, sql-server, herstelmodel, systeemdatabases]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Account met alleen leesrechten]
 wp: []
 related: []
 status: unverified
@@ -50,6 +51,7 @@ platform: MySQL/MariaDB
 difficulty: beginner
 tech: [MySQL, MariaDB]
 tags: [oefenopdracht, oefening, databasebeheer, mysql, information-schema, tabellen, inventarisatie]
+labs: [MySQL of MariaDB VM, mysql-client, Testdatabase met tabellen, Beheeraccount]
 wp: []
 related: []
 status: unverified
@@ -93,6 +95,7 @@ platform: PostgreSQL
 difficulty: beginner
 tech: [PostgreSQL, psql]
 tags: [oefenopdracht, oefening, databasebeheer, postgresql, groottebeheer, systeemcatalogus, capaciteit]
+labs: [PostgreSQL VM, psql client, Gebruikersdatabases met testdata, Account met leesrechten op de systeemcatalogus]
 wp: []
 related: []
 status: unverified
@@ -135,6 +138,7 @@ platform: SQL Server
 difficulty: gemiddeld
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, databasebeheer, indexen, sql-server, catalogusweergave, prestaties]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Testdatabase met tabellen en indexen, Account met leesrechten]
 wp: []
 related: []
 status: unverified
@@ -178,6 +182,7 @@ platform: SQL Server
 difficulty: beginner
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, updates, sql-server, versiebeheer, cumulatieve-update, serverproperty]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Account met leesrechten, Internettoegang voor de releaselijst]
 wp: []
 related: []
 status: unverified
@@ -219,6 +224,7 @@ platform: Windows Server
 difficulty: beginner
 tech: [Windows Server, PowerShell]
 tags: [oefenopdracht, oefening, installatie, windows-server, powershell, updates, documentatie]
+labs: [Windows Server 2022 VM, PowerShell als administrator, Testserver met geinstalleerde applicaties, Map om tekstbestanden op te slaan]
 wp: []
 related: []
 status: unverified
@@ -261,6 +267,7 @@ platform: MySQL/MariaDB
 difficulty: beginner
 tech: [MariaDB, mysql-client]
 tags: [oefenopdracht, oefening, updates, mariadb, mysql, versiebeheer, voorbereiding]
+labs: [MySQL of MariaDB VM, mysql-client, Beheeraccount, Internettoegang voor de releasepagina]
 wp: []
 related: []
 status: unverified
@@ -300,6 +307,7 @@ platform: PostgreSQL
 difficulty: gemiddeld
 tech: [PostgreSQL, psql]
 tags: [oefenopdracht, oefening, updates, postgresql, upgrade, versiebeheer, planning]
+labs: [PostgreSQL VM, psql client, Testomgeving voor de upgrade, Internettoegang voor de documentatie]
 wp: []
 related: []
 status: unverified
@@ -339,6 +347,7 @@ platform: SQL Server
 difficulty: beginner
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, gebruikersbeheer, logins, sql-server, toegangsbeheer, accounts]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Beheeraccount, Testinstantie met bekende logins]
 wp: []
 related: []
 status: unverified
@@ -380,6 +389,7 @@ platform: MySQL/MariaDB
 difficulty: gemiddeld
 tech: [MySQL, MariaDB]
 tags: [oefenopdracht, oefening, gebruikersbeheer, mysql, rechten, least-privilege, toegangsbeheer]
+labs: [MySQL of MariaDB VM, mysql-client, Testaccount appgebruiker, Beheeraccount]
 wp: []
 related: []
 status: unverified
@@ -419,6 +429,7 @@ platform: PostgreSQL
 difficulty: gemiddeld
 tech: [PostgreSQL, psql]
 tags: [oefenopdracht, oefening, gebruikersbeheer, postgresql, rollen, superuser, toegangsbeheer]
+labs: [PostgreSQL VM, psql client, Account met leesrechten op de systeemcatalogus]
 wp: []
 related: []
 status: unverified
@@ -460,6 +471,7 @@ platform: SQL Server
 difficulty: gemiddeld
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, gebruikersbeheer, databaserollen, sql-server, schema, toegangsbeheer]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Testdatabase met gebruikers en rollen, Account met leesrechten]
 wp: []
 related: []
 status: unverified
@@ -501,6 +513,7 @@ platform: SQL Server
 difficulty: beginner
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, back-up, herstel, sql-server, msdb, controle]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Account met leesrechten op msdb, Database met back-uphistorie]
 wp: []
 related: []
 status: unverified
@@ -542,6 +555,7 @@ platform: SQL Server
 difficulty: gevorderd
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, herstel, restore, sql-server, integriteit, testomgeving]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Recente volledige back-up van een niet-productiedatabase, Testserver met voldoende schijfruimte]
 wp: []
 related: []
 status: unverified
@@ -577,6 +591,7 @@ platform: MySQL/MariaDB
 difficulty: gemiddeld
 tech: [MySQL, mysqldump]
 tags: [oefenopdracht, oefening, back-up, herstel, mysql, mysqldump, controle]
+labs: [MySQL of MariaDB VM, mysqldump, Testdatabase, Aparte opslaglocatie voor het bestand]
 wp: []
 related: []
 status: unverified
@@ -612,6 +627,7 @@ platform: PostgreSQL
 difficulty: gevorderd
 tech: [PostgreSQL, psql]
 tags: [oefenopdracht, oefening, herstel, postgresql, standby, replicatie, herstelplan]
+labs: [Twee PostgreSQL VM's als replicatiepaar, psql client, Toegang tot beide servers]
 wp: []
 related: []
 status: unverified
@@ -651,6 +667,7 @@ platform: SQL Server
 difficulty: gemiddeld
 tech: [SQL Server, SSMS]
 tags: [oefenopdracht, oefening, prestaties, blokkades, sql-server, wachttijden, logging]
+labs: [Windows Server 2022 VM met SQL Server, SQL Server Management Studio SSMS, Testdatabase met testtabel, Twee SSMS-vensters]
 wp: []
 related: []
 status: unverified
@@ -692,6 +709,7 @@ platform: MySQL/MariaDB
 difficulty: gemiddeld
 tech: [MySQL, MariaDB]
 tags: [oefenopdracht, oefening, prestaties, slow-query-log, mysql, logging, optimalisatie]
+labs: [MySQL of MariaDB VM, mysql-client, Beheeraccount, Testomgeving]
 wp: []
 related: []
 status: unverified
@@ -732,6 +750,7 @@ platform: PostgreSQL
 difficulty: gemiddeld
 tech: [PostgreSQL, psql]
 tags: [oefenopdracht, oefening, prestaties, postgresql, pg-stat-activity, logging, wachtgebeurtenissen]
+labs: [PostgreSQL VM, psql client, Tweede psql-venster, Account met leesrechten op pg_stat_activity]
 wp: []
 related: []
 status: unverified
@@ -773,6 +792,7 @@ platform: Windows Server
 difficulty: beginner
 tech: [Windows Server, PowerShell]
 tags: [oefenopdracht, oefening, logging, eventlog, windows-server, foutanalyse, monitoring]
+labs: [Windows Server 2022 VM, PowerShell als administrator, Databaseservice met eventmeldingen, Testserver]
 wp: []
 related: []
 status: unverified

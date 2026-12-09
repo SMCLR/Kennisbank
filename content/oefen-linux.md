@@ -9,6 +9,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: beginner
 tech: [Linux, useradd, id]
 tags: [oefenopdracht, oefening, gebruikers, groepen, useradd, passwd, beheer, linux-accounts]
+labs: [Ubuntu Server 22.04 VM, Debian VM, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -50,6 +51,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: beginner
 tech: [Linux, chmod, chown]
 tags: [oefenopdracht, oefening, bestandsrechten, chmod, chown, permissies, eigenaar, linux-beveiliging]
+labs: [Ubuntu Server 22.04 VM, Testmap in homemap]
 wp: []
 related: []
 status: unverified
@@ -91,6 +93,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: gevorderd
 tech: [Linux, sudo, visudo]
 tags: [oefenopdracht, oefening, sudo, sudoers, visudo, privilege, beheer, linux-beveiliging]
+labs: [Ubuntu Server 22.04 VM, Sudo-gebruiker op testsysteem, Testgebruiker oefenuser]
 wp: []
 related: []
 status: unverified
@@ -132,6 +135,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: gemiddeld
 tech: [Linux, chage, passwd]
 tags: [oefenopdracht, oefening, wachtwoordbeleid, chage, accountverloop, gebruikers, beheer, linux-beveiliging]
+labs: [Ubuntu Server 22.04 VM, Testgebruiker oefenuser, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -173,6 +177,7 @@ platform: Linux (systemd)
 difficulty: beginner
 tech: [Linux, systemd, systemctl]
 tags: [oefenopdracht, oefening, systemd, systemctl, services, daemon, status, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Systemd-service ssh]
 wp: []
 related: []
 status: unverified
@@ -214,6 +219,7 @@ platform: Linux (systemd)
 difficulty: gemiddeld
 tech: [Linux, systemd, journalctl]
 tags: [oefenopdracht, oefening, systemd, herstart, services, journalctl, storing, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Testservice cron, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -255,6 +261,7 @@ platform: Linux (systemd)
 difficulty: gemiddeld
 tech: [Linux, systemd, systemctl]
 tags: [oefenopdracht, oefening, systemd, unit-bestand, systemctl, drop-in, configuratie, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Systemd-journald]
 wp: []
 related: []
 status: unverified
@@ -296,6 +303,7 @@ platform: Linux (systemd)
 difficulty: gevorderd
 tech: [Linux, systemd, systemctl]
 tags: [oefenopdracht, oefening, systemd, enable, disable, opstarten, services, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Testservice avahi-daemon, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -337,6 +345,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: beginner
 tech: [Linux, ip, iproute2]
 tags: [oefenopdracht, oefening, netwerk, ip-adres, routing, interfaces, iproute2, linux-netwerk]
+labs: [Ubuntu Server 22.04 VM, Netwerkadapter met IP-adres, Standaardgateway]
 wp: []
 related: []
 status: unverified
@@ -378,6 +387,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: gemiddeld
 tech: [Linux, ss, iproute2]
 tags: [oefenopdracht, oefening, poorten, ss, luisteren, netwerk, beveiliging, linux-netwerk]
+labs: [Ubuntu Server 22.04 VM, Testservice met luisterpoort, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -419,6 +429,7 @@ platform: Ubuntu (UFW)
 difficulty: gemiddeld
 tech: [Linux, UFW, iptables]
 tags: [oefenopdracht, oefening, ufw, firewall, poorten, regels, ubuntu, linux-beveiliging]
+labs: [Ubuntu Server 22.04 VM, UFW-firewall, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -460,6 +471,7 @@ platform: RHEL/Rocky (firewalld)
 difficulty: gevorderd
 tech: [Linux, firewalld, firewall-cmd]
 tags: [oefenopdracht, oefening, firewalld, zones, firewall-cmd, rhel, netwerk, linux-beveiliging]
+labs: [RHEL 9 of Rocky Linux VM, firewalld-service, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -501,6 +513,7 @@ platform: Linux (systemd)
 difficulty: gemiddeld
 tech: [Linux, journalctl, systemd]
 tags: [oefenopdracht, oefening, journalctl, logboek, systemd, filteren, storing, linux-logging]
+labs: [Ubuntu Server 22.04 VM, Testservice cron, Systemd-journaal]
 wp: []
 related: []
 status: unverified
@@ -542,6 +555,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: beginner
 tech: [Linux, df, du]
 tags: [oefenopdracht, oefening, schijfruimte, df, du, storing, logbestanden, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Logbestanden in /var/log, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -583,6 +597,7 @@ platform: Linux (systemd)
 difficulty: beginner
 tech: [Linux, logger, journalctl]
 tags: [oefenopdracht, oefening, logger, journalctl, syslog, logboek, testbericht, linux-logging]
+labs: [Ubuntu Server 22.04 VM, Logger-commando, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -624,6 +639,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: gemiddeld
 tech: [Linux, last, journalctl]
 tags: [oefenopdracht, oefening, inloggeschiedenis, last, beveiliging, ssh, logboek, linux-beveiliging]
+labs: [Ubuntu Server 22.04 VM, SSH-server, Sudo-gebruiker op testsysteem]
 wp: []
 related: []
 status: unverified
@@ -665,6 +681,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: beginner
 tech: [Linux, tar, gzip]
 tags: [oefenopdracht, oefening, back-up, tar, archief, compressie, herstel, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Testmap met bestanden, Tar en gzip]
 wp: []
 related: []
 status: unverified
@@ -706,6 +723,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: gemiddeld
 tech: [Linux, rsync, ssh]
 tags: [oefenopdracht, oefening, rsync, back-up, droogloop, synchronisatie, bestanden, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Rsync-pakket, Lege doelmap]
 wp: []
 related: []
 status: unverified
@@ -747,6 +765,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: gemiddeld
 tech: [Linux, cron, crontab]
 tags: [oefenopdracht, oefening, cron, crontab, planning, geautomatiseerd, taken, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Crontab van gebruiker, Systeemmap /etc/cron.d]
 wp: []
 related: []
 status: unverified
@@ -788,6 +807,7 @@ platform: Linux (Debian/Ubuntu of RHEL)
 difficulty: beginner
 tech: [Linux, sha256sum, tar]
 tags: [oefenopdracht, oefening, checksum, sha256sum, integriteit, back-up, verificatie, linux-beheer]
+labs: [Ubuntu Server 22.04 VM, Testarchief van tar-oefening, Sha256sum-pakket]
 wp: []
 related: []
 status: unverified

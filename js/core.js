@@ -46,7 +46,7 @@
   };
   const KINDS = ['command', 'procedure', 'troubleshooting', 'reference', 'concept', 'script', 'template'];
   const KIND_LABELS = { command: 'Commando', procedure: 'Procedure', troubleshooting: 'Troubleshooting', reference: 'Naslag', concept: 'Uitleg', script: 'Script', template: 'Sjabloon' };
-  const KNOWN_KEYS = ['id', 'title', 'slug', 'category', 'subcategory', 'description', 'content', 'commands', 'platform', 'version', 'difficulty', 'tech', 'tags', 'relatedArticles', 'workProcesses', 'rights', 'verification', 'kind', 'errorCodes', 'sources', 'createdAt', 'updatedAt'];
+  const KNOWN_KEYS = ['id', 'title', 'slug', 'category', 'subcategory', 'description', 'content', 'commands', 'platform', 'version', 'difficulty', 'tech', 'tags', 'relatedArticles', 'workProcesses', 'rights', 'verification', 'kind', 'errorCodes', 'labs', 'sources', 'createdAt', 'updatedAt'];
   const LIMITS = { content: 200000, articles: 10000, file: 50 * 1024 * 1024 };
 
   /* ---------- tekst ---------- */
@@ -289,7 +289,7 @@
   }
 
   const META_MAP = { wp: 'workProcesses', related: 'relatedArticles', errorcodes: 'errorCodes', status: 'verification', created: 'createdAt', updated: 'updatedAt' };
-  const LIST_KEYS = { tags: 1, tech: 1, workProcesses: 1, relatedArticles: 1, errorCodes: 1 };
+  const LIST_KEYS = { tags: 1, labs: 1, tech: 1, workProcesses: 1, relatedArticles: 1, errorCodes: 1 };
 
   function parseMeta(fmLines) {
     const o = { sources: [] };
@@ -298,7 +298,7 @@
       if (!m) return;
       const raw = m[1].toLowerCase();
       if (raw === 'source') { o.sources.push(parseSourceLine(m[2])); return; }
-      let k = META_MAP[raw] || Object.keys({ id: 1, title: 1, slug: 1, category: 1, subcategory: 1, description: 1, platform: 1, version: 1, difficulty: 1, tech: 1, tags: 1, rights: 1, kind: 1 }).find(function (x) { return x === raw; });
+      let k = META_MAP[raw] || Object.keys({ id: 1, title: 1, slug: 1, category: 1, subcategory: 1, description: 1, platform: 1, version: 1, difficulty: 1, tech: 1, tags: 1, labs: 1, rights: 1, kind: 1 }).find(function (x) { return x === raw; });
       if (!k) { o['_unknown_' + raw] = m[2]; return; }
       o[k] = LIST_KEYS[k] ? splitList(m[2]) : m[2].trim();
     });
@@ -374,6 +374,7 @@
     a.difficulty = diff;
     a.tech = splitList(input.tech).map(function (x) { return clean(x, 40); }).slice(0, 10);
     a.tags = splitList(input.tags).map(function (x) { return clean(x, 40); }).filter(Boolean).slice(0, 40);
+    a.labs = splitList(input.labs).map(function (x) { return clean(x, 80); }).filter(Boolean).slice(0, 12);
     a.relatedArticles = splitList(input.relatedArticles).map(function (x) { return slugify(x); }).filter(Boolean).slice(0, 30);
     a.workProcesses = splitList(input.workProcesses).map(function (x) { return clean(x, 20).toUpperCase(); });
     a.workProcesses.forEach(function (w) { if (!WORKPROCESSES.some(function (p) { return p.code === w; })) errors.push('Onbekend werkproces: ' + w); });
@@ -521,7 +522,7 @@
 
   function toExport(a) {
     const o = {};
-    ['id', 'title', 'slug', 'category', 'subcategory', 'description', 'content', 'commands', 'platform', 'version', 'difficulty', 'kind', 'tech', 'tags', 'relatedArticles', 'workProcesses', 'rights', 'verification', 'errorCodes', 'sources', 'createdAt', 'updatedAt'].forEach(function (k) { o[k] = a[k]; });
+    ['id', 'title', 'slug', 'category', 'subcategory', 'description', 'content', 'commands', 'platform', 'version', 'difficulty', 'kind', 'tech', 'tags', 'labs', 'relatedArticles', 'workProcesses', 'rights', 'verification', 'errorCodes', 'sources', 'createdAt', 'updatedAt'].forEach(function (k) { o[k] = a[k]; });
     return o;
   }
   function exportJson(articles) {
@@ -683,6 +684,8 @@
       case 'a': return { name: 'article', slug: p[1], params: params };
       case 'search': return { name: 'search', params: params };
       case 'vergelijk': return { name: 'compare', a: p[1], b: p[2], params: params };
+      case 'woordenlijst': return { name: 'glossary', params: params };
+      case 'leerpaden': return { name: 'paths', params: params };
       case 'wp': return { name: 'wp', code: p[1], params: params };
       case 'new': return { name: 'new', params: params };
       case 'edit': return { name: 'edit', slug: p[1], params: params };

@@ -9,6 +9,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Rekenmachine]
 tags: [oefenopdracht, oefening, subnetten, CIDR, subnetmasker, IPv4, hosts]
+labs: [Rekenmachine of papier voor binaire berekening, Adres 192.168.10.57/24 uit de opdracht]
 wp: []
 related: []
 status: unverified
@@ -44,6 +45,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Rekenmachine]
 tags: [oefenopdracht, oefening, CIDR, subnetmasker, hosts, prefixlengte, IPv4]
+labs: [Rekenmachine of rekenblad, Tabel met prefixlengtes /26 tot /30]
 wp: []
 related: []
 status: unverified
@@ -79,6 +81,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Rekenmachine]
 tags: [oefenopdracht, oefening, privé-IP, RFC 1918, NAT, IPv4, adresbereik]
+labs: [Lijst met de vier IP-adressen uit de opdracht, Overzicht van de RFC 1918-bereiken]
 wp: []
 related: []
 status: unverified
@@ -114,6 +117,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows-instellingen, ipconfig]
 tags: [oefenopdracht, oefening, statisch IP-adres, DHCP, gateway, DNS, netwerkinstellingen]
+labs: [Windows 11 client VM met netwerkadapter, Netwerk met een gateway en een DNS-server, Genoteerde oude netwerkinstellingen van de pc]
 wp: []
 related: []
 status: unverified
@@ -153,6 +157,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS]
 tags: [oefenopdracht, oefening, VLAN, access-poort, switchpoort, Cisco, broadcastdomein, switching]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 1 switch en 2 pc's]
 wp: []
 related: []
 status: unverified
@@ -192,6 +197,7 @@ platform: Cisco IOS
 difficulty: gevorderd
 tech: [Cisco IOS]
 tags: [oefenopdracht, oefening, trunk, 802.1Q, native VLAN, uplink, VLAN-tagging, switching]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 2 switches en een uplink Gi0/1]
 wp: []
 related: []
 status: unverified
@@ -231,6 +237,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS]
 tags: [oefenopdracht, oefening, MAC-adres, MAC-adrestabel, switch, leren, poort, Ethernet]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 1 switch en 2 pc's, Windows 11 client VM om te pingen]
 wp: []
 related: []
 status: unverified
@@ -270,6 +277,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Netwerkdiagram]
 tags: [oefenopdracht, oefening, gastennetwerk, personeel, VLAN-ontwerp, segmentatie, broadcast, veiligheid]
+labs: [Cisco Packet Tracer (.pkt-bestand) of schetsprogramma, Plan met VLAN 10 en VLAN 30 en subnetten, Lijst met vier apparaten voor het schema]
 wp: []
 related: []
 status: unverified
@@ -305,6 +313,7 @@ platform: Cisco IOS
 difficulty: beginner
 tech: [Cisco IOS]
 tags: [oefenopdracht, oefening, standaardroute, default gateway, routing, next hop, router, routetabel]
+labs: [Cisco Packet Tracer (.pkt-bestand), Router met uplink naar een provider op 203.0.113.1, Windows 11 client VM om extern te pingen]
 wp: []
 related: []
 status: unverified
@@ -344,6 +353,7 @@ platform: Cisco IOS
 difficulty: gemiddeld
 tech: [Cisco IOS]
 tags: [oefenopdracht, oefening, statische route, netwerkbereik, subnetmasker, next hop, routetabel, administratieve afstand]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met router A router B en een gedeeld segment, Adressenplan met 10.10.0.0/16 en next-hop 192.168.1.2]
 wp: []
 related: []
 status: unverified
@@ -383,6 +393,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [route print, opdrachtprompt]
 tags: [oefenopdracht, oefening, routetabel, standaardgateway, metric, netwerkinterface, Windows, route]
+labs: [Windows 11 client VM, Pc met een actieve netwerkverbinding]
 wp: []
 related: []
 status: unverified
@@ -422,6 +433,7 @@ platform: Cisco IOS
 difficulty: gevorderd
 tech: [Cisco IOS]
 tags: [oefenopdracht, oefening, inter-VLAN-routing, router-on-a-stick, subinterface, 802.1Q, gateway, VLAN]
+labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 1 router 1 switch en 2 VLAN's, Twee pc's één per VLAN]
 wp: []
 related: []
 status: unverified
@@ -457,6 +469,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [ping, ipconfig]
 tags: [oefenopdracht, oefening, ping, ICMP, gateway, connectiviteit, diagnose, netwerkpad]
+labs: [Windows 11 client VM, Pc met een gateway en internetverbinding]
 wp: []
 related: []
 status: unverified
@@ -496,6 +509,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [tracert]
 tags: [oefenopdracht, oefening, tracert, hops, time-out, latentie, netwerkpad, routers]
+labs: [Windows 11 client VM, Pc met internetverbinding]
 wp: []
 related: []
 status: unverified
@@ -535,6 +549,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [nslookup, ipconfig]
 tags: [oefenopdracht, oefening, DNS, nslookup, resolver, domeinnaam, DNS-server, naamresolutie]
+labs: [Windows 11 client VM, Pc met een ingestelde DNS-server]
 wp: []
 related: []
 status: unverified
@@ -574,6 +589,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [netstat, Taakbeheer]
 tags: [oefenopdracht, oefening, netstat, luisterpoorten, TCP, UDP, verbindingen, proces]
+labs: [Windows 11 client VM, Actieve programma's die netwerkpoorten openen]
 wp: []
 related: []
 status: unverified
@@ -613,6 +629,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [netsh, Windows-instellingen]
 tags: [oefenopdracht, oefening, wifi, signaalsterkte, SSID, verbindingsstatus, draadloos, netsh]
+labs: [Windows 11 laptop met wifi-adapter, Toegang tot een draadloos netwerk (SSID)]
 wp: []
 related: []
 status: unverified
@@ -652,6 +669,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [netsh]
 tags: [oefenopdracht, oefening, wifi-profiel, opgeslagen netwerken, SSID, authenticatie, versleuteling, draadloos]
+labs: [Windows 11 laptop met wifi-adapter, Opgeslagen wifi-profielen op de pc]
 wp: []
 related: []
 status: unverified
@@ -691,6 +709,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [netsh]
 tags: [oefenopdracht, oefening, kanaal, 2.4 GHz, interferentie, SSID, BSSID, kanaalplanning]
+labs: [Windows 11 laptop met wifi-adapter, Zichtbare draadloze netwerken in de omgeving]
 wp: []
 related: []
 status: unverified
@@ -730,6 +749,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Routerbeheer]
 tags: [oefenopdracht, oefening, WPA2, WPA3, beveiliging, gastennetwerk, WPS, access point]
+labs: [Eigen wifi-router met beheerpagina, Beheerdersaccount van de router]
 wp: []
 related: []
 status: unverified

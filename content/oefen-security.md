@@ -9,6 +9,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, PowerShell]
 tags: [oefenopdracht, oefening, wachtwoordbeleid, accountvergrendeling, wachtwoordlengte, accounts, beveiliging, verdediging]
+labs: [Windows 10 of 11 client, PowerShell, Eigen testcomputer met gewone gebruikersaccount, Beleidsdocument van je organisatie]
 wp: []
 related: []
 status: unverified
@@ -50,6 +51,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, PowerShell]
 tags: [oefenopdracht, oefening, lokale-accounts, inventarisatie, ongebruikte-accounts, accounts, beveiliging, verdediging]
+labs: [Windows 10 of 11 client, PowerShell, Eigen testcomputer met gewone gebruikersaccount]
 wp: []
 related: []
 status: unverified
@@ -91,6 +93,7 @@ platform: Linux
 difficulty: beginner
 tech: [Linux, chage]
 tags: [oefenopdracht, oefening, wachtwoordverloop, chage, linux-accounts, beleid, beveiliging, verdediging]
+labs: [Linux VM met eigen gebruikersaccount, Terminal met chage, Beleidsdocument met wachtwoordeisen]
 wp: []
 related: []
 status: unverified
@@ -132,6 +135,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, PowerShell]
 tags: [oefenopdracht, oefening, beheerdersrechten, lokale-groepen, privileges, accounts, beveiliging, verdediging]
+labs: [Windows 10 of 11 client, PowerShell, Documentatie met beheerdersafspraken]
 wp: []
 related: []
 status: unverified
@@ -173,6 +177,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, Event Viewer, PowerShell]
 tags: [oefenopdracht, oefening, eventlog, mislukte-aanmelding, event-4625, logging, detectie, verdediging]
+labs: [Windows 10 of 11 client met beheerdersrechten, PowerShell als beheerder, Windows-beveiligingslog met gebeurtenissen]
 wp: []
 related: []
 status: unverified
@@ -214,6 +219,7 @@ platform: Linux
 difficulty: beginner
 tech: [Linux, journalctl, systemd]
 tags: [oefenopdracht, oefening, journalctl, systemd, waarschuwingen, logging, detectie, verdediging]
+labs: [Ubuntu Server 22.04 VM, Terminal met journalctl, Systemd als dienstbeheer]
 wp: []
 related: []
 status: unverified
@@ -255,6 +261,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, Event Viewer, PowerShell]
 tags: [oefenopdracht, oefening, eventlog, logcapaciteit, bewaarbeleid, logging, detectie, verdediging]
+labs: [Windows 10 of 11 client, PowerShell]
 wp: []
 related: []
 status: unverified
@@ -296,6 +303,7 @@ platform: Linux
 difficulty: beginner
 tech: [Linux, last]
 tags: [oefenopdracht, oefening, inlogsessies, aanmeldingen, tijdlijn, logging, detectie, verdediging]
+labs: [Linux VM met inlogsessies, Terminal met last]
 wp: []
 related: []
 status: unverified
@@ -337,6 +345,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows Defender Firewall, PowerShell]
 tags: [oefenopdracht, oefening, windows-firewall, firewallprofiel, inkomend-verkeer, poorten, beveiliging, verdediging]
+labs: [Windows 10 of 11 client, PowerShell]
 wp: []
 related: []
 status: unverified
@@ -378,6 +387,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, PowerShell, netstat]
 tags: [oefenopdracht, oefening, luisterende-poorten, netwerkverbindingen, processen, firewall, beveiliging, verdediging]
+labs: [Windows 10 of 11 client, PowerShell]
 wp: []
 related: []
 status: unverified
@@ -419,6 +429,7 @@ platform: Linux
 difficulty: beginner
 tech: [Linux, ufw]
 tags: [oefenopdracht, oefening, ufw, firewallregels, poorten, netwerkbeveiliging, beleid, verdediging]
+labs: [Ubuntu Server 22.04 VM, ufw geinstalleerd en actief, Sudo-rechten op eigen testsysteem]
 wp: []
 related: []
 status: unverified
@@ -460,6 +471,7 @@ platform: Linux
 difficulty: gemiddeld
 tech: [Linux, ss]
 tags: [oefenopdracht, oefening, open-poorten, ss, netwerkdiensten, firewall, documentatie, verdediging]
+labs: [Ubuntu Server 22.04 VM, Terminal met ss, Firewallbeleid als vergelijkingsbasis]
 wp: []
 related: []
 status: unverified
@@ -501,6 +513,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows Update, PowerShell]
 tags: [oefenopdracht, oefening, windows-update, hotfix, patchbeheer, kwetsbaarheden, beveiliging, verdediging]
+labs: [Windows 10 of 11 client, PowerShell]
 wp: []
 related: []
 status: unverified
@@ -542,6 +555,7 @@ platform: Linux
 difficulty: beginner
 tech: [Linux, apt]
 tags: [oefenopdracht, oefening, apt, pakketupdates, beveiligingsupdates, patchbeheer, kwetsbaarheden, verdediging]
+labs: [Ubuntu Server 22.04 VM, Sudo-rechten op eigen testsysteem, Internettoegang voor pakketbronnen]
 wp: []
 related: []
 status: unverified
@@ -583,6 +597,7 @@ platform: Windows 10/11
 difficulty: beginner
 tech: [Windows, winget]
 tags: [oefenopdracht, oefening, softwareinventaris, winget, verouderde-software, patchbeheer, kwetsbaarheden, verdediging]
+labs: [Windows 10 of 11 client, winget]
 wp: []
 related: []
 status: unverified
@@ -624,6 +639,7 @@ platform: Platformonafhankelijk
 difficulty: gevorderd
 tech: [CVSS, Patchbeheer]
 tags: [oefenopdracht, oefening, cvss, prioriteren, patchbeheer, risicoanalyse, kwetsbaarheden, verdediging]
+labs: [Tekstverwerker of spreadsheet, Fictieve lijst met vijf kwetsbaarheden, CVSS-scoretabel als naslag]
 wp: []
 related: []
 status: unverified
@@ -659,6 +675,7 @@ platform: Platformonafhankelijk
 difficulty: beginner
 tech: [Incidentregistratie, Tijdlijn]
 tags: [oefenopdracht, oefening, incidentlogboek, tijdlijn, incidentrespons, documentatie, beveiliging, verdediging]
+labs: [Tekstverwerker of spreadsheet, Fictief incidentscenario]
 wp: []
 related: []
 status: unverified
@@ -694,6 +711,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, Taakbeheer, PowerShell]
 tags: [oefenopdracht, oefening, processen, triage, incidentonderzoek, verdachte-software, incidentrespons, verdediging]
+labs: [Windows 10 of 11 client, PowerShell, Taakbeheer]
 wp: []
 related: []
 status: unverified
@@ -735,6 +753,7 @@ platform: Windows 10/11
 difficulty: gevorderd
 tech: [Windows, PowerShell, Lokale gebruikers]
 tags: [oefenopdracht, oefening, account-blokkeren, testaccount, incidentrespons, accounts, beveiliging, verdediging]
+labs: [Windows 10 of 11 client met beheerdersrechten, PowerShell als beheerder, Testomgeving met een niet-productie account testgebruiker]
 wp: []
 related: []
 status: unverified
@@ -776,6 +795,7 @@ platform: Platformonafhankelijk
 difficulty: gemiddeld
 tech: [Back-up, Herstelprocedure]
 tags: [oefenopdracht, oefening, back-up, herstel, incidentrespons, continuiteit, beveiliging, verdediging]
+labs: [Apart testsysteem, Back-up van een eigen bestand of map, Lege testmap als herstelbestemming]
 wp: []
 related: []
 status: unverified
