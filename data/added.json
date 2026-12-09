@@ -3862,5 +3862,17 @@
  "mutual-tls-mtls-concept": "2026-12-09T22:03:59.565Z",
  "fail2ban-ssh-bruteforce-blokkeren": "2026-12-09T22:03:59.565Z",
  "diagnosepad-printer-offline-netwerk": "2026-12-09T22:03:59.565Z",
- "diagnosepad-fileshare-traag": "2026-12-09T22:03:59.565Z"
+ "diagnosepad-fileshare-traag": "2026-12-09T22:03:59.565Z",
+ "diagnosepad-videovergadering-slechte-kwaliteit": "2026-12-09T22:06:20.098Z",
+ "diagnosepad-dagelijkse-uitval-vast-tijdstip": "2026-12-09T22:06:20.098Z",
+ "diagnosepad-nieuwe-switch-uplink-werkt-niet": "2026-12-09T22:06:20.098Z",
+ "diagnosepad-wifi-8021x-inloggen-mislukt": "2026-12-09T22:06:20.098Z",
+ "diagnosepad-af-en-toe-pakketverlies": "2026-12-09T22:06:20.098Z",
+ "diagnosepad-link-flapping-poort": "2026-12-09T22:06:20.098Z",
+ "diagnosepad-hoge-cpu-switch": "2026-12-09T22:06:20.101Z",
+ "diagnosepad-dns-naamresolutie-traag": "2026-12-09T22:06:20.101Z",
+ "diagnosepad-rdp-traag-via-vpn": "2026-12-09T22:06:20.101Z",
+ "vaste-ip-adressen-provider-gebruik": "2026-12-09T22:06:20.101Z",
+ "isp-sla-lezen-zakelijke-verbinding": "2026-12-09T22:06:20.101Z",
+ "satellietinternet-lage-baan-zakelijk": "2026-12-09T22:06:20.101Z"
 }
