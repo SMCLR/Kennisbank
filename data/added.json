@@ -3799,5 +3799,22 @@
  "alertdrempels-instellen-zonder-alarmmoeheid": "2026-12-09T21:52:09.416Z",
  "bandbreedte-95e-percentiel-meten": "2026-12-09T21:52:09.416Z",
  "oxidized-configuratie-back-up-netwerk": "2026-12-09T21:52:09.416Z",
- "configuratiedrift-detecteren-netwerk": "2026-12-09T21:52:09.416Z"
+ "configuratiedrift-detecteren-netwerk": "2026-12-09T21:52:09.416Z",
+ "ansible-inventaris-netwerkapparatuur": "2026-12-09T21:55:07.553Z",
+ "netmiko-python-script-show-commando": "2026-12-09T21:55:07.553Z",
+ "netconf-restconf-yang-concept": "2026-12-09T21:55:07.553Z",
+ "capaciteitsplanning-netwerk-werkwijze": "2026-12-09T21:55:07.553Z",
+ "netwerk-kpi-beschikbaarheid-mttr": "2026-12-09T21:55:07.553Z",
+ "incidentrapport-netwerkstoring-sjabloon": "2026-12-09T21:55:07.553Z",
+ "oorzaakanalyse-rca-5-waaroms-netwerk": "2026-12-09T21:55:07.553Z",
+ "onderhoudsvenster-netwerkwijziging-plannen": "2026-12-09T21:55:07.553Z",
+ "hierarchisch-netwerkontwerp-core-distributie-toegang": "2026-12-09T21:55:07.553Z",
+ "spine-leaf-datacenterontwerp": "2026-12-09T21:55:07.553Z",
+ "single-point-of-failure-checklist-netwerk": "2026-12-09T21:55:07.553Z",
+ "serverruimte-eisen-netwerkruimte": "2026-12-09T21:55:07.555Z",
+ "ups-runtime-berekenen-netwerk": "2026-12-09T21:55:07.555Z",
+ "poe-budget-berekenen-switch": "2026-12-09T21:55:07.555Z",
+ "patchkast-kleurcodes-en-labels": "2026-12-09T21:55:07.555Z",
+ "kabeltoner-wandcontactdoos-traceren": "2026-12-09T21:55:07.555Z",
+ "glasvezel-singlemode-multimode-connectoren": "2026-12-09T21:55:07.555Z"
 }
