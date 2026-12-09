@@ -3886,5 +3886,16 @@
  "ethernet-wan-dienst-huurlijn-e-line": "2026-12-09T22:09:02.867Z",
  "wan-optimalisatie-concept": "2026-12-09T22:09:02.867Z",
  "netwerklogs-privacy-bewaartermijn": "2026-12-09T22:09:02.867Z",
- "dhcp-fingerprinting-apparaatherkenning": "2026-12-09T22:09:02.867Z"
+ "dhcp-fingerprinting-apparaatherkenning": "2026-12-09T22:09:02.867Z",
+ "wireshark-scenario-tcp-zero-window": "2026-12-09T22:11:45.497Z",
+ "wireshark-scenario-dns-geen-antwoord": "2026-12-09T22:11:45.497Z",
+ "wireshark-scenario-tcp-retransmissies": "2026-12-09T22:11:45.497Z",
+ "wireshark-scenario-dhcp-nak-geen-adres": "2026-12-09T22:11:45.497Z",
+ "wireshark-scenario-trage-serverrespons": "2026-12-09T22:11:45.497Z",
+ "netwerkontwerp-casus-huisartsenpraktijk": "2026-12-09T22:11:45.497Z",
+ "netwerkontwerp-casus-winkelketen-filialen": "2026-12-09T22:11:45.498Z",
+ "netwerkontwerp-casus-evenement-tijdelijk": "2026-12-09T22:11:45.498Z",
+ "netwerkontwerp-casus-basisschool": "2026-12-09T22:11:45.498Z",
+ "netwerkontwerp-casus-klein-advocatenkantoor": "2026-12-09T22:11:45.498Z",
+ "netwerkontwerp-casus-productiebedrijf-ot": "2026-12-09T22:11:45.498Z"
 }
