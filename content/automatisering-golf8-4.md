@@ -317,7 +317,7 @@ Een lokaal `.env`-bestand gebruikt dezelfde sleutel-waardeparen maar blijft stri
 
 ```ini change
 API_BASE_URL=https://monitoring.test.local/api
-API_TOKEN=tok_test_9f8a7b6c5d4e
+API_TOKEN=<jouw-token>
 REQUEST_TIMEOUT=5
 VERIFY_TLS=true
 ```
