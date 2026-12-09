@@ -3909,5 +3909,17 @@
  "av-over-ip-netwerkeisen": "2026-12-09T22:15:06.572Z",
  "kvm-over-ip-en-redfish-serverbeheer": "2026-12-09T22:15:06.572Z",
  "dcim-datacenter-infrastructuurbeheer": "2026-12-09T22:15:06.572Z",
- "4g-5g-router-zakelijke-backup": "2026-12-09T22:15:06.572Z"
+ "4g-5g-router-zakelijke-backup": "2026-12-09T22:15:06.572Z",
+ "capture-offload-grote-pakketten-checksumfouten": "2026-12-09T22:17:46.817Z",
+ "wifi-beamforming-mu-mimo-ofdma": "2026-12-09T22:17:46.817Z",
+ "wifi-antennes-omni-richt-dbi-eirp": "2026-12-09T22:17:46.817Z",
+ "diagnosepad-poe-apparaat-start-niet": "2026-12-09T22:17:46.817Z",
+ "koperbekabeling-certificeren-meetwaarden": "2026-12-09T22:17:46.817Z",
+ "glasvezel-meten-power-meter-otdr": "2026-12-09T22:17:46.817Z",
+ "glasvezel-dempingsbudget-berekenen": "2026-12-09T22:17:46.818Z",
+ "glasvezel-lassen-of-connectoren": "2026-12-09T22:17:46.818Z",
+ "wifi-minimale-datasnelheden-basic-rates": "2026-12-09T22:17:46.818Z",
+ "wifi-te-veel-ssids-overhead": "2026-12-09T22:17:46.818Z",
+ "wifi-sticky-client-roaming-gedrag": "2026-12-09T22:17:46.818Z",
+ "wifi-kanaalplanning-2-4-en-5-ghz": "2026-12-09T22:17:46.818Z"
 }
