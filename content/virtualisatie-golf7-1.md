@@ -317,7 +317,7 @@ source: Microsoft Learn Hyper-V | https://learn.microsoft.com/en-us/virtualizati
 
 ## Doel
 
-Met Nested Virtualization draai je Hyper-V (of een andere hypervisor) binnen een virtuele machine. Dit is ideaal voor het bouwen van test- en examenlabs waarin je clusters, virtual switches of containers wilt oefenen zonder extra fysieke servers.
+Met Nested Virtualization draai je Hyper-V (of een andere hypervisor) binnen een virtuele machine. Dit is ideaal voor het bouwen van test- en toetslabs waarin je clusters, virtual switches of containers wilt oefenen zonder extra fysieke servers.
 
 ## Architectuur en vereisten
 

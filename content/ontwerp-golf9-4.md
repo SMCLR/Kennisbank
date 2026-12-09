@@ -62,7 +62,7 @@ Een Nederlandse onderwijsinstelling met één ontwikkelteam van zeven medewerker
 Architectuurbesluit Studentenportaal (Onderwijsinstelling):
 - Teamcapaciteit      : 7 ontwikkelaars, 1 infrastructuurbeheerder (geen K8s-team)
 - Domeinmodules       : Inschrijving, Rooster, Cijfers, Notificaties
-- Isolatiebehoefte    : Alleen PDF-generatie piekt tijdens examenweken (CPU-intensief)
+- Isolatiebehoefte    : Alleen PDF-generatie piekt tijdens toetsweken (CPU-intensief)
 
 Gekozen ontwerp:
 - Kernapplicatie      : Modulaire monoliet (4 gescheiden modules, eigen DB-schema per module)

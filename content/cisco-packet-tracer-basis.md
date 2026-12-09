@@ -18,7 +18,7 @@ source: Cisco Networking Academy – Packet Tracer | https://www.netacad.com/cis
 
 ## Doel
 
-Wie grotere Cisco-netwerken bouwt in Packet Tracer verliest snel het overzicht zonder de juiste instellingen en sneltoetsen. In dit artikel richt je de werkruimte in zoals docenten en netwerkbeheerders dat doen bij complexe labs en examenopdrachten.
+Wie grotere Cisco-netwerken bouwt in Packet Tracer verliest snel het overzicht zonder de juiste instellingen en sneltoetsen. In dit artikel richt je de werkruimte in zoals docenten en netwerkbeheerders dat doen bij complexe labs en toetsopdrachten.
 
 ## Aanbevolen voorkeuren (Options > Preferences)
 
@@ -182,7 +182,7 @@ Een correcte fysieke laag (OSI Laag 1) is de basis van elk lab. In dit artikel l
 | **Serial DCE** | Rode bliksem met klokje | WAN-verbinding tussen twee routers; de **DCE-kant** levert de `clock rate` |
 | **Serial DTE** | Rode bliksem zonder klokje | Zelfde seriële verbinding, maar dan beginnend aan de DTE-kant |
 
-> [!TIP] Kies bij examenopdrachten niet gedachteloos de automatische bliksemkabel: docenten en beoordelingsscripts controleren soms expliciet of de juiste poort (`Gig0/1` i.p.v. `Fa0/1`) en het juiste kabeltype is gebruikt.
+> [!TIP] Kies bij toetsopdrachten niet gedachteloos de automatische bliksemkabel: docenten en beoordelingsscripts controleren soms expliciet of de juiste poort (`Gig0/1` i.p.v. `Fa0/1`) en het juiste kabeltype is gebruikt.
 
 ## Betekenis van de linklampjes
 
@@ -195,7 +195,7 @@ Een correcte fysieke laag (OSI Laag 1) is de basis van elk lab. In dit artikel l
 
 ## Inloggen via Consolekabel en Terminal
 
-In de praktijk (en in sommige Packet Tracer-examens waar de directe CLI-tab is vergrendeld) verbind je een laptop of pc met een **Console-kabel**:
+In de praktijk (en in sommige Packet Tracer-toetsen waar de directe CLI-tab is vergrendeld) verbind je een laptop of pc met een **Console-kabel**:
 
 1. Kies **Connections > Console** (lichtblauw).
 2. Klik op de **PC/Laptop** en kies **RS 232**.
@@ -265,7 +265,7 @@ source: Cisco Networking Academy – CCNA Switching, Routing, and Wireless Essen
 
 ## Doel
 
-Elke nieuwe router of switch in een lab of examen begint met dezelfde basisstappen. Met deze vaste volgorde voorkom je irritante vertragingen (zoals DNS-lookups bij typefouten), beveilig je de toegang en vergeet je nooit op te slaan.
+Elke nieuwe router of switch in een lab of toets begint met dezelfde basisstappen. Met deze vaste volgorde voorkom je irritante vertragingen (zoals DNS-lookups bij typefouten), beveilig je de toegang en vergeet je nooit op te slaan.
 
 ## Basisconfiguratie op een Cisco-router
 
@@ -399,7 +399,7 @@ source: Cisco – Configuring Secure Shell (SSH) on Cisco IOS | https://www.cisc
 
 ## Doel
 
-Telnet verstuurt gebruikersnamen en wachtwoorden onversleuteld. In vrijwel elk praktijk- en examenlab moet je **SSHv2** inrichten en Telnet uitschakelen. In Packet Tracer werkt SSH op zowel routers (1941/2911/4331) als switches (2960/3560/3650).
+Telnet verstuurt gebruikersnamen en wachtwoorden onversleuteld. In vrijwel elk praktijk- en toetslab moet je **SSHv2** inrichten en Telnet uitschakelen. In Packet Tracer werkt SSH op zowel routers (1941/2911/4331) als switches (2960/3560/3650).
 
 ## Vereisten vóór je begint
 

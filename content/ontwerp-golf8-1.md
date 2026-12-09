@@ -118,7 +118,7 @@ Een veilig VLAN-ontwerp volgt het principe van *least privilege* en *default den
 | Sector | Kritieke VLANs | Belangrijkste isolatie-eis | Typisch risico zonder segmentatie |
 | --- | --- | --- | --- |
 | Kantoor | Management, Servers, Werkplekken, VoIP, Printers/IoT, Gast | Gast en IoT mogen alleen naar internet of specifieke printserver | Ransomware verspreidt zich van kantoor-pc naar back-upservers |
-| Onderwijs | Management, Admin/Docenten, Studenten/BYOD, Examen, IoT/Digiborden, Gast | Studenten/BYOD volledig scheiden van administratie en examensystemen | Leerling op BYOD-laptop scant of verstoort cijferadministratie |
+| Onderwijs | Management, Admin/Docenten, Studenten/BYOD, Toets, IoT/Digiborden, Gast | Studenten/BYOD volledig scheiden van administratie en toetsenystemen | Leerling op BYOD-laptop scant of verstoort cijferadministratie |
 | Zorg | Management, EPD/Servers, Zorgwerkplekken, Medische IoT, Telefonie/Alarmering, Bezoekers | Medische apparatuur en verpleegoproep streng isoleren met strikte allowlist | Besmet bezoekers- of kantoorapparaat legt medische apparatuur stil |
 
 ## Ontwerpsjabloon voor VLAN-plan en firewallmatrix

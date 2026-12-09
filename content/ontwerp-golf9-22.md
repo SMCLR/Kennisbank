@@ -831,10 +831,10 @@ api_catalogus_registratie:
 
 ## Voorbeeld
 
-Een middelgrote onderwijs- en examenorganisatie met 8 ontwikkelteams en 45 interne API's merkt dat nieuwe webportalen gemiddeld 4 weken wachten op documentatie en testtoegang. Het integratieteam ontwerpt een interne developer portal (gekoppeld aan de bestaande API-gateway en Git-repositories) met geautomatiseerde OpenAPI-publicatie en self-service sandbox-toegang.
+Een middelgrote onderwijs- en toetsorganisatie met 8 ontwikkelteams en 45 interne API's merkt dat nieuwe webportalen gemiddeld 4 weken wachten op documentatie en testtoegang. Het integratieteam ontwerpt een interne developer portal (gekoppeld aan de bestaande API-gateway en Git-repositories) met geautomatiseerde OpenAPI-publicatie en self-service sandbox-toegang.
 
 ```text output
-Resultaat Developer Portal (Examenorganisatie):
+Resultaat Developer Portal (Toetsorganisatie):
 - Geregistreerde API's : 45 productie-API's + 6 in ontwerp (design-first review)
 - Automatische checks  : CI/CD valideert OpenAPI-spec, verplichte foutcodes en OAuth-scopes vóór publicatie
 - Self-service flow    :

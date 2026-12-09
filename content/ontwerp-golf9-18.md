@@ -722,7 +722,7 @@ Stap | Handeling in gebruikerstaal                         | Verwacht resultaat 
 
 ## Voorbeeld
 
-Een mbo-onderwijsinstelling vervangt het studentadministratie- en diplomeringssysteem. De UAT duurt 8 werkdagen met 14 key-users van Studentenadministratie, Examencommissie en Roostering. De testcoördinator organiseert elke ochtend om 09:15 een 15-minuten triage met ontwikkelaars en key-users.
+Een mbo-onderwijsinstelling vervangt het studentadministratie- en diplomeringssysteem. De UAT duurt 8 werkdagen met 14 key-users van Studentenadministratie, Toetscommissie en Roostering. De testcoördinator organiseert elke ochtend om 09:15 een 15-minuten triage met ontwikkelaars en key-users.
 
 ```text output
 Voortgangs- en vrijgaverapport UAT (MBO Onderwijsinstelling, dag 8):
@@ -736,7 +736,7 @@ Overzicht bevindingen:
 - P3 / Wensen: 19 -> Overgezet naar productbacklog voor na livegang
 
 Formeel besluit:
-Examencommissie en Hoofd Studentenadministratie tekenen de UAT-vrijgaveverklaring onder
+Toetscommissie en Hoofd Studentenadministratie tekenen de UAT-vrijgaveverklaring onder
 voorwaarde dat de 2 open P2-punten binnen 14 dagen na livegang worden opgelost.
 ```
 

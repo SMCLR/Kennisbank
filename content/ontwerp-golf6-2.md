@@ -101,7 +101,7 @@ source: Algemene IT-architectuur- en beheerrichtlijnen | https://www.ncsc.nl/ | 
 
 ## Doel
 
-In volle leslokalen, examenruimtes en conferentiezalen is niet de dekking (signaalsterkte), maar de beschikbare zendtijd (*airtime*) de beperkende factor. Een high-density Wi-Fi-ontwerp voorkomt dat clients elkaar verdringen op hetzelfde kanaal, door kleinere cellen, smalle kanaalbreedtes en realistische limieten per radio te plannen.
+In volle leslokalen, toetsruimtes en conferentiezalen is niet de dekking (signaalsterkte), maar de beschikbare zendtijd (*airtime*) de beperkende factor. Een high-density Wi-Fi-ontwerp voorkomt dat clients elkaar verdringen op hetzelfde kanaal, door kleinere cellen, smalle kanaalbreedtes en realistische limieten per radio te plannen.
 
 ## Ontwerprichtlijnen voor hoge gebruikersdichtheid
 

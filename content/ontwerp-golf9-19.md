@@ -18,7 +18,7 @@ source: NCSC-NL en algemene infrastructuurontwerprichtlijnen | https://www.ncsc.
 
 ## Doel
 
-Een onderwijsinstelling combineert duizenden onbeheerde leerling- en studentapparaten (BYOD) met gevoelige leerlingadministratie, digitale examens en audiovisuele middelen in leslokalen. Deze referentiearchitectuur biedt een herhaalbaar ontwerp waarmee je hoge gebruikersdichtheid, strikte scheiding tussen studenten en medewerkers en fraudebestendige toetsafname betrouwbaar inricht.
+Een onderwijsinstelling combineert duizenden onbeheerde leerling- en studentapparaten (BYOD) met gevoelige leerlingadministratie, digitale toetsen en audiovisuele middelen in leslokalen. Deze referentiearchitectuur biedt een herhaalbaar ontwerp waarmee je hoge gebruikersdichtheid, strikte scheiding tussen studenten en medewerkers en fraudebestendige toetsafname betrouwbaar inricht.
 
 ## Ontwerpprincipes en afwegingen
 
@@ -28,12 +28,12 @@ Het onderwijsnetwerk kenmerkt zich door sterke piekbelasting tijdens leswisselin
 | --- | --- | --- | --- |
 | Medewerkers en beheer | Beheerde docentlaptops, administratie | 802.1X (EAP-TLS) + MDM-compliance | Toegang tot LAS/SIS en interne applicaties via Zero Trust |
 | Studenten BYOD | Persoonlijke laptops, tablets, smartphones | 802.1X (eduroam of eigen SSID) | Alleen internet en SaaS, client isolation actief, geen LAN-toegang |
-| Toets- en examennetwerk | Examen-pc's of beheerde Chromebooks | Dedicated VLAN of dynamische VLAN via RADIUS | Strikte allowlist naar toetsplatform, geen internet of AI-diensten |
+| Toets- en toetsnetwerk | Toets-pc's of beheerde Chromebooks | Dedicated VLAN of dynamische VLAN via RADIUS | Strikte allowlist naar toetsplatform, geen internet of AI-diensten |
 | Leslokaal AV en IoT | Digiborden, beamers, printers, sensoren | MAC-auth/802.1X in apart AV-VLAN | Alleen bereikbaar vanuit docent-VLAN via mDNS-gateway of AirPlay-proxy |
 
 ## Aanpak en sjabloon
 
-Werk van buiten naar binnen: begin bij de identiteit (Entra ID of Google Workspace met koppeling naar het leerlingadministratiesysteem), definieer daarna de netwerkzones en stem het wifi-ontwerp af op het maximale aantal apparaten per lokaal (reken op 1,5 tot 2 apparaten per student). Voor examens richt je een schakelbaar of fysiek gescheiden toetsprofiel in dat vooraf getest wordt.
+Werk van buiten naar binnen: begin bij de identiteit (Entra ID of Google Workspace met koppeling naar het leerlingadministratiesysteem), definieer daarna de netwerkzones en stem het wifi-ontwerp af op het maximale aantal apparaten per lokaal (reken op 1,5 tot 2 apparaten per student). Voor toetsen richt je een schakelbaar of fysiek gescheiden toetsprofiel in dat vooraf getest wordt.
 
 ```text safe
 Referentiearchitectuur Onderwijsinstelling (ontwerpsjabloon)
@@ -55,7 +55,7 @@ Referentiearchitectuur Onderwijsinstelling (ontwerpsjabloon)
 
 ## Voorbeeld
 
-Een mbo-college met 2.400 studenten, 220 medewerkers en 65 leslokalen vervangt een verouderd plat netwerk waarin digiborden en studenten op hetzelfde subnet zaten. Tijdens centrale examens viel regelmatig de wifi weg door DHCP-uitputting en overspraak op 2,4 GHz.
+Een mbo-college met 2.400 studenten, 220 medewerkers en 65 leslokalen vervangt een verouderd plat netwerk waarin digiborden en studenten op hetzelfde subnet zaten. Tijdens centrale toetsen viel regelmatig de wifi weg door DHCP-uitputting en overspraak op 2,4 GHz.
 
 ```text output
 Ontwerpuitwerking MBO-college (2.400 studenten, 220 medewerkers):
@@ -64,9 +64,9 @@ Ontwerpuitwerking MBO-college (2.400 studenten, 220 medewerkers):
 - Wifi-dekking    : 75x Wi-Fi 6E APs (1 per leslokaal, 2 per aula/kantine)
 - 2,4 GHz beleid  : Uitgeschakeld voor BYOD; alleen 5 GHz (20 MHz) en 6 GHz actief
 - DHCP-capaciteit : BYOD VLAN 30 krijgt /20 (4.094 IP's), lease-tijd 120 minuten
-- Toetsafname     : 3 examenlokalen met bekabelde thin clients in VLAN 40
+- Toetsafname     : 3 toetslokalen met bekabelde thin clients in VLAN 40
                     Firewall-policy laat alleen toetsplatform (HTTPS) en NTP/DNS toe
-- Resultaat       : 0 examenverstoringen, gescheiden netwerk voor LAS en digiborden
+- Resultaat       : 0 toetsverstoringen, gescheiden netwerk voor LAS en digiborden
 ```
 
 ## Veelvoorkomende fouten
@@ -78,7 +78,7 @@ Ontwerpuitwerking MBO-college (2.400 studenten, 220 medewerkers):
 
 ## Controle achteraf
 
-- Test tijdens een gesimuleerde piekbelasting (of proefexamen) of alle clients binnen 10 seconden een IP-adres en 802.1X-autorisatie ontvangen.
+- Test tijdens een gesimuleerde piekbelasting (of proeftoets) of alle clients binnen 10 seconden een IP-adres en 802.1X-autorisatie ontvangen.
 - Verifieer vanaf een onbeheerde BYOD-laptop dat interne servers, beheerinterfaces, digiborden en andere BYOD-clients onbereikbaar zijn.
 - Controleer op het toetsnetwerk of externe websites, chatdiensten, USB-opslag en alternatieve DNS-resolvers volledig zijn geblokkeerd.
 - Documenteer de kanaalplanning, VLAN-matrix en noodprocedure voor een toetsdag (inclusief handmatige fallback naar papier of reservelokaal).

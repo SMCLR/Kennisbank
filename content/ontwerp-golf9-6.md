@@ -336,15 +336,15 @@ Ontwerp- en Contractchecklist Escrow / SaaS-Continuïteit
 
 ## Voorbeeld
 
-Een onderwijsinstelling (MBO met 6.500 studenten) gebruikt een gespecialiseerde SaaS-applicatie voor stagebegeleiding en examinering, geleverd door een Nederlandse leverancier met 14 medewerkers. Omdat uitval tijdens examenperiodes onacceptabel is, eist de instelling bij contractverlenging een gecombineerde SaaS-continuïteits- en data-escrowregeling.
+Een onderwijsinstelling (MBO met 6.500 studenten) gebruikt een gespecialiseerde SaaS-applicatie voor stagebegeleiding en examinering, geleverd door een Nederlandse leverancier met 14 medewerkers. Omdat uitval tijdens toetsperiodes onacceptabel is, eist de instelling bij contractverlenging een gecombineerde SaaS-continuïteits- en data-escrowregeling.
 
 ```text output
-Continuïteitsontwerp: Stage- en Examenportaal (MBO-instelling)
+Continuïteitsontwerp: Stage- en Toetsportaal (MBO-instelling)
 - Leveranciersrisico : Hoog (kleine leverancier, nicheproduct, geen directe vervanger)
 - Gekozen regeling   :
   1. Stichting Continuïteit SaaS houdt het Azure-productieaccount en domeinnaam aan
   2. Halfjaarlijkse geverifieerde code- en Terraform-deposit bij escrow-agent
-  3. Dagelijkse geautomatiseerde export van examendossiers (PDF + JSON-metadata)
+  3. Dagelijkse geautomatiseerde export van toetsdossiers (PDF + JSON-metadata)
      naar eigen Azure Storage Account van de onderwijsinstelling
 - Trigger bij uitval : Bij faillissement neemt stichting Azure-facturatie over (max 9 mnd)
 - Jaarlijkse kosten  : € 4.800 (gedeeld met 12 aangesloten scholen in gebruikersvereniging)

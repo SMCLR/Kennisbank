@@ -237,13 +237,13 @@ Herstel  | Validatie & Sluiting
 
 ## Voorbeeld
 
-Een mbo-onderwijsinstelling met 9.000 studenten kampt tijdens de centrale examenweek om 08:20 uur met uitval van de Identity Provider (SSO). Studenten kunnen niet inloggen in de digitale toetsomgeving. Omdat uitval tijdens examens direct aan het Prio-1-criterium voldoet, activeert de servicedesk binnen vijf minuten het MIM-proces.
+Een mbo-onderwijsinstelling met 9.000 studenten kampt tijdens de centrale toetsweek om 08:20 uur met uitval van de Identity Provider (SSO). Studenten kunnen niet inloggen in de digitale toetsomgeving. Omdat uitval tijdens toetsen direct aan het Prio-1-criterium voldoet, activeert de servicedesk binnen vijf minuten het MIM-proces.
 
 ```text output
 MIM-logboek (samenvatting) — MI-2026-007
 - 08:22 : Prio 1 uitgeroepen door servicedesk; MIM-lead gealarmeerd via SMS/belboom.
-- 08:28 : War room actief (MIM-lead, IAM-specialist, Netwerkbeheerder, Examenbureau).
-- 08:32 : Statuspagina bijgewerkt + SMS naar examenlocaties (volgende update 08:50).
+- 08:28 : War room actief (MIM-lead, IAM-specialist, Netwerkbeheerder, Toetsbureau).
+- 08:32 : Statuspagina bijgewerkt + SMS naar toetslocaties (volgende update 08:50).
 - 08:39 : Scribent noteert nachtelijke certificaatvernieuwing op loadbalancer (03:00).
 - 08:47 : Technisch Lead bevestigt ontbrekende tussenliggende CA-keten op proxy.
 - 08:54 : Emergency Change uitgevoerd: volledige certificaatketen hersteld.

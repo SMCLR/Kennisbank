@@ -18,7 +18,7 @@ source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.co
 
 ## Doel
 
-Met Nested Virtualization draai je Hyper-V binnen een Hyper-V virtuele machine. Hierdoor bouw je op een enkele fysieke server (L0-host) meerdere virtuele Hyper-V-hosts (L1-VM's) waarin weer gast-VM's (L2-VM's) of Failover Clusters draaien. Dit is ideaal voor testlabs, examenomgevingen en het veilig testen van updates of migraties zonder extra fysieke hardware.
+Met Nested Virtualization draai je Hyper-V binnen een Hyper-V virtuele machine. Hierdoor bouw je op een enkele fysieke server (L0-host) meerdere virtuele Hyper-V-hosts (L1-VM's) waarin weer gast-VM's (L2-VM's) of Failover Clusters draaien. Dit is ideaal voor testlabs, toetsomgevingen en het veilig testen van updates of migraties zonder extra fysieke hardware.
 
 Nested Virtualization vereist een fysieke Intel-processor met VT-x en EPT of een AMD-processor met AMD-V (EPYC/Ryzen op Windows Server 2022/2025). Op de L1-VM moeten specifieke processor- en netwerkinstellingen worden aangepast voordat de Hyper-V-rol in het gastbesturingssysteem kan worden geïnstalleerd.
 

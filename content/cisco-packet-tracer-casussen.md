@@ -698,15 +698,15 @@ write memory
 
 ---
 id: pt-casus-6-storingscasus-kapot-netwerk-herstellen
-title: Packet Tracer Casus 6 (Examen-troubleshooting): 8 storingen in een kapot bedrijfsnetwerk opsporen en oplossen
+title: Packet Tracer Casus 6 (Toets-troubleshooting): 8 storingen in een kapot bedrijfsnetwerk opsporen en oplossen
 category: cisco
 subcategory: Packet Tracer
-description: Realistische examen-troubleshootingcasus: een bedrijfsnetwerk met 8 klassieke ingebouwde Cisco-fouten (VLAN, trunk, DHCP relay, OSPF wildcard, NAT inside/outside, ACL, Port Security en gateway), compleet met symptomen, show-uitvoer, diagnose en herstelcommando's.
+description: Realistische toets-troubleshootingcasus: een bedrijfsnetwerk met 8 klassieke ingebouwde Cisco-fouten (VLAN, trunk, DHCP relay, OSPF wildcard, NAT inside/outside, ACL, Port Security en gateway), compleet met symptomen, show-uitvoer, diagnose en herstelcommando's.
 kind: troubleshooting
 platform: Cisco Packet Tracer 8.x (IOS 15.x)
 difficulty: gevorderd
 tech: [Cisco Packet Tracer, Cisco IOS, Troubleshooting, VLAN, OSPF, NAT, ACL, DHCP, Port Security]
-tags: [packet tracer, casus, examen, troubleshooting, storingen, foutopsporing, oplossingen, praktijkexamen, diagnose]
+tags: [packet tracer, casus, toets, troubleshooting, storingen, foutopsporing, oplossingen, praktijktoets, diagnose]
 wp: [B1-K1-W1, B1-K2-W2, P2-K2-W2]
 related: [pt-troubleshooting-stappenplan-osi, pt-storing-vlan-trunk-en-intervlan, pt-storing-dhcp-en-apipa, pt-storing-ospf-en-routing, pt-storing-nat-acl-en-dns]
 status: practice

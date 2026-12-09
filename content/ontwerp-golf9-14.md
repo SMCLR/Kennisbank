@@ -430,7 +430,7 @@ Een middelgrote onderwijsinstelling ziet haar virtualisatiecluster binnen twee j
 ```text output
 Resultaat inventarisatie (240 bestaande VM's):
 - 34 VM's al > 90 dagen uitgezet maar nog wel op dure NVMe-opslag (6,4 TB)
-- 28 tijdelijke project- en examen-VM's zonder bekende eigenaar
+- 28 tijdelijke project- en toets-VM's zonder bekende eigenaar
 - 52 VM's met gemiddeld CPU-verbruik < 5% en RAM-verbruik < 25% (zwaar overgedimensioneerd)
 - 19 verouderde snapshots ouder dan 30 dagen (1,8 TB verspilde opslag)
 
