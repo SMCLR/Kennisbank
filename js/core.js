@@ -682,6 +682,7 @@
       case 'c': return { name: 'category', id: p[1], params: params };
       case 'a': return { name: 'article', slug: p[1], params: params };
       case 'search': return { name: 'search', params: params };
+      case 'vergelijk': return { name: 'compare', a: p[1], b: p[2], params: params };
       case 'wp': return { name: 'wp', code: p[1], params: params };
       case 'new': return { name: 'new', params: params };
       case 'edit': return { name: 'edit', slug: p[1], params: params };

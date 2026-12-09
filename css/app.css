@@ -1478,3 +1478,45 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 12px
 .cmd-back { margin-top: 2em; }
 /* Commando's altijd letterlijk tonen: geen hoofdletters of andere tekstopmaak uit een stijl. */
 :root .cmd-title, :root .cmd-title code, :root .cmd-link code, :root .cmd-related code { text-transform: none !important; letter-spacing: normal !important; font-variant: normal !important; }
+
+/* ==========================================================================
+   Printthema (data-theme="print"): zwart-wit, geschikt voor papier
+   ========================================================================== */
+:root[data-theme="print"] {
+  color-scheme: light;
+  --bg: #fff; --bg-alt: #fff; --fg: #000; --muted: #333; --border: #999;
+  --topbar-bg: #fff; --topbar-fg: #000;
+  --accent: #000; --accent-fg: #fff; --accent-bg: #eee;
+  --code-bg: #f4f4f4; --shadow: none; --mark: #ff0;
+  --warn-bg: #fff; --warn-bd: #000; --warn-fg: #000;
+  --err-bg: #fff; --err-bd: #000; --err-fg: #000;
+  --info-bg: #fff; --info-bd: #000; --info-fg: #000;
+  --tip-bg: #fff; --tip-bd: #000; --tip-fg: #000;
+  --ver-bg: #fff; --ver-bd: #000; --ver-fg: #000;
+  --tok-c: #000; --tok-s: #000; --tok-v: #000; --tok-f: #000; --tok-n: #000; --tok-k: #000; --tok-m: #000;
+  --font: Georgia, "Times New Roman", serif;
+}
+:root[data-theme="print"] body { background: #fff; color: #000; }
+
+/* Donkere codeblokken (alleen als html[data-code="dark"]) */
+:root[data-code="dark"] .codeblock { background: #0d1117 !important; color: #e6edf3 !important; border-color: #30363d !important; --tok-c: #8b949e; --tok-s: #a5d6ff; --tok-v: #ffa657; --tok-f: #d2a8ff; --tok-n: #79c0ff; --tok-k: #ff7b72; --tok-m: #7ee787; }
+:root[data-code="dark"] .codeblock figcaption { background: #161b22 !important; color: #c9d1d9 !important; border-color: #30363d !important; }
+
+/* Vergelijkpagina */
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.compare-col { min-width: 0; }
+.compare-col h2 { margin-top: 0; }
+.compare-row { flex-wrap: wrap; align-items: center; gap: 8px; }
+.compare-row select { max-width: 100%; min-width: 0; }
+@media (max-width: 760px) { .compare-grid { grid-template-columns: 1fr; } }
+
+/* Afdrukken als PDF */
+@media print {
+  .topbar, .sidebar, .scrim, .bell, .search, .theme-control, .theme-code, .breadcrumb, .btn-row, .compare-row, .toc-aside, #suggest, .skip-link, #navToggle { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .layout, .article-layout { display: block !important; }
+  main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  a { color: #000 !important; text-decoration: underline; }
+  .codeblock { border: 1px solid #999 !important; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}

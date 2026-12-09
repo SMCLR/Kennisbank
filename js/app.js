@@ -133,14 +133,6 @@
     var s = u.toString();
     return '#/search' + (s ? '?' + s : '');
   }
-  function download(name, text, type) {
-    var blob = new Blob([text], { type: type + ';charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-  }
   function aLink(slug, text) { return '<a href="#/a/' + esc(encodeURIComponent(slug)) + '">' + text + '</a>'; }
   function vBadge(v) {
     return '<span class="vbadge v-' + esc(v) + '">' + esc(KB.VERIFICATION[v] || v) + '</span>';
@@ -187,7 +179,7 @@
   /* ---------- thema ---------- */
   var THEME_NAMES = {
     classic: 'Klassiek', night: 'Middernacht', ocean: 'Oceaan', forest: 'Bos',
-    lilac: 'Sering', sunset: 'Zonsondergang', terminal: 'Terminal'
+    lilac: 'Sering', sunset: 'Zonsondergang', terminal: 'Terminal', print: 'Afdrukken (zwart-wit)'
   };
   var SECRET_THEMES = {
     blueprint: 'Blauwdruk',
@@ -509,6 +501,7 @@
     var it = sugItems[i], v = qEl.value.trim();
     if (!it) return;
     closeSuggest();
+    if (it.h) { recordHist(it.h); go(searchHash({ q: it.h })); return; }
     if (it.all) {
       var sec = secretSearchTheme(v);
       if (sec) { qEl.value = ''; unlockTheme(sec); return; }
@@ -517,7 +510,20 @@
     if (it.all) go(searchHash({ q: v })); else go('#/a/' + encodeURIComponent(it.a.slug));
   }
   qEl.addEventListener('input', updateSuggest);
-  qEl.addEventListener('focus', function () { if (qEl.value.trim() && sugEl.hidden) updateSuggest(); });
+  qEl.addEventListener('focus', function () {
+    if (qEl.value.trim() && sugEl.hidden) updateSuggest();
+    else if (!qEl.value.trim()) showHist();
+  });
+  function showHist() {
+    var hs = getHist();
+    if (!hs.length || !sugEl.hidden) return;
+    sugItems = hs.map(function (q) { return { h: q }; });
+    sugEl.innerHTML = sugItems.map(function (it, i) {
+      return '<li role="option" id="sg-' + i + '" class="sugg-item" aria-selected="false" data-i="' + i + '"><span class="sugg-title">' + esc(it.h) + '</span><span class="sugg-sub">recent gezocht</span></li>';
+    }).join('');
+    sugEl.hidden = false; sugActive = -1;
+    qEl.setAttribute('aria-expanded', 'true'); qEl.removeAttribute('aria-activedescendant');
+  }
   qEl.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       if (sugEl.hidden) { updateSuggest(); }
@@ -690,9 +696,32 @@
     var rel = (a.relatedArticles || []).map(function (s) { return BYSLUG[s]; }).filter(Boolean);
     if (rel.length) h += '<h2>Gerelateerde artikelen</h2>' + articleList(rel);
     if (a.tags && a.tags.length) h += '<h2>Tags</h2><ul class="tag-list">' + a.tags.map(function (t) { return '<li><a href="' + esc(searchHash({ q: t })) + '">' + esc(t) + '</a></li>'; }).join('') + '</ul>';
-    h += '<div class="btn-row"><button type="button" class="btn" data-act="export-md" data-slug="' + esc(slug) + '">Exporteer .md</button></div>';
+    var same = ALL.filter(function (x) { return x.category === a.category && x.slug !== a.slug; }).sort(byTitle);
+    h += '<div class="btn-row"><button type="button" class="btn" data-act="pdf">Download als PDF</button></div>';
+    h += '<p class="muted small">Kies in de printdialoog “Opslaan als PDF”.</p>';
+    h += '<div class="btn-row compare-row"><label for="cmp-with">Vergelijk met</label><select id="cmp-with">' + same.map(function (x) { return '<option value="' + esc(x.slug) + '">' + esc(x.title) + '</option>'; }).join('') + '</select><button type="button" class="btn" data-act="compare" data-slug="' + esc(slug) + '"' + (same.length ? '' : ' disabled') + '>Vergelijk</button></div>';
     h += '</article>' + (hasToc ? tocHtml(md.toc, slug, 'toc-aside') : '') + '</div>';
     return { title: a.title, html: h };
+  }
+
+  function viewCompare(sa, sb) {
+    activeNav = '';
+    var A = BYSLUG[sa], B = BYSLUG[sb];
+    if (!A || !B) return notFound('Vergelijking niet mogelijk', 'Een of beide artikelen bestaan niet.');
+    var need = [A, B].filter(function (x) { return typeof x.content !== 'string'; });
+    if (need.length) {
+      Promise.all(need.map(function (x) { return loadCategory(x.category); })).then(function () {
+        var cur = KB.parseRoute(location.hash);
+        if (cur.name === 'compare' && cur.a === sa && cur.b === sb) render();
+      });
+      return { title: 'Vergelijken', html: '<h1>Vergelijken</h1><p class="muted">Artikelen laden…</p>' };
+    }
+    function col(a) {
+      var md = KB.renderMarkdown(a.content);
+      return '<section class="compare-col"><h2><a href="#/a/' + esc(encodeURIComponent(a.slug)) + '">' + esc(a.title) + '</a></h2>' +
+        '<p class="article-desc">' + esc(a.description) + '</p><div class="article-body">' + md.html + '</div></section>';
+    }
+    return { title: 'Vergelijken: ' + A.title + ' en ' + B.title, html: '<h1>Vergelijken</h1><div class="compare-grid">' + col(A) + col(B) + '</div>' };
   }
 
   function viewSearch(params) {
@@ -775,19 +804,6 @@
     h += '<h1>' + esc(code) + ' ' + esc(w.title) + '</h1><p class="muted">' + esc(w.group) + '</p><h2>Artikelen</h2>';
     h += list.length ? articleList(list) : '<p class="muted">Nog geen artikelen aan dit werkproces gekoppeld.</p>';
     return { title: code, html: h };
-  }
-
-  /* ---------- export ---------- */
-  function exportOneMd(slug) {
-    var a = BYSLUG[slug];
-    if (!a) return;
-    if (typeof a.content !== 'string') {
-      loadCategory(a.category).then(function () {
-        if (typeof BYSLUG[slug].content === 'string') download(a.slug + '.md', KB.exportMarkdown(BYSLUG[slug]), 'text/markdown');
-      });
-      return;
-    }
-    download(a.slug + '.md', KB.exportMarkdown(a), 'text/markdown');
   }
 
   /* ---------- commando's per onderwerp ---------- */
@@ -1020,11 +1036,7 @@
       '<dt>Schema</dt><dd data-secret-schema="1">' + esc(String((DATA && DATA.schema) || KB.SCHEMA)) + '</dd>' +
       '<dt>Artikelen</dt><dd>' + ALL.length + '</dd></dl>';
 
-    h += '<h2>Exporteren</h2><div class="btn-row">' +
-      '<button type="button" class="btn" data-act="exp-all">Alles als JSON</button>' +
-      '<button type="button" class="btn" data-act="exp-all-md">Alles als .md</button></div>' +
-      '<div class="field"><label for="exp-article">Eén artikel als .md</label><div class="btn-row"><select id="exp-article">' + ALL.slice().sort(byTitle).map(function (a) { return '<option value="' + esc(a.slug) + '">' + esc(a.title) + '</option>'; }).join('') + '</select>' +
-      '<button type="button" class="btn" data-act="exp-one"' + (ALL.length ? '' : ' disabled') + '>Exporteer .md</button></div></div>';
+    h += '<h2>Downloaden</h2><p>Artikelen zijn alleen als PDF te downloaden: open een artikel en kies “Download als PDF”.</p>';
 
     return {
       title: 'Info en export',
@@ -1050,32 +1062,6 @@
     };
   }
 
-  function manageAction(act) {
-    var stamp = today();
-    function exportFull(asMd) {
-      if (FULL_LOADED) {
-        var list = ALL.slice().sort(byTitle);
-        if (asMd) download('technical-reference-alles-' + stamp + '.md', list.map(function (a) { return KB.exportMarkdown(a); }).join('\n'), 'text/markdown');
-        else download('technical-reference-alles-' + stamp + '.json', KB.exportJson(list), 'application/json');
-        return;
-      }
-      toast('Volledige export voorbereiden…');
-      fetch('data/articles.json').then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      }).then(function (j) {
-        var list = (j && Array.isArray(j.articles) ? j.articles : []).slice().sort(byTitle);
-        if (asMd) download('technical-reference-alles-' + stamp + '.md', list.map(function (a) { return KB.exportMarkdown(a); }).join('\n'), 'text/markdown');
-        else download('technical-reference-alles-' + stamp + '.json', KB.exportJson(list), 'application/json');
-      }).catch(function () { toast('Export mislukt: kon data/articles.json niet laden.'); });
-    }
-    switch (act) {
-      case 'exp-all': exportFull(false); break;
-      case 'exp-all-md': exportFull(true); break;
-      case 'exp-one': exportOneMd($('#exp-article').value); break;
-    }
-  }
-
   /* ---------- delegatie in de hoofdinhoud ---------- */
   main.addEventListener('click', function (e) {
     var t = e.target.closest('[data-toc]');
@@ -1091,8 +1077,11 @@
     if (!b) return;
     var act = b.getAttribute('data-act');
     if (act === 'clear-hist') { lsDel(LS_HIST); render(); toast('Zoekgeschiedenis gewist.'); }
-    else if (act === 'export-md') exportOneMd(b.getAttribute('data-slug'));
-    else manageAction(act);
+    else if (act === 'pdf') window.print();
+    else if (act === 'compare') {
+      var o = document.getElementById('cmp-with');
+      if (o && o.value) go('#/vergelijk/' + encodeURIComponent(b.getAttribute('data-slug')) + '/' + encodeURIComponent(o.value));
+    }
   });
 
   /* ---------- router ---------- */
@@ -1112,6 +1101,7 @@
         case 'manage': v = viewManage(); break;
         case 'commands': v = viewCommands(r.params); break;
         case 'command': v = viewCommand(r.id); break;
+        case 'compare': v = viewCompare(r.a, r.b); break;
         default: activeNav = ''; v = notFound('Pagina niet gevonden', 'Deze pagina bestaat niet.');
       }
     } catch (err) {
@@ -1295,6 +1285,30 @@
     render();
   }
   var initTheme = getTheme();
+  /* ---------- sneltoetsen en codeblokken ---------- */
+  var LS_CODE = 'tkb.code', gPending = 0;
+  function applyCode(mode) { document.documentElement.setAttribute('data-code', mode); }
+  function toggleCode() {
+    var m = document.documentElement.getAttribute('data-code') === 'dark' ? 'light' : 'dark';
+    lsSet(LS_CODE, m); applyCode(m);
+    toast('Codeblokken: ' + (m === 'dark' ? 'donker' : 'licht'));
+  }
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, tag = t && t.tagName;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    var now = Date.now();
+    if (gPending && now - gPending < 1500) {
+      gPending = 0;
+      if (e.key === 'o') { e.preventDefault(); go('#/'); return; }
+      if (e.key === 'c') { e.preventDefault(); go('#/commandos'); return; }
+    }
+    gPending = 0;
+    if (e.key === 'g') gPending = now;
+    else if (e.key === '?') toast('Sneltoetsen: / of Ctrl+K zoeken · g o overzicht · g c commando’s · k codeblokken donker/licht · Ctrl+P als PDF');
+    else if (e.key === 'k') toggleCode();
+  });
+  applyCode(lsGet(LS_CODE) === 'dark' ? 'dark' : 'light');
   applyTheme(initTheme);
   if (DATA) {
     finishBoot();
