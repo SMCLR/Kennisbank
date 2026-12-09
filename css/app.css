@@ -1532,3 +1532,6 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 12px
 .gloss-list dd { margin: 2px 0 0 0; }
 .path { margin: 26px 0; }
 .path-steps li { margin: 4px 0; }
+
+/* Verborgen SVG-filterdefinities (geen inline style vanwege CSP) */
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
