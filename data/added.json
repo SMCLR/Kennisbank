@@ -3846,5 +3846,21 @@
  "diagnosepad-een-website-onbereikbaar": "2026-12-09T22:01:03.999Z",
  "diagnosepad-apipa-169-254-adres": "2026-12-09T22:01:03.999Z",
  "diagnosepad-dubbel-ip-adres-conflict": "2026-12-09T22:01:03.999Z",
- "diagnosepad-voip-eenrichtingsgeluid": "2026-12-09T22:01:03.999Z"
+ "diagnosepad-voip-eenrichtingsgeluid": "2026-12-09T22:01:03.999Z",
+ "honeypot-canary-intern-netwerk": "2026-12-09T22:03:59.563Z",
+ "mac-filtering-geen-beveiliging": "2026-12-09T22:03:59.563Z",
+ "rogue-access-point-opsporen": "2026-12-09T22:03:59.563Z",
+ "vlan-hopping-switch-spoofing-double-tagging": "2026-12-09T22:03:59.563Z",
+ "mac-flooding-cam-overflow-port-security": "2026-12-09T22:03:59.563Z",
+ "dns-tunneling-herkennen": "2026-12-09T22:03:59.563Z",
+ "iot-segmentatie-camera-gebouwbeheer": "2026-12-09T22:03:59.564Z",
+ "ztna-versus-vpn": "2026-12-09T22:03:59.564Z",
+ "bastion-jumphost-beheertoegang": "2026-12-09T22:03:59.564Z",
+ "beheer-vlan-out-of-band-management": "2026-12-09T22:03:59.564Z",
+ "openssl-certificaatketen-controleren": "2026-12-09T22:03:59.564Z",
+ "certificaatverloop-monitoren": "2026-12-09T22:03:59.564Z",
+ "mutual-tls-mtls-concept": "2026-12-09T22:03:59.565Z",
+ "fail2ban-ssh-bruteforce-blokkeren": "2026-12-09T22:03:59.565Z",
+ "diagnosepad-printer-offline-netwerk": "2026-12-09T22:03:59.565Z",
+ "diagnosepad-fileshare-traag": "2026-12-09T22:03:59.565Z"
 }
