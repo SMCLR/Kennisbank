@@ -1,6 +1,6 @@
 ---
 id: wireshark-scenario-tcp-zero-window
-title: "Wireshark-scenario: transfer stokt door TCP Zero Window"
+title: Wireshark-scenario: transfer stokt door TCP Zero Window
 category: netwerken
 subcategory: Analyse en monitoring
 description: Een uitgewerkt analysescenario waarin een bestandsoverdracht steeds stilvalt, en Wireshark laat zien dat de ontvanger een zero window adverteert omdat hij de gegevens niet snel genoeg verwerkt.
@@ -60,7 +60,7 @@ Onderzoek op de ontvanger de schijf-, CPU- en geheugenbelasting tijdens de overd
 - Na de maatregel komen in een nieuwe capture geen ZeroWindow-meldingen meer voor en is de doorvoer gestegen.
 ---
 id: wireshark-scenario-dns-geen-antwoord
-title: "Wireshark-scenario: DNS-vragen zonder antwoord en vertraagde verbindingen"
+title: Wireshark-scenario: DNS-vragen zonder antwoord en vertraagde verbindingen
 category: netwerken
 subcategory: Analyse en monitoring
 description: Een uitgewerkt analysescenario waarin verbindingen pas na seconden beginnen, en Wireshark laat zien dat de eerste DNS-server niet antwoordt en de client pas na een time-out de tweede server probeert.
@@ -123,7 +123,7 @@ De primaire DNS-server antwoordt niet. Elke nieuwe naam kost daardoor een second
 - In een nieuwe capture antwoordt de eerste DNS-server binnen enkele milliseconden, en `dns.time` toont geen uitschieters meer.
 ---
 id: wireshark-scenario-tcp-retransmissies
-title: "Wireshark-scenario: veel TCP-retransmissies en dubbele ACK's"
+title: Wireshark-scenario: veel TCP-retransmissies en dubbele ACK's
 category: netwerken
 subcategory: Analyse en monitoring
 description: Een uitgewerkt analysescenario waarin een trage verbinding veel retransmissies en dubbele ACK's toont, met de stappen om te bepalen waar het pakketverlies ontstaat.
@@ -177,7 +177,7 @@ Vergelijk de interfacetellers (drops, CRC) op de apparaten tussen beide punten e
 - Na de oplossing toont Expert Information nauwelijks nog retransmissies, en de doorvoer is stabiel.
 ---
 id: wireshark-scenario-dhcp-nak-geen-adres
-title: "Wireshark-scenario: client krijgt een DHCP NAK"
+title: Wireshark-scenario: client krijgt een DHCP NAK
 category: netwerken
 subcategory: Analyse en monitoring
 description: Een uitgewerkt analysescenario waarin een laptop na verplaatsing geen adres krijgt, en Wireshark laat zien dat de DHCP-server het oude adres weigert met een NAK, gevolgd door een nieuwe uitwisseling.
@@ -230,7 +230,7 @@ Dit is **normaal** gedrag: de NAK zorgt ervoor dat de laptop snel een passend ad
 - Elke DHCP-uitwisseling eindigt met een ACK van een bekende server, met een adres uit de juiste scope.
 ---
 id: wireshark-scenario-trage-serverrespons
-title: "Wireshark-scenario: snel netwerk, trage server (hoge responstijd)"
+title: Wireshark-scenario: snel netwerk, trage server (hoge responstijd)
 category: netwerken
 subcategory: Analyse en monitoring
 description: Een uitgewerkt analysescenario waarin een webtoepassing traag is, en Wireshark met de tijd tussen verzoek en eerste antwoord aantoont dat de server, niet het netwerk, de vertraging veroorzaakt.
@@ -293,7 +293,7 @@ Het applicatieteam onderzoekt de serverkant (logs, databasequery's, afhankelijkh
 - Na hun aanpassing toont een nieuwe meting een korte tijd tot de eerste byte.
 ---
 id: netwerkontwerp-casus-huisartsenpraktijk
-title: "Netwerkontwerp-casus: een huisartsenpraktijk"
+title: Netwerkontwerp-casus: een huisartsenpraktijk
 category: netwerken
 subcategory: Netwerkontwerp
 description: Een uitgewerkte ontwerpcasus voor het netwerk van een huisartsenpraktijk met tien werkplekken, medische apparatuur, telefonie, gastwifi en een koppeling met het zorgnetwerk, inclusief segmentatie, beschikbaarheid en aandachtspunten voor privacy.

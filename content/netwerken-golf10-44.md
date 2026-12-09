@@ -1,6 +1,6 @@
 ---
 id: netwerkontwerp-casus-winkelketen-filialen
-title: "Netwerkontwerp-casus: een winkelketen met twintig filialen"
+title: Netwerkontwerp-casus: een winkelketen met twintig filialen
 category: netwerken
 subcategory: Netwerkontwerp
 description: Een uitgewerkte ontwerpcasus voor een winkelketen met twintig filialen, met een standaard filiaalontwerp, SD-WAN of VPN naar het hoofdkantoor en de cloud, gescheiden kassanetwerk, back-upverbindingen en centraal beheer.
@@ -58,7 +58,7 @@ Een ontwerp maken dat op veel locaties gelijk wordt uitgerold en centraal beheer
 - Schrijf het filiaalsjabloon uit (VLAN's, adressen, regels) en controleer dat een tweede filiaal er zonder aanpassingen behalve het filiaalnummer mee kan worden ingericht.
 ---
 id: netwerkontwerp-casus-evenement-tijdelijk
-title: "Netwerkontwerp-casus: een tijdelijk netwerk voor een evenement"
+title: Netwerkontwerp-casus: een tijdelijk netwerk voor een evenement
 category: netwerken
 subcategory: Netwerkontwerp
 description: Een uitgewerkte ontwerpcasus voor een netwerk op een evenemententerrein voor een paar dagen, met tijdelijke verbindingen, wifi voor veel bezoekers, gescheiden netwerken voor kassa's, organisatie en pers, en snelle opbouw en afbouw.
@@ -112,7 +112,7 @@ Een netwerk ontwerpen dat snel op te bouwen is, veel gebruikers aankan en betrou
 - Voer de dag voor opening een volledige test uit per zone, inclusief uitval van de primaire internetverbinding.
 ---
 id: netwerkontwerp-casus-basisschool
-title: "Netwerkontwerp-casus: een basisschool"
+title: Netwerkontwerp-casus: een basisschool
 category: netwerken
 subcategory: Netwerkontwerp
 description: Een uitgewerkte ontwerpcasus voor het netwerk van een basisschool met leerlingapparaten, leerkrachtlaptops, digiborden, administratie en gastwifi, met aandacht voor wifi in klaslokalen, contentfiltering en beperkt beheer.
@@ -163,7 +163,7 @@ Een netwerk ontwerpen dat in elke klas stabiel werkt, leerlingen beschermt en me
 - Test in een klaslokaal met alle apparaten tegelijk actief (bijvoorbeeld een online toets) en meet de stabiliteit.
 ---
 id: netwerkontwerp-casus-klein-advocatenkantoor
-title: "Netwerkontwerp-casus: een klein kantoor met hoge vertrouwelijkheid"
+title: Netwerkontwerp-casus: een klein kantoor met hoge vertrouwelijkheid
 category: netwerken
 subcategory: Netwerkontwerp
 description: Een uitgewerkte ontwerpcasus voor een klein kantoor (zoals een advocaten- of notariskantoor) met vertrouwelijke dossiers, thuiswerkers, cloudtoepassingen en een beperkt budget, met aandacht voor toegangsbeheer en logging.
@@ -211,7 +211,7 @@ Een eenvoudig te beheren netwerk dat past bij de hoge eisen aan vertrouwelijkhei
 - Probeer vanaf het gastnetwerk en vanaf een privélaptop de lokale server en de dossieromgeving te bereiken: beide moeten worden geweigerd.
 ---
 id: netwerkontwerp-casus-productiebedrijf-ot
-title: "Netwerkontwerp-casus: een productiebedrijf met kantoor en fabriekshal"
+title: Netwerkontwerp-casus: een productiebedrijf met kantoor en fabriekshal
 category: netwerken
 subcategory: Netwerkontwerp
 description: Een uitgewerkte ontwerpcasus voor een middelgroot productiebedrijf met een kantoornetwerk en een fabriekshal met machines, PLC's en een SCADA-systeem, met scheiding tussen IT en OT, een DMZ en veilige toegang voor leveranciers.
