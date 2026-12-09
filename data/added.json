@@ -3897,5 +3897,17 @@
  "netwerkontwerp-casus-evenement-tijdelijk": "2026-12-09T22:11:45.498Z",
  "netwerkontwerp-casus-basisschool": "2026-12-09T22:11:45.498Z",
  "netwerkontwerp-casus-klein-advocatenkantoor": "2026-12-09T22:11:45.498Z",
- "netwerkontwerp-casus-productiebedrijf-ot": "2026-12-09T22:11:45.498Z"
+ "netwerkontwerp-casus-productiebedrijf-ot": "2026-12-09T22:11:45.498Z",
+ "evpn-vxlan-control-plane-concept": "2026-12-09T22:15:06.571Z",
+ "macsec-8021ae-linkversleuteling": "2026-12-09T22:15:06.571Z",
+ "lorawan-iot-langeafstand-concept": "2026-12-09T22:15:06.571Z",
+ "zigbee-thread-matter-smart-building": "2026-12-09T22:15:06.571Z",
+ "sip-trunk-zakelijke-telefonie": "2026-12-09T22:15:06.571Z",
+ "session-border-controller-sbc": "2026-12-09T22:15:06.571Z",
+ "dect-ip-basisstations-netwerk": "2026-12-09T22:15:06.572Z",
+ "iptv-multicast-thuis-en-zakelijk": "2026-12-09T22:15:06.572Z",
+ "av-over-ip-netwerkeisen": "2026-12-09T22:15:06.572Z",
+ "kvm-over-ip-en-redfish-serverbeheer": "2026-12-09T22:15:06.572Z",
+ "dcim-datacenter-infrastructuurbeheer": "2026-12-09T22:15:06.572Z",
+ "4g-5g-router-zakelijke-backup": "2026-12-09T22:15:06.572Z"
 }
