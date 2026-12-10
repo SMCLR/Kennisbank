@@ -222,7 +222,7 @@ difficulty: gevorderd
 tech: [Windows Server, PowerShell, NetAdapter, Hyper-V, Netwerkprestaties]
 tags: [rss, vmq, tcp offloading, lso, checksum offload, netadapter, performance tuning, hyper-v]
 wp: [P2-K1-W1, P2-K2-W1]
-related: [windows-server-nic-teaming-lbfo-set, windows-server-nic-teaming-set-switch, windows-server-smb-multichannel-direct-tuning, wsrv-netwerk-lldp-dcb-rdma-converged]
+related: [windows-server-nic-teaming-set-switch, windows-server-smb-multichannel-direct-tuning, wsrv-netwerk-lldp-dcb-rdma-converged]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)

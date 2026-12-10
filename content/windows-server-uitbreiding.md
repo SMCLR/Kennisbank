@@ -780,94 +780,6 @@ ExpirationTimestamp : 12/31/2026 8:14:02 AM
 ***
 
 ---
-id: fine-grained-password-policy-pso
-title: Fine-grained password policy (PSO) in Active Directory
-category: windows-server
-subcategory: Active Directory
-description: Verschillende wachtwoordbeleiden per gebruikersgroep instellen met Password Settings Objects en controleren welk beleid een account werkelijk krijgt.
-kind: procedure
-platform: Windows Server 2019/2022
-difficulty: gevorderd
-tech: [Active Directory, PowerShell, PSO]
-tags: [fine-grained password policy, fgpp, pso, password settings object, wachtwoordbeleid, per groep, serviceaccounts, beheeraccounts, New-ADFineGrainedPasswordPolicy, Add-ADFineGrainedPasswordPolicySubject, Get-ADUserResultantPasswordPolicy, precedence, lockout, complexiteit, minimale lengte, default domain policy]
-wp: [B1-K2-W2, P2-K2-W1]
-related: [ad-gebruikers-groepen-powershell, ad-account-lockout-diagnose, wachtwoordbeleid-laps, serviceaccounts-eigenaarschap-levenscyclus]
-rights: Domain Admins of gedelegeerde rechten op de container Password Settings
-status: general
-source: Microsoft Learn - AD DS Fine-Grained Password Policies | https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100- | unverified | niet live gecontroleerd
----
-## Doel
-
-Het wachtwoordbeleid in de Default Domain Policy geldt voor het hele domein. Met fine-grained password policies maak je Password Settings Objects (PSO's) met afwijkende eisen, bijvoorbeeld een strenger beleid voor beheeraccounts en een ander voor serviceaccounts.
-
-## Wanneer gebruik je dit?
-
-- Beheeraccounts moeten langere wachtwoorden hebben dan gewone gebruikers.
-- Serviceaccounts hebben een eigen regel voor verloop of vergrendeling.
-- Een PSO mag alleen op gebruikers en globale beveiligingsgroepen worden toegepast, niet op OU's.
-
-## Commando's
-
-Een PSO maken voor beheeraccounts. De getallen zijn voorbeelden, geen advies.
-
-```powershell change admin
-New-ADFineGrainedPasswordPolicy -Name 'PSO-Beheerders' -Precedence 10 -MinPasswordLength 16 -ComplexityEnabled $true -PasswordHistoryCount 24 -MaxPasswordAge '60.00:00:00' -MinPasswordAge '1.00:00:00' -LockoutThreshold 5 -LockoutObservationWindow '00:30:00' -LockoutDuration '00:30:00' -ReversibleEncryptionEnabled $false
-```
-
-De PSO toepassen op een globale beveiligingsgroep.
-
-```powershell change admin
-Add-ADFineGrainedPasswordPolicySubject -Identity 'PSO-Beheerders' -Subjects 'GG-Beheerders'
-```
-
-Alle PSO's en hun voorrang bekijken (alleen lezen).
-
-```powershell safe
-Get-ADFineGrainedPasswordPolicy -Filter * | Select-Object Name, Precedence, MinPasswordLength, MaxPasswordAge
-```
-
-Controleren welk beleid een gebruiker werkelijk krijgt.
-
-```powershell safe
-Get-ADUserResultantPasswordPolicy -Identity jjansen
-```
-
-Een PSO verwijderen.
-
-```powershell danger admin
-Remove-ADFineGrainedPasswordPolicy -Identity 'PSO-Beheerders' -Confirm
-```
-
-## Verwachte uitvoer
-
-Voorbeelduitvoer; waarden volgen uit je eigen PSO.
-
-```text output
-Name              Precedence MinPasswordLength MaxPasswordAge
-----              ---------- ----------------- --------------
-PSO-Beheerders            10                16 60.00:00:00
-```
-
-## Veelvoorkomende fouten
-
-- **PSO heeft geen effect.** De gebruiker zit niet (direct of via een globale groep) in de subjects. Controleer met `Get-ADUserResultantPasswordPolicy`.
-- **Meerdere PSO's op een gebruiker.** Het beleid met de laagste precedence-waarde wint. Een PSO die direct aan de gebruiker hangt gaat voor op een PSO via een groep.
-- **PSO op een OU.** Dat werkt niet; gebruik een groep.
-- **Gebruikers krijgen onverwacht een vergrendeling.** Pas lockout-instellingen in een PSO met zorg aan; dit kan accounts blokkeren door oude sessies of apparaten.
-
-## Controle achteraf
-
-1. `Get-ADUserResultantPasswordPolicy` voor een testaccount in de groep toont de PSO.
-2. Een testaccount buiten de groep krijgt nog het domeinbeleid.
-3. Een gebruiker kan een nieuw wachtwoord instellen dat aan de eisen voldoet.
-
-## Waarschuwingen
-
-> [!LET OP] Een korte maximale wachtwoordleeftijd voor serviceaccounts kan applicaties laten stoppen als niemand het wachtwoord bijwerkt. Gebruik daar waar mogelijk een gMSA.
-
-***
-
----
 id: ad-gezondheidscheck-procedure
 title: Active Directory-gezondheidscheck: stap voor stap
 category: windows-server
@@ -1527,116 +1439,6 @@ Binnen een domein gebruikt WinRM Kerberos, mits je de computernaam (FQDN of kort
 ***
 
 ---
-id: bitlocker-script-herstelsleutel-ad-backup
-title: BitLocker inschakelen met manage-bde en PowerShell, met sleutel in AD
-category: windows
-subcategory: Beveiliging
-description: BitLocker op een computer inschakelen met manage-bde of Enable-BitLocker, het herstelwachtwoord veiligstellen in Active Directory en de status controleren.
-kind: procedure
-platform: Windows 10/11 Pro/Enterprise, Windows Server 2019/2022
-difficulty: gevorderd
-tech: [BitLocker, manage-bde, PowerShell, Active Directory, TPM]
-tags: [bitlocker, manage-bde, Enable-BitLocker, herstelsleutel, recovery key, herstelwachtwoord, recovery password, Backup-BitLockerKeyToActiveDirectory, Get-BitLockerVolume, tpm, xts-aes, schijfversleuteling, protectors, key protector, gpo bitlocker, bitlocker ad backup, Add-BitLockerKeyProtector, encryptie]
-wp: [B1-K1-W3, P2-K2-W1]
-related: [windows-bitlocker-schijfversleuteling, windows-bitlocker-herstelprompt, windows-register-reg-commando, hardening-checklist-windows-linux]
-rights: Lokale beheerder; schrijven naar AD vereist dat het beleid en de rechten voor het opslaan van herstelgegevens zijn ingericht
-status: unverified
-source: Microsoft Learn - BitLocker overview | https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/ | unverified | niet live gecontroleerd
----
-## Doel
-
-Dit artikel toont hoe je BitLocker met de opdrachtregel inschakelt, zodat je het kunt scripten, en hoe je ervoor zorgt dat het herstelwachtwoord veilig bewaard is voor je er van afhankelijk wordt.
-
-> [!GEVAAR] Zonder herstelsleutel zijn de gegevens na een BitLocker-vergrendeling in de praktijk niet meer te herstellen. Zorg dat de herstelsleutel is opgeslagen op een plek buiten de computer voor je het systeem in gebruik neemt.
-
-> [!VERIFIEER] Controleer de volgorde en de opties (TPM-eisen, versleutelingsmethode, UsedSpaceOnly) op Microsoft Learn voor jouw Windows-versie en test op een testcomputer.
-
-## Wanneer gebruik je dit?
-
-- Je wilt BitLocker op meerdere laptops scripten of via een taak uitrollen.
-- Je wilt controleren of een volume versleuteld is en welke protectors bestaan.
-- Je wilt herstelwachtwoorden naar AD laten schrijven.
-
-## Voorbereiding
-
-- Controleer of de computer een TPM heeft en actief is (`Get-Tpm`).
-- Stel via GPO in dat BitLocker herstelgegevens in AD opslaat (Computer Configuration, Administrative Templates, Windows Components, BitLocker Drive Encryption). Zonder dit beleid schrijft de computer niets weg.
-- Maak een back-up van belangrijke gegevens.
-
-## Commando's
-
-De status bekijken (alleen lezen).
-
-```cmd safe admin
-manage-bde -status
-```
-
-```powershell safe admin
-Get-BitLockerVolume | Select-Object MountPoint, VolumeStatus, ProtectionStatus, EncryptionMethod, EncryptionPercentage
-```
-
-De protectors van het systeemvolume tonen (alleen lezen).
-
-```cmd safe admin
-manage-bde -protectors -get C:
-```
-
-BitLocker inschakelen met een TPM-protector, alleen gebruikte ruimte versleutelen.
-
-```powershell change admin
-Enable-BitLocker -MountPoint 'C:' -EncryptionMethod XtsAes256 -UsedSpaceOnly -TpmProtector
-```
-
-Een herstelwachtwoord als protector toevoegen.
-
-```powershell change admin
-Add-BitLockerKeyProtector -MountPoint 'C:' -RecoveryPasswordProtector
-```
-
-Het herstelwachtwoord naar Active Directory schrijven. Zoek eerst het ID van de protector.
-
-```powershell change admin
-$volume = Get-BitLockerVolume -MountPoint 'C:'
-$id = ($volume.KeyProtector | Where-Object KeyProtectorType -eq 'RecoveryPassword').KeyProtectorId
-Backup-BitLockerKeyToActiveDirectory -MountPoint 'C:' -KeyProtectorId $id
-```
-
-BitLocker uitschakelen en het volume ontsleutelen.
-
-```cmd danger admin
-manage-bde -off C:
-```
-
-## Verwachte uitvoer
-
-Voorbeelduitvoer van `Get-BitLockerVolume`; waarden verschillen.
-
-```text output
-MountPoint VolumeStatus          ProtectionStatus EncryptionMethod EncryptionPercentage
----------- ------------          ---------------- ---------------- --------------------
-C:         FullyEncrypted        On               XtsAes256                         100
-```
-
-## Veelvoorkomende fouten
-
-- **Inschakelen mislukt: geen TPM of TPM niet klaar.** Controleer de firmware-instellingen en `Get-Tpm`. Zonder TPM is een aanvullend beleid en een wachtwoord of USB-sleutel nodig.
-- **Herstelsleutel staat niet in AD.** Het beleid voor opslaan in AD ontbreekt, de computer bereikt geen domeincontroller of de rechten ontbreken.
-- **Herstelscherm na een firmware- of bootwijziging.** Dit is de bedoeling. Zie het artikel over het herstelscherm.
-- **Versleuteling duurt lang.** Met `-UsedSpaceOnly` gaat het sneller, maar bevat vrije ruimte oude gegevens die later alsnog zichtbaar kunnen zijn bij forensisch onderzoek.
-
-## Controle achteraf
-
-1. `ProtectionStatus` is On en `VolumeStatus` is FullyEncrypted.
-2. Het herstelwachtwoord is terug te vinden in AD bij het computerobject (het tabblad BitLocker Recovery) of op de afgesproken plek.
-3. Een herstelproef op een testcomputer is gelukt.
-
-## Waarschuwingen
-
-> [!WAARSCHUWING] Bewaar herstelwachtwoorden nooit in de e-mail of in een bestand op dezelfde schijf. Beperk wie ze uit AD mag lezen.
-
-***
-
----
 id: register-veilig-wijzigen-powershell-backup
 title: Windows-register veilig wijzigen: back-up, PowerShell en terugdraaien
 category: windows
@@ -1767,7 +1569,7 @@ difficulty: gemiddeld
 tech: [Windows Update, PowerShell, wusa, DISM]
 tags: [windows update, wuauserv, bits, softwaredistribution, catroot2, Get-HotFix, wusa, Get-WindowsUpdateLog, windowsupdate.log, update mislukt, update hangt, 0x80070002, 0x800f0922, update reset, updatecomponenten resetten, kb verwijderen, update geschiedenis, WindowsUpdateClient, patch probleem]
 wp: [B1-K1-W1, B1-K2-W2, B1-K3-W2]
-related: [windows-update-hotfix-wusa, sfc-dism-systeembestanden-herstellen, wsus-client-reporting-diagnose, patchmanagement-procedure]
+related: [windows-update-hotfix-wusa, wsrv-troubleshoot-sfc-dism-component-store, wsus-client-reporting-diagnose, patchmanagement-procedure]
 rights: Lokale beheerder
 status: general
 source: Microsoft Learn - Windows Update troubleshooting | https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting | unverified | niet live gecontroleerd
@@ -2693,7 +2495,7 @@ difficulty: gevorderd
 tech: [DISM, WIM, WinPE, CMD]
 tags: [dism, wim, install.wim, image vastleggen, capture-image, apply-image, mount-image, unmount-image, get-wiminfo, bcdboot, winpe, deployment, image maken, image terugzetten, windows image, offline image, cleanup-wim]
 wp: [B1-K1-W3, B1-K2-W1]
-related: [sysprep-generaliseren-windows, sfc-dism-systeembestanden-herstellen, wds-mdt-deployment-concept, windows-diskpart-schijfbeheer]
+related: [sysprep-generaliseren-windows, wsrv-troubleshoot-sfc-dism-component-store, wds-mdt-deployment-concept, windows-diskpart-schijfbeheer]
 rights: Lokale beheerder; image vastleggen en toepassen doe je meestal vanuit WinPE
 status: unverified
 source: Microsoft Learn - DISM Image Management Command-Line Options | https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-image-management-command-line-options-s14 | unverified | niet live gecontroleerd

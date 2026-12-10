@@ -308,7 +308,7 @@ difficulty: gemiddeld
 tech: [Windows, Bluetooth, PnPUtil, PowerShell, Apparaatbeheer]
 tags: [bluetooth, driver, stuurprogramma, pnputil, apparaatbeheer, code 43, audio, headset, muis, herinstalleren, windows client]
 wp: [B1-K1-W2, B1-K2-W1, B1-K2-W2]
-related: [windows-usb-energiebeheer-selectieve-onderbreking, services-processen-beheren, event-viewer-get-winevent-wevtutil, sfc-dism-systeembestanden-herstellen]
+related: [windows-usb-energiebeheer-selectieve-onderbreking, services-processen-beheren, event-viewer-get-winevent-wevtutil, wsrv-troubleshoot-sfc-dism-component-store]
 status: practice
 errorcodes: []
 source: Microsoft Learn - PnPUtil command syntax | https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax | unverified | niet live gecontroleerd (2026-12)

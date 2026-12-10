@@ -10,7 +10,7 @@ difficulty: beginner
 tech: [PowerShell, Windows Update, CIM, WMI, CBS]
 tags: [get-hotfix, windows-update, kb-nummer, patchbeheer, updatehistorie, powershell, hotfix, quickfixengineering, wua, clientbeheer, beveiligingsupdates]
 wp: [B1-K1-W2, B1-K2-W1, P2-K1-W2]
-related: [sfc-dism-systeembestanden-herstellen, event-viewer-get-winevent-wevtutil, windows-powershell-get-package-software-inventaris, gpupdate-gpresult]
+related: [wsrv-troubleshoot-sfc-dism-component-store, event-viewer-get-winevent-wevtutil, windows-powershell-get-package-software-inventaris, gpupdate-gpresult]
 status: general
 errorcodes: []
 source: Microsoft Learn - Get-HotFix (Microsoft.PowerShell.Management) | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix | unverified | niet live gecontroleerd (2026-12)

@@ -349,6 +349,8 @@ Gi0/3      Forwarding     10.00%       5.00%        0.05%
 - **Ondergrens hoger dan bovengrens:** IOS vereist dat de `falling threshold` kleiner dan of gelijk aan de `rising threshold` is; anders wordt het commando geweigerd.
 - **Verwachten dat de poort vanzelf uitgaat:** Zonder `storm-control action shutdown` blijft de interface `up/up` en zie je alleen `Blocking` bij `show storm-control` terwijl het overtollige verkeer wordt weggegooid.
 - **Geen herstel bij `action shutdown`:** Zonder `errdisable recovery cause storm-control` blijft een uitgeschakelde poort offline totdat een beheerder handmatig `shutdown` en `no shutdown` uitvoert.
+- **Drempels kiezen zonder meting:** Meet eerst het normale broadcast- en multicastniveau (`show storm-control`, `show interfaces counters`). Een drempel dicht bij normaal verkeer geeft valse blokkades; multicastdrempels kunnen legitiem IPTV-, voice- of videoverkeer of een Wake-on-LAN-job raken.
+- **Storm Control als oplossing voor een lus zien:** Het dempt de gevolgen, maar de lus blijft bestaan; zoek de oorzaak met `show logging | include STORM`.
 
 ## Controle achteraf
 

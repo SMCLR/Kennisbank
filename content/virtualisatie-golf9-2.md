@@ -1,115 +1,4 @@
 ---
-id: virtualisatie-podman-rootless-quadlet-systemd-containers
-title: Podman rootless containers beheren met Quadlet en systemd
-category: virtualisatie
-subcategory: Containers
-description: Draai containers zonder rootrechten met Podman en beheer ze automatisch als systemd-services via Quadlet-unitbestanden.
-kind: procedure
-platform: Linux / Docker / Podman / Kubernetes
-difficulty: gemiddeld
-tech: [Linux, Podman]
-tags: [podman, rootless, quadlet, systemd, containers, daemonless, linger, loginctl, user-namespaces, subuid, linux-containers, containerbeheer]
-wp: [B1-K2-W1, B1-K2-W2]
-related: [containers-versus-vms, docker-basis-run-ps-logs, virtualisatie-docker-compose-profielen-overrides-otap, virtualisatie-docker-buildx-multi-arch-images]
-status: practice
-errorcodes: []
-source: Podman Documentation | https://docs.podman.io/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Doel
-
-Met Podman draai je OCI-containers zonder centrale achtergronddaemon en zonder rootrechten. Door Quadlet te gebruiken beschrijf je een container declaratief in een `.container`-bestand, waarna `systemd` automatisch een service-unit genereert die de container start, herstart en logt.
-
-## Werking van rootless Podman en Quadlet
-
-Een rootless container draait binnen de Linux user namespace van een gewone gebruiker. De gebruiker krijgt via `/etc/subuid` en `/etc/subgid` een bereik van onderliggende UID's en GID's toegewezen, zodat processen in de container geisoleerd blijven van root op de host. Quadlet leest bestanden uit `~/.config/containers/systemd/` tijdens een `daemon-reload` en vertaalt ze rechtstreeks naar tijdelijke systemd-units.
-
-| Quadlet-sectie | Sleutel | Functie |
-| --- | --- | --- |
-| `[Unit]` | `Description`, `After` | Beschrijft de service en startvolgorde na `network-online.target` |
-| `[Container]` | `Image`, `PublishPort`, `Volume` | Definieert image, poortmapping en opslagkoppelingen |
-| `[Container]` | `AutoUpdate=registry` | Laat `podman-auto-update` nieuwe imageversies controleren |
-| `[Service]` | `Restart=always` | Herstart de container automatisch bij uitval |
-| `[Install]` | `WantedBy=default.target` | Start de user-service automatisch bij gebruikerssessie of boot |
-
-## Configureren en starten
-
-Controleer eerst of Podman beschikbaar is en of de gebruiker een `subuid`-bereik heeft.
-
-```bash safe
-podman --version
-grep "^$USER:" /etc/subuid /etc/subgid
-```
-
-Maak daarna de Quadlet-map aan en schrijf het bestand `~/.config/containers/systemd/webapp.container`.
-
-```bash change
-mkdir -p ~/.config/containers/systemd ~/webapp-html
-```
-
-```ini change
-[Unit]
-Description=Rootless Nginx Webapplicatie
-After=network-online.target
-
-[Container]
-Image=docker.io/library/nginx:1.27-alpine
-ContainerName=webapp
-PublishPort=8080:80
-Volume=%h/webapp-html:/usr/share/nginx/html:ro,Z
-AutoUpdate=registry
-
-[Service]
-Restart=always
-TimeoutStartSec=300
-
-[Install]
-WantedBy=default.target
-```
-
-Laad systemd opnieuw in, start de gegenereerde service en schakel `linger` in zodat de container blijft draaien nadat de gebruiker uitlogt.
-
-```bash change
-systemctl --user daemon-reload
-systemctl --user start webapp.service
-loginctl enable-linger "$USER"
-```
-
-## Voorbeeld
-
-Na het laden en starten toont systemd de gegenereerde Quadlet-unit als actief en draait de container onder de eigen gebruiker.
-
-```text output
-● webapp.service - Rootless Nginx Webapplicatie
-     Loaded: loaded (/home/beheer/.config/containers/systemd/webapp.container; generated)
-     Active: active (running) since Tue 2026-12-06 09:14:22 CET; 18s ago
-   Main PID: 4182 (conmon)
-     Memory: 14.2M
-     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/webapp.service
-
-CONTAINER ID  IMAGE                            COMMAND               CREATED         STATUS         PORTS                 NAMES
-9a4f21c8e301  docker.io/library/nginx:1.27...  nginx -g daemon o...  18 seconds ago  Up 18 seconds  0.0.0.0:8080->80/tcp  webapp
-```
-
-## Veelvoorkomende fouten
-
-- **Container stopt na uitloggen:** `loginctl enable-linger` is niet ingeschakeld, waardoor `systemd --user` alle gebruikersservices afsluit bij het sluiten van de SSH-sessie.
-- **Permission denied op bind-mount (SELinux):** Op RHEL-, Fedora- of Rocky Linux-hosts ontbreekt het `:Z`-label op de `Volume`-regel.
-- **Poort 80 of 443 niet toegestaan:** Rootless containers mogen standaard alleen poorten vanaf 1024 binden; gebruik een hogere poort (zoals `8080`) achter een reverse proxy of pas `net.ipv4.ip_unprivileged_port_start` aan.
-- **Unit wordt niet gevonden:** Een syntaxis- of sectiefout in het `.container`-bestand voorkomt dat de Quadlet-generator de `.service`-unit aanmaakt; inspecteer fouten met `/usr/libexec/podman/quadlet --user --dryrun`.
-
-## Controle achteraf
-
-Verifieer de servicestatus, de draaiende container, het logboek en de linger-instelling.
-
-```bash safe
-systemctl --user status webapp.service --no-pager
-podman ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
-journalctl --user -u webapp.service -n 20 --no-pager
-loginctl show-user "$USER" -p Linger
-```
-
----
 id: virtualisatie-docker-compose-profielen-overrides-otap
 title: Docker Compose profielen en overrides inrichten voor OTAP
 category: virtualisatie
@@ -121,7 +10,7 @@ difficulty: gemiddeld
 tech: [Linux, Docker]
 tags: [docker-compose, otap, profiles, overrides, env-file, compose-yaml, ontwikkelomgeving, productieomgeving, configuratiebeheer, microservices, yaml-merge, docker]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [docker-compose-applicatiestack, docker-netwerken-volumes-persistentie, virtualisatie-podman-rootless-quadlet-systemd-containers, virtualisatie-docker-buildx-multi-arch-images]
+related: [docker-compose-applicatiestack, docker-netwerken-volumes-persistentie, auto-lnx-podman-quadlet-systemd-containers, virtualisatie-docker-buildx-multi-arch-images]
 status: practice
 errorcodes: []
 source: Docker Compose Documentation | https://docs.docker.com/ | unverified | niet live gecontroleerd (2026-12)
@@ -248,7 +137,7 @@ difficulty: gevorderd
 tech: [Linux, Docker]
 tags: [docker-buildx, buildkit, multi-arch, amd64, arm64, manifest-list, oci-image, qemu, cross-compilation, registry, container-images, docker]
 wp: [B1-K2-W1, B1-K3-W1]
-related: [docker-basis-run-ps-logs, docker-compose-applicatiestack, virtualisatie-docker-compose-profielen-overrides-otap, virtualisatie-podman-rootless-quadlet-systemd-containers]
+related: [docker-basis-run-ps-logs, docker-compose-applicatiestack, virtualisatie-docker-compose-profielen-overrides-otap, auto-lnx-podman-quadlet-systemd-containers]
 status: practice
 errorcodes: []
 source: Docker Buildx Documentation | https://docs.docker.com/ | unverified | niet live gecontroleerd (2026-12)
@@ -474,7 +363,7 @@ difficulty: gevorderd
 tech: [Linux, Kubernetes]
 tags: [kubernetes, persistentvolume, pvc, storageclass, opslag, volumes, stateful, accessmodes, reclaimpolicy, dynamic-provisioning, kubectl, k8s]
 wp: [B1-K2-W1, B1-K2-W2, B1-K3-W1]
-related: [kubernetes-basisbegrippen-pods-services, docker-netwerken-volumes-persistentie, virtualisatie-kubernetes-ingress-nginx-routing-basis, virtualisatie-podman-rootless-quadlet-systemd-containers]
+related: [kubernetes-basisbegrippen-pods-services, docker-netwerken-volumes-persistentie, virtualisatie-kubernetes-ingress-nginx-routing-basis, auto-lnx-podman-quadlet-systemd-containers]
 status: practice
 errorcodes: []
 source: Kubernetes Storage Documentation | https://kubernetes.io/docs/ | unverified | niet live gecontroleerd (2026-12)

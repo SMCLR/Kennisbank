@@ -145,7 +145,7 @@ difficulty: beginner
 tech: [Windows, CMD, PowerShell]
 tags: [taakbalk werkt niet, startmenu werkt niet, taskbar not responding, start menu not opening, explorer.exe, Verkenner crasht, bureaublad leeg, Windows Shell Experience Host, StartMenuExperienceHost, kritieke fout startmenu, icoontjes weg]
 wp: [B1-K1-W1, B1-K1-W2]
-related: [sfc-dism-systeembestanden-herstellen, gebruikersprofiel-corrupt-tijdelijk-profiel, windows-clean-boot-diagnose, event-viewer-get-winevent-wevtutil, trage-pc-diagnosepad]
+related: [wsrv-troubleshoot-sfc-dism-component-store, gebruikersprofiel-corrupt-tijdelijk-profiel, windows-clean-boot-diagnose, event-viewer-get-winevent-wevtutil, trage-pc-diagnosepad]
 rights: Gebruiker kan zijn eigen explorer.exe herstarten; sfc en DISM vragen een beheerder
 status: practice
 errorcodes: []

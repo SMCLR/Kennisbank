@@ -443,138 +443,6 @@ Gebruik `gpresult /r` en zoek op de kopjes "Applied Group Policy Objects" en "Th
 > [!TIP] Bij verversen ziet de pc alleen de GPO-versie op de domeincontroller waarmee hij praat. Net aangepast beleid kan door replicatie tussen domeincontrollers enige tijd op zich laten wachten.
 
 ---
-id: sfc-dism-systeembestanden-herstellen
-title: Systeembestanden herstellen met sfc en DISM
-category: windows
-subcategory: Herstel en reparatie
-description: Beschadigde Windows-systeembestanden controleren en herstellen met sfc /scannow en DISM /RestoreHealth, in de juiste volgorde.
-kind: procedure
-platform: Windows 10/11
-version: Windows 10 22H2, Windows 11 23H2+; gedrag per versie kan verschillen
-difficulty: gemiddeld
-tech: [CMD, PowerShell, DISM, SFC]
-tags: [sfc, scannow, dism, restorehealth, systeembestanden, system file checker, corrupt, beschadigd, windows herstellen, component store, cbs.log, windows update fout, blauw scherm]
-wp: [B1-K1-W1, B1-K1-W3]
-related: [event-viewer-get-winevent-wevtutil, systeeminformatie-drivers, services-processen-beheren]
-rights: Administrator (verhoogde prompt)
-status: official
-errorcodes: [0x800f081f, 0x800f0906]
-source: Microsoft Learn - sfc | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc | official | Windows Server 2022 / Windows 10-11 documentatie
-source: Microsoft Learn - Repair a Windows Image | https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image | official | DISM-documentatie
----
-## Doel
-
-De System File Checker (`sfc`) vergelijkt beveiligde systeembestanden met een bekende goede kopie in de Windows-componentenopslag en herstelt afwijkingen. Is die opslag zelf beschadigd, dan herstelt `DISM` de opslag eerst, waarna `sfc` weer kan werken.
-
-## Wanneer gebruik je dit?
-
-- Windows Update of een onderdeel geeft steeds fouten.
-- Ingebouwde apps of Windows-functies crashen zonder duidelijke oorzaak.
-- Na een onverwachte uitschakeling of een kapotte update vermoed je beschadigde systeembestanden.
-
-## Procedure
-
-Start een opdrachtprompt of PowerShell als administrator. Voer de stappen in deze volgorde uit.
-
-1. Controleer de componentenopslag (snel, wijzigt niets).
-2. Lukt dat, voer de uitgebreide scan uit.
-3. Meldt DISM beschadiging, herstel dan de opslag.
-4. Draai daarna `sfc /scannow`.
-5. Herstart de computer en controleer opnieuw.
-
-Snelle controle van de opslag:
-
-```cmd safe admin
-DISM /Online /Cleanup-Image /CheckHealth
-```
-
-Uitgebreide scan (kan enkele minuten duren):
-
-```cmd safe admin
-DISM /Online /Cleanup-Image /ScanHealth
-```
-
-Opslag herstellen met Windows Update als bron. Hiervoor is internettoegang nodig.
-
-```cmd change admin
-DISM /Online /Cleanup-Image /RestoreHealth
-```
-
-Daarna de systeembestanden controleren en herstellen:
-
-```cmd change admin
-sfc /scannow
-```
-
-Alleen controleren zonder iets te herstellen:
-
-```cmd safe admin
-sfc /verifyonly
-```
-
-## Parameters
-
-| Onderdeel | Betekenis |
-| --- | --- |
-| `/Online` | Werkt op het draaiende Windows |
-| `/Cleanup-Image` | Onderhoudsopdrachten voor de afbeelding |
-| `/CheckHealth` | Kijkt of beschadiging al is vastgelegd; wijzigt niets |
-| `/ScanHealth` | Scant de opslag op beschadiging; wijzigt niets |
-| `/RestoreHealth` | Scant en repareert beschadiging |
-| `/Source` en `/LimitAccess` | Gebruik een andere bron (bijvoorbeeld install.wim) en blokkeer Windows Update als bron |
-| `sfc /scannow` | Scant alle beveiligde bestanden en herstelt ze |
-
-PowerShell-variant van de DISM-stappen:
-
-```powershell change admin
-Repair-WindowsImage -Online -ScanHealth
-Repair-WindowsImage -Online -RestoreHealth
-```
-
-## Voorbeeld
-
-Herstel met een lokale Windows-installatiebron wanneer de pc geen internet heeft. Vervang de schijfletter en het indexnummer door de waarden van jouw installatiemedium; de edities staan in `install.wim` of `install.esd`.
-
-```cmd change admin
-DISM /Online /Cleanup-Image /RestoreHealth /Source:WIM:D:\sources\install.wim:1 /LimitAccess
-```
-
-## Verwachte uitvoer
-
-```text output
-Windows Resource Protection did not find any integrity violations.
-```
-
-of na herstel:
-
-```text output
-Windows Resource Protection found corrupt files and successfully repaired them.
-```
-
-## Veelvoorkomende fouten
-
-- **"Windows Resource Protection found corrupt files but was unable to fix some of them."** Voer eerst `DISM /Online /Cleanup-Image /RestoreHealth` uit en daarna `sfc /scannow` opnieuw. Details staan in het CBS-logboek.
-- **DISM-fout 0x800f081f (bronbestanden niet gevonden) of 0x800f0906.** De bron voor reparatie is niet bereikbaar. Controleer de internetverbinding of geef een `/Source` op die bij dezelfde Windows-versie en -build hoort.
-- **Verwijzing naar 0x800f081f bij Windows-onderdelen.** Zelfde oorzaak: de payload ontbreekt in de opslag.
-- **"There is a system repair pending which requires reboot to complete."** Herstart de computer en voer `sfc` daarna opnieuw uit.
-
-## Controle achteraf
-
-Details van `sfc` staan in `C:\Windows\Logs\CBS\CBS.log`; DISM logt in `C:\Windows\Logs\DISM\dism.log`. Haal alleen de sfc-regels eruit:
-
-```cmd safe admin
-findstr /c:"[SR]" %windir%\Logs\CBS\CBS.log > "%userprofile%\Desktop\sfclogs.txt"
-```
-
-Voer daarna `sfc /verifyonly` opnieuw uit; de melding hoort nu "did not find any integrity violations" te zijn.
-
-## Waarschuwingen
-
-> [!WAARSCHUWING] Onderbreek `sfc` of DISM niet halverwege (geen uitzetten of afsluiten van het venster). Maak bij een belangrijke pc eerst een back-up of herstelpunt.
-
-> [!INFO] `sfc` herstelt alleen beveiligde Windows-bestanden, niet je eigen bestanden of instellingen van programma's.
-
----
 id: ntfs-rechten-icacls
 title: NTFS-rechten beheren met icacls
 category: windows
@@ -707,7 +575,7 @@ difficulty: gemiddeld
 tech: [PowerShell, CMD, Event Viewer]
 tags: [event viewer, logboeken, get-winevent, wevtutil, eventvwr, gebeurtenissen, event log, eventid, systeemlog, applicatielog, security log, onverwacht afgesloten, kernel-power, 4625]
 wp: [B1-K1-W1, B1-K2-W2, P2-K2-W2]
-related: [services-processen-beheren, sfc-dism-systeembestanden-herstellen, gpupdate-gpresult, logs-verzamelen-interpreteren]
+related: [services-processen-beheren, wsrv-troubleshoot-sfc-dism-component-store, gpupdate-gpresult, logs-verzamelen-interpreteren]
 rights: Geen verhoogde rechten voor System en Application; het Security-logboek en exporteren vragen administrator
 status: official
 errorcodes: [41, 1074, 6005, 6006, 6008, 7034, 7036, 4624, 4625]
@@ -842,7 +710,7 @@ difficulty: gemiddeld
 tech: [PowerShell, CMD, Services]
 tags: [service, services, dienst, get-service, restart-service, sc, tasklist, taskkill, get-process, stop-process, proces beëindigen, programma reageert niet, spooler, vastgelopen, opstarttype]
 wp: [B1-K1-W1, B1-K2-W2]
-related: [event-viewer-get-winevent-wevtutil, cmd-basiscommandos-naslag, sfc-dism-systeembestanden-herstellen, service-start-niet-diagnosepad, linux-systemctl-journalctl]
+related: [event-viewer-get-winevent-wevtutil, cmd-basiscommandos-naslag, wsrv-troubleshoot-sfc-dism-component-store, service-start-niet-diagnosepad, linux-systemctl-journalctl]
 rights: Bekijken zonder verhoogde rechten; starten, stoppen en configureren van services vraagt administrator
 status: official
 errorcodes: [1053, 1060, 5]
@@ -1456,7 +1324,7 @@ difficulty: gemiddeld
 tech: [CMD, PowerShell, Drivers, WMI]
 tags: [systeminfo, get-computerinfo, driverquery, get-pnpdevice, pnputil, drivers, apparaatbeheer, device manager, windows versie, build, bios, geheugen, foutcode 43, onbekend apparaat, hardware inventaris]
 wp: [B1-K1-W1, B1-K1-W3]
-related: [sfc-dism-systeembestanden-herstellen, event-viewer-get-winevent-wevtutil, ipconfig-ip-configuratie]
+related: [wsrv-troubleshoot-sfc-dism-component-store, event-viewer-get-winevent-wevtutil, ipconfig-ip-configuratie]
 rights: Bekijken zonder verhoogde rechten; drivers installeren of verwijderen vraagt administrator
 status: official
 errorcodes: [Code 10, Code 28, Code 43]

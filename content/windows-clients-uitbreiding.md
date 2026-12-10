@@ -10,7 +10,7 @@ difficulty: gemiddeld
 tech: [Windows, DiskPart, PowerShell, Storage]
 tags: [diskpart, schijfbeheer, disk management, diskmgmt.msc, partitie, partitioneren, gpt, mbr, volume, formatteren, format, ntfs, fat32, exfat, clean, shrink, extend, assign, driveletter, schijfletter, Get-Disk, Get-Partition, Get-Volume, Initialize-Disk, New-Partition, Format-Volume, usb]
 wp: [B1-K1-W3, B1-K1-W1]
-related: [windows-opstartproblemen-bcdedit-winre, windows-bitlocker-schijfversleuteling, schijf-vol-windows-diagnosepad, sfc-dism-systeembestanden-herstellen, linux-schijfbeheer-lsblk-df-du]
+related: [windows-opstartproblemen-bcdedit-winre, windows-bitlocker-schijfversleuteling, schijf-vol-windows-diagnosepad, wsrv-troubleshoot-sfc-dism-component-store, linux-schijfbeheer-lsblk-df-du]
 rights: Administratorrechten vereist voor DiskPart en schijfbeheer-cmdlets
 status: general
 errorcodes: [Virtual Disk Service error, Clean is not allowed, Not enough usable space]
@@ -254,6 +254,8 @@ manage-bde -status
 ```
 
 ### 2. Herstelsleutel opvragen en back-uppen naar Active Directory of Entra ID
+
+Zorg vooraf dat het groepsbeleid herstelgegevens in AD laat opslaan (*Computerconfiguratie > Beheersjablonen > Windows-onderdelen > BitLocker-stationsversleuteling*), anders mislukt de back-up naar AD of ontbreekt de sleutel bij het computerobject.
 
 Bekijk alle gekoppelde sleutelbeschermers (inclusief de Key Protector ID en de 48-cijferige herstelsleutel):
 
@@ -550,7 +552,7 @@ difficulty: gevorderd
 tech: [Windows, WinRE, bcdedit, bcdboot, UEFI]
 tags: [opstartproblemen, boot, winre, recovery, bcdedit, bcdboot, bootrec, fixmbr, fixboot, rebuildbcd, uefi, efi, esp, bcd, boot configuration data, inaccessible boot device, bootmgr, veilig opstarten, safe mode, reagentc, startup repair, opstartherstel]
 wp: [B1-K1-W1, B1-K1-W3]
-related: [blauw-scherm-stopcodes, sfc-dism-systeembestanden-herstellen, windows-diskpart-schijfbeheer, windows-bitlocker-schijfversleuteling, windows-update-fouten-diagnosepad]
+related: [blauw-scherm-stopcodes, wsrv-troubleshoot-sfc-dism-component-store, windows-diskpart-schijfbeheer, windows-bitlocker-schijfversleuteling, windows-update-fouten-diagnosepad]
 rights: Administratorrechten in Windows of toegang tot WinRE / Windows-installatiemedium
 status: general
 errorcodes: [0xc000000e, 0xc000000f, 0xc0000034, INACCESSIBLE_BOOT_DEVICE, BOOTMGR is missing]

@@ -10,7 +10,7 @@ difficulty: gemiddeld
 tech: [Architectuur, Documentatie, Governance]
 tags: [sad, solution-architecture, architectuurdocument, sjabloon, blauwdruk, stakeholders, views, c4-model, ontwerpdocumentatie]
 wp: [P2-K1-W1, P2-K2-W1]
-related: [functioneel-ontwerp-technisch-ontwerp-fo-to, ontwerp-architectuurplaat-c4-model-lagen-uitleg, architectuur-besluitregistratie-adr, ontwerp-high-level-vs-low-level-design]
+related: [functioneel-vs-technisch-ontwerp-opstellen, ontwerp-architectuurplaat-c4-model-lagen-uitleg, architectuur-besluitregistratie-adr, ontwerp-high-level-vs-low-level-design]
 status: general
 errorcodes: []
 source: NCSC-NL en algemene infrastructuurontwerprichtlijnen | https://www.ncsc.nl/ | unverified | niet live gecontroleerd (2026-12)
@@ -101,7 +101,7 @@ difficulty: gemiddeld
 tech: [Architectuur, Infrastructuur, Projectmanagement]
 tags: [hld, lld, high-level-design, low-level-design, ontwerpfasering, taakverdeling, overdracht, design-gate, blauwdruk]
 wp: [P2-K1-W1, B1-K2-W1]
-related: [functioneel-ontwerp-technisch-ontwerp-fo-to, logisch-versus-fysiek-ontwerp, ontwerp-solution-architecture-document-sad, ontwerpreview-checklist-it]
+related: [functioneel-vs-technisch-ontwerp-opstellen, logisch-versus-fysiek-ontwerp, ontwerp-solution-architecture-document-sad, ontwerpreview-checklist-it]
 status: general
 errorcodes: []
 source: NCSC-NL en algemene infrastructuurontwerprichtlijnen | https://www.ncsc.nl/ | unverified | niet live gecontroleerd (2026-12)

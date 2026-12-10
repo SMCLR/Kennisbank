@@ -195,39 +195,6 @@ Controleer of aanmelden sneller wordt en of synchronisatie, meldingen en randapp
 > [!LET OP] Verwijder geen onbekende opstartvermelding uit het register als eerste stap.
 
 ---
-id: windows-opslagopruiming-storage-sense
-title: Storage Sense veilig voor schijfruimte instellen
-category: windows
-subcategory: Opslag
-description: Stel automatische opruiming in en controleer welke persoonlijke bestanden eventueel worden geraakt.
-kind: procedure
-platform: Windows 10/11
-difficulty: beginner
-tech: [Windows, Storage Sense]
-tags: [storage sense, opslag, tijdelijke bestanden]
-related: []
-status: practice
-errorcodes: []
-source: Microsoft Support - Manage drive space with Storage Sense | https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense | official | 2026-12-01
----
-## Wanneer gebruik je dit
-
-Storage Sense kan tijdelijke bestanden en geselecteerde prullenbakinhoud opruimen op de systeemschijf. Gebruik het wanneer C: weinig ruimte heeft en je eerst de automatische regels wilt begrijpen.
-
-## Stappen
-
-1. Open Instellingen > Systeem > Opslag > Storage Sense.
-2. Controleer frequentie, prullenbaktermijn en eventuele Downloads-instelling voordat je opslaan kiest.
-3. Beoordeel cloudbestanden afzonderlijk: online-only maken is iets anders dan permanent verwijderen.
-4. Controleer vrije ruimte na het uitvoeren; herhaal niet blind als de ruimte niet verandert.
-
-## Controle
-
-Bekijk bij welke categorie de ruimte wordt gebruikt en verwijder grote persoonlijke bestanden alleen na controle van back-up en eigenaar. Storage Sense werkt standaard op de systeemschijf.
-
-> [!WAARSCHUWING] Downloads en prullenbakinhoud kunnen verloren gaan wanneer je automatische verwijdering instelt.
-
----
 id: windows-update-vrije-schijfruimte
 title: Schijfruimte vrijmaken voor Windows Update
 category: windows

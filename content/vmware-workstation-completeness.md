@@ -372,7 +372,7 @@ difficulty: gevorderd
 tech: [VMware Workstation, nested virtualization, VT-x, EPT, AMD-V, RVI]
 tags: [nested virtualization, nested vm, vt-x, ept, amd-v, rvi, hyper-v in vm, esxi lab, kvm]
 wp: [P2-K1-W1, P2-K1-W2]
-related: [vmware-workstation-hyperv-conflict-oplossen, vmware-workstation-vmx-opties-referentie, hyperv-nested-virtualization-inschakelen]
+related: [vmware-workstation-hyperv-conflict-oplossen, vmware-workstation-vmx-opties-referentie, wsrv-hyperv-nested-virtualization]
 rights: Beheerder op de host; beheerrechten binnen de buitenste VM
 status: official
 errorcodes: [Virtualized Intel VT-x/EPT is not supported on this platform, This host appears to be running in a virtual machine with VHV disabled]

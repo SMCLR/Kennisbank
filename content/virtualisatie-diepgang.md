@@ -1,102 +1,4 @@
 ---
-id: hyperv-enhanced-session-mode
-title: Hyper-V Enhanced Session Mode inschakelen en gebruiken
-category: virtualisatie
-subcategory: Hyper-V
-description: Enhanced Session Mode geeft een VM-console met klembord, bestandsoverdracht, schermresolutie en lokale apparaten via een RDP-verbinding over de host.
-kind: procedure
-platform: Windows 10/11 Pro, Windows Server
-difficulty: beginner
-tech: [Hyper-V, PowerShell, RDP]
-tags: [enhanced session mode, uitgebreide sessie, hyper-v, vmconnect, klembord, clipboard, copy paste, schermresolutie, resolution, rdp, hvsocket, vmbus, console, kopieren plakken vm]
-wp: [B1-K2-W1, B1-K2-W2]
-related: [hyperv-vm-aanmaken-powershell, hyperv-integration-services, hyperv-generation-1-vs-2]
-rights: Beheerder op de Hyper-V-host; in de gast moet de gebruiker mogen inloggen via Extern bureaublad
-status: general
-errorcodes: []
-source: Microsoft Learn - Hyper-V documentatie (hoofdpagina) | https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/ | general | niet live gecontroleerd
----
-## Doel
-
-Met Enhanced Session Mode (ESM) verbindt Hyper-V Manager met een VM via een RDP-achtige sessie in plaats van de kale console. Daardoor werken kopiëren en plakken, schaalbare schermresolutie, doorgeven van lokale schijven en printers en geluid.
-
-## Wanneer gebruik je dit?
-
-- Je wilt tekst of bestanden tussen host en VM kopiëren zonder netwerk naar de VM.
-- De console is klein of niet schaalbaar.
-- Een VM heeft nog geen IP-adres, maar de gast ondersteunt wel Extern bureaublad.
-
-## Voorwaarden
-
-- De gast moet een besturingssysteem zijn dat ESM ondersteunt (Windows-client of -server met Extern bureaublad ingeschakeld; sommige Linux-distributies via xrdp).
-- In de gast: Extern bureaublad aan en de gebruiker is lid van de groep Remote Desktop Users (of beheerder).
-- Op de host: de ESM-beleidsinstelling staat aan. Op Windows 10/11 is dit meestal standaard aan; op Windows Server staat het meestal uit.
-
-## Commando's
-
-Huidige hostinstelling lezen.
-
-```powershell safe
-Get-VMHost | Select-Object Name, EnableEnhancedSessionMode
-```
-
-Enhanced Session Mode op de host inschakelen.
-
-```powershell change admin
-Set-VMHost -EnableEnhancedSessionMode $true
-```
-
-Transporttype van een VM bekijken en eventueel wijzigen (VM moet uit staan).
-
-```powershell safe
-Get-VM -Name "LAB-CLIENT01" | Select-Object Name, EnhancedSessionTransportType
-```
-
-```powershell change admin
-Set-VM -VMName "LAB-CLIENT01" -EnhancedSessionTransportType HvSocket
-```
-
-## Parameters
-
-| Onderdeel | Betekenis |
-| --- | --- |
-| `Set-VMHost -EnableEnhancedSessionMode` | Zet ESM aan of uit voor alle VM's op de host |
-| `-EnhancedSessionTransportType` | `VMBus` of `HvSocket`; bepaalt hoe de RDP-sessie naar de VM loopt |
-
-## Voorbeeld
-
-1. Zet ESM aan met `Set-VMHost`.
-2. Open Hyper-V Manager en dubbelklik op de VM.
-3. Kies in het dialoogvenster de schermresolutie en eventueel "Lokale bronnen" (klembord, schijven).
-4. Meld je in de gast aan met een gebruiker die Extern bureaublad mag gebruiken.
-
-> [!INFO] Het exacte gedrag van `HvSocket` versus `VMBus` hangt af van de Windows-versie en generatie van de VM. Controleer dit op je eigen host.
-
-## Verwachte uitvoer
-
-```text output
-Name        EnableEnhancedSessionMode
-----        -------------------------
-HV-HOST01                        True
-```
-
-## Veelvoorkomende fouten
-
-- **De optie "Uitgebreide sessie" ontbreekt in het menu Beeld.** ESM staat niet aan op de host, of de VM is nog niet volledig opgestart.
-- **Verbinding wordt geweigerd bij het inloggen.** Extern bureaublad is in de gast niet ingeschakeld of de gebruiker staat niet in Remote Desktop Users.
-- **Het klembord werkt niet.** Controleer of "Klembord" is aangevinkt bij Lokale bronnen en of de Integration Services draaien.
-- **Alleen basissessie bij Linux.** De gast heeft geen RDP-server (xrdp) geïnstalleerd.
-
-## Controle achteraf
-
-1. Open de VM: de titelbalk toont dat de sessie een uitgebreide sessie is en schalen werkt.
-2. Kopieer een stuk tekst van host naar gast.
-3. `Get-VMHost` geeft `True`.
-
-## Waarschuwingen
-
-> [!LET OP] ESM werkt via RDP-authenticatie. Een VM zonder ingeschakeld Extern bureaublad of zonder gebruikersaccount valt terug op de gewone console.
----
 id: hyperv-differencing-disks
 title: Hyper-V differencing disks (verschilschijven) maken en samenvoegen
 category: virtualisatie
@@ -208,7 +110,7 @@ difficulty: gemiddeld
 tech: [Hyper-V, PowerShell]
 tags: [powershell direct, enter-pssession -vmname, invoke-command -vmname, vm beheren zonder netwerk, vmbus, copy-item tosession, hyper-v host, remoting, geen ip, vm management]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [hyperv-vm-aanmaken-powershell, hyperv-integration-services, hyperv-enhanced-session-mode]
+related: [hyperv-vm-aanmaken-powershell, hyperv-integration-services, virtualisatie-hyperv-enhanced-session-mode-gebruiken]
 rights: Beheerder op de Hyper-V-host en geldige inloggegevens in de gast
 status: general
 errorcodes: []

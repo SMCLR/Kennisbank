@@ -140,7 +140,7 @@ difficulty: gemiddeld
 tech: [MySQL, MariaDB, SQL]
 tags: [show status, show variables, show processlist, kill, kill query, threads_connected, max_connections, too many connections, trage query, long running query, information_schema.processlist, monitoring, mysql beheer]
 wp: [P2-K1-W3, B1-K3-W2]
-related: [mysql-slow-query-log-analyseren, mysql-innodb-deadlock-diagnose, mysql-mariadb-installatie-beheer-cli, database-connection-pool-uitputting-diagnose]
+related: [mysql-slow-query-pt-query-digest-optimalisatie, mysql-innodb-deadlock-diagnose, mysql-mariadb-installatie-beheer-cli, database-connection-pool-uitputting-diagnose]
 rights: PROCESS-recht om alle sessies te zien; SUPER/CONNECTION_ADMIN om andermans sessies te beëindigen
 status: general
 errorcodes: [1040, 1205]
@@ -2489,7 +2489,7 @@ difficulty: beginner
 tech: [Documentatie, CMDB]
 tags: [applicatie-inventarisatie, applicatiedossier, cmdb, afhankelijkheden, eigenaar, poorten, serviceaccount, herstelvolgorde, rto, documentatie, template, applicatieoverzicht, asset management, beheerdocument]
 wp: [P2-K1-W3, B1-K3-W1]
-related: [licentiebeheer-software-inventaris, powershell-geinstalleerde-software-inventaris, applicatie-installatie-advies-checklist, database-migratie-checklist, database-backupstrategie-rpo-rto]
+related: [licentiebeheer-software-inventaris, windows-powershell-get-package-software-inventaris, applicatie-installatie-advies-checklist, database-migratie-checklist, database-backupstrategie-rpo-rto]
 rights: Geen; informatie komt van applicatie-eigenaar en beheerders
 status: general
 errorcodes: []

@@ -171,49 +171,6 @@ crypto key generate rsa modulus 2048
 
 > [!VERIFIEER] Oefensjabloon zonder bron. Het genereren van een sleutel kan het apparaat even belasten; controleer de opdracht.
 ---
-id: oefen-cisco-vlan-aanmaken-namen
-title: Oefenopdracht: VLAN's aanmaken met een naam en de juiste poorten toewijzen
-category: oefenopdrachten
-subcategory: VLAN en trunk
-description: Oefenopdracht waarin je VLAN's aanmaakt, benoemt en toewijst aan access-poorten van een switch.
-kind: template
-platform: Cisco IOS
-difficulty: beginner
-tech: [Cisco IOS, VLAN, switchport]
-tags: [oefenopdracht, oefening, cisco, vlan, access, switchport, naam, toewijzing]
-labs: [Cisco Packet Tracer (.pkt-bestand), Netwerk met 1 switch en 2 pc's, VLAN-plan met nummers en namen]
-wp: []
-related: []
-status: unverified
-errorcodes: []
----
-## Doel
-
-Je richt VLAN's in en wijst de poorten toe zodat de juiste apparaten in het juiste VLAN zitten.
-
-## De opdracht
-
-1. Maak de VLAN's aan uit het adresplan en geef ze een naam.
-2. Zet de poorten in access-modus en wijs ze toe aan het juiste VLAN.
-3. Controleer de toewijzingen met een show-commando.
-4. Test de bereikbaarheid binnen en buiten het VLAN.
-
-## Beoordelingscriteria
-
-- Elk VLAN heeft de juiste naam en poorten.
-- De controle van de toewijzingen is vastgelegd.
-- Het verslag beschrijft de test van de bereikbaarheid.
-
-## Verwachte uitkomst
-
-Een switch met VLAN's en een verslag van de toewijzingen.
-
-```cisco safe
-show vlan brief
-```
-
-> [!VERIFIEER] Oefensjabloon zonder bron. Gebruik de VLAN-nummers en namen uit de opdracht.
----
 id: oefen-cisco-trunk-dot1q-native
 title: Oefenopdracht: een trunk tussen twee switches inrichten met 802.1Q en een gelijk native VLAN
 category: oefenopdrachten

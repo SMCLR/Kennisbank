@@ -10,7 +10,7 @@ difficulty: gemiddeld
 tech: [Windows 11, PowerShell, Appx, DISM]
 tags: [appx, get-appxpackage, remove-appxpackage, provisioned-package, standaardapps, bloatware, powershell, windows-store, herregistreren, werkplekbeheer, add-appxpackage, msix]
 wp: [B1-K1-W2, B1-K2-W1, P2-K1-W2]
-related: [sfc-dism-systeembestanden-herstellen, services-processen-beheren, gpupdate-gpresult, windows-werkplek-migratie-usmt-profieloverdracht-concept]
+related: [wsrv-troubleshoot-sfc-dism-component-store, services-processen-beheren, gpupdate-gpresult, windows-werkplek-migratie-usmt-profieloverdracht-concept]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Appx PowerShell Module | https://learn.microsoft.com/en-us/powershell/module/appx/ | unverified | niet live gecontroleerd (2026-12)
@@ -112,7 +112,7 @@ difficulty: gemiddeld
 tech: [Windows Event Log, PowerShell, Windows Error Reporting, Event Viewer]
 tags: [event-id-1000, event-id-1001, application-error, wer, applicatiecrash, foutanalyse, get-winevent, exception-code, faulting-module, event-viewer, troubleshooting, crashdump]
 wp: [B1-K2-W2, B1-K3-W1, P2-K2-W2]
-related: [event-viewer-get-winevent-wevtutil, windows-opstarttijd-analyseren-event-id-100, sfc-dism-systeembestanden-herstellen, services-processen-beheren]
+related: [event-viewer-get-winevent-wevtutil, windows-opstarttijd-analyseren-event-id-100, wsrv-troubleshoot-sfc-dism-component-store, services-processen-beheren]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Windows Error Reporting | https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting | unverified | niet live gecontroleerd (2026-12)
@@ -335,7 +335,7 @@ difficulty: beginner
 tech: [PowerShell, SHA256, CertUtil, Windows Security]
 tags: [get-filehash, sha256, hash, checksum, integriteit, bestandsverificatie, certutil, powershell, beveiliging, iso-verificatie, security, systeembestanden]
 wp: [B1-K1-W2, B1-K2-W1, P2-K1-W3]
-related: [sfc-dism-systeembestanden-herstellen, cmd-basiscommandos-naslag, ntfs-rechten-icacls, windows-bitlocker-schijfversleuteling]
+related: [wsrv-troubleshoot-sfc-dism-component-store, cmd-basiscommandos-naslag, ntfs-rechten-icacls, windows-bitlocker-schijfversleuteling]
 status: official
 errorcodes: []
 source: Microsoft Learn - Get-FileHash | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash | unverified | niet live gecontroleerd (2026-12)

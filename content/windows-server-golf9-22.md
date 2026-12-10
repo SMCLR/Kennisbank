@@ -240,7 +240,7 @@ difficulty: gemiddeld
 tech: [Windows Server, PowerShell, CIM, Geheugenbeheer]
 tags: [pagefile, wisselbestand, virtueel geheugen, win32_pagefilesetting, cim, memory dump, prestaties, schijfruimte, powershell, serverbeheer]
 wp: [B1-K2-W2, P2-K1-W2]
-related: [server-prestaties-get-counter-perfmon, windows-server-diagnosepad-disk-vol, wsrv-beheer-schijfopruiming-winsxs-dism]
+related: [server-prestaties-get-counter-perfmon, schijf-vol-windows-diagnosepad, wsrv-beheer-schijfopruiming-winsxs-dism]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)
@@ -881,7 +881,7 @@ difficulty: beginner
 tech: [Windows Server, PowerShell, DISM, WinSxS]
 tags: [dism, winsxs, startcomponentcleanup, resetbase, schijfruimte, schijfopruiming, systeempartitie, component store, onderhoud, windows server]
 wp: [B1-K2-W2, P2-K1-W2]
-related: [windows-server-diagnosepad-disk-vol, windows-server-patchprocedure-checklist, wsrv-beheer-pagefile-virtueel-geheugen]
+related: [schijf-vol-windows-diagnosepad, windows-server-patchprocedure-checklist, wsrv-beheer-pagefile-virtueel-geheugen]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)

@@ -19,7 +19,7 @@ export const RULES = [
   { id: 'google-api-key', re: /\bAIza[0-9A-Za-z_-]{35}\b/ },
   { id: 'stripe-live-key', re: /\b(?:sk|rk)_live_[0-9A-Za-z]{20,}\b/ },
   { id: 'jwt', re: /\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{20,}\b/ },
-  { id: 'connection-string-password', re: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s:@/]+:(?!<|\$\{|\*|x{3})[^\s@/]{8,}@/i },
+  { id: 'connection-string-password', re: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s:@/]+:(?!<|\$\{|\{\{|\*|x{3})[^\s@/]{8,}@/i },
   { id: 'env-assignment', re: /^\s*(?:export\s+)?[A-Z0-9_]*(?:SECRET|PASSWORD|PASSWD|API_KEY|ACCESS_KEY|PRIVATE_KEY|TOKEN)[A-Z0-9_]*\s*=\s*['"]?(?!<|\$|\{|changeme|example|voorbeeld|xxx|\*)[A-Za-z0-9+/_\-.]{16,}['"]?\s*$/m }
 ];
 

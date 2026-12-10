@@ -11,7 +11,7 @@ difficulty: gemiddeld
 tech: [SMB, PowerShell, NTFS, Windows Server]
 tags: [abe, access-based enumeration, folderenumerationmode, Set-SmbShare, Get-SmbShare, mappen verbergen, hide folders, fileserver, share, onzichtbare mappen, enumeration, afdelingsmappen]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [fileserver-agdlp-smbshare, ntfs-rechten-icacls, windows-server-share-ntfs-effectieve-rechten, dfs-namespaces-en-replicatie]
+related: [fileserver-agdlp-smbshare, ntfs-rechten-icacls, windows-server-smb-share-versus-ntfs-effectieve-rechten, dfs-namespaces-en-replicatie]
 rights: Lokale administrator op de fileserver
 status: general
 errorcodes: []
@@ -96,110 +96,6 @@ Na het opnieuw openen van `\\FS01\Afdelingen` ziet `jdevries` alleen de map `ICT
 > [!INFO] Gebruik je DFS Namespaces, controleer dan ook de instellingen op namespaceniveau; zie het artikel over DFS Namespaces en Replication.
 
 ---
-id: windows-server-share-ntfs-effectieve-rechten
-title: Share-rechten en NTFS-rechten combineren en effectieve toegang controleren
-category: windows-server
-subcategory: Fileserver
-description: Hoe share-permissies en NTFS-permissies samenwerken (de strengste wint), hoe je beide uitleest met PowerShell en icacls en hoe je Toegang geweigerd diagnosticeert.
-kind: troubleshooting
-platform: Windows Server 2016/2019/2022
-difficulty: gemiddeld
-tech: [SMB, NTFS, PowerShell, icacls]
-tags: [share permissions, ntfs permissions, effectieve rechten, effective access, Get-SmbShareAccess, Grant-SmbShareAccess, icacls, toegang geweigerd, access denied, share rechten, delen, Get-Acl]
-wp: [B1-K2-W1, B1-K2-W2]
-related: [fileserver-agdlp-smbshare, ntfs-rechten-icacls, windows-server-abe-access-based-enumeration, netwerkshares-net-use-smbshare]
-rights: Lokale administrator op de fileserver
-status: general
-errorcodes: [Toegang geweigerd, Access is denied]
-source: Microsoft Learn - SmbShare module | https://learn.microsoft.com/en-us/powershell/module/smbshare/ | unverified | niet live gecontroleerd (hoofd-URL)
----
-## Doel
-
-Bij toegang via het netwerk gelden twee sets rechten: die van de share en die van het NTFS-bestandssysteem. De effectieve toegang is de **strengste** combinatie van beide. Dit artikel laat zien hoe je beide uitleest en een "Toegang geweigerd" systematisch oplost.
-
-## Wanneer gebruiken
-
-- Een gebruiker krijgt "Toegang geweigerd" op `\\FS01\Data`, terwijl de NTFS-rechten kloppen.
-- Een gebruiker kan wel lezen maar niet schrijven.
-- Je wilt weten of de share te ruim of te krap is ingesteld.
-
-## Commando's
-
-Share-rechten van een share lezen.
-
-```powershell safe
-Get-SmbShareAccess -Name "Data"
-```
-
-NTFS-rechten van de onderliggende map lezen.
-
-```cmd safe
-icacls D:\Shares\Data
-```
-
-```powershell safe
-(Get-Acl D:\Shares\Data).Access | Select-Object IdentityReference, FileSystemRights, AccessControlType, IsInherited
-```
-
-Share-recht toekennen of wijzigen.
-
-```powershell change admin
-Grant-SmbShareAccess -Name "Data" -AccountName "CONTOSO\GG_Data_RW" -AccessRight Change -Force
-```
-
-Een bestaand share-recht intrekken.
-
-```powershell change admin
-Revoke-SmbShareAccess -Name "Data" -AccountName "Everyone" -Force
-```
-
-Wie heeft sessies of bestanden open (alleen lezen).
-
-```powershell safe
-Get-SmbSession | Select-Object ClientComputerName, ClientUserName
-Get-SmbOpenFile | Select-Object ClientUserName, Path
-```
-
-## Parameters
-
-| Onderdeel | Waarden |
-| --- | --- |
-| `-AccessRight` | `Full`, `Change`, `Read` |
-| `-AccountName` | Domein\groep of gebruiker |
-| Regel | Share en NTFS moeten beide toestaan; Deny wint van Allow |
-
-## Voorbeeld
-
-Gebruiker `jdevries` zit in `GG_Data_RW`. NTFS geeft die groep Modify, de share geeft `Authenticated Users` Read. Resultaat: alleen lezen, want de share is strenger. Oplossing: geef de share `Change` aan `GG_Data_RW` of zet de share op Full voor de juiste groepen en regel de rest via NTFS.
-
-## Verwachte uitvoer
-
-```text output
-Name Scope AccountName        AccessControlType AccessRight
----- ----- -----------        ----------------- -----------
-Data *     CONTOSO\GG_Data_RW Allow             Change
-```
-
-## Veelvoorkomende fouten
-
-- Gebruiker is pas lid geworden van een groep maar heeft zijn token niet ververst: opnieuw aanmelden.
-- Een expliciete Deny op een van beide lagen.
-- De share wijst naar een andere map dan je denkt: controleer `Get-SmbShare -Name Data | Select-Object Path`.
-- Domeinnaam in de groepsnaam verkeerd gespeld.
-
-## Controle achteraf
-
-1. Test met het echte gebruikersaccount, niet met een beheerder.
-2. Controleer in de verkenner onder Eigenschappen, Beveiliging, Geavanceerd, het tabblad Effectieve toegang.
-3. Controleer na een wijziging dat `Get-SmbShareAccess` het verwachte resultaat toont.
-
-## Waarschuwingen
-
-> [!TIP] Een veelgebruikte werkwijze is share-rechten ruim (bijvoorbeeld Change voor de juiste groepen) en de fijnmazige rechten via NTFS. Dan beheer je op een plek.
-
-> [!WAARSCHUWING] Verwijder nooit het recht van Administrators of SYSTEM op de NTFS-map; backup en beheer kunnen dan uitvallen.
-
----
 id: fsrm-quota-file-screening-beheer
 title: FSRM: quota's en file screening instellen op een fileserver
 category: windows-server
@@ -211,7 +107,7 @@ difficulty: gemiddeld
 tech: [FSRM, PowerShell, Windows Server]
 tags: [fsrm, file server resource manager, quota, mapquota, file screen, file screening, bestandsfilter, soft quota, hard quota, FS-Resource-Manager, New-FsrmQuota, New-FsrmFileScreen, New-FsrmFileGroup, opslagbeheer]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [fileserver-agdlp-smbshare, windows-server-rollen-installeren, windows-server-storage-spaces-dedup, windows-server-share-ntfs-effectieve-rechten]
+related: [fileserver-agdlp-smbshare, windows-server-rollen-installeren, windows-server-storage-spaces-dedup, windows-server-smb-share-versus-ntfs-effectieve-rechten]
 rights: Lokale administrator
 status: general
 errorcodes: []
@@ -314,7 +210,7 @@ difficulty: gemiddeld
 tech: [VSS, vssadmin, Windows Server, NTFS]
 tags: [shadow copies, schaduwkopieen, vorige versies, previous versions, vssadmin, volume shadow copy, shadowstorage, bestand herstellen, per ongeluk verwijderd, fileserver, resize shadowstorage]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [windows-server-backup-wbadmin, fileserver-agdlp-smbshare, windows-server-vss-writers-diagnose, windows-server-share-ntfs-effectieve-rechten]
+related: [windows-server-backup-wbadmin, fileserver-agdlp-smbshare, windows-server-vss-writers-diagnose, windows-server-smb-share-versus-ntfs-effectieve-rechten]
 rights: Lokale administrator
 status: general
 errorcodes: []
@@ -412,7 +308,7 @@ difficulty: gevorderd
 tech: [VSS, vssadmin, Windows Server Backup, Event Viewer]
 tags: [vss, vssadmin list writers, volume shadow copy, vss writer, failed, retryable error, backup mislukt, provider, application-consistent, snapshot, vss error]
 wp: [B1-K2-W2, B1-K3-W1]
-related: [windows-server-backup-wbadmin, windows-server-shadow-copies-vorige-versies, hyperv-backup-herstel-windows-server-backup, windows-server-diagnosepad-service-start-niet]
+related: [windows-server-backup-wbadmin, windows-server-shadow-copies-vorige-versies, hyperv-backup-herstel-windows-server-backup, service-start-niet-diagnosepad]
 rights: Lokale administrator
 status: general
 errorcodes: [Retryable error, Failed]
@@ -504,108 +400,6 @@ Writer name: 'System Writer'
 > [!INFO] Welke service bij welke writer hoort verschilt per toepassing; zoek de servicenaam in de documentatie van de leverancier.
 
 ---
-id: windows-server-iscsi-target-concept-inrichten
-title: iSCSI Target Server: concept en inrichten met PowerShell (target en initiator)
-category: windows-server
-subcategory: Opslag
-description: Wat een iSCSI-target is, hoe je op Windows Server een virtuele iSCSI-schijf aanbiedt en hoe een andere server (initiator) er verbinding mee maakt.
-kind: procedure
-platform: Windows Server 2016/2019/2022
-difficulty: gevorderd
-tech: [iSCSI, PowerShell, Windows Server, Storage]
-tags: [iscsi, iscsi target, iscsi initiator, iqn, New-IscsiVirtualDisk, New-IscsiServerTarget, Connect-IscsiTarget, san, blokopslag, block storage, FS-iSCSITarget-Server, poort 3260, msiscsi]
-wp: [B1-K2-W1, B1-K2-W2]
-related: [iscsi-nas-san-concepten, windows-server-storage-spaces-dedup, windows-server-disk-initialiseren-powershell, failover-clustering-concept-quorum, windows-server-rollen-installeren]
-rights: Lokale administrator op target en initiator
-status: general
-errorcodes: []
-source: Microsoft Learn - iSCSI Target Server overview | https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server-overview | unverified | niet live gecontroleerd
----
-## Doel
-
-iSCSI biedt blokopslag aan over het netwerk (TCP, standaardpoort 3260). De **target** (server met schijfruimte) biedt virtuele schijven aan; de **initiator** (client) verbindt en ziet een gewone schijf. Windows Server kan target zijn met de rol-service iSCSI Target Server, bijvoorbeeld voor testomgevingen of gedeelde schijven voor een cluster.
-
-## Wanneer gebruiken
-
-- Een testcluster heeft gedeelde schijven nodig zonder SAN.
-- Een server heeft extra blokopslag nodig van een andere server.
-
-> [!LET OP] Gebruik bij voorkeur een apart netwerk of VLAN voor iSCSI en beperk toegang met initiator-IDs. iSCSI-verkeer is standaard niet versleuteld.
-
-## Commando's
-
-Op de **target**: rol-service installeren.
-
-```powershell change admin
-Install-WindowsFeature -Name FS-iSCSITarget-Server -IncludeManagementTools
-```
-
-Virtuele schijf maken, target maken en koppelen. De IQN van de initiator vind je op de initiator zelf.
-
-```powershell change admin
-New-IscsiVirtualDisk -Path "D:\iSCSIVirtualDisks\Data01.vhdx" -SizeBytes 100GB
-New-IscsiServerTarget -TargetName "Target-APP01" -InitiatorIds "IQN:iqn.1991-05.com.microsoft:app01.contoso.local"
-Add-IscsiVirtualDiskTargetMapping -TargetName "Target-APP01" -Path "D:\iSCSIVirtualDisks\Data01.vhdx"
-```
-
-Targets en schijven bekijken.
-
-```powershell safe
-Get-IscsiServerTarget
-Get-IscsiVirtualDisk
-```
-
-Op de **initiator**: service starten en verbinden.
-
-```powershell change admin
-Set-Service -Name MSiSCSI -StartupType Automatic
-Start-Service -Name MSiSCSI
-New-IscsiTargetPortal -TargetPortalAddress "192.168.10.30"
-Get-IscsiTarget
-```
-
-```powershell change admin
-Connect-IscsiTarget -NodeAddress "iqn.1991-05.com.microsoft:fs01-target-app01-target" -IsPersistent $true
-```
-
-## Parameters
-
-| Parameter | Betekenis |
-| --- | --- |
-| `-SizeBytes` | Grootte van de virtuele schijf |
-| `-InitiatorIds` | Welke initiators toegang hebben (IQN, IP of DNS-naam) |
-| `-IsPersistent` | Verbinding herstelt na herstart |
-
-## Voorbeeld
-
-Server `FS01` (`192.168.10.30`) biedt een 100 GB-schijf aan `APP01`. Na `Connect-IscsiTarget` verschijnt op `APP01` een nieuwe, nog offline of ongeinitialiseerde schijf. Initialiseer en formatteer die zoals beschreven in het artikel over schijfbeheer met PowerShell.
-
-## Verwachte uitvoer
-
-```text output
-TargetName   Status
-----------   ------
-Target-APP01 Connected
-```
-
-## Veelvoorkomende fouten
-
-- Initiator ziet geen target: firewall blokkeert TCP 3260 of de IQN in `-InitiatorIds` klopt niet.
-- Verbinding is na herstart weg: `-IsPersistent` niet gebruikt.
-- Dezelfde schijf wordt door twee servers tegelijk gemount zonder cluster: dit corrumpeert het bestandssysteem.
-- De virtuele schijf staat op hetzelfde volume als het systeem en loopt vol.
-
-## Controle achteraf
-
-1. `Get-IscsiConnection` op de initiator toont een actieve verbinding.
-2. `Get-Disk` toont de nieuwe schijf.
-3. Controleer na een herstart of de verbinding terugkomt.
-
-## Waarschuwingen
-
-> [!GEVAAR] Koppel een iSCSI-schijf nooit tegelijk aan meerdere servers met een gewoon NTFS-volume. Alleen een cluster (CSV of gedeelde clusterschijf) mag dat.
-
----
 id: windows-server-disk-initialiseren-powershell
 title: Schijven initialiseren, partitioneren en formatteren met de Storage-cmdlets
 category: windows-server
@@ -617,7 +411,7 @@ difficulty: gemiddeld
 tech: [PowerShell, Storage module, NTFS, GPT]
 tags: [get-disk, initialize-disk, new-partition, format-volume, gpt, mbr, schijf toevoegen, nieuwe schijf, offline schijf, set-disk, get-volume, clear-disk, allocation unit size, 64k, disk management]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [windows-diskpart-schijfbeheer, windows-server-storage-spaces-dedup, windows-server-iscsi-target-concept-inrichten, windows-server-diagnosepad-disk-vol, windows-server-chkdsk-repair-volume]
+related: [windows-diskpart-schijfbeheer, windows-server-storage-spaces-dedup, windows-server-iscsi-target-initiator, schijf-vol-windows-diagnosepad, windows-server-chkdsk-repair-volume]
 rights: Lokale administrator
 status: general
 errorcodes: []
@@ -719,7 +513,7 @@ difficulty: gemiddeld
 tech: [chkdsk, Repair-Volume, NTFS, PowerShell]
 tags: [chkdsk, repair-volume, ntfs, bestandssysteem, scan, spotfix, offlinescanandfix, schijffout, dirty bit, corruptie, fsutil, volume dirty]
 wp: [B1-K2-W2]
-related: [windows-server-disk-initialiseren-powershell, windows-server-diagnosepad-disk-vol, sfc-dism-systeembestanden-herstellen, windows-server-backup-wbadmin]
+related: [windows-server-disk-initialiseren-powershell, schijf-vol-windows-diagnosepad, wsrv-troubleshoot-sfc-dism-component-store, windows-server-backup-wbadmin]
 rights: Lokale administrator
 status: general
 errorcodes: []
@@ -975,7 +769,7 @@ difficulty: gemiddeld
 tech: [PowerShell, DISM, Windows Server, Features on Demand]
 tags: [features on demand, fod, windows capability, Get-WindowsCapability, Add-WindowsCapability, Remove-WindowsCapability, Uninstall-WindowsFeature, remove, payload, source, openssh, rsat, dism, optionele onderdelen, side-by-side store]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [windows-server-rollen-installeren, rsat-installeren-windows-server, windows-server-core-sconfig, sfc-dism-systeembestanden-herstellen]
+related: [windows-server-rollen-installeren, rsat-installeren-windows-server, windows-server-core-sconfig, wsrv-troubleshoot-sfc-dism-component-store]
 rights: Lokale administrator
 status: general
 errorcodes: []
@@ -1084,7 +878,7 @@ difficulty: gevorderd
 tech: [BitLocker, PowerShell, Active Directory, TPM]
 tags: [bitlocker, windows server, datavolume, auto-unlock, Enable-BitLocker, Get-BitLockerVolume, Backup-BitLockerKeyProtector, recovery password, herstelwachtwoord, tpm, versleuteling, encryption at rest, Enable-BitLockerAutoUnlock]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [windows-bitlocker-schijfversleuteling, bitlocker-script-herstelsleutel-ad-backup, windows-bitlocker-herstelprompt, windows-server-disk-initialiseren-powershell]
+related: [windows-bitlocker-schijfversleuteling, windows-bitlocker-herstelprompt, windows-server-disk-initialiseren-powershell]
 rights: Lokale administrator; Domain Admin voor AD-instellingen
 status: general
 errorcodes: []
@@ -1712,7 +1506,7 @@ difficulty: gevorderd
 tech: [PowerShell, JEA, PowerShell Remoting, Active Directory]
 tags: [jea, just enough administration, role capability, psrc, pssc, New-PSRoleCapabilityFile, New-PSSessionConfigurationFile, Register-PSSessionConfiguration, virtual account, delegatie, least privilege, Get-PSSessionCapability, beperkte sessie]
 wp: [B1-K2-W1, B1-K3-W1]
-related: [windows-powershell-constrained-language-amsi-logging, winrm-enable-psremoting-troubleshooting, powershell-remoting-invoke-command, ad-delegation-of-control-ou]
+related: [windows-powershell-constrained-language-amsi-logging, winrm-enable-psremoting-troubleshooting, powershell-remoting-invoke-command, ad-delegation-of-control-ou-rechten]
 rights: Lokale administrator op de doelserver
 status: unverified
 errorcodes: []
@@ -1915,7 +1709,7 @@ difficulty: gemiddeld
 tech: [sc.exe, PowerShell, Services]
 tags: [services, herstelopties, recovery options, sc failure, sc qfailure, sc config, delayed-auto, automatisch vertraagd, restart service, Set-Service, Get-Service, Win32_Service, afhankelijkheden, dependent services, serviceaccount]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [powershell-service-controle, windows-server-diagnosepad-service-start-niet, windows-persistentie-controleren-taken-services-runkeys, ad-gmsa-gebruik-beheren]
+related: [powershell-service-controle, service-start-niet-diagnosepad, windows-persistentie-controleren-taken-services-runkeys, ad-gmsa-gebruik-beheren]
 rights: Lokale administrator
 status: general
 errorcodes: [1053, 1058, 1069]
@@ -2008,109 +1802,6 @@ SERVICE_NAME: Spooler
 ## Waarschuwingen
 
 > [!WAARSCHUWING] Automatisch herstarten verbergt een onderliggend probleem. Houd de service in de monitoring en onderzoek herhaalde fouten.
-
----
-id: windows-server-nic-teaming-lbfo-set
-title: NIC-teaming op Windows Server: LBFO-team en Switch Embedded Teaming
-category: windows-server
-subcategory: Netwerk op de server
-description: Meerdere netwerkkaarten bundelen voor redundantie of doorvoer met een LBFO-team of, in combinatie met Hyper-V, Switch Embedded Teaming (SET), inclusief controle van status en gedrag.
-kind: procedure
-platform: Windows Server 2016/2019/2022
-difficulty: gevorderd
-tech: [NIC Teaming, LBFO, SET, Hyper-V, PowerShell]
-tags: [nic teaming, lbfo, New-NetLbfoTeam, Get-NetLbfoTeam, switch embedded teaming, set, New-VMSwitch, EnableEmbeddedTeaming, switch independent, lacp, load balancing, netwerkredundantie, teaming mode]
-wp: [B1-K2-W1, B1-K2-W2]
-related: [hyperv-virtual-switches, windows-server-core-sconfig, hyperv-vlan-host-vm-trunk-configuratie, windows-cluster-status-nodes]
-rights: Lokale administrator
-status: unverified
-errorcodes: []
-source: Microsoft Learn - NIC Teaming | https://learn.microsoft.com/en-us/windows-server/networking/technologies/nic-teaming/nic-teaming | unverified | niet live gecontroleerd
----
-## Doel
-
-NIC-teaming combineert twee of meer netwerkadapters tot een logische adapter, voor fouttolerantie (een kabel of switchpoort mag uitvallen) en/of meer doorvoer. Voor Hyper-V-hosts gebruik je bij voorkeur Switch Embedded Teaming (SET) op de virtuele switch.
-
-## Wanneer gebruiken
-
-- Een server mag niet uitvallen bij het uitvallen van een netwerkkaart of switchpoort.
-- Een Hyper-V-host moet met meerdere fysieke poorten een virtuele switch voeden.
-
-## Concept
-
-| Modus | Uitleg |
-| --- | --- |
-| Switch Independent | Geen configuratie op de switch nodig; adapters mogen op verschillende switches |
-| Static / LACP | Vereist overeenkomstige configuratie op de switch |
-| SET | Teaming ingebouwd in de Hyper-V-switch; geen LBFO-team onder de switch |
-
-## Commando's
-
-Teams en adapters bekijken (alleen lezen).
-
-```powershell safe
-Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, LinkSpeed
-Get-NetLbfoTeam
-Get-NetLbfoTeamMember
-```
-
-LBFO-team maken (niet voor gebruik onder een Hyper-V-switch op nieuwere versies; gebruik daar SET).
-
-```powershell change admin
-New-NetLbfoTeam -Name "Team1" -TeamMembers "Ethernet 1","Ethernet 2" -TeamingMode SwitchIndependent -LoadBalancingAlgorithm Dynamic
-```
-
-Hyper-V-switch met SET.
-
-```powershell change admin
-New-VMSwitch -Name "SET-Switch" -NetAdapterName "Ethernet 1","Ethernet 2" -EnableEmbeddedTeaming $true
-```
-
-Team verwijderen.
-
-```powershell danger admin
-Remove-NetLbfoTeam -Name "Team1" -Confirm:$false
-```
-
-## Parameters
-
-| Parameter | Betekenis |
-| --- | --- |
-| `-TeamMembers` | Namen van de fysieke adapters |
-| `-TeamingMode` | `SwitchIndependent`, `Static` of `Lacp` |
-| `-LoadBalancingAlgorithm` | Bijvoorbeeld `Dynamic` of `HyperVPort` |
-| `-EnableEmbeddedTeaming` | Maakt een SET-switch |
-
-## Voorbeeld
-
-Een host heeft twee 10 Gb-poorten verbonden met twee verschillende switches. Een SET-switch met beide adapters zorgt dat VM's online blijven als een switch uitvalt.
-
-## Verwachte uitvoer
-
-```text output
-Name  Members                     TeamNics TeamingMode        LoadBalancingAlgorithm Status
-----  -------                     -------- ----------        ---------------------- ------
-Team1 {Ethernet 1, Ethernet 2}    Team1    SwitchIndependent Dynamic                Up
-```
-
-## Veelvoorkomende fouten
-
-- Een team maken via een verbinding die zelf over een van de adapters loopt: je verliest de verbinding. Doe dit via de console.
-- LACP aan serverzijde zonder LACP op de switch (of omgekeerd).
-- Adapters van verschillende snelheden of fabrikanten in een team geven onvoorspelbaar gedrag.
-- Een LBFO-team onder een SET-switch combineren: dat is niet de bedoeling.
-
-## Controle achteraf
-
-1. `Get-NetLbfoTeam` of `Get-VMSwitchTeam` toont status Up.
-2. Test het wegvallen van een kabel in een onderhoudsvenster en controleer dat de verbinding blijft werken.
-3. Controleer of IP-instellingen op de teamadapter staan, niet op de fysieke adapters.
-
-## Waarschuwingen
-
-> [!WAARSCHUWING] Doe netwerkwijzigingen aan een remote server bij voorkeur via een console of out-of-band toegang.
-
-> [!VERIFIEER] Controleer in de Microsoft-documentatie welke teamingvorm voor jouw Windows Server-versie en workload wordt aanbevolen (LBFO versus SET).
 
 ---
 id: windows-server-hardening-checklist
@@ -2528,214 +2219,3 @@ Timestamp                 CounterSamples
 ## Waarschuwingen
 
 > [!TIP] Leg bij een rustige situatie een nulmeting vast; zonder referentie weet je niet of een waarde afwijkt.
-
----
-id: windows-server-diagnosepad-service-start-niet
-title: Diagnosepad: een Windows-service start niet
-category: windows-server
-subcategory: Troubleshooting
-description: Systematisch onderzoeken waarom een Windows-service niet start: Service Control Manager-events, afhankelijkheden, serviceaccount, bestandspad, rechten en veelvoorkomende foutcodes.
-kind: troubleshooting
-platform: Windows Server 2016/2019/2022
-difficulty: gemiddeld
-tech: [Services, PowerShell, Event Viewer, sc.exe]
-tags: [service start niet, service control manager, 7000, 7001, 7009, 7023, 7031, 7034, 1053, 1058, 1068, 1069, afhankelijkheid, serviceaccount, Get-WinEvent, sc qc, diagnose]
-wp: [B1-K2-W2, B1-K3-W1]
-related: [windows-server-services-herstelopties-sc, powershell-service-controle, ad-gmsa-gebruik-beheren, windows-server-vss-writers-diagnose]
-rights: Lokale administrator
-status: general
-errorcodes: [1053, 1058, 1068, 1069, 7000, 7001, 7009, 7023, 7031, 7034]
-source: Microsoft Learn - Service Control Manager | https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager | unverified | niet live gecontroleerd
----
-## Doel
-
-Een service weigert te starten, valt direct weer uit of blijft op "Starting" hangen. Met de juiste volgorde vind je of het gaat om een afhankelijkheid, een account, een bestand of de toepassing zelf.
-
-## Wanneer gebruiken
-
-- Bij Start-Service of services.msc verschijnt een foutmelding.
-- Een service stopt direct na het starten.
-- Na een herstart start een automatische service niet.
-
-## Diagnosepad
-
-**Stap 1. Configuratie en status.**
-
-```powershell safe
-Get-Service -Name AppSvc | Select-Object Name, Status, StartType, ServicesDependedOn
-Get-CimInstance Win32_Service -Filter "Name='AppSvc'" | Select-Object Name, StartName, StartMode, State, PathName
-```
-
-```cmd safe
-sc.exe qc AppSvc
-```
-
-**Stap 2. Eventlog van de Service Control Manager.**
-
-```powershell safe
-Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Service Control Manager'; StartTime=(Get-Date).AddHours(-4)} -MaxEvents 30 | Select-Object TimeCreated, Id, Message
-```
-
-**Stap 3. Controleer afhankelijkheden.** Start de afhankelijke service eerst.
-
-**Stap 4. Account.** Is het wachtwoord van het serviceaccount geldig, heeft het account het recht "Aanmelden als service" en zijn de bestandsrechten juist?
-
-**Stap 5. Bestandspad.** Bestaat het uitvoerbare bestand op het pad uit `PathName` en is het niet geblokkeerd door antivirus of AppLocker?
-
-**Stap 6. Toepassingslog.** Veel toepassingen schrijven een eigen log of een Application-event dat de werkelijke oorzaak toont.
-
-## Parameters
-
-| Code of event | Betekenis |
-| --- | --- |
-| 1053 | Service reageerde niet tijdig op het startverzoek |
-| 1058 | Service staat uitgeschakeld of heeft geen ingeschakelde apparaten |
-| 1068 | Een afhankelijke service of groep kon niet starten |
-| 1069 | Aanmelding mislukt: account of wachtwoord onjuist |
-| Event 7000 | Service kon niet starten, met een foutreden |
-| Event 7001 | Service is afhankelijk van een service die niet kon starten |
-| Event 7009 | Timeout bij wachten op de service |
-| Event 7031 / 7034 | Service is onverwacht beeindigd |
-
-## Voorbeeld
-
-Een service meldt 1069. Het serviceaccount `CONTOSO\svc-app` heeft een verlopen wachtwoord. Na het resetten en bijwerken van het wachtwoord in de service start hij. Overweeg een group Managed Service Account zodat dit probleem niet terugkomt.
-
-## Verwachte uitvoer
-
-```text output
-TimeCreated          Id Message
------------          -- -------
-1-12-2026 08:03:11 7000 De service AppSvc kan niet worden gestart vanwege de volgende fout: De service is niet aangemeld.
-```
-
-De exacte tekst is voorbeeldtekst en wijkt per taal en toepassing af.
-
-## Veelvoorkomende fouten
-
-- De service direct herstarten zonder het eventlog te lezen.
-- Het wachtwoord wijzigen in AD maar niet in de service.
-- Een afhankelijkheid negeren die niet start.
-- De service verplaatsen of het pad aanpassen zonder `sc.exe config`.
-
-## Controle achteraf
-
-1. `Get-Service` toont `Running` en de toepassing werkt.
-2. Herstart de server in een onderhoudsvenster en controleer of de service vanzelf start.
-3. Leg herstelopties vast (zie het artikel over service-herstelopties).
-
-## Waarschuwingen
-
-> [!WAARSCHUWING] Zet het serviceaccount niet "even" op een beheerdersaccount om het probleem op te lossen. Zoek de ontbrekende rechten.
-
----
-id: windows-server-diagnosepad-disk-vol
-title: Diagnosepad: schijf vol op een Windows Server
-category: windows-server
-subcategory: Troubleshooting
-description: Systematisch vinden en veilig opruimen wat een systeem- of datavolume vult: grootste mappen, logs, dumps, schaduwkopieen, componentstore en quota's, met controles voordat je iets verwijdert.
-kind: troubleshooting
-platform: Windows Server 2016/2019/2022
-difficulty: gemiddeld
-tech: [PowerShell, DISM, NTFS, VSS]
-tags: [schijf vol, disk full, vrije ruimte, c: vol, winsxs, componentstore, dism analyzecomponentstore, geheugendump, memory.dmp, logbestanden, iis logs, shadow copies, softwaredistribution, opruimen, volume vol, diskruimte]
-wp: [B1-K2-W2, B1-K3-W1]
-related: [windows-update-vrije-schijfruimte, windows-opslagopruiming-storage-sense, windows-server-shadow-copies-vorige-versies, fsrm-quota-file-screening-beheer, sfc-dism-systeembestanden-herstellen]
-rights: Lokale administrator
-status: general
-errorcodes: []
-source: Microsoft Learn - DISM image management | https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-image-management-command-line-options-s14 | unverified | niet live gecontroleerd
----
-## Doel
-
-Een vol volume laat services falen, updates mislukken en back-ups stoppen. Dit pad helpt snel te vinden wat de ruimte gebruikt en wat je veilig kunt opruimen.
-
-## Wanneer gebruiken
-
-- Een alert meldt weinig vrije ruimte.
-- Updates of installaties falen door te weinig ruimte.
-
-## Diagnosepad
-
-**Stap 1. Welk volume en hoeveel?**
-
-```powershell safe
-Get-Volume | Where-Object DriveLetter | Select-Object DriveLetter, FileSystemLabel, @{n='VrijGB';e={[math]::Round($_.SizeRemaining/1GB,1)}}, @{n='TotaalGB';e={[math]::Round($_.Size/1GB,1)}}
-```
-
-**Stap 2. Grootste mappen op het volume (kan lang duren op grote volumes).**
-
-```powershell safe
-Get-ChildItem C:\ -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object {
-  [pscustomobject]@{ Map = $_.FullName; GB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1GB,2) }
-} | Sort-Object GB -Descending | Select-Object -First 10
-```
-
-**Stap 3. Bekende verdachten.**
-
-- Grote logbestanden (bijvoorbeeld IIS-logs of toepassingslogs).
-- Geheugendumps (`C:\Windows\MEMORY.DMP`, minidumps).
-- Updatecache `C:\Windows\SoftwareDistribution\Download`.
-- Schaduwkopieen.
-- De componentstore (WinSxS).
-
-```cmd safe
-vssadmin list shadowstorage
-```
-
-Grootte van de componentstore analyseren (alleen lezen).
-
-```cmd safe
-dism /online /cleanup-image /analyzecomponentstore
-```
-
-**Stap 4. Opruimen waar het veilig kan.** De componentstore ruim je alleen op met DISM, nooit door bestanden in `WinSxS` te verwijderen.
-
-```cmd change admin
-dism /online /cleanup-image /startcomponentcleanup
-```
-
-Een oude geheugendump verwijderen na akkoord van de eigenaar.
-
-```powershell danger admin
-Remove-Item C:\Windows\MEMORY.DMP
-```
-
-## Parameters
-
-| Opdracht | Betekenis |
-| --- | --- |
-| `dism /analyzecomponentstore` | Toont de grootte en aanbevolen opschoning van de componentstore |
-| `dism /startcomponentcleanup` | Ruimt vervangen componenten op |
-| `vssadmin list shadowstorage` | Toont ruimte voor schaduwkopieen |
-
-## Voorbeeld
-
-`C:` van een toepassingsserver is nog 2 GB vrij. De grootste map blijkt `C:\inetpub\logs` met 40 GB aan oude logs. Na akkoord van de eigenaar en een back-up van de logs verwijder je de oudste en stel je een bewaarbeleid in.
-
-## Verwachte uitvoer
-
-```text output
-DriveLetter FileSystemLabel VrijGB TotaalGB
------------ --------------- ------ --------
-C                              2,1     80,0
-D           Data             410,3    931,5
-```
-
-## Veelvoorkomende fouten
-
-- Bestanden handmatig uit `WinSxS` of `System32` verwijderen: dit beschadigt de installatie.
-- Logs verwijderen zonder te weten of ze voor audit nodig zijn.
-- Het volume uitbreiden zonder oorzaak te vinden: het probleem keert terug.
-- Een quota (FSRM) of een volume-limiet van schaduwkopieen als "schijf vol" aanzien.
-
-## Controle achteraf
-
-1. `Get-Volume` toont voldoende vrije ruimte.
-2. Controleer of services die faalden weer werken.
-3. Zet een alert op een drempel (bijvoorbeeld 20 procent vrij) en een bewaarbeleid voor logs.
-
-## Waarschuwingen
-
-> [!GEVAAR] Verwijder geen systeembestanden of databasebestanden om ruimte te winnen. Maak eerst een back-up en bevestig met de eigenaar wat weg mag.
-

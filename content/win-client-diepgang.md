@@ -10,7 +10,7 @@ difficulty: gevorderd
 tech: [Windows, pnputil, CMD, PowerShell]
 tags: [pnputil, driver store, driverstore, inf, driver installeren, driver verwijderen, oem inf, driver package, stuurprogramma, add-driver, delete-driver, enum-drivers, enum-devices]
 wp: [B1-K1-W1, B1-K2-W2]
-related: [systeeminformatie-drivers, apparaatbeheer-get-pnpdevice-driver-rollback, sfc-dism-systeembestanden-herstellen]
+related: [systeeminformatie-drivers, apparaatbeheer-get-pnpdevice-driver-rollback, wsrv-troubleshoot-sfc-dism-component-store]
 rights: Admin nodig voor toevoegen en verwijderen; opsommen kan zonder verhoging
 status: unverified
 errorcodes: [oemNN.inf]

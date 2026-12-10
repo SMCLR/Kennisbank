@@ -1395,89 +1395,6 @@ Verwacht: een lijst met events van het laatste uur. Als de lijst leeg blijft, is
 Start een onschuldig programma, zoek het event 4688 op en controleer of het gewenste veld aanwezig is. Controleer met `auditpol /get` dat de instelling blijft staan na een herstart en na `gpupdate`.
 
 ---
-id: windows-defender-scan-update-cmdlets
-title: Microsoft Defender Antivirus bedienen met PowerShell
-category: windows
-subcategory: Beveiliging
-description: Handtekeningen bijwerken, een snelle of volledige scan starten en bevindingen bekijken met de Defender-cmdlets Update-MpSignature, Start-MpScan, Get-MpThreat en Get-MpThreatDetection.
-kind: command
-platform: Windows 10/11, Windows Server
-version: Defender-module
-difficulty: gemiddeld
-tech: [PowerShell, Microsoft Defender, Start-MpScan]
-tags: [defender, microsoft defender, antivirus, start-mpscan, update-mpsignature, get-mpthreat, get-mpthreatdetection, get-mpcomputerstatus, set-mppreference, get-mppreference, quick scan, full scan, handtekeningen, malware, scan, uitsluitingen]
-wp: [B1-K1-W3, P2-K2-W1]
-related: [windows-defender-mpcomputerstatus, edr-xdr-antivirus-detectie, malware-ransomware-incident-procedure, microsoft-defender-asr-regels-uitrol]
-rights: Voor de meeste cmdlets zijn beheerrechten nodig
-status: official
-errorcodes: []
-source: Defender-module cmdlets | https://learn.microsoft.com/en-us/powershell/module/defender/ | official | niet live gecontroleerd (2026-12)
----
-## Doel
-
-Met de Defender-cmdlets controleer je de status van Microsoft Defender Antivirus, werk je handtekeningen bij, start je een scan en bekijk je wat er is gevonden. De status zelf staat in `windows-defender-mpcomputerstatus`; dit artikel gaat over bijwerken, scannen en bevindingen.
-
-## Handtekeningen bijwerken
-
-```powershell change admin
-Update-MpSignature
-```
-
-Controleer daarna de status:
-
-```powershell safe
-Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusSignatureLastUpdated, AntivirusSignatureVersion
-```
-
-## Scan starten
-
-```powershell change admin
-Start-MpScan -ScanType QuickScan
-```
-
-Een volledige scan duurt langer en belast het systeem:
-
-```powershell change admin
-Start-MpScan -ScanType FullScan
-```
-
-Een scan van een map:
-
-```powershell change admin
-Start-MpScan -ScanType CustomScan -ScanPath "C:\Gedownload"
-```
-
-## Bevindingen bekijken
-
-```powershell safe admin
-Get-MpThreatDetection
-Get-MpThreat
-```
-
-`Get-MpThreatDetection` toont detecties met tijdstip en betrokken bronnen. `Get-MpThreat` toont de dreigingen die Defender kent op dit systeem.
-
-## Instellingen bekijken
-
-```powershell safe admin
-Get-MpPreference | Select-Object DisableRealtimeMonitoring, ExclusionPath, ExclusionExtension
-```
-
-Uitsluitingen (exclusions) zijn een risico: malware kan zich in een uitgesloten map nestelen. Controleer of de lijst alleen bewuste uitzonderingen bevat.
-
-> [!WAARSCHUWING] Zet realtimebeveiliging niet uit om een probleem op te lossen. Als een applicatie hinder ondervindt, onderzoek dan welk bestand wordt geblokkeerd en maak zo nodig een beperkte, gedocumenteerde uitzondering.
-
-## Veelvoorkomende fouten
-
-- `Update-MpSignature` of `Start-MpScan` zonder beheerrechten starten.
-- Een volledige scan midden op de werkdag op een trage laptop.
-- Uitsluitingen voor een hele schijf of een map als `C:\Temp` zonder reden.
-- Defender in een omgeving met een ander antivirusproduct: de status kan afwijken omdat Defender dan passief draait.
-
-## Controle achteraf
-
-Controleer dat de handtekeningen recent zijn bijgewerkt, dat de scan geen openstaande dreigingen toont en dat de realtimebeveiliging aan staat.
-
----
 id: applocker-wdac-toepassingsbeheer-concept
 title: Toepassingsbeheer met AppLocker en WDAC (concept)
 category: security
@@ -1490,7 +1407,7 @@ difficulty: gevorderd
 tech: [AppLocker, WDAC, Windows, PowerShell]
 tags: [applocker, wdac, windows defender application control, app control, toepassingsbeheer, whitelisting, allowlist, hardening, regels, publisher, path, hash, audit modus, enforce, applocker events, 8003, 8004, appidsvc, ransomware]
 wp: [P2-K2-W1, B1-K1-W3]
-related: [hardening-checklist-windows-linux, cis-benchmarks-security-baselines, windows-defender-scan-update-cmdlets, microsoft-defender-asr-regels-uitrol, gpo-beheer-powershell]
+related: [hardening-checklist-windows-linux, cis-benchmarks-security-baselines, windows-defender-mpcomputerstatus, microsoft-defender-asr-regels-uitrol, gpo-beheer-powershell]
 rights: Beleid beheren vereist beheerrechten
 status: unverified
 errorcodes: []
@@ -2200,7 +2117,7 @@ difficulty: gevorderd
 tech: [Windows, Event Viewer, PowerShell, WinDbg]
 tags: [bsod, blauw scherm, blue screen, minidump, memory.dmp, stopcode, bugcheck, kernel-power, event 41, event 1001, windbg, analyze, driver, geheugen, mdsched, crash, herstart, dumpbestand]
 wp: [B1-K1-W1, B1-K1-W3]
-related: [blauw-scherm-stopcodes, systeeminformatie-drivers, sfc-dism-systeembestanden-herstellen, event-viewer-get-winevent-wevtutil, windows-opstartproblemen-bcdedit-winre, oplossing-documenteren-escaleren]
+related: [blauw-scherm-stopcodes, systeeminformatie-drivers, wsrv-troubleshoot-sfc-dism-component-store, event-viewer-get-winevent-wevtutil, windows-opstartproblemen-bcdedit-winre, oplossing-documenteren-escaleren]
 rights: Systeemlogs lezen en dumpbestanden openen vereist beheerrechten
 status: practice
 errorcodes: []
@@ -2242,7 +2159,7 @@ Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } -MaxEvents 5 | Fo
 ## Stap 4: eerste controles
 
 1. Installeer updates voor Windows en voor de drivers van de fabrikant. Een recente driverwijziging is een veel voorkomende oorzaak.
-2. Draai de systeembestandcontrole (zie `sfc-dism-systeembestanden-herstellen`).
+2. Draai de systeembestandcontrole (zie `wsrv-troubleshoot-sfc-dism-component-store`).
 3. Controleer het geheugen met het Windows-geheugendiagnoseprogramma:
 
 ```cmd change admin

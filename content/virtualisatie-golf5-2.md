@@ -201,98 +201,6 @@ pve-firewall status
 systemctl status pve-firewall --no-pager
 ```
 ---
-id: virtualisatie-hyperv-generation-1-vs-generation-2
-title: Hyper-V Generation 1 versus Generation 2 virtuele machines
-category: virtualisatie
-subcategory: Hyper-V
-description: Vergelijkt Hyper-V Generation 1 en Generation 2 VM's op architectuur, beveiliging en ondersteuning zodat je de juiste keuze maakt.
-kind: reference
-platform: Windows Server 2022/2025
-difficulty: beginner
-tech: [Hyper-V, Windows Server, UEFI, PowerShell]
-tags: [hyper-v, generation-1, generation-2, uefi, bios, secure-boot, vhdx, scsi, pxe, virtualisatie, vm-keuze, powershell]
-wp: [B1-K1-W1, B1-K1-W2, P2-K1-W1]
-related: [hyperv-vm-aanmaken-powershell, hyperv-virtual-switches, virtualisatie-hyperv-shielded-vms-vtpm, vsphere-concepten-esxi-vcenter]
-status: general
-errorcodes: []
-source: Microsoft Learn - Should I create a generation 1 or 2 virtual machine in Hyper-V | https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Doel
-
-Gebruik dit referentieoverzicht wanneer je een nieuwe virtuele machine aanmaakt op Hyper-V en moet kiezen tussen Generation 1 en Generation 2. Omdat de generatie na het aanmaken niet direct kan worden omgezet, is een juiste keuze vooraf cruciaal.
-
-## Vergelijking Generation 1 en Generation 2
-
-Generation 2 is de standaardkeuze voor moderne 64-bits Windows- en Linux-systemen. Generation 2 verwijdert verouderde geëmuleerde hardware zoals IDE-controllers en Legacy Network Adapters, wat zorgt voor snellere opstarttijden en betere beveiliging. Generation 1 gebruik je alleen nog voor 32-bits besturingssystemen of oudere gastsystemen zonder UEFI-ondersteuning.
-
-> [!VERIFIEER] Voor Linux-distributies op Generation 2 met Secure Boot moet je de Secure Boot-template wijzigen naar `MicrosoftUEFICertificateAuthority` (in plaats van `MicrosoftWindows`). In Windows Server 2025 is Generation 2 bovendien de standaardkeuze in nieuwe wizards.
-
-| Kenmerk | Generation 1 | Generation 2 |
-| :--- | :--- | :--- |
-| Firmware | Legacy BIOS | UEFI 2.3.1 |
-| Secure Boot | Niet ondersteund | Ondersteund (Windows en Linux) |
-| Virtuele TPM (vTPM) / Shielded VM | Niet ondersteund | Ondersteund |
-| Opstartcontroller | IDE (verplicht voor boot) | SCSI (VHDX en virtuele DVD) |
-| Schijfformaat | VHD en VHDX | Alleen VHDX |
-| PXE-boot | Alleen via Legacy Network Adapter | Via standaard synthetische NIC |
-| Gast-OS architectuur | 32-bits en 64-bits | Alleen 64-bits met UEFI |
-| Online vergroten/verkleinen bootschijf | Niet ondersteund (IDE) | Ondersteund (SCSI) |
-
-## Generation 2 VM aanmaken en firmware instellen
-
-Met PowerShell kies je expliciet `-Generation 2` en stel je direct de juiste Secure Boot-template in.
-
-```powershell change admin
-# Generation 2 VM aanmaken voor een moderne 64-bits server
-New-VM -Name "SRV-01" `
-    -Generation 2 `
-    -MemoryStartupBytes 4GB `
-    -NewVHDPath "D:\Hyper-V\VHD\SRV-01.vhdx" `
-    -NewVHDSizeBytes 60GB `
-    -SwitchName "vSwitch-LAN"
-
-# Secure Boot inschakelen voor Windows Server (gebruik MicrosoftUEFICertificateAuthority voor Linux)
-Set-VMFirmware -VMName "SRV-01" -EnableSecureBoot On -SecureBootTemplate "MicrosoftWindows"
-```
-
-## Voorbeeld
-
-Op Hyper-V-host `HV-01.contoso.local` (`10.20.10.5`) controleert de beheerder welke generatie en Secure Boot-instellingen actief zijn voor twee VM's.
-
-```powershell safe
-Get-VM | Select-Object Name, Generation, State
-Get-VMFirmware -VMName "SRV-01" | Select-Object VMName, SecureBoot, SecureBootTemplate
-```
-
-```text output
-Name       Generation State
-----       ---------- -----
-SRV-01              2 Running
-SRV-LEGACY          1 Running
-
-VMName SecureBoot SecureBootTemplate
------- ---------- ------------------
-SRV-01 On         MicrosoftWindows
-```
-
-## Veelvoorkomende fouten
-
-- **Verwachten dat je Generation 1 kunt upgraden naar Generation 2:** Hyper-V biedt geen in-place conversie. Je moet een nieuwe Generation 2 VM maken en het besturingssysteem migreren of de schijf omzetten van MBR naar GPT (`mbr2gpt`).
-- **Verkeerde Secure Boot-template bij Linux:** Laat je bij Ubuntu of Debian de template op `MicrosoftWindows` staan, dan weigert de VM op te starten met een UEFI-beveiligingsfout.
-- **Een oud `.vhd`-bestand willen koppelen aan Generation 2:** Generation 2 accepteert uitsluitend `.vhdx`; converteer een oud schijfbestand eerst met `Convert-VHD`.
-- **Legacy Network Adapter zoeken in Generation 2:** Deze bestaat niet meer omdat de standaard netwerkkaart direct PXE-boot ondersteunt.
-
-## Controle achteraf
-
-Controleer na het aanmaken de generatie, schijfcontroller (SCSI) en opstartvolgorde van de VM.
-
-```powershell safe
-Get-VM -Name "SRV-01" | Format-List Name, Generation, Version
-Get-VMHardDiskDrive -VMName "SRV-01" | Select-Object ControllerType, ControllerNumber, Path
-Get-VMFirmware -VMName "SRV-01" | Select-Object -ExpandProperty BootOrder
-```
----
 id: virtualisatie-hyperv-shielded-vms-vtpm
 title: Hyper-V Shielded VMs en virtuele TPM (vTPM) configureren
 category: virtualisatie
@@ -304,7 +212,7 @@ difficulty: gevorderd
 tech: [Hyper-V, vTPM, BitLocker, Host Guardian Service, PowerShell]
 tags: [hyper-v, shielded-vm, vtpm, tpm, bitlocker, hgs, host-guardian-service, security, versleuteling, secure-boot, generation-2, powershell]
 wp: [B1-K1-W2, P2-K1-W1, P2-K1-W2]
-related: [virtualisatie-hyperv-generation-1-vs-generation-2, hyperv-vm-aanmaken-powershell, hyperv-virtual-switches, virtualisatie-proxmox-firewall-datacenter-vm-regels]
+related: [wsrv-hyperv-generation-1-vs-generation-2, hyperv-vm-aanmaken-powershell, hyperv-virtual-switches, virtualisatie-proxmox-firewall-datacenter-vm-regels]
 status: general
 errorcodes: []
 source: Microsoft Learn - Guarded fabric and shielded VMs | https://learn.microsoft.com/en-us/windows-server/security/guarded-fabric-shielded-vm/ | unverified | niet live gecontroleerd (2026-12)

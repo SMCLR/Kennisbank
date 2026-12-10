@@ -2240,7 +2240,7 @@ difficulty: gevorderd
 tech: [SQL, MySQL, T-SQL]
 tags: [query optimalisatie, trage query, performance, checklist, explain, uitvoeringsplan, statistieken, index, select *, n+1, query tuning, prestaties, slow query, update statistics, analyze table]
 wp: [P2-K1-W3, P2-K1-W2, B1-K3-W2]
-related: [sql-explain-query-performance, sql-sargable-queries-indexgebruik, sql-indexen-verdiepend-ontwerp-onderhoud, mysql-slow-query-log-analyseren, sql-server-query-store-regressieonderzoek, sql-server-set-statistics-uitvoeringsplan]
+related: [sql-explain-query-performance, sql-sargable-queries-indexgebruik, sql-indexen-verdiepend-ontwerp-onderhoud, mysql-slow-query-pt-query-digest-optimalisatie, sql-server-query-store-regressieonderzoek, sql-server-set-statistics-uitvoeringsplan]
 status: general
 source: MySQL 8.4 Reference Manual (hoofdpagina, niet live gecontroleerd) | https://dev.mysql.com/doc/refman/8.4/en/ | unverified | niet live gecontroleerd
 source: Transact-SQL referentie (hoofdpagina, niet live gecontroleerd) | https://learn.microsoft.com/en-us/sql/t-sql/ | unverified | niet live gecontroleerd

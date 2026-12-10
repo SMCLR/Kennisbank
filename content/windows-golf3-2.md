@@ -113,7 +113,7 @@ difficulty: beginner
 tech: [Windows, DirectX, dxdiag, GPU, Audio]
 tags: [dxdiag, directx, gpu, videokaart, audio, geluid, driver, whql, beeldscherm, clientbeheer, troubleshooting, grafisch]
 wp: [B1-K2-W1, B1-K2-W2, P2-K1-W2]
-related: [windows-systeminfo-msinfo32-hardware-inventaris, windows-perfmon-processen-schijf-bottleneck-client, sfc-dism-systeembestanden-herstellen, event-viewer-get-winevent-wevtutil]
+related: [windows-systeminfo-msinfo32-hardware-inventaris, windows-perfmon-processen-schijf-bottleneck-client, wsrv-troubleshoot-sfc-dism-component-store, event-viewer-get-winevent-wevtutil]
 status: official
 errorcodes: []
 source: Microsoft Support DirectX Diagnostic Tool | https://support.microsoft.com/en-us/windows/open-and-run-dxdiag-exe-dad7792c-2ad5-f6cd-5a37-bf92228dfd85 | unverified | niet live gecontroleerd (2026-12)

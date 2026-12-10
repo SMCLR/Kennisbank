@@ -87,6 +87,7 @@ LAB-HV01 vSwitch-Lab                  On
 - **L2-VM's krijgen geen DHCP-adres of hebben geen netwerk:** MAC Address Spoofing staat nog op `Off` op de vNIC van de L1-VM op de L0-host, waardoor pakketten met het MAC-adres van de L2-VM worden gedropt.
 - **L1-VM start niet op of Hyper-V-installatie faalt met ontbrekende CPU-functies:** Controleer of de VM-configuratieversie hoog genoeg is (gebruik eventueel `Update-VMVersion`) en of op AMD-hosts Windows Server 2022 of nieuwer met configuratieversie 9.3+ wordt gebruikt.
 - **Onvoldoende RAM of geheugenfouten bij starten van L2-VM's:** Dynamic Memory staat nog actief op de L1-VM of er is te weinig statisch geheugen toegewezen. Wijs vast geheugen toe aan de L1-VM.
+- **L0-host overbelasten:** Meerdere L1-labs met veel statisch geheugen brengen de fysieke host in geheugennood. Houd minimaal 4 GB vrij voor de L0-host en documenteer de toegewezen geheugen- en netwerkinstellingen zodat het lab reproduceerbaar blijft.
 
 ## Controle achteraf
 

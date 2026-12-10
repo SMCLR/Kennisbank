@@ -298,101 +298,6 @@ vga: serial0
 - Voer op de nieuwe VM `cloud-init status --wait` en `df -h` uit om te verifiëren dat Cloud-Init foutloos is afgerond en de schijf automatisch is uitgebreid.
 - Verwijder het tijdelijke imagebestand `/tmp/ubuntu-24.04-cloudimg.img` van de Proxmox-host om schijfruimte op de rootpartitie te besparen.
 ---
-id: virtualisatie-hyperv-nested-virtualization-lab-opzetten
-title: Nested Virtualization lab opzetten in Hyper-V
-category: virtualisatie
-subcategory: Hyper-V
-description: Nested Virtualization inschakelen op een Hyper-V VM om veilig een virtuele hypervisor- of containerlabomgeving op één host te draaien.
-kind: procedure
-platform: Windows Server / Hyper-V
-difficulty: gevorderd
-tech: [Hyper-V, Windows Server, PowerShell]
-tags: [hyper-v, nested-virtualization, genest, lab, powershell, set-vmprocessor, mac-spoofing, dynamic-memory, vm, windows-server, hypervisor]
-wp: [B1-K2-W1, B1-K2-W2]
-related: [hyperv-vm-aanmaken-powershell, hyperv-virtual-switches, virtualisatie-hyperv-enhanced-session-mode-gebruiken, proxmox-ve-basis-qm-pct]
-status: practice
-errorcodes: []
-source: Microsoft Learn Hyper-V | https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Doel
-
-Met Nested Virtualization draai je Hyper-V (of een andere hypervisor) binnen een virtuele machine. Dit is ideaal voor het bouwen van test- en toetslabs waarin je clusters, virtual switches of containers wilt oefenen zonder extra fysieke servers.
-
-## Architectuur en vereisten
-
-Bij Nested Virtualization onderscheid je drie lagen: de fysieke host (`L0`), de gast-VM die zelf als hypervisor fungeert (`L1`) en de geneste VM's binnen die gast (`L2`). Om `L1` toegang te geven tot hardwarevirtualisatie moeten specifieke instellingen op `L0` worden aangepast terwijl de `L1`-VM uitstaat.
-
-| Instelling op L0-host | Vereiste waarde | Reden |
-| :--- | :--- | :--- |
-| `ExposeVirtualizationExtensions` | `$true` | Geeft CPU-virtualisatie-extensies door aan de L1-VM |
-| `DynamicMemoryEnabled` | `$false` | Voorkomt geheugenconflicten tussen L0- en L1-hypervisor |
-| `MacAddressSpoofing` | `On` | Nodig zodat netwerkverkeer van L2-VM's via de L1-vSwitch wordt doorgelaten |
-| VM-status tijdens wijzigen | `Off` | Processor-extensies kunnen niet live worden geactiveerd |
-| RAM en vCPU-toewijzing | Ruim bemeten (bijv. 8+ GB, 4 vCPU) | L1 moet zowel eigen OS als L2-VM's kunnen draaien |
-
-Controleer eerst op de fysieke `L0`-host de huidige status, configuratieversie en instellingen van de `L1`-VM.
-
-```powershell safe
-Get-VM -Name "HV-Lab-L1" | Select-Object Name, State, Version, ProcessorCount, MemoryStartup
-Get-VMProcessor -VMName "HV-Lab-L1" | Select-Object VMName, Count, ExposeVirtualizationExtensions
-Get-VMNetworkAdapter -VMName "HV-Lab-L1" | Select-Object Name, SwitchName, MacAddressSpoofing
-```
-
-Schakel de `L1`-VM uit (indien nog actief), activeer hardwarevirtualisatie, schakel Dynamic Memory uit met een vaste geheugenwaarde en zet MAC Address Spoofing aan.
-
-```powershell admin change
-Stop-VM -Name "HV-Lab-L1" -Force
-Set-VMProcessor -VMName "HV-Lab-L1" -ExposeVirtualizationExtensions $true -Count 4
-Set-VMMemory -VMName "HV-Lab-L1" -DynamicMemoryEnabled $false -StartupBytes 8GB
-Get-VMNetworkAdapter -VMName "HV-Lab-L1" | Set-VMNetworkAdapter -MacAddressSpoofing On
-Start-VM -Name "HV-Lab-L1"
-```
-
-> [!VERIFIEER] Nested Virtualization op AMD-processors (Ryzen/EPYC) vereist Windows Server 2022 of Windows 11 (of nieuwer) en een compatibele VM-configuratieversie; op oudere versies werd alleen Intel VT-x ondersteund. Controleer daarnaast of Live Migration en checkpoints op geneste VM's beperkingen kennen in jouw Windows Server-versie.
-
-Installeer vervolgens binnen de gestarte `L1`-VM (Windows Server) de Hyper-V rol en herstart de `L1`-VM.
-
-```powershell admin change
-# Uitvoeren binnen de L1 gast-VM
-Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
-```
-
-## Voorbeeld
-
-```text output
-PS C:\> Get-VMProcessor -VMName "HV-Lab-L1" | Select-Object VMName, Count, ExposeVirtualizationExtensions
-
-VMName    Count ExposeVirtualizationExtensions
-------    ----- ------------------------------
-HV-Lab-L1     4                           True
-
-PS C:\> Get-VMMemory -VMName "HV-Lab-L1" | Select-Object VMName, DynamicMemoryEnabled, Startup
-
-VMName    DynamicMemoryEnabled    Startup
-------    --------------------    -------
-HV-Lab-L1                False 8589934592
-
-PS C:\> Get-VMNetworkAdapter -VMName "HV-Lab-L1" | Select-Object VMName, SwitchName, MacAddressSpoofing
-
-VMName    SwitchName MacAddressSpoofing
-------    ---------- ------------------
-HV-Lab-L1 vSwitchExt                 On
-```
-
-## Veelvoorkomende fouten
-
-- **Commando uitvoeren op een draaiende VM:** `Set-VMProcessor -ExposeVirtualizationExtensions $true` mislukt wanneer de VM de status `Running` of `Saved` heeft. Schakel de VM volledig uit met `Stop-VM`.
-- **Dynamic Memory ingeschakeld laten:** L2-VM's kunnen weigeren te starten of onstabiel worden omdat de L0-host geheugen terugvordert dat L1 aan L2 heeft toegewezen.
-- **MAC Address Spoofing vergeten:** De L1-VM heeft wel netwerk, maar L2-VM's krijgen geen DHCP-adres of kunnen niet pingen buiten L1 omdat de L0-vSwitch onbekende MAC-adressen blokkeert.
-- **L0-host overbelasten:** Te veel statisch geheugen toewijzen aan meerdere L1-labs brengt de fysieke host in geheugennood. Houd altijd minimaal 4 GB vrij voor L0.
-
-## Controle achteraf
-
-- Controleer binnen `L1` met `Get-WindowsFeature Hyper-V` en `Get-VMHost` dat de Hyper-V hypervisor actief is.
-- Maak een kleine `L2`-test-VM aan binnen `L1` (bijvoorbeeld met 1 GB RAM en een interne of externe vSwitch) en controleer of deze opstart en netwerkverkeer kan uitwisselen.
-- Documenteer de toegewezen geheugen- en netwerkinstellingen zodat het lab eenvoudig reproduceerbaar blijft.
----
 id: virtualisatie-hyperv-enhanced-session-mode-gebruiken
 title: Enhanced Session Mode configureren en gebruiken in Hyper-V
 category: virtualisatie
@@ -404,7 +309,7 @@ difficulty: gemiddeld
 tech: [Hyper-V, Windows Server, PowerShell]
 tags: [hyper-v, enhanced-session-mode, vmconnect, rdp, vmbus, clipboard, schermresolutie, powershell, windows-server, vm-beheer, console]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [hyperv-vm-aanmaken-powershell, hyperv-virtual-switches, virtualisatie-hyperv-nested-virtualization-lab-opzetten, proxmox-ve-basis-qm-pct]
+related: [hyperv-vm-aanmaken-powershell, hyperv-virtual-switches, wsrv-hyperv-nested-virtualization, proxmox-ve-basis-qm-pct]
 status: practice
 errorcodes: []
 source: Microsoft Learn Hyper-V | https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/ | unverified | niet live gecontroleerd (2026-12)
@@ -474,6 +379,9 @@ LNX-UBU01          2                     HvSocket
 - **Verbinding schakelt niet over na inloggen:** De Remote Desktop Services-dienst (`TermService`) draait niet in de Windows-gast of de VM is nog bezig met opstarten in de pre-boot/UEFI-fase.
 - **Geen instellingenscherm meer bij openen:** De optie *Save my settings for future connections* is eerder aangevinkt. Start `vmconnect.exe localhost "<VM-naam>" /edit` om de keuze te wijzigen.
 - **Onveilig delen van lokale hostschijven:** Schakel schijfomleiding (*Drives*) niet standaard in bij onbetrouwbare of met malware geteste VM's om besmetting van de host te voorkomen.
+- **Aanmelden in de uitgebreide sessie wordt geweigerd:** Extern bureaublad staat in de gast uit of de gebruiker is geen lid van *Remote Desktop Users* (of beheerder).
+- **Alleen een basissessie bij Linux:** De gast heeft geen RDP-server (`xrdp`) geïnstalleerd.
+- **Optie ontbreekt op Windows Server-host:** Op Windows 10/11 staat het hostbeleid meestal standaard aan, op Windows Server meestal uit; zet het aan met `Set-VMHost -EnableEnhancedSessionMode $true`.
 
 ## Controle achteraf
 

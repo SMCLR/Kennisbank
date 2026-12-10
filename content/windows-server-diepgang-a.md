@@ -1,94 +1,4 @@
 ---
-id: ad-delegation-of-control-ou
-title: Active Directory: beheer delegeren op een OU (Delegation of Control)
-category: windows-server
-subcategory: Active Directory
-description: Beperkte beheertaken, zoals wachtwoorden resetten, op een OU delegeren aan een groep zonder die groep Domain Admin te maken, en de gedelegeerde rechten controleren.
-kind: procedure
-platform: Windows Server 2016/2019/2022
-version: Windows Server 2016-2022; wizard-tekst kan per versie licht verschillen
-difficulty: gemiddeld
-tech: [Active Directory, PowerShell, ACL]
-tags: [delegation of control, delegatie, ou, organizational unit, wachtwoord resetten, helpdesk, least privilege, minimale rechten, acl, Get-Acl, delegate control wizard, security, ad rechten]
-wp: [B1-K2-W1, P2-K1-W1]
-related: [gpo-ontwerp-ou-structuur-richtlijnen, gpo-security-filtering-delegatie, ad-gebruikers-groepen-powershell, ad-tiering-model-admin-hardening, ad-adminsdholder-admincount]
-rights: Domain Admin of eigenaar van de OU om rechten te wijzigen
-status: official
-source: Microsoft Learn - ActiveDirectory module | https://learn.microsoft.com/en-us/powershell/module/activedirectory/ | official | niet live gecontroleerd
----
-## Doel
-
-Met delegatie geef je een groep precies de rechten die nodig zijn op een deel van de directory, bijvoorbeeld de servicedesk het recht om wachtwoorden te resetten op de OU met gebruikers van een vestiging. Zo hoeft niemand lid te zijn van Domain Admins voor routinewerk.
-
-## Wanneer gebruik je dit?
-
-- De servicedesk moet wachtwoorden resetten en accounts ontgrendelen, maar geen groepen of GPO's beheren.
-- Een locatiebeheerder mag gebruikers aanmaken in een eigen OU.
-- Je wilt eerst de huidige delegaties van een OU inzien voor een audit.
-
-## Procedure
-
-1. Maak (indien nodig) een beveiligingsgroep voor de beheerders, bijvoorbeeld `GG-Servicedesk`, en een OU, bijvoorbeeld `OU=Gebruikers,OU=Amsterdam,DC=contoso,DC=local`.
-2. Open Active Directory Users and Computers; zet via Beeld de optie Geavanceerde functies aan als je ook de beveiligingstab wilt zien.
-3. Rechtsklik de OU, kies Delegate Control en kies de groep (geen losse gebruikers).
-4. Kies een taak uit de lijst, zoals Reset user passwords and force password change at next logon, of kies een aangepaste taak.
-5. Rond de wizard af en controleer het resultaat.
-
-Controleer de huidige rechten op de OU (alleen lezen). De ActiveDirectory-module levert de `AD:`-schijf.
-
-```powershell safe
-Import-Module ActiveDirectory
-(Get-Acl -Path 'AD:\OU=Gebruikers,OU=Amsterdam,DC=contoso,DC=local').Access |
-  Where-Object { $_.IdentityReference -like 'CONTOSO\GG-*' } |
-  Select-Object IdentityReference, ActiveDirectoryRights, AccessControlType, IsInherited
-```
-
-Maak de groep aan als die nog niet bestaat.
-
-```powershell change
-New-ADGroup -Name 'GG-Servicedesk' -GroupScope Global -GroupCategory Security -Path 'OU=Groepen,DC=contoso,DC=local' -Description 'Servicedesk: wachtwoord reset Amsterdam'
-```
-
-## Parameters
-
-| Onderdeel | Betekenis |
-| --- | --- |
-| Delegate Control wizard | Schrijft ACE's (rechten) op het OU-object en erft ze door naar onderliggende objecten |
-| Common task | Voorgedefinieerde set rechten, bijvoorbeeld wachtwoord resetten |
-| Custom task | Zelf kiezen: objecttype en per eigenschap lezen of schrijven |
-| `AD:`-schijf | PowerShell-provider om ACL's van AD-objecten te lezen |
-
-## Voorbeeld
-
-De groep `GG-Servicedesk` krijgt op `OU=Gebruikers,OU=Amsterdam` het recht Reset Password. De Get-Acl-opdracht toont dan regels zoals hieronder (voorbeelduitvoer; de exacte rechten hangen af van de gekozen taak).
-
-```text output
-IdentityReference      ActiveDirectoryRights AccessControlType IsInherited
------------------      --------------------- ----------------- -----------
-CONTOSO\GG-Servicedesk ExtendedRight         Allow             False
-CONTOSO\GG-Servicedesk WriteProperty         Allow             False
-```
-
-## Veelvoorkomende fouten
-
-- **Rechten werken niet op beheerdersaccounts.** Accounts in beschermde groepen (Domain Admins e.d.) krijgen via AdminSDHolder andere rechten; delegatie op de OU geldt daar niet.
-- **Delegatie op een gebruiker in plaats van op een groep.** Onbeheersbaar; gebruik altijd een groep.
-- **Overerving uitgeschakeld op een kind-OU.** De rechten komen daar niet aan; controleer `IsInherited` en de geavanceerde beveiligingsinstellingen.
-- **Te brede taak gekozen.** Full Control op de OU geeft ook het recht om objecten te verwijderen.
-
-## Controle achteraf
-
-1. Log in als testlid van `GG-Servicedesk` en reset het wachtwoord van een testgebruiker in de OU.
-2. Probeer hetzelfde buiten de OU: dat moet geweigerd worden.
-3. Leg de delegatie vast in de documentatie (groep, OU, taken).
-
-## Waarschuwingen
-
-> [!WAARSCHUWING] Delegatie wijzigt ACL's in de directory. Ongedaan maken gaat niet met een knop; je moet de ACE's handmatig of per script verwijderen. Test eerst op een test-OU.
-
-> [!TIP] Documenteer elke delegatie en review ze periodiek. Verouderde delegaties zijn een bekende bron van rechtenoverschot.
-
----
 id: ad-offline-domain-join-djoin
 title: Offline domain join met djoin en voorbereide computeraccounts
 category: windows-server
@@ -2749,7 +2659,7 @@ difficulty: gevorderd
 tech: [Active Directory, PowerShell]
 tags: [adminsdholder, sdprop, admincount, beschermde groepen, protected groups, domain admins, overerving uitgeschakeld, delegatie werkt niet, security descriptor propagator, oude beheerders]
 wp: [B1-K2-W1, P2-K1-W1]
-related: [ad-delegation-of-control-ou, ad-tiering-model-admin-hardening, ad-verouderde-accounts-computers-opruimen, ad-account-lockout-diagnose]
+related: [ad-delegation-of-control-ou-rechten, ad-tiering-model-admin-hardening, ad-verouderde-accounts-computers-opruimen, ad-account-lockout-diagnose]
 rights: Lezen: domeingebruiker; wijzigen: Domain Admin
 status: official
 source: Microsoft Learn - Active Directory security groups | https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups | official | niet live gecontroleerd

@@ -332,14 +332,14 @@ id: wsrv-troubleshoot-sfc-dism-component-store
 title: Corrupte systeembestanden en Component Store herstellen met SFC en DISM
 category: windows-server
 subcategory: Troubleshooting
-description: Controleer en herstel beschadigde Windows-systeembestanden en de WinSxS Component Store op Windows Server met DISM en System File Checker.
+description: Controleer en herstel beschadigde Windows-systeembestanden en de WinSxS Component Store op Windows Server en Windows 10/11 met DISM en System File Checker.
 kind: troubleshooting
-platform: Windows Server 2022/2025
+platform: Windows Server 2022/2025, Windows 10/11
 difficulty: beginner
 tech: [Windows Server, DISM, SFC, WinSxS, PowerShell]
 tags: [sfc, dism, winsxs, component store, systeembestanden, restorehealth, scannow, cbs.log, troubleshooting, herstel]
 wp: [P2-K1-W2, P2-K2-W2]
-related: [wsrv-troubleshoot-windows-update-reset-catroot, wsrv-troubleshoot-boot-bcdedit-winre, windows-server-diagnosepad-service-start-niet, windows-server-diagnosepad-disk-vol]
+related: [wsrv-troubleshoot-windows-update-reset-catroot, wsrv-troubleshoot-boot-bcdedit-winre, service-start-niet-diagnosepad, schijf-vol-windows-diagnosepad]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)
@@ -394,6 +394,21 @@ Start zodra DISM zonder fouten is voltooid System File Checker om de actieve sys
 sfc /scannow
 ```
 
+Wil je alleen controleren zonder iets te herstellen, gebruik dan `sfc /verifyonly`:
+
+```cmd safe admin
+sfc /verifyonly
+```
+
+De DISM-stappen hebben ook een PowerShell-variant:
+
+```powershell change admin
+Repair-WindowsImage -Online -ScanHealth
+Repair-WindowsImage -Online -RestoreHealth
+```
+
+Dezelfde volgorde (eerst DISM, dan `sfc`) geldt op Windows 10/11-werkplekken; gebruik daar bij een offline bron de `install.wim` van dezelfde Windows-versie en editie.
+
 ## Voorbeeld
 
 Onderstaande uitvoer op `SRV-FS01.contoso.local` laat een geslaagde DISM-herstelactie gevolgd door `sfc /scannow` zien.
@@ -424,6 +439,8 @@ windir\Logs\CBS\CBS.log.
 - **Fout `0x800f081f` bij `DISM /RestoreHealth`:** Op servers die via WSUS worden bijgewerkt, blokkeert Windows standaard het ophalen van herstelbestanden via Windows Update. Gebruik een gekoppelde ISO met `/Source:WIM:<pad>:index /LimitAccess` van exact dezelfde build/editie.
 - **Verkeerde WIM-index gekozen:** Een Windows Server ISO bevat meestal 4 indexen (Standard Core, Standard Desktop, Datacenter Core, Datacenter Desktop). Controleer altijd eerst met `DISM /Get-WimInfo` welke index overeenkomt met de server.
 - **`sfc /scannow` meldt dat sommige bestanden niet hersteld kunnen worden:** Controleer `C:\Windows\Logs\CBS\CBS.log` op `[SR]`-regels. Vaak lost een herstart gevolgd door een tweede run van `DISM /RestoreHealth` en `sfc /scannow` een vergrendeld bestand alsnog op.
+- **"There is a system repair pending which requires reboot to complete."** Herstart de server of pc en voer `sfc /scannow` daarna opnieuw uit.
+- **`sfc` of DISM halverwege afbreken:** Sluit het venster niet en schakel de machine niet uit tijdens een herstel; dat kan de Component Store verder beschadigen.
 - **Te weinig vrije schijfruimte op `C:`:** DISM heeft tijdelijke werkruimte nodig voor het uitpakken en vergelijken van componenten. Zorg voor minimaal enkele gigabytes vrije ruimte voordat je het herstel start.
 
 ## Controle achteraf
@@ -436,7 +453,7 @@ Select-String -Path "$env:SystemRoot\Logs\CBS\CBS.log" -SimpleMatch "[SR]" |
 DISM /Online /Cleanup-Image /CheckHealth
 ```
 
-`DISM /CheckHealth` moet eindigen met `No component store corruption detected.` en in `CBS.log` mogen na de laatste run geen meldingen zoals `Cannot repair member file` meer voorkomen.
+DISM logt zelf in `C:\Windows\Logs\DISM\dism.log`. Voer tot slot `sfc /verifyonly` opnieuw uit; die hoort te melden dat er geen integriteitsschendingen zijn gevonden. `DISM /CheckHealth` moet eindigen met `No component store corruption detected.` en in `CBS.log` mogen na de laatste run geen meldingen zoals `Cannot repair member file` meer voorkomen.
 ---
 id: wsrv-troubleshoot-pktmon-netwerk-capture
 title: Netwerkverkeer vastleggen en analyseren op Windows Server met pktmon
@@ -670,7 +687,7 @@ difficulty: gevorderd
 tech: [Windows Server, PerfMon, PoolMon, PowerShell, Kernel]
 tags: [geheugenlek, memory leak, non-paged pool, paged pool, poolmon, perfmon, driver, pool tag, ram, troubleshooting]
 wp: [P2-K1-W2, P2-K2-W2]
-related: [server-prestaties-get-counter-perfmon, windows-server-diagnosepad-server-traag, windows-server-sysinternals-suite-gebruik, windows-server-diagnosepad-service-start-niet]
+related: [server-prestaties-get-counter-perfmon, windows-server-diagnosepad-server-traag, windows-server-sysinternals-suite-gebruik, service-start-niet-diagnosepad]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)
@@ -787,7 +804,7 @@ difficulty: gevorderd
 tech: [Windows Server, WinRE, bcdedit, bootrec, bcdboot, UEFI]
 tags: [boot, opstartproblemen, winre, bcdedit, bootrec, bcdboot, uefi, gpt, mbr, troubleshooting]
 wp: [P2-K1-W2, P2-K2-W2]
-related: [wsrv-troubleshoot-sfc-dism-component-store, windows-server-diagnosepad-disk-vol, windows-server-diagnosepad-service-start-niet, wsrv-troubleshoot-windows-update-reset-catroot]
+related: [wsrv-troubleshoot-sfc-dism-component-store, schijf-vol-windows-diagnosepad, service-start-niet-diagnosepad, wsrv-troubleshoot-windows-update-reset-catroot]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)
@@ -908,7 +925,7 @@ difficulty: beginner
 tech: [Windows Server, Windows Update, PowerShell, WSUS, Services]
 tags: [windows update, softwaredistribution, catroot2, wuauserv, bits, cryptsvc, wsus, patchbeheer, troubleshooting, reset]
 wp: [P2-K1-W2, P2-K2-W2]
-related: [wsus-client-reporting-diagnose, wsrv-troubleshoot-sfc-dism-component-store, windows-server-diagnosepad-service-start-niet, windows-server-diagnosepad-disk-vol]
+related: [wsus-client-reporting-diagnose, wsrv-troubleshoot-sfc-dism-component-store, service-start-niet-diagnosepad, schijf-vol-windows-diagnosepad]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)

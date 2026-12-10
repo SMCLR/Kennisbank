@@ -306,6 +306,8 @@ Number FriendlyName          OperationalStatus         Size PartitionStyle
 - **Eenzelfde NTFS-volume tegelijkertijd mounten op twee niet-geclusterde servers:** zonder Failover Clustering (Cluster Shared Volumes) veroorzaakt gelijktijdige schrijftoegang vanaf twee initiators onmiddellijke bestandssysteemcorruptie.
 - **iSCSI over het gewone kantoor-LAN routeren:** pakketverlies of hoge latentie leidt tot SCSI-timeouts (Event ID `129` of `39`) en bevroren applicaties.
 - **Windows Firewall blokkeert TCP `3260`:** wanneer het storage-interfaceprofiel op *Public* blijft staan zonder specifieke inbound regel op de Target Server, mislukt `New-IscsiTargetPortal`.
+- **Initiator ziet het target niet:** De IQN of het IP-adres in `-InitiatorIds` klopt niet. Je kunt ook op IQN filteren (`-InitiatorIds "IQN:iqn.1991-05.com.microsoft:srv-hv01.contoso.local"`); de IQN vind je op de initiator.
+- **Virtuele schijf op het systeemvolume van de target:** Een groeiende `.vhdx` kan `C:` volschrijven; plaats LUN's op een apart datavolume.
 
 ## Controle achteraf
 

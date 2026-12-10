@@ -204,7 +204,7 @@ platform: Microsoft 365 Apps
 difficulty: gemiddeld
 tech: [Excel, OneDrive, SharePoint]
 tags: [excel, coauthoring, vergrendeld]
-related: [onedrive-sync-servicedesk, m365-sharepoint-bestanden-herstellen, email-outlook-problemen-diagnosepad]
+related: [onedrive-sync-servicedesk, servicedesk-sharepoint-prullenbak-tweede-fase-herstel, email-outlook-problemen-diagnosepad]
 status: official
 source: Excel file is locked for editing — Microsoft Support | https://support.microsoft.com/en-gb/excel/excel-file-is-locked-for-editing | official | 2026-12-01
 ---
@@ -280,7 +280,7 @@ platform: SharePoint Online
 difficulty: beginner
 tech: [SharePoint, versiegeschiedenis]
 tags: [sharepoint, versiebeheer, bestand-herstellen]
-related: [m365-sharepoint-bestanden-herstellen, sharepoint-toegang-bestanden, onedrive-sync-servicedesk]
+related: [servicedesk-sharepoint-prullenbak-tweede-fase-herstel, sharepoint-toegang-bestanden, onedrive-sync-servicedesk]
 status: official
 source: Restore a previous version of an item or file in SharePoint — Microsoft Support | https://support.microsoft.com/en-au/sharepoint/documents-and-library/restore-a-previous-version-of-an-item-or-file-in-sharepoint?nochrome=true | official | 2026-12-01
 ---

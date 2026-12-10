@@ -1090,7 +1090,7 @@ difficulty: gevorderd
 tech: [Cisco IOS, STP, BPDU guard, storm control]
 tags: [cisco, loop, layer 2 loop, broadcast storm, spanning tree, stp, portfast, bpdu guard, loop guard, root guard, storm-control, errdisable, mac flapping, switching loop, beveiliging]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [cisco-show-spanning-tree-lezen, cisco-l2-troubleshooting-diagnosepad, cisco-err-disabled-diagnose, cisco-unused-ports-beveiligen, cisco-switch-hardening]
+related: [cisco-show-spanning-tree-lezen, cisco-l2-troubleshooting-diagnosepad, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-unused-ports-beveiligen, cisco-switch-hardening]
 rights: Privileged EXEC; Global configuration voor wijzigingen
 status: practice
 errorcodes: []
@@ -1191,111 +1191,6 @@ show logging
 > [!WAARSCHUWING] `spanning-tree bpduguard enable` zet een poort in err-disabled bij ontvangst van een BPDU. Controleer voor activering dat er geen switch of access point met STP aan de poort hangt.
 
 ---
-id: cisco-err-disabled-diagnose
-title: Cisco poort in err-disabled: oorzaak vinden en herstellen
-category: cisco
-subcategory: Troubleshooting
-description: Wat err-disabled betekent, hoe je de oorzaak uit de logs en show-commando's haalt en hoe je een poort veilig herstelt, inclusief automatisch herstel.
-kind: troubleshooting
-platform: Cisco IOS en IOS XE (Catalyst-switch)
-version: Algemeen; beschikbare oorzaken verschillen per model
-difficulty: gemiddeld
-tech: [Cisco IOS, errdisable, port security, BPDU guard]
-tags: [cisco, err-disabled, errdisable, poort uit, port security violation, bpduguard, psecure-violation, link-flap, udld, errdisable recovery, shutdown, no shutdown, poort herstellen, show interfaces status err-disabled]
-wp: [B1-K1-W1, B1-K2-W2]
-related: [cisco-loopbescherming-stp-storm-control, cisco-port-security-dhcp-snooping-dai, cisco-show-commandos-spiekbrief, cisco-interface-flapping-diagnose]
-rights: Privileged EXEC (enable); Global configuration voor herstel
-status: practice
-errorcodes: []
-source: Cisco Catalyst Layer 2 Configuration Guide (errdisable) | https://www.cisco.com/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Symptoom
-
-Een switchpoort is uit, de LED is uit of oranje en `show interfaces status` toont `err-disabled`. De switch heeft de poort zelf uitgezet omdat een beveiligingsfunctie of foutdetectie iets afwijkends zag.
-
-## Stap 1: bevestig de status
-
-```cisco safe
-show interfaces status err-disabled
-show interfaces status
-```
-
-Voorbeeld (illustratie):
-
-```text output
-Port      Name   Status       Reason               Err-disabled Vlans
-Fa0/7            err-disabled psecure-violation
-```
-
-## Stap 2: bepaal de oorzaak
-
-```cisco safe
-show logging
-show errdisable recovery
-```
-
-De logregel bij het moment van uitschakelen noemt de reden. Veelvoorkomende redenen:
-
-| Reden | Betekenis |
-|---|---|
-| psecure-violation | Port security: te veel of onbekende MAC-adressen |
-| bpduguard | BPDU ontvangen op een PortFast-poort |
-| link-flap | Poort wisselde te vaak tussen up en down |
-| udld | Eenrichtingsverbinding gedetecteerd |
-| loopback | Lus gedetecteerd op de poort |
-
-## Stap 3: neem de oorzaak weg
-
-Herstel de poort **pas nadat** de oorzaak weg is:
-
-- Port security: verwijder het onbekende apparaat of pas de toegestane MAC-adressen aan.
-- BPDU guard: haal de onverwachte switch of het access point weg, of zet PortFast uit als dit een bewuste uplink is.
-- Link-flap: vervang kabel of controleer het aangesloten apparaat.
-
-## Stap 4: poort herstellen
-
-```cisco change admin
-configure terminal
-interface FastEthernet0/7
- shutdown
- no shutdown
-end
-```
-
-Zet de poort eerst uit en dan weer aan: dat is de gebruikelijke manier om `err-disabled` te wissen. Komt de poort direct weer in err-disabled, dan is de oorzaak niet weggenomen.
-
-## Optioneel: automatisch herstel
-
-```cisco change admin
-configure terminal
-errdisable recovery cause bpduguard
-errdisable recovery interval 300
-end
-```
-
-De poort wordt na het interval (hier 300 seconden) automatisch weer ingeschakeld. Is de oorzaak er nog, dan valt de poort weer uit. Gebruik dit niet voor port security op poorten waar een inbreuk echt onderzocht moet worden.
-
-> [!VERIFIEER] De beschikbare `errdisable recovery cause`-opties en het standaardinterval verschillen per platform. Controleer `errdisable recovery cause ?`.
-
-## Controle achteraf
-
-```cisco safe
-show interfaces status
-show interfaces FastEthernet0/7
-show errdisable recovery
-```
-
-De poort moet `connected` zijn. Controleer na enkele minuten opnieuw dat hij niet terugvalt.
-
-## Veelvoorkomende fouten
-
-- Alleen `no shutdown` zonder voorafgaande `shutdown`: dat wist de err-disabled-status niet altijd.
-- De poort herstellen zonder de oorzaak op te lossen.
-- Automatisch herstel aanzetten en daardoor een terugkerende loop of beveiligingsinbreuk niet opmerken.
-- De logging niet bekijken en blind gokken naar de oorzaak.
-
----
 id: cisco-interface-flapping-diagnose
 title: Diagnosepad: Cisco-interface flapt (up en down)
 category: cisco
@@ -1308,7 +1203,7 @@ difficulty: gemiddeld
 tech: [Cisco IOS, Ethernet, SFP]
 tags: [cisco, flapping, link flap, up down, interface resets, carrier transitions, kabel, sfp, glasvezel, optiek, link-flap, linkstatus, show logging, line protocol, instabiele verbinding]
 wp: [B1-K1-W1, B1-K2-W2]
-related: [cisco-err-disabled-diagnose, cisco-duplex-speed-mismatch, cisco-show-interfaces-foutteller, cisco-troubleshooting-osi-methode]
+related: [cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-duplex-speed-mismatch, cisco-show-interfaces-foutteller, cisco-troubleshooting-osi-methode]
 rights: Privileged EXEC (enable)
 status: practice
 errorcodes: []
@@ -1389,102 +1284,6 @@ Laat de interface minstens een kwartier meten. Het aantal `carrier transitions` 
 - De kabel testen op één mooie ping en denken dat het opgelost is.
 - Tijdstippen in logs vergelijken zonder dat de klok klopt.
 - De tegenpartij vergeten (switch, server-NIC, access point).
-
----
-id: cisco-diagnose-ssh-beheer-niet-bereikbaar
-title: Diagnosepad: Cisco-apparaat niet bereikbaar via SSH of Telnet
-category: cisco
-subcategory: Troubleshooting
-description: Stappenplan voor als je een Cisco-router of switch niet via SSH kunt bereiken: IP, vty-lijnen, transport input, login, sleutels en ACL's, met console als vangnet.
-kind: troubleshooting
-platform: Cisco IOS en IOS XE
-version: Algemeen
-difficulty: gemiddeld
-tech: [Cisco IOS, SSH, vty, AAA]
-tags: [cisco, ssh, telnet, vty, beheer, geen toegang, connection refused, connection timed out, transport input ssh, login local, access-class, crypto key generate rsa, ip domain-name, show ip ssh, show line, bereikbaar]
-wp: [B1-K1-W1, B1-K2-W2]
-related: [cisco-ssh-aaa-tacacs-radius-beheer, cisco-acl-vty-access-class, cisco-terminalprogrammas-console, cisco-diagnose-ping-werkt-niet]
-rights: Privileged EXEC; console-toegang als vangnet
-status: practice
-errorcodes: []
-source: Cisco IOS Security Configuration Guide (SSH) | https://www.cisco.com/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Symptoom
-
-SSH of Telnet naar het apparaat lukt niet. Typische meldingen op de client: connection timed out, connection refused, of de inlog wordt geweigerd.
-
-## Stap 1: laag 3
-
-Ping het beheeradres vanaf je laptop. Lukt dat niet, volg het ping-diagnosepad. Bereik het apparaat dan via de console (zie het artikel over console-verbinding) en ga verder met de volgende stappen.
-
-## Stap 2: onderscheid de melding
-
-| Melding | Betekenis |
-|---|---|
-| Connection timed out | Verkeer komt niet aan: route, ACL, firewall |
-| Connection refused | Apparaat bereikbaar, maar geen service of verkeerde `transport input` |
-| Inlog geweigerd | Gebruikersnaam, wachtwoord, AAA of `login`-instelling |
-
-## Stap 3: SSH-service en sleutels
-
-```cisco safe
-show ip ssh
-show running-config | include ip domain|hostname
-```
-
-SSH vereist een hostname, een domeinnaam en een RSA-sleutel. Bij `SSH Disabled` ontbreekt de sleutel of zijn de instellingen incompleet.
-
-```cisco change admin
-configure terminal
-ip domain-name lab.local
-crypto key generate rsa modulus 2048
-ip ssh version 2
-end
-```
-
-> [!LET OP] Het genereren van een nieuwe RSA-sleutel vervangt een bestaande sleutel. Clients zien daarna een gewijzigde hostsleutel en vragen om bevestiging. Doe dit niet zonder reden op een werkend productieapparaat.
-
-## Stap 4: vty-lijnen
-
-```cisco safe
-show running-config | section line vty
-show line vty 0 15
-show users
-```
-
-Controleer:
-
-- `transport input ssh` (of `telnet ssh`): met `none` of `telnet` terwijl je SSH gebruikt krijg je een melding dat de verbinding is geweigerd.
-- `login local` of AAA, met een bestaande gebruiker (`username ... secret ...`).
-- `access-class` op de vty-lijnen: een ACL kan je bronadres blokkeren.
-- Alle vty-lijnen kunnen bezet zijn: `show users` toont actieve sessies.
-
-## Stap 5: ACL's en bronadres
-
-```cisco safe
-show access-lists
-show ip interface GigabitEthernet0/0
-```
-
-Controleer of het beheeradres vanaf je netwerk bereikbaar is en niet door een interface-ACL wordt gefilterd.
-
-## Stap 6: authenticatie
-
-Is AAA ingesteld (TACACS+ of RADIUS), dan kan de server onbereikbaar zijn. Controleer of er een lokale terugvaloptie is geconfigureerd en test die via de console.
-
-## Controle achteraf
-
-Maak een nieuwe SSH-sessie vanaf een tweede venster terwijl je de console-sessie open houdt.
-
-## Veelvoorkomende fouten
-
-- `transport input` op `none` of alleen `telnet` laten staan.
-- Domeinnaam of hostname vergeten, waardoor sleutelgeneratie niet kan.
-- Een `access-class` die alleen het oude beheernetwerk toestaat.
-- Wijziging doorvoeren en de console-sessie sluiten voordat je de nieuwe toegang hebt getest.
-
-> [!WAARSCHUWING] Houd tijdens het wijzigen van vty-instellingen altijd een tweede sessie (bij voorkeur console) open, zodat je jezelf niet buitensluit.
 
 ---
 id: cisco-show-tech-support-gebruiken
@@ -2389,7 +2188,7 @@ difficulty: gemiddeld
 tech: [Cisco IOS, Port Security]
 tags: [cisco, lab, labopdracht, ccna, port security, sticky, violation, shutdown, restrict, protect, err-disabled, show port-security, sjabloon, switchbeveiliging]
 wp: [B1-K2-W1, P2-K2-W1]
-related: [cisco-port-security-dhcp-snooping-dai, cisco-err-disabled-diagnose, cisco-unused-ports-beveiligen, cisco-switch-hardening]
+related: [cisco-port-security-dhcp-snooping-dai, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-unused-ports-beveiligen, cisco-switch-hardening]
 rights: Privileged EXEC en Global configuration
 status: practice
 errorcodes: []
@@ -2901,7 +2700,7 @@ difficulty: beginner
 tech: [Cisco IOS, Ethernet]
 tags: [cisco, interface status, up up, up down, down down, administratively down, line protocol, show ip interface brief, show interfaces, no shutdown, shutdown, laag 1, laag 2, link, carrier]
 wp: [B1-K1-W1, B1-K2-W2]
-related: [cisco-show-commandos-spiekbrief, cisco-show-interfaces-foutteller, cisco-interface-flapping-diagnose, cisco-err-disabled-diagnose]
+related: [cisco-show-commandos-spiekbrief, cisco-show-interfaces-foutteller, cisco-interface-flapping-diagnose, cisco-ios-errdisable-recovery-oorzaken-herstel]
 rights: User EXEC of Privileged EXEC
 status: practice
 errorcodes: []

@@ -216,7 +216,7 @@ difficulty: gemiddeld
 tech: [Windows, PowerShell, Event Log, Get-WinEvent]
 tags: [get-winevent, filterhashtable, powershell, event-viewer, logboeken, event-id, troubleshooting, security-log, system-log, client-diagnose, monitoring]
 wp: [B1-K2-W2, B1-K2-W1]
-related: [event-viewer-get-winevent-wevtutil, services-processen-beheren, sfc-dism-systeembestanden-herstellen, windows-opstartproblemen-bcdedit-winre]
+related: [event-viewer-get-winevent-wevtutil, services-processen-beheren, wsrv-troubleshoot-sfc-dism-component-store, windows-opstartproblemen-bcdedit-winre]
 status: general
 errorcodes: []
 source: Microsoft Learn Get-WinEvent | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent | unverified | niet live gecontroleerd (2026-12)

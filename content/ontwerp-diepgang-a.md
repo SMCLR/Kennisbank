@@ -204,90 +204,6 @@ Niet-functionele eisen (NFR) beschrijven hoe goed een systeem iets moet doen: sn
 
 
 ---
-id: functioneel-ontwerp-technisch-ontwerp-fo-to
-title: Functioneel ontwerp (FO) en technisch ontwerp (TO), verschil en sjablonen
-category: ontwerp
-subcategory: Ontwerpdocumenten
-description: Wat het functioneel ontwerp en het technisch ontwerp van elkaar onderscheidt, wat erin hoort, hoe ze zich verhouden tot het PvE en een inhoudsopgave voor beide documenten.
-kind: template
-platform: Platformonafhankelijk
-difficulty: gemiddeld
-tech: [Documentatie, Architectuur]
-tags: [functioneel ontwerp, technisch ontwerp, fo, to, ontwerpdocument, design document, hld, lld, high level design, low level design, sjabloon, template, ontwerp oplevering]
-wp: [P2-K1-W1, P2-K1-W2]
-related: [programma-van-eisen-sjabloon, logisch-versus-fysiek-ontwerp, architectuur-besluitregistratie-adr, opleverdocument-sjabloon, ontwerpreview-checklist-it]
-status: general
-source: Eigen werkwijze, algemeen gangbare documentstructuur | https://www.opengroup.org/togaf | unverified | niet live gecontroleerd
----
-## Doel
-
-Het functioneel ontwerp (FO) beschrijft wat de oplossing doet voor de gebruiker en de organisatie. Het technisch ontwerp (TO) beschrijft hoe dat technisch is ingericht. Wie ze scheidt, kan de opdrachtgever laten tekenen op het FO en de beheerder laten bouwen en beheren vanuit het TO.
-
-## Wanneer gebruik je dit?
-
-- Bij een project waar opdrachtgever en uitvoerder verschillende mensen zijn.
-- Voor een omgeving die later door een ander team beheerd wordt.
-- Bij een leverancier die moet bouwen op basis van jouw ontwerp.
-
-## Verschil in een oogopslag
-
-| Aspect | Functioneel ontwerp | Technisch ontwerp |
-|---|---|---|
-| Vraag | Wat en voor wie? | Hoe en waarmee? |
-| Lezer | Opdrachtgever, key users, projectleider | Beheerders, bouwers, security |
-| Inhoud | Processen, functies, eisen, rollen, rapportages | Servers, netwerk, IP-plan, versies, instellingen |
-| Taal | Gewone bedrijfstaal | Technische termen en waarden |
-| Wordt getest met | Acceptatietest (UAT) | Technische oplevertest en controles |
-
-In de praktijk heet het FO vaak ook "high level design" (HLD) en het TO "low level design" (LLD); de grens verschilt per organisatie, dus spreek de definitie af.
-
-## Inhoud FO (voorbeeld)
-
-```text
-1. Doel, scope en uitgangspunten
-2. Verwijzing naar PvE (eisen en prioriteiten)
-3. Functionele beschrijving per dienst (bijv. bestandsdeling, afdrukken, e-mail)
-4. Gebruikersgroepen en rollen
-5. Beschikbaarheid, herstel en beveiliging in bedrijfstermen
-6. Beheer en support (wie doet wat)
-7. Openstaande punten en risico's
-```
-
-## Inhoud TO (voorbeeld)
-
-```text
-1. Architectuuroverzicht (diagram, zie architectuurdiagram-conventies)
-2. Servers en virtuele machines (naam, rol, CPU, RAM, schijf, OS-versie)
-3. Netwerk (VLAN's, IP-plan, firewallregels, DNS, DHCP)
-4. Identiteit en toegang (AD, groepen, GPO's)
-5. Opslag en back-up (RAID, schijfindeling, schema, retentie)
-6. Beveiliging (hardening, logging, patchbeleid)
-7. Monitoring en alarmering
-8. Installatie- en configuratiestappen of verwijzing naar scripts
-9. Testresultaten en opleverchecklist
-10. Ontwerpbeslissingen (ADR-lijst)
-```
-
-## Werkwijze
-
-1. Eerst PvE accorderen, dan FO, dan TO. Een TO schrijven zonder geaccordeerd FO leidt tot herwerk.
-2. Verwijs vanuit elk TO-onderdeel naar het FO-onderdeel of de eis die het dient (traceerbaarheid).
-3. Zet keuzes met alternatieven in een ADR en verwijs ernaar.
-4. Houd getallen en namen op een plek (bijvoorbeeld het IP-plan) en verwijs ernaar; dubbele bronnen lopen uit de pas.
-
-## Veelvoorkomende fouten
-
-- FO vol technische details of TO vol bedrijfsverhaal.
-- TO verouderd na de bouw; werk het bij tot "as built".
-- Geen versie en datum op het document.
-
-## Controle achteraf
-
-- Elke Must-eis uit het PvE is terug te vinden in FO en TO.
-- Het TO volstaat om de omgeving door een ander te laten herbouwen.
-
-
----
 id: logisch-versus-fysiek-ontwerp
 title: Logisch versus fysiek ontwerp onderscheiden en uitwerken
 category: ontwerp
@@ -299,7 +215,7 @@ difficulty: gemiddeld
 tech: [Architectuur, Netwerk]
 tags: [logisch ontwerp, fysiek ontwerp, logical design, physical design, abstractielagen, topologie, logical topology, physical topology, architectuur, ontwerp lagen, conceptueel ontwerp]
 wp: [P2-K1-W1, P2-K1-W2]
-related: [functioneel-ontwerp-technisch-ontwerp-fo-to, netwerkdiagram-tekenen-conventies, architectuurdiagram-conventies-c4-lagen]
+related: [functioneel-vs-technisch-ontwerp-opstellen, netwerkdiagram-tekenen-conventies, architectuurdiagram-conventies-c4-lagen]
 status: general
 source: Eigen werkwijze, algemeen gangbare ontwerplagen | https://www.opengroup.org/togaf | unverified | niet live gecontroleerd
 ---
@@ -555,7 +471,7 @@ difficulty: gemiddeld
 tech: [Architectuur, Draw.io, Documentatie]
 tags: [architectuurdiagram, c4 model, c4, systeemcontext, container diagram, component diagram, diagram conventies, draw.io, visio, legenda, lagenmodel, architecture diagram, notatie]
 wp: [P2-K1-W1, P2-K1-W2]
-related: [netwerkdiagram-tekenen-conventies, logisch-versus-fysiek-ontwerp, functioneel-ontwerp-technisch-ontwerp-fo-to, service-afhankelijkhedenkaart]
+related: [netwerkdiagram-tekenen-conventies, logisch-versus-fysiek-ontwerp, functioneel-vs-technisch-ontwerp-opstellen, service-afhankelijkhedenkaart]
 status: general
 source: C4 model | https://c4model.com | unverified | niet live gecontroleerd
 ---
@@ -1227,7 +1143,7 @@ difficulty: gemiddeld
 tech: [UPS, Stroom, Fysieke infra]
 tags: [ups, dimensioneren, vermogen, watt, va, arbeidsfactor, power factor, overbrugging, runtime, accu, shutdown, nut, upsc, groeimarge, noodstroom, stroomuitval, belasting, rekenvoorbeeld]
 wp: [P2-K1-W1, P2-K1-W2]
-related: [rack-layout-ontwerp-serverruimte, koeling-serverruimte-basis, high-availability-beschikbaarheid-sla-rekenen, spof-analyse-redundantiepatronen]
+related: [rack-layout-ontwerp-serverruimte, koeling-serverruimte-basis, high-availability-beschikbaarheid-sla-rekenen, single-point-of-failure-spof-analyse]
 status: practice
 source: Network UPS Tools (NUT) | https://networkupstools.org | unverified | niet live gecontroleerd
 ---
@@ -1382,89 +1298,6 @@ Zet bij voorkeur een temperatuursensor met alarm in de ruimte, gekoppeld aan mon
 - De inlaattemperatuur blijft binnen de specificatie op de warmste dag.
 - Een alarm bij overschrijding gaat af naar de beheerders.
 - De koelcapaciteit is groter dan de warmtelast plus marge.
-
----
-id: spof-analyse-redundantiepatronen
-title: Single point of failure (SPOF) analyse en redundantiepatronen
-category: ontwerp
-subcategory: Continuiteit
-description: Een SPOF-analyse uitvoeren per laag van de omgeving, de gangbare redundantiepatronen (N+1, 2N, active-active, active-passive) kiezen en de restrisico's vastleggen.
-kind: procedure
-platform: Platformonafhankelijk
-difficulty: gemiddeld
-tech: [Redundantie, Architectuur]
-tags: [spof, single point of failure, redundantie, n+1, 2n, active-active, active-passive, failover, beschikbaarheid, ontwerpreview, keten, afhankelijkheden, risicoanalyse, redundancy, resilience]
-wp: [P2-K1-W1, P2-K1-W2]
-related: [high-availability-beschikbaarheid-sla-rekenen, service-afhankelijkhedenkaart, technische-risicoanalyse, fhrp-hsrp-vrrp-gateway-redundantie, failover-clustering-concept-quorum]
-status: general
-source: Eigen werkwijze, algemeen gangbare betrouwbaarheidsanalyse | https://www.iso.org | unverified | niet live gecontroleerd
----
-## Doel
-
-Een single point of failure is een onderdeel waarvan de uitval de hele dienst stilzet. Een SPOF-analyse zoekt die onderdelen op en maakt bewust een keuze: dubbel uitvoeren of het risico accepteren.
-
-## Wanneer gebruik je dit?
-
-- In elk ontwerp waar beschikbaarheid een eis is.
-- Bij een ontwerpreview of na een storing.
-- Bij het vergelijken van varianten met en zonder redundantie.
-
-## Procedure
-
-1. Teken de keten van de dienst, van gebruiker tot gegevens (zie de afhankelijkhedenkaart).
-2. Loop elke laag langs en vraag: "Wat gebeurt er als dit uitvalt?"
-3. Noteer per onderdeel: enkelvoudig of dubbel, impact bij uitval, herstelmethode en -tijd.
-4. Markeer de SPOF's en kies per SPOF: redundantie, snelle vervanging (reserveonderdeel, garantie) of accepteren.
-5. Bereken de beschikbaarheid van de keten (serieschakeling vermenigvuldigt, zie het HA-artikel).
-6. Leg de restrisico's vast met een eigenaar.
-
-## Lagen om langs te lopen
-
-| Laag | Voorbeelden van SPOF's |
-|---|---|
-| Voeding | Een stopcontactgroep, een UPS, een PDU, een voedingsmodule |
-| Koeling | Een airco |
-| Netwerk | Een switch, een uplink, een firewall, een router, een internetlijn |
-| Server | Een hypervisorhost, een voeding, een netwerkkaart |
-| Opslag | Een controller, een schijf (RAID), een SAN |
-| Dienst | Een domeincontroller, een DHCP-server, een DNS-server, een certificaatautoriteit |
-| Gegevens | Een back-up op dezelfde opslag, geen externe kopie |
-| Mensen en proces | Een beheerder met kennis, een enkel account met rechten, een onbekende procedure |
-
-## Redundantiepatronen
-
-| Patroon | Betekenis | Voorbeeld |
-|---|---|---|
-| N+1 | Een extra eenheid boven wat nodig is | Hypervisorcluster met een host reserve |
-| 2N | Volledig dubbel, elk pad draagt alles | Twee voedingspaden A en B |
-| Active-active | Beide delen werken tegelijk | Twee webservers achter een load balancer |
-| Active-passive | Een werkt, de ander wacht | Twee firewalls met failover |
-| Koud reserveonderdeel | Onderdeel op de plank | Een reserveswitch |
-
-> [!INFO] Redundantie die niet getest wordt, is een aanname. Plan een failovertest en leg de uitslag vast.
-
-## Voorbeeld
-
-| Onderdeel | Enkelvoudig? | Impact | Maatregel |
-|---|---|---|---|
-| Internetlijn | Ja | Geen toegang tot cloud | 4G-backuplijn |
-| Firewall | Ja | Alles uit | Tweede firewall in HA-paar |
-| Domeincontroller | Nee (2 stuks) | Geen | Geen |
-| Back-up | Zelfde NAS | Verlies bij brand | Kopie extern |
-| Beheerder | 1 persoon | Kennisverlies | Handleiding en tweede beheerder |
-
-## Veelvoorkomende fouten
-
-- Alleen hardware bekijken en mensen of processen vergeten.
-- Twee onderdelen die dezelfde afhankelijkheid delen (twee servers op een voeding).
-- Failover niet getest.
-- Redundantie toevoegen waar de kosten niet in verhouding staan tot de impact.
-
-## Controle achteraf
-
-- Elke SPOF heeft een besluit: dubbel, vervangbaar of geaccepteerd.
-- De beschikbaarheid van de keten is herberekend.
-- Een failovertest is gepland of uitgevoerd.
 
 ---
 id: server-sizing-rekenvoorbeeld-cpu-ram-disk
@@ -1659,7 +1492,7 @@ difficulty: gevorderd
 tech: [Virtualisatie, Cluster, PowerShell]
 tags: [cluster, virtualisatie, n+1, hosts, ha, drs, live migration, vmotion, quorum, gedeelde opslag, vsan, csv, hypervisor, cluster ontwerp, failover cluster, powercli, get-cluster, get-clusternode, capaciteit]
 wp: [P2-K1-W1, P2-K1-W2]
-related: [vsphere-ha-admission-control-capaciteit, failover-clustering-concept-quorum, hyperv-replica-live-migration-cluster, server-sizing-rekenvoorbeeld-cpu-ram-disk, spof-analyse-redundantiepatronen]
+related: [vsphere-ha-admission-control-capaciteit, failover-clustering-concept-quorum, hyperv-replica-live-migration-cluster, server-sizing-rekenvoorbeeld-cpu-ram-disk, single-point-of-failure-spof-analyse]
 status: practice
 source: Microsoft Learn - Failover Clustering | https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview | official | niet live gecontroleerd
 ---
@@ -2099,7 +1932,7 @@ difficulty: gemiddeld
 tech: [Review, Architectuur]
 tags: [ontwerpreview, checklist, review, ontwerp toetsen, design review, kwaliteitscontrole, peer review, bevindingen, volledigheid, beveiliging, beheerbaarheid, uitvoerbaarheid, oplevering ontwerp]
 wp: [P2-K1-W1, P2-K1-W3]
-related: [architectuurreview-proces-ontwerpen, functioneel-ontwerp-technisch-ontwerp-fo-to, spof-analyse-redundantiepatronen, operational-readiness-acceptatie, acceptatietest-uat-fat-sat-checklist]
+related: [architectuurreview-proces-ontwerpen, functioneel-vs-technisch-ontwerp-opstellen, single-point-of-failure-spof-analyse, operational-readiness-acceptatie, acceptatietest-uat-fat-sat-checklist]
 status: general
 source: Eigen werkwijze, algemeen gangbare reviewchecklist | https://www.iso.org | unverified | niet live gecontroleerd
 ---

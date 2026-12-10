@@ -343,6 +343,7 @@ Zoek altijd eerst de exacte reden op voordat je een poort herstart. Zonder het o
 | `storm-control` | Broadcast-, multicast- of unicast-drempel overschreden | Zoek naar netwerklus of defecte NIC |
 | `link-flap` | Poort ging herhaaldelijk kort achter elkaar up en down | Test patchkabel, wandcontactdoos en netwerkkaart |
 | `udld` | Unidirectional link gedetecteerd (meestal glasvezel) | Controleer RX/TX-vezels en SFP-transceivers |
+| `loopback` | Lus gedetecteerd op de poort (keepalive komt terug) | Zoek de lus in patching of een aangesloten apparaat |
 
 ## Onderzoeken, handmatig herstellen en automatisch herstel
 

@@ -178,6 +178,8 @@ Hoewel `j.devries` via `DL_Projecten_RW` NTFS-`Modify` (`M`) heeft, blokkeert he
 - **Groepen direct rechten geven in plaats van AGDLP**: Losse gebruikersaccounts op NTFS-ACL's maken beheer onoverzichtelijk en foutgevoelig bij functiewisselingen.
 - **Onnodig `Deny` inzetten**: `Deny` veroorzaakt lastig te debuggen blokkades wanneer een gebruiker lid is van meerdere groepen; het weglaten van `Allow` is vrijwel altijd beter.
 - **Vergeten dat lokaal inloggen SMB omzeilt**: Een gebruiker met RDP-toegang tot de server krijgt lokaal alleen te maken met NTFS-rechten en niet met share-beperkingen.
+- **Groepslidmaatschap net gewijzigd**: Het toegangstoken van de gebruiker bevat de nieuwe groep pas na opnieuw aanmelden (of opnieuw verbinden met de share).
+- **Share wijst naar een andere map dan je denkt**: Controleer het pad met `Get-SmbShare -Name Projecten | Select-Object Path` voordat je NTFS-rechten gaat aanpassen. Met `Get-SmbSession` en `Get-SmbOpenFile` zie je wie verbonden is en welke bestanden open staan.
 
 ## Controle achteraf
 

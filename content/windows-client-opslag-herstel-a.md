@@ -192,7 +192,7 @@ difficulty: beginner
 tech: [Windows, Storage Sense, GPO, Intune, PowerShell]
 tags: [storage sense, opslaginzicht, schijfopruiming, gebruikersprofielen, temp, profiel verwijderen, win32_userprofile, c-schijf vol, gpo, onedrive]
 wp: [B1-K1-W2, B1-K2-W1]
-related: [windows-schijfbeheer-diskmgmt-stationsletters, gpupdate-gpresult, sfc-dism-systeembestanden-herstellen, windows-vss-vorige-versies-schaduwkopieen-client]
+related: [windows-schijfbeheer-diskmgmt-stationsletters, gpupdate-gpresult, wsrv-troubleshoot-sfc-dism-component-store, windows-vss-vorige-versies-schaduwkopieen-client]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Manage drive space with Storage Sense | https://learn.microsoft.com/en-us/windows/client-management/manage-drive-space-with-storage-sense | unverified | niet live gecontroleerd (2026-12)
@@ -281,7 +281,7 @@ difficulty: gemiddeld
 tech: [Windows, WinRE, reagentc, BitLocker, Opdrachtprompt]
 tags: [winre, herstelomgeving, opstartherstel, startup repair, reagentc, opdrachtprompt, herstelpartitie, bitlocker, srttrail, boot]
 wp: [B1-K3-W1, B1-K3-W2]
-related: [windows-opstartproblemen-bcdedit-winre, sfc-dism-systeembestanden-herstellen, windows-bitlocker-schijfversleuteling, windows-driver-verifier-bsod-onderzoek-risicos]
+related: [windows-opstartproblemen-bcdedit-winre, wsrv-troubleshoot-sfc-dism-component-store, windows-bitlocker-schijfversleuteling, windows-driver-verifier-bsod-onderzoek-risicos]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Windows Recovery Environment (Windows RE) | https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference | unverified | niet live gecontroleerd (2026-12)
@@ -377,7 +377,7 @@ difficulty: gevorderd
 tech: [Windows, Driver Verifier, BSOD, Minidump, WinRE]
 tags: [driver verifier, verifier, bsod, blauw scherm, stopcode, stuurprogramma, kernel, minidump, bootloop, veilige modus, crashdump]
 wp: [B1-K3-W1, B1-K3-W2]
-related: [windows-winre-opstartherstel-opdrachtprompt, event-viewer-get-winevent-wevtutil, services-processen-beheren, sfc-dism-systeembestanden-herstellen]
+related: [windows-winre-opstartherstel-opdrachtprompt, event-viewer-get-winevent-wevtutil, services-processen-beheren, wsrv-troubleshoot-sfc-dism-component-store]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Driver Verifier | https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/driver-verifier | unverified | niet live gecontroleerd (2026-12)

@@ -1801,88 +1801,6 @@ Je zou `enable secret 5`, `8` of `9` moeten zien en geen `enable password` meer.
 Gebruik lange wachtwoorden (minstens 12 tekens, liefst een zin) en een wachtwoordmanager. Gebruik AAA met individuele accounts, zodat je kunt zien wie wat deed. Haal geheimen uit configuraties voor je ze deelt.
 
 ---
-id: cisco-banners-login-motd-exec
-title: Cisco banners: login, motd en exec
-category: cisco
-subcategory: Beveiliging
-description: Waarschuwingsbanners op Cisco IOS instellen met banner login, banner motd en banner exec: de delimiter, de volgorde van weergave, wat je er wel en niet in zet en hoe je controleert.
-kind: procedure
-platform: Cisco IOS en IOS XE (router en switch)
-version: IOS 15.x en IOS XE
-difficulty: beginner
-tech: [Cisco IOS, banner]
-tags: [banner, banner login, banner motd, banner exec, banner incoming, delimiter, waarschuwingsbanner, legal notice, autorisatie, toegang, welkomstbericht, ssh banner, cisco, melding bij inloggen]
-wp: [B1-K2-W1, P2-K2-W1]
-related: [cisco-device-hardening-checklist, cisco-line-vty-console-beveiligen, cisco-switch-hardening]
-rights: Privileged EXEC (enable); configuratiemodus voor wijzigingen
-status: practice
-errorcodes: []
-source: Cisco IOS Configuration Fundamentals Command Reference (banner) | https://www.cisco.com/ | unverified | niet live gecontroleerd; syntaxis per platform en IOS-versie controleren
----
-
-## Doel
-
-Een banner is een tekst die verschijnt als iemand verbinding maakt of inlogt. Het doel is een duidelijke waarschuwing: het apparaat is alleen voor geautoriseerd gebruik en activiteit kan worden gelogd. Een banner met een vriendelijke begroeting ("Welkom") is juist ongewenst: dat kan iemand later aanvoeren als uitnodiging.
-
-## De soorten banners
-
-| Banner | Wanneer getoond | Gebruik |
-|---|---|---|
-| `banner motd` | bij het starten van een verbinding, vóór de login | berichten aan alle gebruikers (onderhoud) en de waarschuwing |
-| `banner login` | na motd, vóór de gebruikersnaam/wachtwoord-vraag | juridische waarschuwing |
-| `banner exec` | na een geslaagde login | informatie voor ingelogde gebruikers |
-| `banner incoming` | bij omgekeerde Telnet-verbindingen | zelden nodig |
-
-## De delimiter
-
-De tekst staat tussen twee delimitertekens: een teken dat niet in de tekst zelf voorkomt, zoals `^C` of `#`. Je typt het teken, de tekst, en hetzelfde teken nogmaals.
-
-```cisco change admin
-banner login #
-LET OP: alleen voor geautoriseerd gebruik.
-Toegang en activiteit kunnen worden vastgelegd.
-Bent u niet geautoriseerd, verbreek dan nu de verbinding.
-#
-```
-
-Op een regel invoer in de CLI werkt ook een korte vorm:
-
-```cisco change admin
-banner motd # Onderhoudsvenster zondag 02:00-04:00 #
-```
-
-## Wat je wel en niet opneemt
-
-- Wel: dat toegang alleen voor geautoriseerde personen is, dat gebruik kan worden gelogd.
-- Niet: de naam van het bedrijf, apparaattype, softwareversie of beheerdetails; dat helpt een aanvaller. Het advies van je organisatie en juridische afdeling gaat voor op deze tekst.
-- Geen woorden als "welkom".
-
-> [!INFO] De exacte tekst van een juridische banner hoort bij het beleid van je organisatie. Dit artikel geeft de techniek, geen juridisch advies.
-
-## Controle achteraf
-
-```cisco safe
-show running-config | section banner
-```
-
-Zet vervolgens een nieuwe verbinding op, bijvoorbeeld met `ssh beheer@192.168.99.1`. Je moet de banner zien voor de wachtwoordvraag. Bij SSH wordt `banner login` meestal getoond na de gebruikersnaam of vóór de wachtwoordvraag, afhankelijk van versie en client; controleer dat in je eigen situatie.
-
-## Banner verwijderen
-
-```cisco change admin
-no banner motd
-no banner login
-no banner exec
-```
-
-## Veelvoorkomende fouten
-
-- De delimiter komt in de tekst voor: de banner stopt te vroeg en de rest wordt als commando's geïnterpreteerd. Kies een teken dat je niet in de tekst gebruikt.
-- De banner verschijnt niet via SSH: controleer of je `banner login` of `banner motd` hebt gezet; sommige clients tonen een SSH-banner pas op een ander moment.
-- Een lange banner met veel regels wordt afgekapt: er is een maximumlengte per platform.
-- Per ongeluk een commando in de banner: bij plakken vanuit een tekstbestand kan het delimiterteken verloren gaan.
-
----
 id: cisco-device-hardening-checklist
 title: Cisco device hardening: checklist voor routers en switches
 category: cisco
@@ -1895,7 +1813,7 @@ difficulty: gevorderd
 tech: [Cisco IOS, hardening]
 tags: [hardening, checklist, beveiliging, device hardening, no ip http server, no ip source-route, no ip domain-lookup, no cdp run, service password-encryption, login block-for, exec-timeout, shutdown ongebruikte poorten, best practice, baseline, audit, cisco, security baseline, cis benchmark]
 wp: [B1-K2-W2, P2-K2-W1]
-related: [cisco-switch-hardening, cisco-unused-ports-beveiligen, cisco-line-vty-console-beveiligen, cisco-ssh-inschakelen-stap-voor-stap, cisco-enable-secret-type7-wachtwoorden, cisco-snmp-v2c-v3-basis-waarschuwingen, cisco-syslog-severity-logging-host, cisco-ntp-configuratie-authenticatie, cisco-banners-login-motd-exec]
+related: [cisco-switch-hardening, cisco-unused-ports-beveiligen, cisco-line-vty-console-beveiligen, cisco-ssh-inschakelen-stap-voor-stap, cisco-enable-secret-type7-wachtwoorden, cisco-snmp-v2c-v3-basis-waarschuwingen, cisco-syslog-severity-logging-host, cisco-ntp-configuratie-authenticatie, cisco-ios-banner-motd-login-exec-beheren]
 rights: Privileged EXEC (enable); configuratiemodus voor wijzigingen
 status: practice
 errorcodes: []
@@ -3576,6 +3494,9 @@ ssh-keygen -R 192.168.99.1
 - Een `access-class` laat de client niet toe.
 - `transport input` bevat geen `ssh` (bijvoorbeeld `transport input none`).
 - Een tijdelijke blokkade door `login block-for` na mislukte pogingen (je kunt de verbinding enige tijd niet opzetten).
+- De AAA-server (TACACS+ of RADIUS) is onbereikbaar en er is geen lokale terugvaloptie (`aaa authentication login default group tacacs+ local`).
+- Alle vty-lijnen zijn bezet; `show users` toont de actieve sessies.
+- Telnet staat nog als enige `transport input`, of je verbindt met Telnet terwijl alleen SSH is toegestaan.
 
 ## Controle achteraf
 
@@ -3718,7 +3639,7 @@ difficulty: gevorderd
 tech: [Cisco IOS, hardening]
 tags: [hardening, sjabloon, template, baseline, basisconfiguratie, beveiliging, ssh, login block-for, exec-timeout, no ip http server, logging, ntp, snmp, banner, standaardconfiguratie, nieuw apparaat, uitrol, cisco]
 wp: [B1-K2-W1, P2-K2-W1]
-related: [cisco-device-hardening-checklist, cisco-ssh-inschakelen-stap-voor-stap, cisco-line-vty-console-beveiligen, cisco-enable-secret-type7-wachtwoorden, cisco-syslog-severity-logging-host, cisco-ntp-configuratie-authenticatie, cisco-banners-login-motd-exec]
+related: [cisco-device-hardening-checklist, cisco-ssh-inschakelen-stap-voor-stap, cisco-line-vty-console-beveiligen, cisco-enable-secret-type7-wachtwoorden, cisco-syslog-severity-logging-host, cisco-ntp-configuratie-authenticatie, cisco-ios-banner-motd-login-exec-beheren]
 rights: Privileged EXEC (enable); console-toegang aanbevolen
 status: practice
 errorcodes: []

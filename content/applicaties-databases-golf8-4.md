@@ -1,102 +1,4 @@
 ---
-id: applicatie-nginx-rate-limiting-limit-req
-title: Nginx rate limiting configureren met limit_req
-category: applicaties-databases
-subcategory: Webservers
-description: Beperk het aantal HTTP-verzoeken per client in Nginx met limit_req_zone en limit_req om overbelasting en brute-force-aanvallen af te remmen.
-kind: procedure
-platform: Linux / Platformonafhankelijk
-difficulty: gemiddeld
-tech: [Nginx, HTTP, Linux]
-tags: [nginx, rate limiting, limit_req, limit_req_zone, burst, nodelay, http 429, http 503, brute force, webserver, reverse proxy, beveiliging]
-wp: [B1-K3-W1, B1-K3-W2]
-related: [linux-webserver-apache-nginx, reverse-proxy-load-balancing-concept, http-statuscodes-rest, applicatie-logs-onderhoud-updates]
-status: practice
-errorcodes: []
-source: "Nginx Documentation | https://nginx.org/en/docs/ | unverified | niet live gecontroleerd (2026-12)"
----
-## Doel
-
-Met de module `ngx_http_limit_req_module` begrens je in Nginx hoeveel verzoeken een client per seconde of minuut mag sturen. Dit beschermt login-eindpunten, zoekfuncties en backend-API's tegen brute-force-pogingen, verkeerd geconfigureerde scripts en plotselinge piekbelasting.
-
-## Werking van het leaky-bucket-model
-
-Nginx past het *leaky-bucket*-principe toe: binnenkomende verzoeken worden op een vast tempo doorgelaten (`rate`). Komen er kortstondig meer verzoeken binnen dan de ingestelde limiet, dan vangt een wachtrij (`burst`) de piek op. Raakt de wachtrij vol, dan weigert Nginx extra verzoeken direct met statuscode `429` of `503`.
-
-| Directive / parameter | Context | Functie |
-| --- | --- | --- |
-| `limit_req_zone` | `http` | Definieert de gedeelde geheugenzone, sleutel (bijv. `$binary_remote_addr`) en het toegestane tempo (`rate`). |
-| `limit_req` | `http`, `server`, `location` | Koppelt een gedefinieerde zone aan een specifiek pad of hele virtuele host. |
-| `burst=N` | parameter bij `limit_req` | Bepaalt hoeveel extra verzoeken tijdelijk in de wachtrij mogen wachten. |
-| `nodelay` | parameter bij `limit_req` | Verwerkt verzoeken binnen de `burst`-limiet zonder kunstmatige vertraging, maar blijft nieuwe pieken blokkeren. |
-| `limit_req_status` | `http`, `server`, `location` | Stelt de HTTP-statuscode bij afwijzing in (standaard `503`; aanbevolen `429` voor API's en logins). |
-
-## Configuratie instellen
-
-Definieer eerst de geheugenzone in `/etc/nginx/nginx.conf` binnen het `http`-blok. Met `10m` opslagruimte kan Nginx ongeveer 160.000 unieke IPv4-adressen tegelijk bijhouden. Pas de limiet daarna toe in de gewenste `location` van het site-configuratiebestand.
-
-```ini change
-# In /etc/nginx/nginx.conf binnen http { ... }
-limit_req_zone $binary_remote_addr zone=login_limit:10m rate=5r/m;
-limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
-limit_req_status 429;
-
-# In /etc/nginx/sites-available/app.conf binnen server { ... }
-location /login {
-    limit_req zone=login_limit burst=5 nodelay;
-    proxy_pass http://127.0.0.1:8080;
-}
-
-location /api/ {
-    limit_req zone=api_limit burst=20 delay=10;
-    proxy_pass http://127.0.0.1:8080;
-}
-```
-
-Controleer altijd eerst de syntaxis voordat je Nginx herlaadt, zodat lopende verbindingen niet worden verbroken.
-
-```bash admin
-sudo nginx -t
-sudo systemctl reload nginx
-```
-
-## Voorbeeld
-
-Test de limiet met een korte reeks `curl`-verzoeken op het beveiligde eindpunt en bekijk daarna de foutmelding in de Nginx-errorlog.
-
-```bash safe
-for i in $(seq 1 8); do
-  curl -s -o /dev/null -w "Verzoek $i: HTTP %{http_code}\n" https://app.voorbeeld.local/login
-done
-```
-
-```text output
-Verzoek 1: HTTP 200
-Verzoek 2: HTTP 200
-Verzoek 3: HTTP 200
-Verzoek 4: HTTP 200
-Verzoek 5: HTTP 200
-Verzoek 6: HTTP 200
-Verzoek 7: HTTP 429
-Verzoek 8: HTTP 429
-
-# Fragment uit /var/log/nginx/error.log:
-2026/12/06 14:22:10 [error] 2140#2140: *91 limiting requests, excess: 5.412 by zone "login_limit", client: 192.0.2.45, server: app.voorbeeld.local, request: "GET /login HTTP/1.1"
-```
-
-## Veelvoorkomende fouten
-
-- **Geen `burst` instellen**: zonder `burst` weigert Nginx elk tweede verzoek dat binnen hetzelfde fractie-interval valt, waardoor legitieme browsers met parallelle verzoeken direct foutmeldingen krijgen.
-- **Verkeerde client-IP achter een proxy**: staat er een loadbalancer of CDN voor Nginx, dan geldt `$binary_remote_addr` voor het proxy-IP in plaats van de eindgebruiker. Configureer dan eerst `set_real_ip_from` en `real_ip_header`.
-- **`limit_req_zone` in een `server`-blok plaatsen**: deze directive is uitsluitend toegestaan in het `http`-blok; elders geeft `nginx -t` een syntaxisfout.
-- **Standaard `503` laten staan**: monitoringtools zien `503 Service Unavailable` vaak als een storing, terwijl `429 Too Many Requests` duidelijk maakt dat rate limiting actief ingrijpt.
-
-## Controle achteraf
-
-- Verifieer met `sudo nginx -t` dat de configuratie foutloos is en met `systemctl status nginx` dat het herladen is geslaagd.
-- Controleer `/var/log/nginx/error.log` op `limiting requests`-meldingen tijdens een gecontroleerde test.
-- Bevestig dat normale gebruikersstromen (zoals het laden van een pagina met CSS, JS en API-calls) geen onterechte `429`-meldingen veroorzaken.
----
 id: applicatie-apache-virtualhost-mpm-event-beheer
 title: Apache VirtualHost en MPM Event beheren
 category: applicaties-databases
@@ -108,7 +10,7 @@ difficulty: gemiddeld
 tech: [Apache, HTTP, Linux]
 tags: [apache, httpd, virtualhost, vhost, mpm_event, mpm_prefork, a2ensite, a2enmod, apachectl, webserver, concurrency, performance]
 wp: [B1-K3-W1, B1-K3-W2]
-related: [linux-webserver-apache-nginx, reverse-proxy-load-balancing-concept, applicatie-nginx-rate-limiting-limit-req, applicatie-logs-onderhoud-updates]
+related: [linux-webserver-apache-nginx, reverse-proxy-load-balancing-concept, nginx-rate-limiting-limit-req-login-api, applicatie-logs-onderhoud-updates]
 status: practice
 errorcodes: []
 source: "Apache HTTP Server Documentation | https://httpd.apache.org/docs/ | unverified | niet live gecontroleerd (2026-12)"
@@ -405,7 +307,7 @@ difficulty: gemiddeld
 tech: [REST, HTTP, Nginx]
 tags: [api, versiebeheer, versioning, deprecatie, deprecation, sunset, rest, backward compatibility, breaking change, lifecycle, http-headers, reverse proxy]
 wp: [B1-K2-W2, B1-K3-W2]
-related: [http-statuscodes-rest, reverse-proxy-load-balancing-concept, applicatie-software-upgrade-checklist-terugval, applicatie-nginx-rate-limiting-limit-req]
+related: [http-statuscodes-rest, reverse-proxy-load-balancing-concept, applicatie-software-upgrade-checklist-terugval, nginx-rate-limiting-limit-req-login-api]
 status: practice
 errorcodes: []
 source: "Nginx Documentation | https://nginx.org/en/docs/ | unverified | niet live gecontroleerd (2026-12)"

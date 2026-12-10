@@ -10,7 +10,7 @@ difficulty: beginner
 tech: [Windows, Netsh, TCP/IP, Winsock]
 tags: [netsh, winsock, reset, tcp-ip, netwerkstack, int-ip, netwerkstoring, internet-werkt-niet, lsp, windows-client, troubleshooting]
 wp: [B1-K2-W2, B1-K3-W1]
-related: [ipconfig-ip-configuratie, windows-netsh-advfirewall-basiscommando-client, cmd-basiscommandos-naslag, sfc-dism-systeembestanden-herstellen]
+related: [ipconfig-ip-configuratie, windows-netsh-advfirewall-basiscommando-client, cmd-basiscommandos-naslag, wsrv-troubleshoot-sfc-dism-component-store]
 status: official
 errorcodes: []
 source: Microsoft Learn Netsh Command Syntax | https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-contexts | unverified | niet live gecontroleerd (2026-12)
@@ -303,7 +303,7 @@ difficulty: gemiddeld
 tech: [Windows, NTFS, fsutil, Opslag]
 tags: [fsutil, ntfs, schijfruimte, testbestand, createnew, volumeinfo, dirty-bit, trim, opslagbeheer, storage, diskfree]
 wp: [B1-K1-W2, B1-K2-W1, B1-K2-W2]
-related: [windows-diskpart-schijfbeheer, ntfs-rechten-icacls, windows-cipher-vrije-schijfruimte-overschrijven-efs, sfc-dism-systeembestanden-herstellen]
+related: [windows-diskpart-schijfbeheer, ntfs-rechten-icacls, windows-cipher-vrije-schijfruimte-overschrijven-efs, wsrv-troubleshoot-sfc-dism-component-store]
 status: official
 errorcodes: []
 source: Microsoft Learn fsutil | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil | unverified | niet live gecontroleerd (2026-12)

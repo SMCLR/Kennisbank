@@ -382,7 +382,7 @@ difficulty: beginner
 tech: [Steps Recorder, psr.exe, Windows 10, Windows 11]
 tags: [psr, psr.exe, stappenbeschrijving, steps recorder, problem steps recorder, foutopname, servicedesk, reproductie, mht, screenshot, knipprogramma, diagnostiek]
 wp: [B1-K3-W1, B1-K3-W2, P2-K1-W2]
-related: [windows-perfmon-dataverzamelaar-client, event-viewer-get-winevent-wevtutil, windows-sysinternals-procmon-procexp-overzicht, sfc-dism-systeembestanden-herstellen]
+related: [windows-perfmon-dataverzamelaar-client, event-viewer-get-winevent-wevtutil, windows-sysinternals-procmon-procexp-overzicht, wsrv-troubleshoot-sfc-dism-component-store]
 status: general
 errorcodes: []
 source: Microsoft Support - Record steps to reproduce a problem | https://support.microsoft.com/en-us/windows/record-steps-to-reproduce-a-problem-46582a9b-620f-2e36-00c9-04e25d784e47 | unverified | niet live gecontroleerd (2026-12)

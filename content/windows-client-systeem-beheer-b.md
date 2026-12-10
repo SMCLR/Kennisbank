@@ -113,7 +113,7 @@ difficulty: gemiddeld
 tech: [Windows, winget, App Installer, JSON, PowerShell]
 tags: [windows, winget, export, import, softwarebeheer, werkplek, deployment, app installer, json, pakketbeheer, provisioning]
 wp: [B1-K1-W2, B1-K1-W3, P2-K1-W2]
-related: [cmd-basiscommandos-naslag, windows-assoc-ftype-bestandskoppelingen-cli, gpupdate-gpresult, sfc-dism-systeembestanden-herstellen]
+related: [cmd-basiscommandos-naslag, windows-assoc-ftype-bestandskoppelingen-cli, gpupdate-gpresult, wsrv-troubleshoot-sfc-dism-component-store]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Windows Package Manager (winget) | https://learn.microsoft.com/en-us/windows/package-manager/winget/ | unverified | niet live gecontroleerd (2026-12)
@@ -412,7 +412,7 @@ difficulty: gemiddeld
 tech: [Windows, CMD, assoc, ftype, Register]
 tags: [windows, assoc, ftype, bestandskoppelingen, file associations, extensies, cli, cmd, progid, userchoice, dism, register]
 wp: [B1-K1-W2, B1-K2-W1]
-related: [cmd-basiscommandos-naslag, windows-winget-export-import-werkplek-inrichten, windows-taskkill-stop-process-vastgelopen-apps, sfc-dism-systeembestanden-herstellen]
+related: [cmd-basiscommandos-naslag, windows-winget-export-import-werkplek-inrichten, windows-taskkill-stop-process-vastgelopen-apps, wsrv-troubleshoot-sfc-dism-component-store]
 status: general
 errorcodes: []
 source: Microsoft Learn - ftype | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftype | unverified | niet live gecontroleerd (2026-12)

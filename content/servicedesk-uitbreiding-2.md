@@ -334,7 +334,7 @@ difficulty: beginner
 tech: [Windows, PowerShell, DISM, NTFS, Storage]
 tags: [schijf vol, c-schijf vol, disk full, weinig schijfruimte, low disk space, opschonen, cleanmgr, winsxs, dism, component store, temp, softwaredistribution, pagefile, hiberfil, shadow copies, vss, schijfruimte, opslag, get-volume, 0x80070070, opslaginzicht]
 wp: [B1-K1-W1, B1-K1-W3, B1-K2-W2]
-related: [trage-pc-diagnosepad, windows-diskpart-schijfbeheer, windows-update-fouten-diagnosepad, sfc-dism-systeembestanden-herstellen, linux-diagnosepad-disk-full, oplossing-documenteren-escaleren]
+related: [trage-pc-diagnosepad, windows-diskpart-schijfbeheer, windows-update-fouten-diagnosepad, wsrv-troubleshoot-sfc-dism-component-store, linux-diagnosepad-disk-full, oplossing-documenteren-escaleren]
 rights: Standaardgebruiker voor controle van eigen mappen en Opslaginzicht; Administrator nodig voor systeemmappen, DISM, schaduwkopieën en Windows Update-cache
 status: official
 errorcodes: [0x80070070, ERROR_DISK_FULL, Low Disk Space]
@@ -511,7 +511,7 @@ difficulty: gemiddeld
 tech: [Windows Update, PowerShell, DISM, SFC, WSUS]
 tags: [windows update, update fout, windows update werkt niet, 0x80070002, 0x80070070, 0x800f081f, 0x800f0922, 0x8024402f, 0x800705b4, wuauserv, bits, cryptsvc, softwaredistribution, catroot2, get-windowsupdatelog, wsus, dism, sfc, patch, kb]
 wp: [B1-K1-W1, B1-K1-W3, B1-K2-W2]
-related: [windows-update-hotfix-wusa, sfc-dism-systeembestanden-herstellen, windows-foutcodes-hresult-win32, schijf-vol-windows-diagnosepad, wsus-groepen-goedkeuringen-gpo, patchmanagement-procedure]
+related: [windows-update-hotfix-wusa, wsrv-troubleshoot-sfc-dism-component-store, windows-foutcodes-hresult-win32, schijf-vol-windows-diagnosepad, wsus-groepen-goedkeuringen-gpo, patchmanagement-procedure]
 rights: Administrator nodig voor services beheren, SoftwareDistribution/catroot2 resetten, DISM/SFC en Windows Update-logboek genereren
 status: official
 errorcodes: [0x80070002, 0x80070070, 0x800f081f, 0x800f0922, 0x8024402f, 0x800705b4]

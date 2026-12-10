@@ -496,7 +496,7 @@ difficulty: gevorderd
 tech: [PowerShell, NTFS, Active Directory]
 tags: [Set-Acl, Get-Acl, FileSystemAccessRule, SetAccessRule, SetAccessRuleProtection, overerving, inheritance, AGDLP, afdelingsmap, mappenstructuur, NTFS rechten script, Modify, ReadAndExecute, ContainerInherit, ObjectInherit]
 wp: [B1-K2-W1, P2-K1-W2]
-related: [ntfs-rechten-icacls, powershell-ntfs-rechten-rapport-get-acl, windows-server-share-ntfs-effectieve-rechten, powershell-shouldprocess-wijzigingen-veilig-uitvoeren]
+related: [ntfs-rechten-icacls, powershell-ntfs-rechten-rapport-get-acl, windows-server-smb-share-versus-ntfs-effectieve-rechten, powershell-shouldprocess-wijzigingen-veilig-uitvoeren]
 status: unverified
 source: Microsoft Learn - Set-Acl | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-acl | unverified | niet live gecontroleerd
 ---
@@ -683,116 +683,6 @@ Een GPO met 0 koppelingen en status `AllSettingsDisabled` is de eerste kandidaat
 Open in de GPMC een kandidaat en kijk op het tabblad Bereik (Scope) of er geen koppeling staat. Maak voor verwijderen altijd een back-up: `Backup-GPO -Name '<naam>' -Path D:\GPO-Backup`.
 
 > [!WAARSCHUWING] Verwijder nooit direct op basis van dit rapport. Zet eerst de GPO op `AllSettingsDisabled` of verplaats hem naar een quarantainefase, wacht een bewaartermijn af en maak een back-up.
----
-id: powershell-dsc-concept-configuration-mof
-title: PowerShell DSC - desired state configuration als concept en eerste voorbeeld
-category: automatisering
-subcategory: Configuratiebeheer
-description: Uitleg van Desired State Configuration in Windows PowerShell 5.1 (Configuration, MOF, LCM, push) met een klein voorbeeld dat een map, een registerwaarde en een service afdwingt.
-kind: concept
-platform: Windows PowerShell 5.1, Windows Server
-difficulty: gevorderd
-tech: [PowerShell, DSC, Windows Server]
-tags: [DSC, Desired State Configuration, Configuration, MOF, LCM, Local Configuration Manager, Start-DscConfiguration, Test-DscConfiguration, Get-DscConfiguration, push, pull, idempotent, configuratiebeheer, drift, configuration drift]
-wp: [P2-K1-W2, P2-K2-W1]
-related: [powershell-config-json-psd1-scripts, powershell-shouldprocess-wijzigingen-veilig-uitvoeren, ansible-windows-winrm-beheren]
-status: unverified
-source: Microsoft Learn - PowerShell Desired State Configuration | https://learn.microsoft.com/en-us/powershell/dsc/overview | unverified | niet live gecontroleerd
----
-## Doel
-
-Met DSC beschrijf je **hoe een server eruit moet zien** (map aanwezig, service draait, registerwaarde gezet) in plaats van de stappen om daar te komen. Windows past de configuratie toe en kan afwijkingen (drift) detecteren. De aanpak is idempotent: tweemaal toepassen levert hetzelfde resultaat.
-
-## Wanneer gebruik je dit?
-
-- Meerdere servers moeten dezelfde basisinrichting hebben en je wilt afwijkingen kunnen aantonen.
-- Je wilt in een toets of lab uitleggen wat declaratief beheer is, in tegenstelling tot een imperatief script.
-- Voor nieuwe projecten kijk je ook naar alternatieven zoals Ansible of Intune; DSC in Windows PowerShell 5.1 wordt nog veel gebruikt, maar de nieuwere DSC-versie werkt anders.
-
-## Begrippen
-
-| Begrip | Betekenis |
-| --- | --- |
-| Configuration | scriptblok met het sleutelwoord `Configuration` dat het gewenste eindresultaat beschrijft |
-| Resource | bouwsteen zoals `File`, `Registry`, `Service`, `WindowsFeature` |
-| MOF | het gegenereerde bestand per node dat de LCM uitvoert |
-| LCM | Local Configuration Manager: de agent op de node die de MOF toepast |
-| Push / Pull | je stuurt de MOF zelf naar de node, of de node haalt hem op bij een pull-server |
-
-## Commando's
-
-Configuratie definieren, MOF genereren en toepassen op de lokale machine. Voer dit eerst in een testomgeving uit.
-
-```powershell change admin
-Configuration BasisServer {
-    Import-DscResource -ModuleName PSDesiredStateConfiguration
-    Node 'localhost' {
-        File Beheermap {
-            DestinationPath = 'C:\Beheer'
-            Type            = 'Directory'
-            Ensure          = 'Present'
-        }
-        Registry Voorbeeldwaarde {
-            Key       = 'HKEY_LOCAL_MACHINE\SOFTWARE\Contoso'
-            ValueName = 'Omgeving'
-            ValueData = 'Test'
-            ValueType = 'String'
-            Ensure    = 'Present'
-        }
-        Service Spooler {
-            Name        = 'Spooler'
-            StartupType = 'Automatic'
-            State       = 'Running'
-        }
-    }
-}
-
-BasisServer -OutputPath C:\DSC\BasisServer
-Start-DscConfiguration -Path C:\DSC\BasisServer -Wait -Verbose
-```
-
-Controleren of de machine nog aan de configuratie voldoet en wat de laatste status was:
-
-```powershell safe
-Test-DscConfiguration
-Get-DscConfigurationStatus
-Get-DscConfiguration
-```
-
-## Parameters
-
-| Onderdeel | Betekenis |
-| --- | --- |
-| `BasisServer -OutputPath` | genereert `localhost.mof` in die map; er wordt nog niets toegepast |
-| `Start-DscConfiguration -Path` | past de MOF's in die map toe |
-| `-Wait -Verbose` | wacht op het resultaat en toont de stappen |
-| `-Force` | nodig als de LCM al met een andere bewerking bezig is |
-| `Test-DscConfiguration` | geeft `True` of `False`: komt de machine overeen met de laatst toegepaste configuratie |
-
-## Voorbeeld
-
-Verwachte uitvoer van de test na een succesvolle toepassing (voorbeeld):
-
-```text output
-True
-```
-
-Wijzig daarna handmatig de registerwaarde en voer `Test-DscConfiguration` opnieuw uit: het resultaat is `False`. Een nieuwe `Start-DscConfiguration` zet de waarde terug.
-
-## Veelvoorkomende fouten
-
-- Een `Configuration` zonder aanroep: het scriptblok definieert alleen; je moet de naam aanroepen om de MOF te genereren.
-- DSC in een PowerShell 7-sessie proberen: `Start-DscConfiguration` hoort bij Windows PowerShell 5.1; gebruik `powershell.exe`.
-- Wachtwoorden in een MOF opslaan zonder certificaat: versleutel met een certificaat; platte tekst in een MOF is een risico.
-- De LCM staat op een pull-server ingesteld en overschrijft handmatig toegepaste configuratie.
-
-## Controle achteraf
-
-`Get-DscConfigurationStatus` toont of de laatste uitvoering is geslaagd. Controleer de resultaten ook buiten DSC: `Get-Item C:\Beheer` en `Get-Service Spooler`.
-
-> [!LET OP] Een DSC-configuratie dwingt af. Een verkeerde `Ensure = 'Absent'` of een verkeerd pad kan bestanden of services verwijderen. Test op een labserver.
-
-> [!VERIFIEER] Controleer in de actuele Microsoft-documentatie welke DSC-versie bij jouw PowerShell-versie hoort en of de genoemde resources in jouw omgeving aanwezig zijn.
 ---
 id: powershell-home-folder-provisioning-script
 title: Home-folders aanmaken met rechten en AD-koppeling in een script
@@ -1750,7 +1640,7 @@ difficulty: gevorderd
 tech: [PowerShell, Registry, Windows]
 tags: [HKCU, HKU, HKEY_USERS, NTUSER.DAT, reg load, reg unload, default user, standaardprofiel, ProfileList, SID, New-PSDrive, Set-ItemProperty, per-user instellingen, hive, register automatisering]
 wp: [P2-K1-W2, P2-K1-W3]
-related: [register-veilig-wijzigen-powershell-backup, windows-register-reg-commando, powershell-geinstalleerde-software-inventaris, powershell-shouldprocess-wijzigingen-veilig-uitvoeren]
+related: [register-veilig-wijzigen-powershell-backup, windows-register-reg-commando, windows-powershell-get-package-software-inventaris, powershell-shouldprocess-wijzigingen-veilig-uitvoeren]
 status: unverified
 source: Microsoft Learn - reg load | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-load | unverified | niet live gecontroleerd
 ---

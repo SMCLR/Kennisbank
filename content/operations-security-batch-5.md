@@ -686,53 +686,6 @@ Een kortdurende lag kan door workload of storage worden veroorzaakt; een member 
 Alle members zijn geïdentificeerd, voortgang en lag zijn herhaald gemeten, oorzaak en oplogrisico zijn beoordeeld en applicatiegedrag voldoet weer aan de replicatie-eis.
 
 ---
-id: mysql-slow-query-log-analyseren
-title: MySQL slow query log veilig analyseren
-category: applicaties-databases
-subcategory: MySQL en MariaDB
-description: Gebruik de MySQL slow query log om kandidaten voor queryoptimalisatie te vinden en koppel logregels aan workload en queryplan.
-kind: troubleshooting
-platform: MySQL
-difficulty: gemiddeld
-tech: [MySQL, slow query log, SQL]
-tags: [MySQL, slow query log, long_query_time, performance, mysqldumpslow]
-related: [mysql-mariadb-installatie-beheer-cli, sql-explain-query-performance, database-connection-pool-uitputting-diagnose, applicatie-logs-onderhoud-updates]
-status: official
-source: MySQL Reference Manual - The Slow Query Log | https://dev.mysql.com/doc/refman/8.0/en/slow-query-log.html | official | 2026-12-01
-source: MySQL Reference Manual - mysqldumpslow | https://dev.mysql.com/doc/refman/8.0/en/mysqldumpslow.html | official | 2026-12-01
----
-## Doel en beperkingen
-
-De slow query log bevat statements die aan ingestelde voorwaarden voldoen, zoals `long_query_time` en `min_examined_row_limit`. Acquisitietijd van locks telt niet als uitvoeringstijd; logvolgorde kan daardoor afwijken van startvolgorde. De log toont kandidaten voor onderzoek, geen volledige performanceanalyse.
-
-## Analyseproces
-
-1. **Bevestig configuratie en scope.** Controleer of slow logging actief is, relevante instellingen, loggingbestemming, omvang, rotatie en gevoeligheid van querytekst.
-2. **Kies een begrensd tijdvak.** Houd rekening met deployment, piekbelasting, databasegroei en logrotatie.
-3. **Groepeer terugkerende queries.** Gebruik waar passend `mysqldumpslow` om vergelijkbare patronen te samenvatten; valideer daarna representatieve statements en bindings.
-4. **Prioriteer op impact.** Combineer duur met uitvoeringsfrequentie, totale DB-belasting, latencybudget en getroffen gebruikers.
-5. **Onderzoek queryplan en data.** Gebruik `EXPLAIN` of passende veilige analyse in een geschikte omgeving; controleer indexselectiviteit, joins, filters en resultaatomvang.
-6. **Test één wijziging.** Werk met query- of applicatie-eigenaar, meet dezelfde workload en beoordeel regressies.
-7. **Beheer logdata.** Beperk toegang, retentie en export; query's kunnen identifiers of gevoelige waarden bevatten.
-
-## Configuratiewijzigingen
-
-Verander `long_query_time` of loginstellingen pas na impactbeoordeling: een lagere drempel kan veel meer disk- en I/O-gebruik opleveren. Maak een tijdgebonden meetplan en herstel na het onderzoek de gewenste productie-instelling via change management.
-
-> [!LET OP] Slow-logregistratie hangt af van serverconfiguratie, versie en querytype. Afwezigheid van een statement in de log bewijst niet dat de query snel was.
-
-## Veelvoorkomende fouten
-
-- Alleen de langste individuele regel verbeteren terwijl frequente middelmatige queries de grootste belasting veroorzaken.
-- Logbestanden extern delen zonder queryparameters en persoonsgegevens te beoordelen.
-- Lock wait en queryduur door elkaar halen.
-- Logging intensiever maken zonder retentie of diskcapaciteit te controleren.
-
-## Controle achteraf
-
-Grootste terugkerende workloadbijdragen zijn geïdentificeerd, een wijziging is met dezelfde metrieken geëvalueerd en slow-logvolume en toegang blijven beheerst.
-
----
 id: sql-server-transactielog-hergebruik-diagnose
 title: SQL Server-transactielog niet herbruikbaar: log_reuse_wait onderzoeken
 category: applicaties-databases

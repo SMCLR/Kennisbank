@@ -108,7 +108,7 @@ difficulty: beginner
 tech: [Windows, Reliability Monitor, PowerShell, CIM]
 tags: [betrouwbaarheidsgeschiedenis, reliability monitor, perfmon, stabiliteitsindex, crash analyse, bsod, applicatiefouten, cim, win32_reliabilityrecords, diagnostiek, troubleshooting]
 wp: [B1-K3-W1, B1-K3-W2]
-related: [event-viewer-get-winevent-wevtutil, sfc-dism-systeembestanden-herstellen, services-processen-beheren, windows-geavanceerde-systeeminstellingen-wisselbestand-pagefile]
+related: [event-viewer-get-winevent-wevtutil, wsrv-troubleshoot-sfc-dism-component-store, services-processen-beheren, windows-geavanceerde-systeeminstellingen-wisselbestand-pagefile]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Win32_ReliabilityRecords Class | https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-reliabilityrecords | unverified | niet live gecontroleerd (2026-12)
@@ -192,7 +192,7 @@ difficulty: gemiddeld
 tech: [Windows, NTFS, CMD, PowerShell]
 tags: [chkdsk, check disk, ntfs, repair-volume, bad sectors, bestandssysteem, schijfcontrole, dirty bit, fsutil, opslag, schijfherstel, troubleshooting]
 wp: [B1-K2-W2, B1-K3-W1, B1-K3-W2]
-related: [sfc-dism-systeembestanden-herstellen, windows-diskpart-schijfbeheer, event-viewer-get-winevent-wevtutil, windows-opstartproblemen-bcdedit-winre]
+related: [wsrv-troubleshoot-sfc-dism-component-store, windows-diskpart-schijfbeheer, event-viewer-get-winevent-wevtutil, windows-opstartproblemen-bcdedit-winre]
 status: official
 errorcodes: []
 source: Microsoft Learn - chkdsk Command Reference | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk | unverified | niet live gecontroleerd (2026-12)

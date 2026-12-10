@@ -34,6 +34,8 @@ Wijs OU-rechten altijd toe aan een **Domain Local-groep** (volgens het AGDLP-mod
 
 > [!VERIFIEER] De GUID's voor specifieke schema-attributen en extended rights zijn standaard in AD DS, maar aangepaste schema-uitbreidingen (zoals LAPS of Windows LAPS attributen `msLAPS-Password`) hebben eigen GUID's en cmdlets zoals `Set-LapsADReadPasswordPermission` vanaf Windows Server 2019 KB5025229 en Server 2022/2025.
 
+Voor een eenmalige delegatie kan ook de grafische wizard: open *Active Directory Users and Computers*, zet via *Beeld* de *Geavanceerde functies* aan (nodig voor het tabblad Beveiliging), klik met rechts op de OU, kies **Delegate Control**, selecteer de groep (nooit losse gebruikers) en kies een standaardtaak zoals *Reset user passwords and force password change at next logon* of een aangepaste taak. Leg elke delegatie vast (groep, OU, taken) en review ze periodiek; verouderde delegaties zijn een bekende bron van rechtenoverschot.
+
 ## Stappenplan via CLI (`dsacls`) en PowerShell
 
 Hoewel de grafische **Delegation of Control Wizard** in `dsa.msc` handig is voor eenmalige taken, biedt `dsacls.exe` een reproduceerbare en scriptbare methode voor standaardrechten.
@@ -106,6 +108,7 @@ The command completed successfully
 - **Alleen `Reset Password` delegeren zonder `pwdLastSet`:** De servicedesk kan het wachtwoord dan wel wijzigen, maar krijgt een `Access is denied`-fout zodra het vinkje *User must change password at next logon* aan staat.
 - **Delegatie toepassen op beheerdersaccounts (`AdminSDHolder`-conflict):** Accounts in beschermde groepen (zoals `Domain Admins`) krijgen elk uur hun ACL overschreven door het `SDProp`-proces vanuit `CN=AdminSDHolder,CN=System`. Gedelegeerde servicedeskrechten werken daar bewust niet op.
 - **`Full Control` of `GenericAll` op een OU uitdelen:** Hiermee kan de groep ook groepen aanmaken, rechten aanpassen of computer- en serviceaccounts overnemen (risico op privilege escalation).
+- **Overerving uitgeschakeld op een onderliggende OU:** De gedelegeerde rechten komen daar niet aan; controleer `IsInherited` en de geavanceerde beveiligingsinstellingen van die OU.
 
 ## Controle achteraf
 

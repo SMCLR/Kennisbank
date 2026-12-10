@@ -10,7 +10,7 @@ difficulty: gevorderd
 tech: [WMI, CIM, winmgmt, PowerShell]
 tags: [wmi, winmgmt, verifyrepository, salvagerepository, resetrepository, cim, repository, corruptie, systeembeheer, troubleshooting, windows-service]
 wp: [B1-K2-W2, P2-K1-W2]
-related: [services-processen-beheren, event-viewer-get-winevent-wevtutil, sfc-dism-systeembestanden-herstellen, cmd-basiscommandos-naslag]
+related: [services-processen-beheren, event-viewer-get-winevent-wevtutil, wsrv-troubleshoot-sfc-dism-component-store, cmd-basiscommandos-naslag]
 status: practice
 errorcodes: []
 source: Microsoft Learn - WMI Troubleshooting | https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmi-troubleshooting | unverified | niet live gecontroleerd (2026-12)
@@ -102,7 +102,7 @@ difficulty: gevorderd
 tech: [DISM, WIM, Windows ADK, PowerShell]
 tags: [dism, wim, offline-image, drivers, stuurprogrammas, mount-wim, add-driver, unmount, commit, deployment, winpe, imaging]
 wp: [B1-K1-W2, B1-K1-W3, P2-K1-W1]
-related: [sfc-dism-systeembestanden-herstellen, windows-opstartproblemen-bcdedit-winre, windows-diskpart-schijfbeheer, cmd-basiscommandos-naslag]
+related: [wsrv-troubleshoot-sfc-dism-component-store, windows-opstartproblemen-bcdedit-winre, windows-diskpart-schijfbeheer, cmd-basiscommandos-naslag]
 status: official
 errorcodes: []
 source: Microsoft Learn - Add and Remove Drivers to an Offline Windows Image | https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/add-and-remove-drivers-to-an-offline-windows-image | unverified | niet live gecontroleerd (2026-12)

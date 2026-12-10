@@ -129,7 +129,7 @@ difficulty: gemiddeld
 tech: [Windows 11, PowerShell, Register, Windows Font Cache]
 tags: [fonts, lettertypen, installeren, font cache, ttf, otf, huisstijl, gpo, appdata, troubleshooting, clientbeheer, register]
 wp: [B1-K1-W2, B1-K2-W1, B1-K2-W2]
-related: [windows-gebruikersprofiel-grootte-opruimen-appdata, services-processen-beheren, sfc-dism-systeembestanden-herstellen, gpupdate-gpresult]
+related: [windows-gebruikersprofiel-grootte-opruimen-appdata, services-processen-beheren, wsrv-troubleshoot-sfc-dism-component-store, gpupdate-gpresult]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Font management in Windows | https://learn.microsoft.com/en-us/typography/ | unverified | niet live gecontroleerd (2026-12)
@@ -326,7 +326,7 @@ difficulty: beginner
 tech: [Windows 11, Explorer.exe, PowerShell, Task Manager]
 tags: [verkenner, explorer, explorer.exe, taakbalk, taskbar, herstarten, snelle toegang, quick access, icon cache, vastlopen, troubleshooting]
 wp: [B1-K2-W1, B1-K2-W2, B1-K3-W1]
-related: [services-processen-beheren, windows-shortcut-snelkoppeling-doel-argumenten-beheer, windows-gebruikersprofiel-grootte-opruimen-appdata, sfc-dism-systeembestanden-herstellen]
+related: [services-processen-beheren, windows-shortcut-snelkoppeling-doel-argumenten-beheer, windows-gebruikersprofiel-grootte-opruimen-appdata, wsrv-troubleshoot-sfc-dism-component-store]
 status: practice
 errorcodes: []
 source: Microsoft Support - Fix problems with File Explorer | https://support.microsoft.com/en-us/windows | unverified | niet live gecontroleerd (2026-12)

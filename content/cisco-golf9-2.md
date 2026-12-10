@@ -93,6 +93,8 @@ route-map RM-PBR-GASTEN, permit, sequence 10
 - Voer een `traceroute` uit vanaf een host in het bron-VLAN en verifieer dat de eerste externe hop `198.51.100.2` is.
 - Test of verkeer naar interne netwerken nog steeds de reguliere routingtabel volgt.
 - Sla de werkende configuratie op met `copy running-config startup-config`.
+
+**Rollback:** verwijder bij problemen eerst `no ip policy route-map RM-PBR-GASTEN` van de inkomende interface; het verkeer volgt dan direct weer de routingtabel. Herstel daarna de vorige route-map en ACL volgens changebeheer.
 ---
 id: cisco-ios-ip-cef-switching-verificatie-diagnose
 title: Cisco Express Forwarding (CEF) controleren en problemen opsporen

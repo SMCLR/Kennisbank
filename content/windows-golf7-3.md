@@ -1,102 +1,4 @@
 ---
-id: windows-defender-firewall-logging-pfirewall-log-lezen
-title: Windows Defender Firewall-logging inschakelen en pfirewall.log lezen
-category: windows
-subcategory: Beveiliging
-description: Schakel pakketlogging in voor Windows Defender Firewall en analyseer geblokkeerde of toegestane verbindingen in pfirewall.log.
-kind: procedure
-platform: Windows 10/11
-difficulty: gemiddeld
-tech: [Windows, PowerShell, Windows Firewall]
-tags: [windows firewall, defender firewall, pfirewall.log, firewall logging, dropped packets, Get-NetFirewallProfile, Set-NetFirewallProfile, netwerkstoring, poorten, beveiliging, loganalyse]
-wp: [B1-K1-W3, P2-K2-W1]
-related: [windows-firewall-regels, remote-desktop-inschakelen-gebruiken, windows-rdp-verbinding-opslaan-rdp-bestand-instellingen]
-status: practice
-errorcodes: []
-source: Microsoft Learn Windows Client Documentatie | https://learn.microsoft.com/en-us/windows/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Doel
-
-Wanneer een applicatie of beheerverbinding op een Windows-werkplek onverwacht wordt geblokkeerd, geeft de firewall standaard geen melding op het scherm. Door pakketlogging in te schakelen en `pfirewall.log` gericht uit te lezen, stel je objectief vast of Windows Defender Firewall het verkeer tegenhoudt en op welke poort of richting dat gebeurt.
-
-## Werking en velden van pfirewall.log
-
-Windows Defender Firewall bewaart instellingen per netwerkprofiel (`Domain`, `Private` en `Public`). Logging staat standaard uit. Zodra je `LogBlocked` inschakelt, schrijft Windows regels weg naar `%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log` in een spatiegescheiden formaat.
-
-| Veld | Betekenis | Waar let je op bij analyse |
-| --- | --- | --- |
-| `date` en `time` | Datum en tijdstip van het pakket | Vergelijk met het exacte moment van de foutmelding |
-| `action` | `DROP` (geblokkeerd) of `ALLOW` (toegestaan) | Filter bij storingen eerst op `DROP` |
-| `protocol` | `TCP`, `UDP` of `ICMP` | Controleer of een firewallregel het juiste protocol gebruikt |
-| `src-ip` en `dst-ip` | Bron- en doel-IP-adres | Bepaal welk apparaat de verbinding initieerde |
-| `src-port` en `dst-port` | Bron- en doelpoort | Identificeer de dienst, zoals `3389` (RDP) of `445` (SMB) |
-| `path` | `RECEIVE` (inkomend) of `SEND` (uitgaand) | Bepaal of een inkomende of uitgaande regel ontbreekt |
-
-## Logging inschakelen per firewallprofiel
-
-Controleer eerst welk profiel actief is en hoe logging nu staat ingesteld.
-
-```powershell safe
-Get-NetConnectionProfile | Select-Object Name, InterfaceAlias, NetworkCategory
-Get-NetFirewallProfile | Select-Object Name, Enabled, LogFileName, LogMaxSizeKilobytes, LogBlocked, LogAllowed
-```
-
-Schakel daarna logging van geblokkeerde pakketten in voor het actieve profiel (of alle profielen) en vergroot de maximale bestandsgrootte zodat recente regels niet te snel worden overschreven. Laat `LogAllowed` tijdens reguliere foutopsporing op `False` staan om ruis te beperken.
-
-```powershell change admin
-Set-NetFirewallProfile -Profile Domain,Private,Public `
-    -LogBlocked True `
-    -LogAllowed False `
-    -LogMaxSizeKilobytes 16384 `
-    -LogFileName "%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log"
-```
-
-## Logbestand gericht uitlezen en filteren
-
-Reproduceer eerst de netwerkstoring zodat er verse regels in het logbestand komen. Filter vervolgens met PowerShell op `DROP` en optioneel op een specifieke poort of IP-adres.
-
-```powershell safe admin
-$logPad = "$env:SystemRoot\System32\LogFiles\Firewall\pfirewall.log"
-Get-Content -Path $logPad -Tail 100 | Select-String -Pattern "DROP"
-Get-Content -Path $logPad -Tail 200 | Select-String -Pattern "DROP.* 3389 "
-```
-
-## Voorbeeld
-
-```text output
-#Version: 1.5
-#Software: Microsoft Windows Firewall
-#Time Format: Local
-#Fields: date time action protocol src-ip dst-ip src-port dst-port size tcpflags tcpsyn tcpack tcpwin icmptype icmpcode info path
-
-2026-12-06 14:18:04 DROP TCP 10.20.4.15 10.20.4.42 54122 3389 52 S 281944201 0 64240 - - - RECEIVE
-2026-12-06 14:18:07 DROP TCP 10.20.4.15 10.20.4.42 54122 3389 52 S 281944201 0 64240 - - - RECEIVE
-2026-12-06 14:19:11 DROP UDP 10.20.4.42 10.20.4.255 137 137 78 - - - - - - - SEND
-```
-
-In deze uitvoer zie je dat inkomend TCP-verkeer vanaf `10.20.4.15` naar poort `3389` op `10.20.4.42` wordt geblokkeerd (`DROP` met `RECEIVE`). Het probleem zit dus in een ontbrekende of uitgeschakelde inkomende RDP-regel voor het actieve firewallprofiel.
-
-## Veelvoorkomende fouten
-
-- **Geen logbestand aanwezig in de map**: Het bestand `pfirewall.log` wordt pas aangemaakt zodra er daadwerkelijk een pakket wordt gelogd nadat `LogBlocked` of `LogAllowed` op `True` staat.
-- **Toegang geweigerd bij openen**: De map `System32\LogFiles\Firewall` vereist verhoogde rechten; start PowerShell of Kladblok als administrator.
-- **Verkeerde profiel aangepast**: Een werkplek met een onbekend netwerk staat vaak op `Public`, terwijl de beheerder alleen logging op `Domain` heeft aangezet.
-- **Overvolle log door toegestane pakketten**: Wanneer `LogAllowed` onnodig op `True` blijft staan, draait het logbestand razendsnel rond en verdwijnen relevante `DROP`-regels.
-
-## Controle achteraf
-
-Controleer na het oplossen van de storing of het blokkeren is verdwenen en zet tijdelijke logging voor toegestane verbindingen weer uit.
-
-```powershell safe
-Get-NetFirewallProfile | Select-Object Name, Enabled, LogBlocked, LogAllowed, LogMaxSizeKilobytes
-```
-
-- Bevestig dat de testverbinding slaagt zonder nieuwe `DROP`-regels voor de betreffende poort.
-- Controleer via een nieuwe poging dat alleen het noodzakelijke verkeer wordt toegelaten.
-- Documenteer welke firewallregel of netwerkprofielwijziging de storing heeft verholpen.
-
----
 id: windows-bitlocker-auto-unlock-externe-schijf-instellen
 title: BitLocker Auto-Unlock voor een externe of tweede schijf instellen
 category: windows
@@ -205,7 +107,7 @@ difficulty: gemiddeld
 tech: [Windows, RDP, PowerShell]
 tags: [rdp, remote desktop, extern bureaublad, mstsc, rdp-bestand, instellingen, full address, multimon, redirectclipboard, beheer op afstand, verbinding]
 wp: [B1-K1-W1, P2-K2-W1]
-related: [remote-desktop-inschakelen-gebruiken, windows-firewall-regels, windows-defender-firewall-logging-pfirewall-log-lezen]
+related: [remote-desktop-inschakelen-gebruiken, windows-firewall-regels, wsrv-firewall-logging-pfirewall-log]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Client Documentatie | https://learn.microsoft.com/en-us/windows/ | unverified | niet live gecontroleerd (2026-12)

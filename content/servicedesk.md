@@ -1872,7 +1872,7 @@ difficulty: gevorderd
 tech: [PowerShell, CMD, Windows, Dumpbestanden]
 tags: [blauw scherm, bsod, stopcode, bug check, blue screen, crash, systeemcrash, CRITICAL_PROCESS_DIED, INACCESSIBLE_BOOT_DEVICE, IRQL_NOT_LESS_OR_EQUAL, PAGE_FAULT_IN_NONPAGED_AREA, minidump, kernel-power 41]
 wp: [B1-K1-W1, B1-K1-W3, B1-K2-W2]
-related: [logs-verzamelen-interpreteren, trage-pc-diagnosepad, windows-foutcodes-hresult-win32, service-start-niet-diagnosepad, oplossing-documenteren-escaleren, sfc-dism-systeembestanden-herstellen, systeeminformatie-drivers, event-viewer-get-winevent-wevtutil]
+related: [logs-verzamelen-interpreteren, trage-pc-diagnosepad, windows-foutcodes-hresult-win32, service-start-niet-diagnosepad, oplossing-documenteren-escaleren, wsrv-troubleshoot-sfc-dism-component-store, systeeminformatie-drivers, event-viewer-get-winevent-wevtutil]
 rights: Logboeken lezen en dumpbestanden verzamelen vraagt Administrator
 status: general
 errorcodes: [0x0000000A, 0x00000050, 0x0000007B, 0x000000EF, 0x0000001A, 0x0000003B, 0x00000124, 0x00000133, 0x00000139, 0x0000009F]

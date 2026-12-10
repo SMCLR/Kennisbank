@@ -143,6 +143,20 @@ chkconfig ntpd on
 /etc/init.d/ntpd restart
 ```
 
+Beheer je meerdere hosts, dan kun je dezelfde instellingen met PowerCLI controleren en uitrollen (of in de vSphere Client onder de tijdconfiguratie van de host):
+
+```powershell safe
+Get-VMHost | Select-Object Name, @{N="NTP";E={(Get-VMHostNtpServer -VMHost $_) -join ", "}}
+```
+
+```powershell change
+Add-VMHostNtpServer -VMHost "esxi01.contoso.local" -NtpServer "10.10.0.10","10.10.0.11"
+Get-VMHostService -VMHost "esxi01.contoso.local" | Where-Object { $_.Key -eq "ntpd" } | Set-VMHostService -Policy On
+Get-VMHostService -VMHost "esxi01.contoso.local" | Where-Object { $_.Key -eq "ntpd" } | Start-VMHostService
+```
+
+Gebruik op alle hosts en op vCenter dezelfde tijdbronnen, bij voorkeur twee of drie. Zet de tijd van een draaiende host niet handmatig ver terug of vooruit; dat kan HA, taken en certificaten verstoren.
+
 ## Voorbeeld
 
 Na ongeveer 1 tot 2 minuten controleer je met `ntpq -p` of ESXi daadwerkelijk synchroniseert. Het sterretje (`*`) voor het IP-adres geeft de actief gekozen tijdbron aan:

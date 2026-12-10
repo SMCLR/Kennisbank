@@ -500,7 +500,7 @@ difficulty: gemiddeld
 tech: [Windows Server, PowerShell, Active Directory]
 tags: [rodc, password replication policy, prp, krbtgt, active directory, branch office, powershell, wachtwoordcache]
 wp: [B1-K2-W1, P2-K1-W2]
-related: [ad-rodc-read-only-domain-controller, wsrv-ad-krbtgt-wachtwoord-dubbel-resetten, ad-replicatie-repadmin-dcdiag, fine-grained-password-policy-pso]
+related: [ad-rodc-read-only-domain-controller, wsrv-ad-krbtgt-wachtwoord-dubbel-resetten, ad-replicatie-repadmin-dcdiag, windows-server-ad-fine-grained-lockout-audit]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)
@@ -1098,7 +1098,7 @@ difficulty: gevorderd
 tech: [Windows Server, PowerShell, Active Directory, Microsoft Entra ID]
 tags: [entra password protection, password filter, wachtwoordbeleid, dc-agent, proxy service, active directory, audit mode, ad-beveiliging]
 wp: [B1-K2-W1, P2-K1-W2]
-related: [fine-grained-password-policy-pso, ad-gezondheidscheck-procedure, ad-replicatie-repadmin-dcdiag, wsrv-ad-krbtgt-wachtwoord-dubbel-resetten]
+related: [windows-server-ad-fine-grained-lockout-audit, ad-gezondheidscheck-procedure, ad-replicatie-repadmin-dcdiag, wsrv-ad-krbtgt-wachtwoord-dubbel-resetten]
 status: practice
 errorcodes: []
 source: Microsoft Learn Windows Server Documentatie | https://learn.microsoft.com/en-us/windows-server/ | unverified | niet live gecontroleerd (2026-12)

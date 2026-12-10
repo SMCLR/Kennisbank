@@ -66,6 +66,18 @@ mpclaim -s -d
 
 > [!VERIFIEER] Op Windows Server 2022 en 2025 wordt klassieke LBFO NIC Teaming niet meer ondersteund voor Hyper-V vSwitches; gebruik daar altijd Switch Embedded Teaming (`New-VMSwitch -EnableEmbeddedTeaming $true`).
 
+Kies per gevonden SPOF bewust een maatregel en leg het besluit vast met een eigenaar: dubbel uitvoeren, snel vervangbaar maken (reserveonderdeel, garantie) of het restrisico accepteren. Gangbare redundantiepatronen:
+
+| Patroon | Betekenis | Voorbeeld |
+| --- | --- | --- |
+| N+1 | Eén extra eenheid boven wat nodig is | Hypervisorcluster met één host reserve |
+| 2N | Volledig dubbel, elk pad draagt alles | Twee voedingspaden A en B |
+| Active-active | Beide delen werken tegelijk | Twee webservers achter een load balancer |
+| Active-passive | Eén werkt, de ander neemt over bij uitval | Twee firewalls met failover |
+| Koud reserveonderdeel | Onderdeel op de plank | Een reserveswitch |
+
+Vergeet naast techniek de laag **mensen en proces**: één beheerder met alle kennis, één account met rechten of een onbekende procedure is ook een SPOF. Bereken tot slot de beschikbaarheid van de keten (bij een serieschakeling vermenigvuldig je de beschikbaarheden).
+
 ## Voorbeeld
 
 Bij een keteninspectie van applicatieserver `SRV-APP-01.contoso.local` (`10.20.10.5`) en databaseserver `SRV-DB-01.contoso.local` (`10.20.20.10`) wordt gecontroleerd of netwerkpaden en opslagpaden echt redundant zijn aangesloten.

@@ -60,7 +60,7 @@ platform: Windows 10/11
 difficulty: gemiddeld
 tech: [Windows, System Restore, WinRE]
 tags: [systeemherstel, system restore, herstelpunt, herstel, driver]
-related: [windows-opstartproblemen-bcdedit-winre, sfc-dism-systeembestanden-herstellen, windows-bitlocker-herstelprompt, backup-herstelprocedure]
+related: [windows-opstartproblemen-bcdedit-winre, wsrv-troubleshoot-sfc-dism-component-store, windows-bitlocker-herstelprompt, backup-herstelprocedure]
 status: official
 errorcodes: []
 source: Microsoft Support - Recovery options in Windows | https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows | official | 2026-12-01
@@ -424,58 +424,6 @@ Berichten kunnen enkele minuten nodig hebben om in de tracegegevens te verschijn
 - **Geen resultaat:** controleer adres, tijdzone, Message-ID, persoonlijke versus organisatie-mail en of de trace binnen de beschikbare retentie valt.
 
 > [!LET OP] Message Trace toont serververwerking, niet noodzakelijk wat een gebruiker in Outlook ziet. Een Delivered-status betekent niet dat het bericht in de Inbox staat.
-
-***
-
----
-id: m365-sharepoint-bestanden-herstellen
-title: Verwijderde SharePoint- en Teams-bestanden herstellen
-category: servicedesk
-subcategory: Applicaties en Microsoft 365
-description: Herstel een verwijderd bestand uit de SharePoint-prullenbak of een eerdere OneDrive/SharePoint-versie en controleer vooraf locatie en impact.
-kind: procedure
-platform: SharePoint in Microsoft 365, Teams, OneDrive voor werk of school
-difficulty: beginner
-tech: [SharePoint, Microsoft Teams, OneDrive]
-tags: [sharepoint, teams, prullenbak, bestand herstellen, version history, verwijderde bestanden]
-related: [onedrive-sync-servicedesk, sharepoint-toegang-bestanden, backup-herstelprocedure, oplossing-documenteren-escaleren]
-status: official
-errorcodes: []
-source: Microsoft Support - Restore items in the recycle bin that were deleted from SharePoint or Teams | https://support.microsoft.com/en-us/sharepoint/admin/restore-items-in-the-recycle-bin-that-were-deleted-from-sharepoint-or-teams | official | 2026-12-01
-source: Microsoft Support - Restore a previous version of a file stored in OneDrive | https://support.microsoft.com/en-us/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive | official | 2026-12-01
----
-## Doel
-
-SharePoint-bestanden van Teams-kanalen staan in de SharePoint-site die bij het team hoort. Een bestand kan verwijderd zijn, overschreven zijn of nog bestaan in een andere map of versie. Stel eerst vast welke situatie geldt voordat je herstelt.
-
-## Bestand niet gevonden?
-
-1. Vraag de exacte team-, kanaal-, site- of OneDrive-locatie en de bestandsnaam.
-2. Controleer of het bestand is verplaatst of hernoemd en of de gebruiker met het juiste werkaccount kijkt.
-3. Voor een overschreven bestand: selecteer **Version history** op het item en vergelijk datum en inhoud van versies.
-4. Voor een verwijderd item: open de SharePoint-site en kies **Recycle bin**. Voor een Teams-kanaal kun je via **Files > Open in SharePoint** naar de prullenbak van de juiste site.
-5. Zoek op naam of verwijdermoment en controleer item en oorspronkelijke locatie voordat je herstelt.
-
-## Herstellen
-
-1. Selecteer alleen het bevestigde bestand of de map.
-2. Kies **Restore** om het item terug te zetten naar de oorspronkelijke locatie.
-3. Als een bestand met dezelfde naam daar al bestaat, controleer beide versies en de naamgeving na herstel.
-4. Laat de gebruiker de herstelde inhoud openen en toegang bevestigen.
-5. Als het item niet in de eerste prullenbak staat, escaleer naar site collection administrator of Microsoft 365-beheer om de tweede prullenbak of retentiebeleid te controleren.
-
-Voor een versieherstel selecteer je de juiste versie uit **Version history**. Het terugzetten maakt die versie actueel; bewaar of vergelijk de huidige versie vooraf als die mogelijk nog nodig is.
-
-## Als herstel niet beschikbaar is
-
-- Het item kan buiten de prullenbakretentie vallen of door beleid/retentie worden beheerd.
-- Een hele site, bibliotheek of map kan zijn verwijderd; herstel van de bovenliggende container kan nodig zijn.
-- Een lokale sync-verwijdering kan ook in de Windows-prullenbak staan.
-- Verwijder het item niet opnieuw en wijzig geen retentiebeleid om één herstel te forceren.
-
-> [!WAARSCHUWING] Controleer site en oorspronkelijke locatie zorgvuldig. Herstel kan een item met dezelfde naam opleveren of de huidige versie vervangen.
-
-> [!VERIFIEER] Retentietermijnen, beschikbare prullenbakopties en rechten hangen af van productinstellingen en tenantbeleid. Gebruik de actuele Microsoft Support-instructies en escaleer als de beheerweergave afwijkt.
 
 ***
 

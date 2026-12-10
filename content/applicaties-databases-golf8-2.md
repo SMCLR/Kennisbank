@@ -10,7 +10,7 @@ difficulty: gevorderd
 tech: [PostgreSQL, SQL, Row-Level Security]
 tags: [postgresql, rls, row-level-security, autorisatie, policies, multi-tenant, beveiliging, sql, rollen, toegangscontrole, using, with-check]
 wp: [P2-K1-W3, B1-K3-W2]
-related: [postgresql-psql-basis, postgresql-back-up-pg-dump-restore, postgresql-point-in-time-recovery-wal-verificatie, sql-server-transparent-data-encryption-tde-concept]
+related: [postgresql-psql-basis, postgresql-back-up-pg-dump-restore, postgresql-pitr-basebackup-wal-herstelprocedure, sql-server-transparent-data-encryption-tde-concept]
 status: practice
 errorcodes: []
 source: PostgreSQL Documentation | https://www.postgresql.org/docs/ | unverified | niet live gecontroleerd (2026-12)
@@ -109,113 +109,6 @@ WHERE tablename = 'support_tickets';
 
 Voer daarnaast altijd een functietest uit met de echte applicatierol (niet als superuser) voor zowel een toegestane als een verboden `SELECT` en `INSERT`.
 ---
-id: postgresql-point-in-time-recovery-wal-verificatie
-title: PostgreSQL Point-in-Time Recovery (PITR) en WAL-verificatie
-category: applicaties-databases
-subcategory: PostgreSQL
-description: Herstel een PostgreSQL-cluster naar een exact tijdstip met een basisback-up en gearchiveerde WAL-segmenten en verifieer het resultaat.
-kind: procedure
-platform: PostgreSQL
-difficulty: gevorderd
-tech: [PostgreSQL, WAL, pg_basebackup, Linux]
-tags: [postgresql, pitr, point-in-time-recovery, wal, archive-mode, pg-basebackup, restore, disaster-recovery, recovery-target-time, verificatie, back-up]
-wp: [P2-K1-W3, P2-K2-W1]
-related: [postgresql-back-up-pg-dump-restore, postgresql-psql-basis, postgresql-row-level-security-rls-basis, sql-backup-restore]
-status: practice
-errorcodes: []
-source: PostgreSQL Documentation | https://www.postgresql.org/docs/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Doel
-
-Met Point-in-Time Recovery (PITR) draai je een PostgreSQL-cluster terug naar een specifiek tijdstip, bijvoorbeeld enkele seconden vóór een onbedoelde `DROP TABLE` of foutieve `UPDATE`. In tegenstelling tot een logische `pg_dump` herstel je hierbij op bestandsniveau een basisback-up aangevuld met alle transacties uit gearchiveerde Write-Ahead Log (WAL)-segmenten.
-
-## Onderdelen van een PITR-keten
-
-Voor een betrouwbare PITR heb je twee doorlopende onderdelen nodig: een fysieke basisback-up (`pg_basebackup`) en een ononderbroken reeks gearchiveerde WAL-bestanden.
-
-| Parameter of bestand | Locatie | Betekenis |
-|---|---|---|
-| `wal_level = replica` | `postgresql.conf` | Schrijft voldoende WAL-informatie voor archivering en herstel |
-| `archive_mode = on` | `postgresql.conf` | Activeert het archiveren van volgeschreven WAL-segmenten |
-| `archive_command` | `postgresql.conf` | Kopieert elk voltooid WAL-segment veilig naar het archief |
-| `restore_command` | `postgresql.conf` | Haalt tijdens herstel benodigde WAL-segmenten op uit het archief |
-| `recovery_target_time` | `postgresql.conf` | Bepaalt tot welk exact tijdstip WAL wordt afgespeeld |
-| `recovery.signal` | Datadirectory (`PGDATA`) | Leeg vlagbestand dat PostgreSQL in PITR-herstelmodus start |
-
-## WAL-archivering instellen en herstel uitvoeren
-
-Configureer eerst WAL-archivering op de bronserver (een herstart is vereist bij het wijzigen van `archive_mode`) en maak een consistente basisback-up.
-
-```ini change admin
-# /etc/postgresql/16/main/postgresql.conf (bronserver)
-wal_level = replica
-archive_mode = on
-archive_command = 'test ! -f /var/backups/pg_wal/%f && cp %p /var/backups/pg_wal/%f'
-```
-
-Maak na herstart een basisback-up met `pg_basebackup` en bereid op een geïsoleerde herstelserver het tijdstipherstel voor.
-
-```bash admin
-# 1. Basisback-up maken als postgres-gebruiker
-sudo -u postgres pg_basebackup -D /var/backups/pg_base/20261206 -Ft -z -X fetch -P
-
-# 2. Op de herstelserver: service stoppen en oude datadirectory leegmaken
-sudo systemctl stop postgresql
-sudo rm -rf /var/lib/postgresql/16/main/*
-
-# 3. Basisback-up uitpakken met juiste eigenaar en rechten (0700)
-sudo -u postgres tar -xzf /var/backups/pg_base/20261206/base.tar.gz -C /var/lib/postgresql/16/main
-sudo chmod 0700 /var/lib/postgresql/16/main
-
-# 4. Herstelsignaal aanmaken
-sudo -u postgres touch /var/lib/postgresql/16/main/recovery.signal
-```
-
-Voeg vóór het starten de herstelparameters toe aan `postgresql.auto.conf` of `postgresql.conf` op de herstelserver en start de service.
-
-```ini change admin
-# Herstelparameters op de herstelserver
-restore_command = 'cp /var/backups/pg_wal/%f %p'
-recovery_target_time = '2026-12-06 14:25:00+01'
-recovery_target_action = 'promote'
-```
-
-## Voorbeeld
-
-In het PostgreSQL-logbestand zie je tijdens het opstarten dat de WAL-segmenten worden teruggelezen en het cluster stopt op het gekozen tijdstip:
-
-```text output
-2026-12-06 15:02:11 CET [4120] LOG:  starting point-in-time recovery to 2026-12-06 14:25:00+01
-2026-12-06 15:02:12 CET [4120] LOG:  restored log file "000000010000000000000018" from archive
-2026-12-06 15:02:13 CET [4120] LOG:  consistent recovery state reached at 0/18000100
-2026-12-06 15:02:14 CET [4120] LOG:  recovery stopping before commit of transaction 9421, time 2026-12-06 14:25:18+01
-2026-12-06 15:02:14 CET [4120] LOG:  selected new timeline ID: 2
-2026-12-06 15:02:14 CET [4120] LOG:  database system is ready to accept connections
-```
-
-## Veelvoorkomende fouten
-
-- **Tijdzone niet vermelden in `recovery_target_time`:** Zonder expliciete offset zoals `+01` of `UTC` kan een tijdzoneverschil tussen server en beheerder ertoe leiden dat de foute transactie toch wordt meegenomen.
-- **Falend `archive_command` niet monitoren:** Als de archiefschijf vol raakt, blijven WAL-segmenten zich ophopen in `pg_wal` totdat de productiedatabase crasht.
-- **Herstellen over productie heen:** Overschrijf nooit direct de draaiende productiedirectory; herstel altijd eerst op een test- of schaduwinstantie om de data te verifiëren.
-- **Vergeten dat `recovery_target_action = 'pause'` standaard is:** Zonder `promote` of handmatig `SELECT pg_wal_replay_resume();` blijft het cluster in alleen-lezen modus hangen.
-
-## Controle achteraf
-
-Controleer na het starten of het herstel is afgerond, of er geen archiveringsfouten op de bronserver zijn en of de gewenste gegevens aanwezig zijn:
-
-```sql safe
--- Moet 'f' (false) teruggeven na promotie naar read-write
-SELECT pg_is_in_recovery();
-
--- Op de bronserver: controleer of failed_count op 0 blijft
-SELECT archived_count, last_archived_wal, failed_count, last_failed_time
-FROM pg_stat_archiver;
-```
-
-Voer tot slot een inhoudelijke steekproef uit op de getroffen tabellen en controleer het PostgreSQL-log op meldingen over een nieuwe timeline.
----
 id: mysql-mariadb-binlog-retentie-schijfruimte
 title: MySQL en MariaDB binary logs beheren voor retentie en schijfruimte
 category: applicaties-databases
@@ -227,7 +120,7 @@ difficulty: gemiddeld
 tech: [MySQL, MariaDB, Binary Log, Linux]
 tags: [mysql, mariadb, binlog, binary-log, schijfruimte, retentie, purge-binary-logs, expire-logs-days, binlog-expire-logs-seconds, disk-full, onderhoud]
 wp: [P2-K1-W3, P2-K2-W1]
-related: [mysql-mariadb-installatie-beheer-cli, postgresql-point-in-time-recovery-wal-verificatie, sql-backup-restore, sql-server-maintenance-plans-vs-ola-hallengren]
+related: [mysql-mariadb-installatie-beheer-cli, postgresql-pitr-basebackup-wal-herstelprocedure, sql-backup-restore, sql-server-maintenance-plans-vs-ola-hallengren]
 status: practice
 errorcodes: []
 source: MariaDB Knowledge Base | https://mariadb.com/kb/en/ | unverified | niet live gecontroleerd (2026-12)

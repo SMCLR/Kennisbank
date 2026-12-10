@@ -56,6 +56,19 @@ Add-ADFineGrainedPasswordPolicySubject -Identity "PSO-Beheerders" `
   -Subjects "GG-IT-Beheerders"
 ```
 
+Alle PSO's en hun voorrang bekijken (alleen lezen):
+
+```powershell safe
+Get-ADFineGrainedPasswordPolicy -Filter * |
+  Select-Object Name, Precedence, MinPasswordLength, MaxPasswordAge, LockoutThreshold
+```
+
+Een PSO die niet meer nodig is verwijderen (de gekoppelde accounts vallen dan terug op de volgende PSO of het domeinbeleid):
+
+```powershell danger admin
+Remove-ADFineGrainedPasswordPolicy -Identity "PSO-Beheerders" -Confirm
+```
+
 ## Lockouts opsporen op de PDC Emulator
 
 Zoek eerst welke Domain Controller de PDC Emulator-rol bezit, controleer het effectieve beleid van het account en lees Event ID `4740` uit.
@@ -97,7 +110,9 @@ De bron `SRV-01` wijst meestal op een verouderde geplande taak, een Windows-serv
 ## Veelvoorkomende fouten
 
 - **PSO proberen te koppelen aan een OU**: een PSO werkt alleen op gebruikers of globale beveiligingsgroepen, waardoor een OU-structuur geen direct bereik biedt.
-- **Verkeerde `Precedence`-waarde kiezen**: een lager getal krijgt voorrang; een beheerdersbeleid met `Precedence 50` verliest dus van een testbeleid met `Precedence 20`.
+- **Verkeerde `Precedence`-waarde kiezen**: een lager getal krijgt voorrang; een beheerdersbeleid met `Precedence 50` verliest dus van een testbeleid met `Precedence 20`. Een PSO die direct aan de gebruiker is gekoppeld gaat bovendien voor op een PSO via een groep.
+- **PSO heeft geen effect**: de gebruiker zit niet (direct of via een globale groep) in de subjects. Controleer met `Get-ADUserResultantPasswordPolicy`.
+- **Korte maximale wachtwoordleeftijd voor serviceaccounts**: applicaties stoppen als niemand het wachtwoord bijwerkt; gebruik voor services bij voorkeur group Managed Service Accounts (gMSA).
 - **Event ID `4740` op de verkeerde DC zoeken**: accountvergrendelingen worden altijd geregistreerd op de PDC Emulator, niet op een willekeurige andere Domain Controller.
 - **Direct ontgrendelen zonder bronanalyse**: als een service of mobiel apparaat een oud wachtwoord blijft aanbieden, vergrendelt het account binnen enkele minuten opnieuw.
 
@@ -111,6 +126,8 @@ Get-ADFineGrainedPasswordPolicy -Identity "PSO-Beheerders" |
 Get-ADUser -Identity "adm.jansen" -Properties LockedOut, BadPwdCount, LastBadPasswordAttempt |
   Select-Object SamAccountName, LockedOut, BadPwdCount, LastBadPasswordAttempt
 ```
+
+Controleer ook met `Get-ADUserResultantPasswordPolicy` dat een testaccount in de groep de PSO krijgt en een testaccount buiten de groep nog het domeinbeleid.
 ---
 id: windows-server-ad-ou-verplaatsing-gpo-impact
 title: OU-verplaatsing in Active Directory en GPO-impact analyseren

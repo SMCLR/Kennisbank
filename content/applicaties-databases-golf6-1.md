@@ -339,6 +339,9 @@ Query 1 neemt 64,2% van de totale gemeten responstijd in en is daarmee het beste
 - **`log_queries_not_using_indexes = ON` permanent inschakelen:** Op drukke servers met kleine tabellen kan het logbestand binnen enkele uren gigabytes groeien en de schijf vullen.
 - **Vergeten dat `SET GLOBAL long_query_time` niet werkt op al openstaande verbindingen:** Applicaties met connection pooling gebruiken de nieuwe drempel pas nadat verbindingen vernieuwd worden.
 - **Te veel overlappende indexen toevoegen:** Elke extra index vertraagt `INSERT`, `UPDATE` en `DELETE` en kost extra geheugen in de InnoDB buffer pool.
+- **Logbestanden zomaar delen:** De slow query log kan queryparameters met persoonsgegevens bevatten. Beperk toegang en retentie en beoordeel de inhoud voordat je een log extern deelt.
+- **Lock waits voor trage queries aanzien:** Een query die lang wacht op een lock staat ook in de log; controleer of de duur door de query zelf of door blokkering komt.
+- **Geen pt-query-digest beschikbaar:** `mysqldumpslow` (meegeleverd met MySQL) groepeert vergelijkbare queries ook, zij het met minder detail.
 
 ## Controle achteraf
 

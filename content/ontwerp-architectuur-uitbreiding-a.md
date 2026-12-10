@@ -55,6 +55,10 @@ Documentversie: 1.2 | Status: Definitief | Auteur: IT Engineering
 
 > [!VERIFIEER] Controleer vooraf welk projectraamwerk de organisatie hanteert (zoals PRINCE2, Agile/Scrum of TOGAF). In Agile-trajecten worden FO-onderdelen vaak vastgelegd als Epics en User Stories met acceptatiecriteria in plaats van één statisch document.
 
+In de praktijk heet het FO ook wel *high level design* (HLD) en het TO *low level design* (LLD); de grens verschilt per organisatie. Werk in deze volgorde: eerst het Programma van Eisen (PvE) accorderen, dan het FO, dan het TO. Een TO schrijven zonder geaccordeerd FO leidt tot herwerk. Leg keuzes met alternatieven vast in ontwerpbeslissingen (ADR's) en houd getallen en namen (zoals het IP-plan) op één plek, zodat dubbele bronnen niet uit de pas lopen.
+
+Een TO bevat doorgaans: architectuuroverzicht, servers en VM's (naam, rol, sizing, OS-versie), netwerk (VLAN's, IP-plan, firewallregels, DNS, DHCP), identiteit en toegang, opslag en back-up, beveiliging en hardening, monitoring, installatie- of scriptverwijzingen, testresultaten en de ADR-lijst.
+
 ## Voorbeeld
 
 In dit voorbeeld controleert een engineer een opgeleverde traceerbaarheidsmatrix (Requirements Traceability Matrix) waarmee voor de stuurgroep wordt aangetoond dat elke FO-eis in het TO en testplan is afgedekt.
@@ -79,6 +83,7 @@ Resultaat: 4 van 4 functionele eisen volledig herleidbaar naar technisch ontwerp
 - **Geen traceerbaarheid tussen FO en TO:** Eisen in het FO krijgen geen unieke code (`FO-01`), waardoor tijdens de bouw niemand opmerkt dat een gevraagde functie ontbreekt in het TO.
 - **Vage termen zonder meetbare waarden:** Woorden als "snel", "veilig" of "voldoende schijfruimte" gebruiken in plaats van concrete cijfers zoals `2 TB opslag`, `TLS 1.3` of `RPO van 4 uur`.
 - **Beheer- en beveiligingsaspecten vergeten:** Alleen het primaire pad ("happy flow") beschrijven en zaken als back-up, logging, firewallpoorten en naamconventies weglaten uit het TO.
+- **TO niet bijwerken na de bouw:** Werk het TO bij tot een *as built*-versie met versienummer en datum, anders klopt de documentatie na oplevering niet meer.
 
 ## Controle achteraf
 

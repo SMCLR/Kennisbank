@@ -524,7 +524,7 @@ difficulty: gemiddeld
 tech: [Windows, PowerShell, CMD, wusa, DISM]
 tags: [windows update, hotfix, kb, wusa, wusa.exe, msu, cab, Get-HotFix, dism, patch, patchen, update verwijderen, uninstall update, SoftwareDistribution, Get-WindowsUpdateLog, 3010, 0x80240017]
 wp: [B1-K2-W1, B1-K2-W2, B1-K3-W2]
-related: [wsus-installeren-configureren, wsus-groepen-goedkeuringen-gpo, patchmanagement-procedure, sfc-dism-systeembestanden-herstellen, event-viewer-get-winevent-wevtutil, windows-foutcodes-hresult-win32]
+related: [wsus-installeren-configureren, wsus-groepen-goedkeuringen-gpo, patchmanagement-procedure, wsrv-troubleshoot-sfc-dism-component-store, event-viewer-get-winevent-wevtutil, windows-foutcodes-hresult-win32]
 status: official
 errorcodes: ["3010", "0x80240017", "0x80070005", "0x80070002"]
 source: Microsoft Learn - Get-HotFix (PowerShell) | https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix | official | niet live gecontroleerd (2026-12)

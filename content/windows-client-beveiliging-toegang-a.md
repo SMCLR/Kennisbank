@@ -206,7 +206,7 @@ difficulty: gemiddeld
 tech: [takeown, icacls, NTFS, CMD]
 tags: [takeown, eigendom, ownership, ntfs, icacls, access-denied, toegang-geweigerd, mappen, bestanden, beheerder, windows-cmd]
 wp: [B1-K2-W2, B1-K3-W1]
-related: [ntfs-rechten-icacls, cmd-basiscommandos-naslag, windows-runas-uitvoeren-als-ander-account, sfc-dism-systeembestanden-herstellen]
+related: [ntfs-rechten-icacls, cmd-basiscommandos-naslag, windows-runas-uitvoeren-als-ander-account, wsrv-troubleshoot-sfc-dism-component-store]
 status: general
 errorcodes: []
 source: Microsoft Learn takeown | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/takeown | unverified | niet live gecontroleerd (2026-12)

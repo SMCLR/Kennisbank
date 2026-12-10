@@ -1185,7 +1185,7 @@ difficulty: gemiddeld
 tech: [Windows, Windows Defender, SmartScreen, Exploit Protection, PowerShell]
 tags: [microsoft defender, smartscreen, controlled folder access, cfa, ransomwarebescherming, get-mppreference, set-mppreference, add-mppreference, exploit protection, get-processmitigation, set-processmitigation, dep, aslr, cfg, sehop, tamper protection, get-mpcomputerstatus, istamperprotected, event 1123, event 1124, endpoint security]
 wp: [B1-K1-W3, B1-K2-W1, B1-K3-W1, P2-K2-W1]
-related: [windows-defender-mpcomputerstatus, windows-defender-scan-update-cmdlets, microsoft-defender-asr-regels-uitrol, edr-xdr-antivirus-detectie, malware-ransomware-incident-procedure, windows-gpo-security-baseline-hardening]
+related: [windows-defender-mpcomputerstatus, microsoft-defender-asr-regels-uitrol, edr-xdr-antivirus-detectie, malware-ransomware-incident-procedure, windows-gpo-security-baseline-hardening]
 rights: Standaardgebruiker voor meeste leescontroles; lokale Administrator-rechten voor PowerShell-wijzigingen; Intune/Defender-rechten voor centraal beheer van Tamper Protection
 status: practice
 errorcodes: []

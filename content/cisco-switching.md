@@ -1227,7 +1227,7 @@ difficulty: beginner
 tech: [Cisco IOS, STP]
 tags: [cisco, portfast, bpdu guard, bpduguard, spanning-tree portfast default, edge port, access poort, err-disabled, pc, printer, access point, onbeheerde switch, lus, loop, stp bescherming, %spantree-2-block_bpduguard]
 wp: [B1-K2-W1, B1-K2-W2, P2-K2-W1]
-related: [cisco-stp-concept-uitleg, cisco-stp-rootguard-loopguard, cisco-errdisable-herstel-recovery, cisco-access-poort-sjabloon, cisco-switch-hardening]
+related: [cisco-stp-concept-uitleg, cisco-stp-rootguard-loopguard, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-access-poort-sjabloon, cisco-switch-hardening]
 rights: Privileged EXEC en global configuration
 status: practice
 errorcodes: []
@@ -1672,7 +1672,7 @@ difficulty: gevorderd
 tech: [Cisco IOS, UDLD]
 tags: [cisco, udld, unidirectional link detection, eenrichtingslink, glasvezel, fiber, udld aggressive, udld enable, udld port, show udld, udld reset, err-disable, stp lus, sfp, tx rx]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [cisco-stp-rootguard-loopguard, cisco-stp-concept-uitleg, cisco-errdisable-herstel-recovery, cisco-show-interfaces-status-lezen]
+related: [cisco-stp-rootguard-loopguard, cisco-stp-concept-uitleg, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-show-interfaces-status-lezen]
 rights: Privileged EXEC en global configuration
 status: unverified
 errorcodes: []
@@ -1887,7 +1887,7 @@ difficulty: gevorderd
 tech: [Cisco IOS, EtherChannel, LACP]
 tags: [cisco, etherchannel, port-channel, show etherchannel summary, suspended, stand-alone, (s), (I), (P), (D), mismatch, channel-misconfig, lacp, pagp, speed duplex mismatch, allowed vlan mismatch, native vlan, err-disabled, bundelen mislukt]
 wp: [B1-K2-W2, B1-K1-W1]
-related: [cisco-etherchannel-lacp-configuratie, cisco-etherchannel-pagp-statisch, cisco-etherchannel-load-balancing, cisco-show-vlan-trunk-status, cisco-errdisable-herstel-recovery, cisco-l2-troubleshooting-diagnosepad]
+related: [cisco-etherchannel-lacp-configuratie, cisco-etherchannel-pagp-statisch, cisco-etherchannel-load-balancing, cisco-show-vlan-trunk-status, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-l2-troubleshooting-diagnosepad]
 rights: Privileged EXEC; herstel vereist global configuration
 status: practice
 errorcodes: []
@@ -2082,7 +2082,7 @@ difficulty: gemiddeld
 tech: [Cisco IOS, Port Security]
 tags: [cisco, port security, switchport port-security, maximum, mac-address, mac adres, access poort, beveiliging, show port-security, show port-security interface, secure-up, secure-shutdown, onbevoegde apparaten, rogue device, layer 2 beveiliging]
 wp: [B1-K2-W1, P2-K2-W1]
-related: [cisco-port-security-sticky-aging, cisco-port-security-violation-modes, cisco-port-security-dhcp-snooping-dai, cisco-errdisable-herstel-recovery, cisco-access-poort-sjabloon]
+related: [cisco-port-security-sticky-aging, cisco-port-security-violation-modes, cisco-port-security-dhcp-snooping-dai, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-access-poort-sjabloon]
 rights: Privileged EXEC en global configuration
 status: practice
 errorcodes: []
@@ -2179,7 +2179,7 @@ difficulty: gemiddeld
 tech: [Cisco IOS, Port Security]
 tags: [cisco, port security, sticky, mac-address sticky, aging, aging time, aging type, inactivity, absolute, clear port-security sticky, running-config, startup-config, geleerde adressen, kantoorwissel, verhuizing]
 wp: [B1-K2-W1, B1-K2-W2, P2-K2-W1]
-related: [cisco-port-security-basis-configuratie, cisco-port-security-violation-modes, cisco-configuratie-opslaan-back-uppen, cisco-errdisable-herstel-recovery]
+related: [cisco-port-security-basis-configuratie, cisco-port-security-violation-modes, cisco-configuratie-opslaan-back-uppen, cisco-ios-errdisable-recovery-oorzaken-herstel]
 rights: Privileged EXEC en global configuration
 status: practice
 errorcodes: []
@@ -2295,7 +2295,7 @@ difficulty: gemiddeld
 tech: [Cisco IOS, Port Security]
 tags: [cisco, port security, violation, shutdown, restrict, protect, err-disabled, security violation count, psecure-violation, sw_violation, %port_security-2-psecure_violation, logging, snmp trap, secure-shutdown, vergelijking]
 wp: [B1-K2-W1, B1-K2-W2, P2-K2-W1]
-related: [cisco-port-security-basis-configuratie, cisco-port-security-sticky-aging, cisco-errdisable-herstel-recovery, cisco-show-interfaces-status-lezen]
+related: [cisco-port-security-basis-configuratie, cisco-port-security-sticky-aging, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-show-interfaces-status-lezen]
 rights: Privileged EXEC en global configuration
 status: practice
 errorcodes: []
@@ -2374,103 +2374,6 @@ show logging | include PORT_SECURITY
 - Poort herstellen zonder de oorzaak te verwijderen: de violation herhaalt zich direct.
 - `protect` kiezen en dan niet begrijpen waarom een pc niet werkt zonder dat er iets in het log staat.
 - Vergeten dat een telefoon met pc twee adressen nodig heeft.
-
----
-id: cisco-errdisable-herstel-recovery
-title: Cisco err-disable: oorzaak vinden en poorten herstellen
-category: cisco
-subcategory: Port Security
-description: Wat err-disabled betekent, hoe je de oorzaak vindt met show interfaces status err-disabled en show errdisable recovery, handmatig herstelt en automatisch herstel per oorzaak instelt.
-kind: procedure
-platform: Cisco IOS en IOS XE (Catalyst-switches); lijst met oorzaken per platform
-version: errdisable recovery cause <oorzaak>, errdisable recovery interval, show errdisable detect
-difficulty: gemiddeld
-tech: [Cisco IOS, err-disable]
-tags: [cisco, err-disabled, errdisable, errdisable recovery, errdisable recovery cause, errdisable recovery interval, show errdisable recovery, show errdisable detect, show interfaces status err-disabled, psecure-violation, bpduguard, link-flap, udld, storm-control, dhcp-rate-limit, arp-inspection, poort herstellen, shutdown no shutdown, %pm-4-err_disable]
-wp: [B1-K2-W2, B1-K1-W1]
-related: [cisco-port-security-violation-modes, cisco-stp-portfast-bpduguard, cisco-udld-configuratie, cisco-storm-control, cisco-show-interfaces-status-lezen, cisco-l2-troubleshooting-diagnosepad]
-rights: Privileged EXEC; configuratie vereist global configuration
-status: practice
-errorcodes: []
-source: Cisco IOS Command Reference van het gebruikte platform | https://www.cisco.com/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Doel
-
-Een switch zet een poort in `err-disabled` als een beveiligings- of stabiliteitsfunctie een overtreding vaststelt (BPDU Guard, Port Security, UDLD, storm control, link-flap en andere). De poort is dan functioneel uit. Dit artikel laat zien hoe je de oorzaak vindt en de poort veilig herstelt.
-
-## Stap 1: welke poorten, welke oorzaak?
-
-```cisco safe
-show interfaces status err-disabled
-show errdisable recovery
-show errdisable detect
-show logging | include ERR_DISABLE
-```
-
-```text output
-Switch# show interfaces status err-disabled
-Port      Name               Status       Reason               Err-disabled Vlans
-Gi0/5     kantoor-12         err-disabled bpduguard
-Gi0/9     printer-3          err-disabled psecure-violation
-```
-
-Dit is een voorbeeld; kolommen verschillen per versie. De kolom `Reason` benoemt de oorzaak.
-
-## Stap 2: verhelp de oorzaak
-
-| Reden | Mogelijke oorzaak |
-|---|---|
-| `bpduguard` | Switch of lus aan een access-poort |
-| `psecure-violation` | Onbekend of te veel MAC-adressen |
-| `udld` | Eenrichtingslink |
-| `link-flap` | Flappende kabel of NIC |
-| `storm-control` | Broadcast storm |
-| `dhcp-rate-limit` | Te veel DHCP-berichten op een untrusted poort |
-| `arp-inspection` | Te veel ARP-berichten (DAI-limiet) |
-
-> [!VERIFIEER] Beschikbare oorzaken en hun namen verschillen per platform. Gebruik `errdisable recovery cause ?` om de lijst van jouw switch te zien.
-
-## Stap 3: handmatig herstellen
-
-```cisco change
-configure terminal
-interface GigabitEthernet0/5
- shutdown
- no shutdown
-end
-```
-
-Ligt de oorzaak nog steeds vast, dan zet de switch de poort direct weer in err-disabled.
-
-## Stap 4: automatisch herstel (optioneel)
-
-```cisco change
-configure terminal
-errdisable recovery cause bpduguard
-errdisable recovery cause psecure-violation
-errdisable recovery interval 300
-end
-```
-
-- Het interval is in seconden. De poort wordt na dat interval herstart; blijft de oorzaak bestaan, dan valt hij opnieuw uit.
-- Gebruik automatisch herstel gericht, per oorzaak. Alles tegelijk herstellen (`all`) kan een lus maskeren.
-
-> [!LET OP] Automatisch herstel van `bpduguard` op een poort waar een lus zit, veroorzaakt steeds opnieuw een korte storing. Los de oorzaak op in plaats van het interval te verkleinen.
-
-## Controle achteraf
-
-```cisco safe
-show interfaces status
-show errdisable recovery
-```
-
-## Veelvoorkomende fouten
-
-- Alleen `no shutdown` doen zonder voorafgaand `shutdown`. Bij sommige versies is een expliciete shutdown nodig om de status te wissen.
-- Err-disable recovery voor alle oorzaken aanzetten en dan niet meer weten waarom poorten steeds heen en weer gaan.
-- Het log niet bekijken; de oorzaak staat er meestal in.
-
 
 ---
 id: cisco-duplex-speed-mismatch
@@ -2979,7 +2882,7 @@ difficulty: beginner
 tech: [Cisco IOS, Ethernet]
 tags: [cisco, show interfaces status, connected, notconnect, disabled, err-disabled, inactive, monitoring, suspended, a-full, a-1000, duplex, speed, type, poortstatus, vlan kolom, trunk, routed, poort lezen]
 wp: [B1-K2-W2, B1-K1-W1]
-related: [cisco-show-commando-overzicht-switch, cisco-errdisable-herstel-recovery, cisco-duplex-speed-mismatch, cisco-vlan-verwijderen-inactieve-poorten, cisco-l2-troubleshooting-diagnosepad]
+related: [cisco-show-commando-overzicht-switch, cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-duplex-speed-mismatch, cisco-vlan-verwijderen-inactieve-poorten, cisco-l2-troubleshooting-diagnosepad]
 rights: Privileged EXEC
 status: practice
 errorcodes: []
@@ -3156,7 +3059,7 @@ difficulty: beginner
 tech: [Cisco IOS, interface]
 tags: [cisco, poort resetten, default interface, shutdown, no shutdown, interface range, poort herstarten, link bounce, standaardinstellingen, configuratie wissen poort, description, switchport]
 wp: [B1-K2-W1, B1-K2-W2]
-related: [cisco-errdisable-herstel-recovery, cisco-access-poort-sjabloon, cisco-cli-modi-navigatie]
+related: [cisco-ios-errdisable-recovery-oorzaken-herstel, cisco-access-poort-sjabloon, cisco-cli-modi-navigatie]
 rights: Privileged EXEC en global configuration
 status: practice
 errorcodes: []
@@ -3240,7 +3143,7 @@ difficulty: gemiddeld
 tech: [Cisco IOS, Layer 2]
 tags: [cisco, sjabloon, template, access poort, werkplek, eindgebruiker, portfast, bpduguard, port security, storm control, voice vlan, switchport nonegotiate, standaard configuratie, golden config]
 wp: [B1-K2-W1, P2-K2-W1]
-related: [cisco-stp-portfast-bpduguard, cisco-port-security-basis-configuratie, cisco-storm-control, cisco-voice-vlan, cisco-poort-resetten-default-interface, cisco-trunk-uplink-sjabloon]
+related: [cisco-stp-portfast-bpduguard, cisco-port-security-basis-configuratie, cisco-ios-storm-control-broadcast-multicast-switch, cisco-voice-vlan, cisco-poort-resetten-default-interface, cisco-trunk-uplink-sjabloon]
 rights: Global configuration
 status: practice
 errorcodes: []
@@ -3420,7 +3323,7 @@ difficulty: gemiddeld
 tech: [Cisco IOS, DHCP Snooping]
 tags: [cisco, dhcp snooping, ip dhcp snooping, trust, untrusted, rogue dhcp, binding table, show ip dhcp snooping binding, limit rate, option 82, information option, database, dhcp spoofing, layer 2 beveiliging, snooping database, dai voorwaarde]
 wp: [B1-K2-W1, P2-K2-W1]
-related: [cisco-port-security-dhcp-snooping-dai, cisco-dai-configureren, cisco-ip-source-guard, cisco-dhcp-server-relay-ip-helper, cisco-errdisable-herstel-recovery]
+related: [cisco-port-security-dhcp-snooping-dai, cisco-dai-configureren, cisco-ip-source-guard, cisco-dhcp-server-relay-ip-helper, cisco-ios-errdisable-recovery-oorzaken-herstel]
 rights: Privileged EXEC en global configuration
 status: practice
 errorcodes: []
@@ -3534,7 +3437,7 @@ difficulty: gevorderd
 tech: [Cisco IOS, DAI]
 tags: [cisco, dai, dynamic arp inspection, ip arp inspection, arp spoofing, arp poisoning, man in the middle, arp access-list, ip arp inspection trust, ip arp inspection limit rate, validate, statisch ip, dhcp snooping binding, layer 2 beveiliging, show ip arp inspection]
 wp: [B1-K2-W1, P2-K2-W1]
-related: [cisco-dhcp-snooping-configureren, cisco-port-security-dhcp-snooping-dai, cisco-ip-source-guard, cisco-errdisable-herstel-recovery]
+related: [cisco-dhcp-snooping-configureren, cisco-port-security-dhcp-snooping-dai, cisco-ip-source-guard, cisco-ios-errdisable-recovery-oorzaken-herstel]
 rights: Privileged EXEC en global configuration
 status: practice
 errorcodes: []
@@ -3729,96 +3632,6 @@ show ip dhcp snooping binding
 - Statische hosts vergeten in een statische binding op te nemen.
 - IPSG op een uplink of op een poort met meerdere apparaten erachter.
 - Aannemen dat IPSG ook andere vormen van spoofing (ARP, MAC) tegenhoudt. Gebruik daarvoor DAI en Port Security.
-
----
-id: cisco-storm-control
-title: Cisco storm control: broadcast-, multicast- en unicaststormen begrenzen
-category: cisco
-subcategory: Layer 2 beveiliging
-description: Storm control per poort instellen met drempels voor broadcast, multicast en unicast, de actie (filter, shutdown, trap) kiezen en de status controleren met show storm-control.
-kind: procedure
-platform: Cisco IOS en IOS XE (Catalyst-switches); eenheden en opties per platform
-version: storm-control broadcast|multicast|unicast level en action; show storm-control
-difficulty: gemiddeld
-tech: [Cisco IOS, storm control]
-tags: [cisco, storm control, storm-control broadcast level, storm-control multicast, storm-control unicast, storm-control action shutdown, trap, broadcast storm, lus, show storm-control, err-disabled, drempel, percentage, pps, bps]
-wp: [B1-K2-W1, B1-K2-W2, P2-K2-W1]
-related: [cisco-errdisable-herstel-recovery, cisco-stp-troubleshooting-topology-changes, cisco-access-poort-sjabloon, cisco-switch-hardening]
-rights: Privileged EXEC en global configuration
-status: practice
-errorcodes: []
-source: Cisco IOS Command Reference van het gebruikte platform | https://www.cisco.com/ | unverified | niet live gecontroleerd (2026-12)
----
-
-## Doel
-
-Een lus, een defecte NIC of een aanval kan een poort overspoelen met broadcast-, multicast- of unicastframes. **Storm control** meet per poort het verkeer van een bepaald type en grijpt in boven een ingestelde drempel, zodat een enkele poort niet het hele netwerk verlamt.
-
-## Configuratie
-
-```cisco change
-configure terminal
-interface range GigabitEthernet0/1 - 20
- storm-control broadcast level 20
- storm-control multicast level 30
- storm-control action shutdown
-end
-```
-
-- `level 20` is een drempel in procenten van de poortcapaciteit. Optioneel geef je een tweede (lagere) waarde op waarbij de maatregel weer wordt opgeheven.
-- Op sommige platforms kan een drempel ook in pakketten per seconde (`level pps ...`) of bits per seconde (`level bps ...`) worden ingesteld.
-- Standaard filtert de poort verkeer boven de drempel (dropt het). Met `action shutdown` gaat de poort in err-disabled. Met `action trap` stuurt de switch een melding (SNMP-trap).
-
-> [!VERIFIEER] Exacte syntaxis, eenheden en beschikbare acties verschillen per platform en versie. Controleer met `storm-control broadcast level ?` en `storm-control action ?`.
-
-## Waarden kiezen
-
-- Meet eerst het normale verkeer. Een drempel te dicht bij normaal verkeer veroorzaakt valse alarmen.
-- Een te hoge drempel beschermt niet tegen een storm.
-- Multicast-drempels kunnen legitiem verkeer (IPTV, bepaalde voice- of videodiensten) treffen; kies bewust.
-- Op uplinks gebruik je vaak geen storm control, of juist hogere drempels.
-
-## Controleren
-
-```cisco safe
-show storm-control
-show storm-control broadcast
-show interfaces GigabitEthernet0/1 counters
-```
-
-```text output
-Switch# show storm-control broadcast
-Interface  Filter State   Upper        Lower        Current
----------  -------------  -----------  -----------  ----------
-Gi0/1      Forwarding     20.00%       20.00%       0.00%
-```
-
-Dit is een voorbeeld; velden en weergave verschillen per versie. In de toestand `Forwarding` is er geen overschrijding; bij een storm verschijnt een andere toestand (bijvoorbeeld blocking of err-disabled).
-
-## Herstellen na shutdown
-
-```cisco change
-configure terminal
-errdisable recovery cause storm-control
-errdisable recovery interval 300
-end
-```
-
-Of handmatig met `shutdown` en `no shutdown` op de poort, nadat je de oorzaak hebt gevonden.
-
-## Veelvoorkomende fouten
-
-- Storm control als vervanging voor het oplossen van een lus beschouwen. Het dempt de gevolgen, maar de lus blijft bestaan.
-- Een te lage drempel op poorten met een server die veel multicast of broadcast verstuurt.
-- Vergeten dat een legitieme grote broadcastbron (bijvoorbeeld bij een back-upjob via Wake-on-LAN) kan worden geblokkeerd.
-
-## Controle achteraf
-
-```cisco safe
-show storm-control
-show interfaces status err-disabled
-show logging | include STORM
-```
 
 ---
 id: cisco-svi-switch-beheerinterface

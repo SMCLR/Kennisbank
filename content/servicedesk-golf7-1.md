@@ -162,6 +162,9 @@ Versiegeschiedenis: 14 versies behouden
 - **Zoeken in OneDrive in plaats van SharePoint:** Een bestand uit een Teams-kanaal staat in de bijbehorende SharePoint-site, niet in de persoonlijke OneDrive-prullenbak van de gebruiker.
 - **Alleen een los bestand herstellen terwijl de bovenliggende map ook weg is:** Herstel bij voorkeur eerst de verwijderde map of controleer of SharePoint de onderliggende mapstructuur automatisch opnieuw aanmaakt.
 - **Te lang wachten met escaleren:** Omdat de 93-dagengrens of een externe back-upretentie hard kan verlopen, moet een ontbrekend item direct worden doorgezet naar tweedelijnsbeheer.
+- **Overschreven in plaats van verwijderd:** Is het bestand niet weg maar met foute inhoud opgeslagen, gebruik dan **Versiegeschiedenis** op het item en zet de juiste versie terug; die wordt dan de actuele versie.
+- **Lokale sync-verwijdering vergeten:** Is het bestand via de OneDrive-synchronisatie op de pc verwijderd, kijk dan ook in de Windows-prullenbak van de gebruiker.
+- **Retentiebeleid aanpassen om één herstel te forceren:** Wijzig geen beleid en verwijder het item niet opnieuw; escaleer naar Microsoft 365-beheer.
 
 ## Controle achteraf
 

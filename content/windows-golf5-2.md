@@ -385,7 +385,7 @@ difficulty: gemiddeld
 tech: [Windows Update, wushowhide, Group Policy, PowerShell]
 tags: [windows update, wushowhide, driverupdate, stuurprogramma, blokkeren, rollback, hardware-id, gpo, bsod, pnputil, troubleshooting, apparaatbeheer]
 wp: [B1-K2-W2, B1-K3-W1, B1-K3-W2]
-related: [sfc-dism-systeembestanden-herstellen, event-viewer-get-winevent-wevtutil, gpupdate-gpresult, windows-opstartproblemen-bcdedit-winre]
+related: [wsrv-troubleshoot-sfc-dism-component-store, event-viewer-get-winevent-wevtutil, gpupdate-gpresult, windows-opstartproblemen-bcdedit-winre]
 status: practice
 errorcodes: []
 source: Microsoft Learn - Manage device installations with Group Policy | https://learn.microsoft.com/en-us/windows/client-management/manage-device-installation-with-group-policy | unverified | niet live gecontroleerd (2026-12)
