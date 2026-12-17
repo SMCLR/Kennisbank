@@ -1,5 +1,5 @@
 /* Service worker: stale-while-revalidate voor shell/data, network-first voor HTML & versiecheck. */
-var CACHE = 'tkb-shell-v55';
+var CACHE = 'tkb-shell-v56';
 var SHELL = [
   './', './index.html', './css/app.css', './js/core.js', './js/app.js', './js/theme-init.js',
   './data/boot.json', './manifest.webmanifest', './icons/icon.svg'
