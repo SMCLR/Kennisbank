@@ -181,7 +181,7 @@ sudo /mnt/usb/avml /mnt/usb/case/server01.lime
 sha256sum /mnt/usb/case/server01.lime
 ```
 
-Staat kernel lockdown aan, dan kan AVML het geheugen niet lezen.
+Staat kernel lockdown op `[confidentiality]`, dan kan AVML het geheugen niet lezen. In de modus `[integrity]` is `/dev/mem` geblokkeerd, maar kan AVML meestal nog via `/proc/kcore` lezen. Controleer in de uitvoer welke bron is gebruikt.
 
 ## Virtuele machines
 
