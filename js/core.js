@@ -48,7 +48,7 @@
   const KINDS = ['command', 'procedure', 'troubleshooting', 'reference', 'concept', 'script', 'template'];
   const KIND_LABELS = { command: 'Commando', procedure: 'Procedure', troubleshooting: 'Troubleshooting', reference: 'Naslag', concept: 'Uitleg', script: 'Script', template: 'Sjabloon' };
   const KNOWN_KEYS = ['id', 'title', 'slug', 'category', 'subcategory', 'description', 'content', 'commands', 'platform', 'version', 'difficulty', 'tech', 'tags', 'relatedArticles', 'workProcesses', 'rights', 'verification', 'kind', 'errorCodes', 'labs', 'sources', 'createdAt', 'updatedAt'];
-  const LIMITS = { content: 200000, articles: 10000, file: 50 * 1024 * 1024 };
+  const LIMITS = { content: 200000, articles: 20000, file: 100 * 1024 * 1024 };
 
   /* ---------- tekst ---------- */
   function fold(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
