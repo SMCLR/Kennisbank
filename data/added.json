@@ -6410,5 +6410,13 @@
  "cisco-labverslag-schrijven": "2026-12-17T08:02:40.845Z",
  "cisco-troubleshootlab-storingen-inbouwen": "2026-12-17T08:02:40.845Z",
  "cisco-labsjabloon-vestiging-eigrp-hsrp-pat": "2026-12-17T08:02:40.845Z",
- "cisco-tcp-poort-testen-telnet": "2026-12-17T08:02:40.845Z"
+ "cisco-tcp-poort-testen-telnet": "2026-12-17T08:02:40.845Z",
+ "studievertraging-access-trunking": "2026-12-17T09:58:22.215Z",
+ "studievertraging-basisconfiguratie-switch": "2026-12-17T09:56:24.081Z",
+ "studievertraging-lldp": "2026-12-17T09:57:13.825Z",
+ "studievertraging-neighbour-discovery": "2026-12-17T09:57:36.946Z",
+ "studievertraging-vlan": "2026-12-17T09:58:00.344Z",
+ "studievertraging-vtp": "2026-12-17T09:56:49.821Z",
+ "studievertraging-acl": "2026-12-17T10:02:36.571Z",
+ "studievertraging-devices-aanmaken": "2026-12-17T10:02:57.474Z"
 }
