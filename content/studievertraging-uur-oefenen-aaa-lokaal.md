@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-aaa-lokaal
-title: Onderwerp 39 oefenen (Lokale AAA en SSH): Persoonlijke accounts en SSH-login in Jip-en-Janneke taal
+title: Onderwerp 39 oefenen (Lokale AAA en SSH): Persoonlijke accounts en SSH-login in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beheer
 description: Leer in simpele taal hoe je persoonlijke accounts met versleutelde wachtwoorden aanmaakt en veilig op afstand inlogt op een Cisco-router met SSH versie 2.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en switches (Packet Tracer)
 version: Cisco IOS 15.x, SSHv2
 difficulty: gemiddeld
 tech: [SSH, AAA, Cisco IOS, VTY, RSA, Packet Tracer]
-tags: [studieplan, studievertraging, jip en janneke, oefenen, ssh, aaa, login local, username, secret, rsa, vty, beheer]
+tags: [studieplan, studievertraging, oefenen, ssh, aaa, login local, username, secret, rsa, vty, beheer]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-aaa-lokaal-username-privilege, cisco-ssh-inschakelen-stap-voor-stap, cisco-ssh-aaa-tacacs-radius-beheer, cisco-line-vty-console-beveiligen]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten
@@ -60,7 +60,7 @@ Stel op **PC1** eerst het IP-adres, subnetmasker en de default gateway in via *D
 
 ### Oefening 1: Basis instellen en persoonlijke accounts maken
 
-We geven R1 een naam en IP-adres en maken twee sleutelkaarten: **jip** (direct beheerder via `privilege 15`) en **janneke** (gewone inlogger).
+We geven R1 een naam en IP-adres en maken twee sleutelkaarten: **beheer** (direct beheerder via `privilege 15`) en **gebruiker** (gewone inlogger).
 
 **Stap 1: Geef R1 een naam, een IP-adres en een enable-wachtwoord**
 
@@ -78,8 +78,8 @@ R1(config-if)# exit
 **Stap 2: Maak twee lokale gebruikers aan en zet `login local` op de VTY-lijnen**
 
 ```cisco change
-R1(config)# username jip privilege 15 secret SleutelJip!23
-R1(config)# username janneke secret SleutelJanneke!23
+R1(config)# username beheer privilege 15 secret SleutelBeheer!23
+R1(config)# username gebruiker secret SleutelGebruiker!23
 R1(config)# line vty 0 4
 R1(config-line)# login local
 R1(config-line)# end
@@ -92,7 +92,7 @@ R1# show running-config | include username
 R1# ping 192.168.10.10
 ```
 
-Je ziet bij `show running-config | include username` dat de wachtwoorden van `jip` en `janneke` onleesbare hashes zijn (type `5` of `9`). De ping naar PC1 moet slagen (`!!!!!`).
+Je ziet bij `show running-config | include username` dat de wachtwoorden van `beheer` en `gebruiker` onleesbare hashes zijn (type `5` of `9`). De ping naar PC1 moet slagen (`!!!!!`).
 
 ***
 
@@ -130,17 +130,17 @@ SSH Enabled - version 2.0
 Authentication timeout: 120 secs; Authentication retries: 3
 ```
 
-**Stap 4: Log vanaf PC1 via SSH in als `jip`**
+**Stap 4: Log vanaf PC1 via SSH in als `beheer`**
 
 Open op **PC1** *Desktop -> Command Prompt* en typ:
 
 ```cmd safe
-ssh -l jip 192.168.10.1
+ssh -l beheer 192.168.10.1
 ```
 
-Typ `SleutelJip!23` (je ziet geen sterretjes). Omdat `jip` `privilege 15` heeft, kom je direct op `R1#`.
+Typ `SleutelBeheer!23` (je ziet geen sterretjes). Omdat `beheer` `privilege 15` heeft, kom je direct op `R1#`.
 
-> [!LET OP] In Packet Tracer werkt `ssh jip@192.168.10.1` vaak niet in de PC-terminal. Gebruik daar altijd `ssh -l <gebruikersnaam> <ip-adres>`.
+> [!LET OP] In Packet Tracer werkt `ssh beheer@192.168.10.1` vaak niet in de PC-terminal. Gebruik daar altijd `ssh -l <gebruikersnaam> <ip-adres>`.
 
 Kijk op de console van R1 (terwijl PC1 is ingelogd) wie er binnen is:
 
@@ -150,37 +150,37 @@ R1# show ssh
 
 ```text output
 Connection Version Mode Encryption  Hmac         State                 Username
-0          2.0     IN   aes128-cbc  hmac-sha1    Session started       jip
-0          2.0     OUT  aes128-cbc  hmac-sha1    Session started       jip
+0          2.0     IN   aes128-cbc  hmac-sha1    Session started       beheer
+0          2.0     OUT  aes128-cbc  hmac-sha1    Session started       beheer
 ```
 
-Je ziet direct versie `2.0`, de versleuteling én gebruiker `jip`.
+Je ziet direct versie `2.0`, de versleuteling én gebruiker `beheer`.
 
 ***
 
 ### Oefening 3: Verschil in rechten testen en één sleutelkaart intrekken
 
-Eerst loggen we in als `janneke`, daarna trekken we haar account in terwijl `jip` blijft werken.
+Eerst loggen we in als `gebruiker`, daarna trekken we haar account in terwijl `beheer` blijft werken.
 
-**Stap 1: Log uit als `jip` (`exit`) en log in als `janneke`**
+**Stap 1: Log uit als `beheer` (`exit`) en log in als `gebruiker`**
 
 ```cmd safe
-ssh -l janneke 192.168.10.1
+ssh -l gebruiker 192.168.10.1
 ```
 
-Na `SleutelJanneke!23` kom je op `R1>` in plaats van `R1#`. Janneke moet eerst `enable` typen om wijzigingen te mogen doen. Typ `exit` om uit te loggen.
+Na `SleutelGebruiker!23` kom je op `R1>` in plaats van `R1#`. Gebruiker moet eerst `enable` typen om wijzigingen te mogen doen. Typ `exit` om uit te loggen.
 
-**Stap 2: Verwijder alleen `janneke` op R1**
+**Stap 2: Verwijder alleen `gebruiker` op R1**
 
 ```cisco change
 R1# configure terminal
-R1(config)# no username janneke
+R1(config)# no username gebruiker
 R1(config)# end
 ```
 
 **Stap 3: Test op PC1 beide accounts**
 
-Met `ssh -l janneke 192.168.10.1` weigert R1 nu de toegang. Met `ssh -l jip 192.168.10.1` komt Jip nog steeds binnen.
+Met `ssh -l gebruiker 192.168.10.1` weigert R1 nu de toegang. Met `ssh -l beheer 192.168.10.1` komt Beheer nog steeds binnen.
 
 ## Mini-fout-experiment: wat als je `login` typt in plaats van `login local`?
 
@@ -195,7 +195,7 @@ R1(config-line)# login
 R1(config-line)# end
 ```
 
-2. Probeer vanaf **PC1** in te loggen met `ssh -l jip 192.168.10.1`. Omdat er geen apart VTY-wachtwoord staat en R1 niet meer in de lokale database kijkt, wordt de verbinding geweigerd of direct verbroken.
+2. Probeer vanaf **PC1** in te loggen met `ssh -l beheer 192.168.10.1`. Omdat er geen apart VTY-wachtwoord staat en R1 niet meer in de lokale database kijkt, wordt de verbinding geweigerd of direct verbroken.
 3. Herstel de fout meteen weer:
 
 ```cisco change
@@ -229,7 +229,7 @@ Lukt inloggen met SSH vanaf PC1 niet? Loop deze top 3 beginnersfouten langs:
 
 1. **Geen hostname of domeinnaam ingesteld.** Zonder eigen `hostname` en `ip domain-name` maakt `crypto key generate rsa` geen sleutel. Controleer met `show running-config | include hostname|domain-name`.
 2. **`login local` of `transport input ssh` ontbreekt op VTY.** Controleer met `show running-config | section line vty` of beide regels echt onder `line vty 0 4` staan.
-3. **Geen basisverbinding of verkeerde SSH-opdracht.** Test eerst met `ping 192.168.10.1`. Gebruik in Packet Tracer op PC1 altijd `ssh -l jip 192.168.10.1` en check op R1 met `show ip ssh` of versie `2.0` actief is.
+3. **Geen basisverbinding of verkeerde SSH-opdracht.** Test eerst met `ping 192.168.10.1`. Gebruik in Packet Tracer op PC1 altijd `ssh -l beheer 192.168.10.1` en check op R1 met `show ip ssh` of versie `2.0` actief is.
 
 > [!TIP] Test of Telnet echt dicht staat met `telnet 192.168.10.1` op PC1. Zie je `Connection refused by remote host`, dan doet `transport input ssh` zijn werk.
 

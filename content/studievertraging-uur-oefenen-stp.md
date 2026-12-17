@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-stp
-title: 'Onderwerp 9 oefenen (STP): lussen voorkomen en de root bridge kiezen in Jip-en-Janneke taal'
+title: 'Onderwerp 9 oefenen (STP): lussen voorkomen en de root bridge kiezen in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal waarom een lus tussen switches een broadcast storm geeft, hoe STP de root bridge kiest en hoe je PortFast, BPDU Guard en Rapid-PVST+ instelt.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (PVST+ en Rapid-PVST+)
 difficulty: gemiddeld
 tech: [STP, RSTP, PVST+, Rapid-PVST+, PortFast, BPDU Guard, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, stp, rstp, spanning tree, rapid-pvst, root bridge, bridge id, priority, portfast, bpdu guard, broadcast storm, studievertraging]
+tags: [studieplan, oefenen, stp, rstp, spanning tree, rapid-pvst, root bridge, bridge id, priority, portfast, bpdu guard, broadcast storm, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-vtp, cisco-stp-rstp-concepten-en-verkiezing]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

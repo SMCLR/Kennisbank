@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-hsrp
-title: Onderwerp 29 oefenen (HSRP): twee routers delen één gateway in Jip-en-Janneke taal
+title: Onderwerp 29 oefenen (HSRP): twee routers delen één gateway in eenvoudige taal
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe HSRP twee routers laat samenwerken achter één virtuele default gateway, met standby ip, priority, preempt en show standby brief.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco HSRP v1 en v2
 difficulty: gemiddeld
 tech: [HSRP, FHRP, Routing, Default Gateway, Cisco IOS, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, hsrp, fhrp, standby, priority, preempt, virtuele gateway, studievertraging]
+tags: [studieplan, oefenen, hsrp, fhrp, standby, priority, preempt, virtuele gateway, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-hsrp-configuratie-verificatie, cisco-hsrp-preempt-tracking, cisco-hsrp-beide-active]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

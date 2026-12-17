@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-switching
-title: Stap 3 oefenen (Switching): VLAN, Trunk en VTP in Jip-en-Janneke taal
+title: Stap 3 oefenen (Switching): VLAN, Trunk en VTP in eenvoudige taal
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal hoe VLAN's werken, wat het verschil is tussen een access-poort en een trunk-poort, en hoe VTP werkt zonder je netwerk per ongeluk te wissen.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: IEEE 802.1Q VLAN-tagging, Cisco DTP en VTP
 difficulty: gemiddeld
 tech: [VLAN, Trunk, Access, 802.1Q, VTP, Cisco IOS, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, switching, vlan, access, trunk, native vlan, vtp, revisienummer, studievertraging]
+tags: [studieplan, oefenen, switching, vlan, access, trunk, native vlan, vtp, revisienummer, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-vlan, studievertraging-access-trunking, studievertraging-vtp, studievertraging-oefenen-basis, studievertraging-oefenen-ontdekking]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

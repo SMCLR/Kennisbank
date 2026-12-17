@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-rip-v2
-title: 'Onderwerp 28 oefenen (RIPv2): automatisch routes delen met sprongen in Jip-en-Janneke taal'
+title: 'Onderwerp 28 oefenen (RIPv2): automatisch routes delen met sprongen in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe RIPv2 automatisch routes uitwisselt met router rip, version 2, network en no auto-summary, wat de hop count van 15 betekent en hoe je dit controleert met show ip protocols.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS (RIPv2, RFC 2453)
 difficulty: gemiddeld
 tech: [RIPv2, Dynamische routing, Routingtabel, Cisco IOS, Router, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, rip, ripv2, router rip, version 2, no auto-summary, hop count, show ip protocols, routing, studievertraging]
+tags: [studieplan, oefenen, rip, ripv2, router rip, version 2, no auto-summary, hop count, show ip protocols, routing, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-statische-routes, cisco-ripv2-basis, cisco-routing-concepten-cef-ad-lpm]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

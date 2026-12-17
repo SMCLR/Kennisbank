@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-switch-hardening
-title: Onderwerp 49 oefenen (Switch hardenen): je switch op slot zetten in Jip-en-Janneke taal
+title: Onderwerp 49 oefenen (Switch hardenen): je switch op slot zetten in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beveiliging
 description: Leer in simpele taal hoe je een Cisco-switch hardent: ongebruikte poorten uit, apart management-VLAN, SSH in plaats van Telnet, HTTP uit en een banner.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x / Catalyst 2960
 difficulty: gemiddeld
 tech: [Switch Hardening, SSH, VLAN, SVI, Cisco IOS, Catalyst, Packet Tracer]
-tags: [switch hardening, ssh, telnet, management vlan, vlan 1, banner, shutdown, studievertraging, jip en janneke, oefenen]
+tags: [switch hardening, ssh, telnet, management vlan, vlan 1, banner, shutdown, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-netwerkbeveiliging-basis-hardening, cisco-svi-switch-beheerinterface, cisco-ssh-aaa-tacacs-radius-beheer, cisco-switch-beveiliging-l2-aanvallen]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

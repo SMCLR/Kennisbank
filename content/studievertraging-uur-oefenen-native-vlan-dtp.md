@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-native-vlan-dtp
-title: Onderwerp 21 oefenen (Native VLAN en DTP): Trunks dichttimmeren zonder VLAN hopping in Jip-en-Janneke taal
+title: Onderwerp 21 oefenen (Native VLAN en DTP): Trunks dichttimmeren zonder VLAN hopping in eenvoudige taal
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal hoe DTP en het native VLAN werken, hoe je switchport nonegotiate instelt, een CDP native VLAN mismatch oplost en VLAN hopping voorkomt.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: IEEE 802.1Q en Cisco DTP (Catalyst 2960)
 difficulty: gemiddeld
 tech: [DTP, Native VLAN, 802.1Q, Trunk, CDP, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studievertraging, jip en janneke, oefenen, dtp, native vlan, switchport nonegotiate, native vlan mismatch, cdp, vlan hopping, trunk]
+tags: [studievertraging, oefenen, dtp, native vlan, switchport nonegotiate, native vlan mismatch, cdp, vlan hopping, trunk]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-access-trunking, cisco-vlans-8021q-en-dtp-matrix, cisco-native-vlan-mismatch-troubleshooting, cisco-switch-beveiliging-l2-aanvallen]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

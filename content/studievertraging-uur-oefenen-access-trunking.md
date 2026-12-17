@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-access-trunking
-title: Onderwerp 4 oefenen (Access & Trunk): poorten en 802.1Q-labels in Jip-en-Janneke taal
+title: Onderwerp 4 oefenen (Access & Trunk): poorten en 802.1Q-labels in eenvoudige taal
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal het verschil tussen access- en trunkpoorten, hoe 802.1Q-tags en native VLAN werken en waarom je DTP uitzet.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: IEEE 802.1Q VLAN-tagging en Cisco DTP
 difficulty: gemiddeld
 tech: [802.1Q, Trunk, Access, DTP, Cisco IOS, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, access, trunk, 802.1q, native vlan, allowed vlan, dtp, nonegotiate, studievertraging]
+tags: [studieplan, oefenen, access, trunk, 802.1q, native vlan, allowed vlan, dtp, nonegotiate, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-access-trunking, studievertraging-oefenen-vlan, studievertraging-oefenen-vtp]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

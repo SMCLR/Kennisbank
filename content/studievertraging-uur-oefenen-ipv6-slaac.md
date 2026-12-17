@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ipv6-slaac
-title: Onderwerp 43 oefenen (IPv6 SLAAC & EUI-64): Zelf IPv6-adressen maken in Jip-en-Janneke taal
+title: Onderwerp 43 oefenen (IPv6 SLAAC & EUI-64): Zelf IPv6-adressen maken in eenvoudige taal
 category: studievertraging-uur
 subcategory: IPv6
 description: Leer in simpele taal hoe een pc of router met SLAAC, Router Advertisements en EUI-64 zelf een uniek IPv6-adres maakt zonder DHCP-server.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: IPv6 (SLAAC en EUI-64)
 difficulty: gemiddeld
 tech: [IPv6, SLAAC, EUI-64, NDP, Router Advertisement, Cisco IOS, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, ipv6, slaac, eui-64, autoconfig, router advertisement, link-local, studievertraging]
+tags: [studieplan, oefenen, ipv6, slaac, eui-64, autoconfig, router advertisement, link-local, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ipv6-adressering-slaac-subnetting, netwerk-ipv6-ula-vs-gua-link-local-adressering, ipv6-router-advertisement-nd-diagnose]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

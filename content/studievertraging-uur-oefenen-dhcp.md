@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-dhcp
-title: 'Onderwerp 13 oefenen (DHCP): automatisch een IP-adres krijgen in Jip-en-Janneke taal'
+title: 'Onderwerp 13 oefenen (DHCP): automatisch een IP-adres krijgen in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Diensten
 description: Leer in simpele taal hoe DHCPv4 automatisch IP-adressen uitdeelt, hoe DORA werkt, hoe je een DHCP-pool maakt op een Cisco-router en hoe relay werkt met ip helper-address.
@@ -9,7 +9,7 @@ platform: Cisco IOS-routers en Packet Tracer
 version: Cisco IOS 15.x / Packet Tracer
 difficulty: gemiddeld
 tech: [DHCPv4, Cisco IOS, Packet Tracer, UDP]
-tags: [studieplan, jip en janneke, oefenen, dhcp, dhcpv4, dora, dhcp pool, excluded-address, ip helper-address, relay, apipa, studievertraging]
+tags: [studieplan, oefenen, dhcp, dhcpv4, dora, dhcp pool, excluded-address, ip helper-address, relay, apipa, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-lab, cisco-dhcpv4-dora-server-relay-client]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

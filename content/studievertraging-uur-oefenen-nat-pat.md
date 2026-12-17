@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-nat-pat
-title: Onderwerp 32 oefenen (NAT & PAT): privé-adressen vertalen naar internet in Jip-en-Janneke taal
+title: Onderwerp 32 oefenen (NAT & PAT): privé-adressen vertalen naar internet in eenvoudige taal
 category: studievertraging-uur
 subcategory: Diensten
 description: Leer in simpele taal hoe NAT en PAT werken, wat statische NAT, dynamische NAT en PAT/overload doen, en hoe je dit instelt op een Cisco-router.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers (2911/4321) en Packet Tracer
 version: Cisco IOS 15 / IOS XE
 difficulty: gemiddeld
 tech: [NAT, PAT, IPv4, ACL, Cisco IOS, Packet Tracer]
-tags: [nat, pat, overload, statische nat, dynamische nat, ip nat inside, ip nat outside, show ip nat translations, studievertraging, jip en janneke, oefenen]
+tags: [nat, pat, overload, statische nat, dynamische nat, ip nat inside, ip nat outside, show ip nat translations, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-nat-ipv4-static-dynamic-pat, cisco-nat-pat-overload, cisco-nat-troubleshooting]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

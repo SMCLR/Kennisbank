@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-storm-control-bpdu-guard
-title: 'Onderwerp 48 oefenen (Storm-control en BPDU Guard): gebruikerspoorten veilig afsluiten in Jip-en-Janneke taal'
+title: 'Onderwerp 48 oefenen (Storm-control en BPDU Guard): gebruikerspoorten veilig afsluiten in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Beveiliging
 description: Leer in simpele taal hoe je gebruikerspoorten op een Cisco-switch beveiligt met PortFast, BPDU Guard, switchport nonegotiate, storm-control en een blackhole-VLAN voor ongebruikte poorten.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (Catalyst 2960 in Packet Tracer)
 difficulty: gemiddeld
 tech: [Storm Control, BPDU Guard, PortFast, DTP, Blackhole VLAN, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, storm-control, bpdu guard, portfast, switchport nonegotiate, blackhole vlan, ongebruikte poorten, err-disabled, studievertraging]
+tags: [studieplan, oefenen, storm-control, bpdu guard, portfast, switchport nonegotiate, blackhole vlan, ongebruikte poorten, err-disabled, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-loopbescherming-stp-storm-control, cisco-stp-portfast-bpduguard, netwerk-storm-control-broadcast-storm-beperken, studievertraging-oefenen-port-security]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ipv6-basis
-title: Onderwerp 42 oefenen (IPv6-basis): IPv6-adressen lezen en instellen in Jip-en-Janneke taal
+title: Onderwerp 42 oefenen (IPv6-basis): IPv6-adressen lezen en instellen in eenvoudige taal
 category: studievertraging-uur
 subcategory: IPv6
 description: Leer in simpele taal hoe IPv6-adressen werken, hoe je ze afkort met ::, wat global unicast en link-local (fe80) zijn en hoe je een Cisco-router instelt.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: IPv6 op Cisco IOS 15 en Packet Tracer
 difficulty: beginner
 tech: [IPv6, Cisco IOS, Packet Tracer, Global Unicast, Link-Local]
-tags: [studievertraging, jip en janneke, oefenen, ipv6, global unicast, link-local, fe80, prefix, ipv6 unicast-routing, show ipv6 interface brief]
+tags: [studievertraging, oefenen, ipv6, global unicast, link-local, fe80, prefix, ipv6 unicast-routing, show ipv6 interface brief]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ipv6-basis-unicast-routing-adressen, cisco-ipv6-adressering-slaac-subnetting, netwerk-ipv6-ula-vs-gua-link-local-adressering]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

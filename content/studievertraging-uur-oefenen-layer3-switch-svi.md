@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-layer3-switch-svi
-title: Onderwerp 22 oefenen (Layer-3 switch): SVI, ip routing en routed ports in Jip-en-Janneke taal
+title: Onderwerp 22 oefenen (Layer-3 switch): SVI, ip routing en routed ports in eenvoudige taal
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe een Layer-3 switch zelf tussen VLAN's routeert met SVI's en ip routing, en hoe je met no switchport een routed port maakt in Packet Tracer.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst 3560/3650 en Packet Tracer
 version: Layer-3 switching (SVI, ip routing, no switchport)
 difficulty: gemiddeld
 tech: [Layer-3 switch, SVI, VLAN, Routing, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, studievertraging, layer-3 switch, svi, ip routing, routed port, no switchport, catalyst 3560, catalyst 3650]
+tags: [studieplan, oefenen, studievertraging, layer-3 switch, svi, ip routing, routed port, no switchport, catalyst 3560, catalyst 3650]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-inter-vlan, cisco-layer3-switch-ip-routing-svi, cisco-routed-poort-no-switchport-l3, cisco-inter-vlan-routing-vergelijking]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-vlan
-title: "Fout zoeken bij Onderwerp 3: VLAN: 5 kapotte netwerken repareren in Jip-en-Janneke taal"
+title: "Fout zoeken bij Onderwerp 3: VLAN: 5 kapotte netwerken repareren in eenvoudige taal"
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen het opsporen en oplossen van 5 veelvoorkomende VLAN-storingen op een Cisco-switch met een vaste 4-stappen-aanpak in makkelijke taal.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches (Layer 2) en Packet Tracer
 version: IEEE 802.1Q VLAN-configuratie
 difficulty: beginner
 tech: [VLAN, Cisco IOS, Catalyst, Packet Tracer]
-tags: [vlan, fout zoeken, troubleshooting, show vlan brief, show interfaces status, show ip interface brief, switchport access vlan, svi, studievertraging, jip en janneke, oefenen]
+tags: [vlan, fout zoeken, troubleshooting, show vlan brief, show interfaces status, show ip interface brief, switchport access vlan, svi, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-vlan, cisco-vlan-aanmaken-toewijzen, cisco-vlan-verwijderen-inactieve-poorten, cisco-show-vlan-trunk-status]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

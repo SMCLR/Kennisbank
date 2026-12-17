@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-lab
-title: Stap 1 oefenen (Lab): Packet Tracer en kabels in Jip-en-Janneke taal
+title: Stap 1 oefenen (Lab): Packet Tracer en kabels in eenvoudige taal
 category: studievertraging-uur
 subcategory: Lab
 description: Leer in simpele taal hoe je in Packet Tracer apparaten plaatst, de juiste kabel kiest, IP-adressen invult en waarom het lampje eerst oranje is.
@@ -9,7 +9,7 @@ platform: Cisco Packet Tracer (Logical werkveld)
 version: Packet Tracer 8.x
 difficulty: beginner
 tech: [Packet Tracer, Cisco IOS, Catalyst 2960, PC, Console]
-tags: [studieplan, jip en janneke, oefenen, lab, packet tracer, kabels, straight-through, cross-over, console, ping, studievertraging]
+tags: [studieplan, oefenen, lab, packet tracer, kabels, straight-through, cross-over, console, ping, studievertraging]
 wp: [B1-K2-W1]
 related: [studievertraging-studieplan, studievertraging-devices-aanmaken, studievertraging-oefenen-basis]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

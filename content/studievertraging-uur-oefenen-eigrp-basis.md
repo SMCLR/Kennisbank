@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-eigrp-basis
-title: 'Onderwerp 27 oefenen (EIGRP basis): buren maken en routes leren in Jip-en-Janneke taal'
+title: 'Onderwerp 27 oefenen (EIGRP basis): buren maken en routes leren in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe routers met EIGRP automatisch buren worden, snelle route-weetjes uitwisselen, en hoe je network, wildcard, passive-interface en no auto-summary gebruikt.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS (Classic EIGRP)
 difficulty: gemiddeld
 tech: [EIGRP, Routing, Wildcard, Cisco IOS, Router, Packet Tracer]
-tags: [eigrp, routing, wildcard, passive-interface, no auto-summary, show ip eigrp neighbors, show ip eigrp topology, studievertraging, jip en janneke, oefenen]
+tags: [eigrp, routing, wildcard, passive-interface, no auto-summary, show ip eigrp neighbors, show ip eigrp topology, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-eigrp-configuratie-troubleshooting, cisco-show-ip-eigrp-neighbors-topology, cisco-eigrp-auto-summary-discontiguous, studievertraging-oefenen-statische-routes]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

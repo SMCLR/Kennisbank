@@ -1,15 +1,15 @@
 ---
 id: studievertraging-foutzoeken-neighbour-discovery
-title: Fout zoeken bij Onderwerp 7: Neighbour discovery (CDP en LLDP): 5 kapotte netwerken repareren in Jip-en-Janneke taal
+title: Fout zoeken bij Onderwerp 7: Neighbour discovery (CDP en LLDP): 5 kapotte netwerken repareren in eenvoudige taal
 category: studievertraging-uur
 subcategory: Fout zoeken
-description: Repareer 5 kapotte netwerken waarin buren ontbreken bij CDP en LLDP, met een vaste 4-stappen-aanpak in simpele Jip-en-Janneke taal.
+description: Repareer 5 kapotte netwerken waarin buren ontbreken bij CDP en LLDP, met een vaste 4-stappen-aanpak in eenvoudige taal.
 kind: procedure
 platform: Cisco IOS op Catalyst-switches en routers (en Packet Tracer)
 version: Cisco CDP en IEEE 802.1AB (LLDP)
 difficulty: gemiddeld
 tech: [CDP, LLDP, Cisco IOS, Layer 2, Packet Tracer]
-tags: [neighbour discovery, cdp, lldp, fout zoeken, troubleshooting, show cdp neighbors, show lldp neighbors, studievertraging, jip en janneke, oefenen]
+tags: [neighbour discovery, cdp, lldp, fout zoeken, troubleshooting, show cdp neighbors, show lldp neighbors, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-neighbour-discovery, cisco-cdp-lldp, cisco-topologie-ontdekken-met-cdp]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-password-recovery
-title: Onderwerp 40 oefenen (Password Recovery): Wachtwoord herstellen via ROMMON en config-register in Jip-en-Janneke taal
+title: Onderwerp 40 oefenen (Password Recovery): Wachtwoord herstellen via ROMMON en config-register in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beheer
 description: Leer in simpele taal hoe wachtwoordherstel (password recovery) werkt met ROMMON en config-register 0x2142, en wat je wel en niet in Packet Tracer kunt oefenen.
@@ -9,7 +9,7 @@ platform: Cisco IOS-routers (1941/2911) en Catalyst 2960-switches in Packet Trac
 version: Cisco IOS 15.x (concept en Packet Tracer-lab)
 difficulty: gemiddeld
 tech: [Cisco IOS, ROMMON, config-register, NVRAM, Packet Tracer]
-tags: [password recovery, wachtwoordherstel, rommon, config-register, 0x2142, 0x2102, enable secret, confreg, studievertraging, jip en janneke, oefenen]
+tags: [password recovery, wachtwoordherstel, rommon, config-register, 0x2142, 0x2102, enable secret, confreg, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-wachtwoordherstel-rommon-concept, cisco-config-register-uitleg, cisco-configuratie-opslaan-back-uppen, cisco-factory-reset-write-erase]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten; in het echt alleen met fysieke toegang en toestemming

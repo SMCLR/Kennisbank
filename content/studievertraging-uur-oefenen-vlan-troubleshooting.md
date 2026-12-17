@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-vlan-troubleshooting
-title: Onderwerp 24 oefenen (VLAN-troubleshooting): VLAN-problemen opsporen en oplossen in Jip-en-Janneke taal
+title: Onderwerp 24 oefenen (VLAN-troubleshooting): VLAN-problemen opsporen en oplossen in eenvoudige taal
 category: studievertraging-uur
 subcategory: Switching
 description: Leer als een detective VLAN-problemen opsporen in Packet Tracer: verkeerd VLAN, ontbrekend VLAN en allowed vlan op trunks oplossen.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS (Catalyst 2960 in Packet Tracer)
 difficulty: gemiddeld
 tech: [VLAN, Trunk, Switching, Troubleshooting, Cisco IOS, Packet Tracer]
-tags: [vlan, troubleshooting, trunk, allowed vlan, show vlan brief, show interfaces trunk, show interfaces switchport, switching, studievertraging, jip en janneke, oefenen]
+tags: [vlan, troubleshooting, trunk, allowed vlan, show vlan brief, show interfaces trunk, show interfaces switchport, switching, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-vlan, studievertraging-oefenen-access-trunking, cisco-diagnose-geen-verbinding-tussen-vlans, cisco-trunk-allowed-vlan-beheren, cisco-vlan-verwijderen-inactieve-poorten]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

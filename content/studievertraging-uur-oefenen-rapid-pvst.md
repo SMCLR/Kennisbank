@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-rapid-pvst
-title: 'Onderwerp 23 oefenen (Rapid PVST+): snel omschakelen, PortFast en BPDU Guard in Jip-en-Janneke taal'
+title: 'Onderwerp 23 oefenen (Rapid PVST+): snel omschakelen, PortFast en BPDU Guard in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal waarom Rapid PVST+ veel sneller werkt dan klassiek STP, wat poortrollen en -toestanden betekenen en hoe je PortFast en BPDU Guard instelt.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (Rapid PVST+ / IEEE 802.1w)
 difficulty: gemiddeld
 tech: [Rapid PVST+, RSTP, STP, PortFast, BPDU Guard, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studievertraging, jip en janneke, oefenen, rapid-pvst, rstp, stp, spanning tree, portfast, bpdu guard, poortrollen, poorttoestanden, err-disabled]
+tags: [studievertraging, oefenen, rapid-pvst, rstp, stp, spanning tree, portfast, bpdu guard, poortrollen, poorttoestanden, err-disabled]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-stp, cisco-stp-rapid-pvst-configureren, cisco-stp-portfast-bpduguard]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

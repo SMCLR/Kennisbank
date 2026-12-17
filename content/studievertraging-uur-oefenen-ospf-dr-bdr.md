@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ospf-dr-bdr
-title: 'Onderwerp 26 oefenen (OSPF DR/BDR & timers): buren, verkiezing en wanneer Full niet lukt in Jip-en-Janneke taal'
+title: 'Onderwerp 26 oefenen (OSPF DR/BDR & timers): buren, verkiezing en wanneer Full niet lukt in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe OSPF buren vindt met Hello- en Dead-timers, hoe de DR/BDR-verkiezing werkt met ip ospf priority en waarom buren soms niet op Full komen.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: OSPFv2 (RFC 2328) op Cisco IOS
 difficulty: gemiddeld
 tech: [OSPF, DR, BDR, Hello-timer, Dead-timer, Cisco IOS, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, ospf, dr, bdr, drother, ip ospf priority, hello-interval, dead-interval, neighbor states, full, 2way, studievertraging]
+tags: [studieplan, oefenen, ospf, dr, bdr, drother, ip ospf priority, hello-interval, dead-interval, neighbor states, full, 2way, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ospf-dr-bdr-verkiezing, cisco-ospf-hello-dead-timers, cisco-ospf-neighbor-states-uitleg, cisco-show-ip-ospf-neighbor-lezen]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

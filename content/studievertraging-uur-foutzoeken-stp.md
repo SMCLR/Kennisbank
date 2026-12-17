@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-stp
-title: 'Fout zoeken bij Onderwerp 9: STP: 5 kapotte netwerken repareren in Jip-en-Janneke taal'
+title: 'Fout zoeken bij Onderwerp 9: STP: 5 kapotte netwerken repareren in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Repareer 5 kapotte STP-netwerken in simpele taal met een vaste 4-stappen-aanpak, echte show-commando's, voorbeelduitvoer en directe Cisco IOS-fixes.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (PVST+ en Rapid-PVST+)
 difficulty: gemiddeld
 tech: [STP, RSTP, PVST+, Rapid-PVST+, PortFast, BPDU Guard, Cisco IOS, Catalyst, Packet Tracer]
-tags: [stp, rstp, spanning tree, fout zoeken, troubleshooting, root bridge, portfast, bpdu guard, err-disabled, rapid-pvst, path cost, studievertraging, jip en janneke, oefenen]
+tags: [stp, rstp, spanning tree, fout zoeken, troubleshooting, root bridge, portfast, bpdu guard, err-disabled, rapid-pvst, path cost, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-stp, cisco-stp-rstp-concepten-en-verkiezing, cisco-stp-troubleshooting-topology-changes, cisco-stp-portfast-bpduguard]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

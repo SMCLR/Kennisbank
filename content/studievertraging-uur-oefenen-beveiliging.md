@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-beveiliging
-title: Stap 5 oefenen (Beveiliging): ACL's in Jip-en-Janneke taal
+title: Stap 5 oefenen (Beveiliging): ACL's in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beveiliging
 description: Leer in simpele taal hoe een ACL werkt als een uitsmijter met een gastenlijst: van boven naar beneden, impliciete deny, wildcardmasks, standaard vs uitgebreid en in/out.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en L3-switches (Packet Tracer met router-on-a-sti
 version: IPv4 ACL's, Cisco IOS 15.x
 difficulty: gevorderd
 tech: [ACL, Cisco IOS, wildcard mask, router-on-a-stick, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, beveiliging, acl, wildcard mask, implicit deny, standard acl, extended acl, in, out, studievertraging]
+tags: [studieplan, oefenen, beveiliging, acl, wildcard mask, implicit deny, standard acl, extended acl, in, out, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-acl, studievertraging-oefenen-ontdekking]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

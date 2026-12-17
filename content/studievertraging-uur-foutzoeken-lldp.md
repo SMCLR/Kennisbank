@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-lldp
-title: Fout zoeken bij Onderwerp 6: LLDP: 5 kapotte netwerken repareren in Jip-en-Janneke taal
+title: Fout zoeken bij Onderwerp 6: LLDP: 5 kapotte netwerken repareren in eenvoudige taal
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen fout zoeken bij LLDP met een vaste 4-stappen-aanpak en 5 herkenbare kapotte situaties op Cisco-switches, inclusief show-uitvoer, oorzaak en oplossing.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: IEEE 802.1AB (LLDP)
 difficulty: gemiddeld
 tech: [LLDP, CDP, Cisco IOS, Layer 2, Catalyst, Packet Tracer]
-tags: [lldp, fout zoeken, troubleshooting, show lldp, show lldp neighbors, lldp run, studievertraging, jip en janneke, oefenen]
+tags: [lldp, fout zoeken, troubleshooting, show lldp, show lldp neighbors, lldp run, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-lldp, cisco-cdp-lldp, cisco-ios-cdp-lldp-buren-beveiligen-uitschakelen]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ios-bestanden
-title: Onderwerp 41 oefenen (IOS-bestanden): geheugen, flash en config-register in Jip-en-Janneke taal
+title: Onderwerp 41 oefenen (IOS-bestanden): geheugen, flash en config-register in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beheer
 description: Leer in simpele taal het verschil tussen RAM, NVRAM, flash en ROM, hoe je met dir, show flash:, show version, copy en delete flash:vlan.dat werkt en wat het config-register doet.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers (2911), Catalyst-switches (2960) en Packet Tracer
 version: Cisco IOS 15.x
 difficulty: beginner
 tech: [Cisco IOS, Flash, NVRAM, RAM, ROM, TFTP, Packet Tracer]
-tags: [ios-bestanden, flash, nvram, ram, rom, config-register, vlan.dat, copy, dir, show version, studievertraging, jip en janneke, oefenen]
+tags: [ios-bestanden, flash, nvram, ram, rom, config-register, vlan.dat, copy, dir, show version, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-bestandssystemen-verify-md5, cisco-configuratie-opslaan-back-uppen, cisco-config-register-uitleg, cisco-show-version-uitvoer-lezen, cisco-factory-reset-write-erase]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

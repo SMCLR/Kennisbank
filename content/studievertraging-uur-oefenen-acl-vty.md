@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-acl-vty
-title: Onderwerp 46 oefenen (ACL op VTY): SSH-toegang beperken met access-class in Jip-en-Janneke taal
+title: Onderwerp 46 oefenen (ACL op VTY): SSH-toegang beperken met access-class in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beveiliging
 description: Leer in simpele taal hoe je SSH-toegang op de VTY-lijnen van een Cisco-router beperkt met een standaard ACL en access-class, zodat alleen de beheer-pc naar binnen mag.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers/switches en Packet Tracer
 version: Cisco IOS 15.x en Packet Tracer
 difficulty: gemiddeld
 tech: [ACL, SSH, VTY, Cisco IOS, Packet Tracer]
-tags: [acl, vty, access-class, ssh, standaard acl, ip access-list standard, beveiliging, studievertraging, jip en janneke, oefenen]
+tags: [acl, vty, access-class, ssh, standaard acl, ip access-list standard, beveiliging, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-acl-vty-access-class, cisco-acl-troubleshooting, studievertraging-acl, studievertraging-oefenen-beveiliging]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

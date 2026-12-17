@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-vtp
-title: Fout zoeken bij Onderwerp 5: VTP: 5 kapotte netwerken repareren in Jip-en-Janneke taal
+title: Fout zoeken bij Onderwerp 5: VTP: 5 kapotte netwerken repareren in eenvoudige taal
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen in gewone taal met 5 kapotte VTP-netwerken: leer stap voor stap fouten vinden in domeinnamen, trunks, VTP-modi en revisienummers.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco VTP v1, v2 en v3
 difficulty: gemiddeld
 tech: [VTP, VLAN, Trunk, Cisco IOS, Catalyst, Packet Tracer]
-tags: [vtp, fout zoeken, troubleshooting, vtp domain, vtp mode, revisienummer, vlan, trunk, studievertraging, jip en janneke, oefenen]
+tags: [vtp, fout zoeken, troubleshooting, vtp domain, vtp mode, revisienummer, vlan, trunk, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-vtp, cisco-vtp-vlan-trunking-protocol, cisco-vtp-revision-risico-herstel]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

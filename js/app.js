@@ -724,7 +724,7 @@
     },
     {
       nr: 16, id: "subnetten-basis", cat: "Rekenen", title: "Subnetten basis (/24, /25 en /26)", time: "35 min", diff: "beginner",
-      summary: "Leer in Jip-en-Janneke taal een /24-netwerk opdelen in /25 en /26, bereken netwerk-, broadcast- en hostadressen en test dit direct in Packet Tracer.",
+      summary: "Leer in eenvoudige taal een /24-netwerk opdelen in /25 en /26, bereken netwerk-, broadcast- en hostadressen en test dit direct in Packet Tracer.",
       goals: ["Uitleggen wat subnetmasker, netwerkadres, broadca…","Voor /24, /25 en /26 het masker, de blokgrootte e…","Twee /25- en /26-subnetten configureren en met pi…"],
       practice: "studievertraging-oefenen-subnetten-basis", detail: "cisco-ipv4-adressering-subnetting-vlsm"
     },
@@ -910,7 +910,7 @@
     },
     {
       nr: 47, id: "dhcp-snooping", cat: "Beveiliging", title: "DHCP Snooping: nep-DHCP-servers blokkeren", time: "30 min", diff: "gemiddeld",
-      summary: "Leer in Jip-en-Janneke taal hoe DHCP Snooping een rogue DHCP-server blokkeert met trusted poorten en de binding-tabel.",
+      summary: "Leer in eenvoudige taal hoe DHCP Snooping een rogue DHCP-server blokkeert met trusted poorten en de binding-tabel.",
       goals: ["DHCP Snooping aanzetten met ip dhcp snooping en i…","Trusted en untrusted poorten instellen om een rog…","De snooping binding table uitlezen met show ip dh…"],
       practice: "studievertraging-oefenen-dhcp-snooping", detail: "cisco-dhcp-snooping-configureren"
     },
@@ -928,7 +928,7 @@
     },
     {
       nr: 50, id: "wlan-basis", cat: "Draadloos", title: "WLAN basis: SSID, WPA2-PSK en kanalen 1/6/11", time: "30 min", diff: "beginner",
-      summary: "Leer in Jip-en-Janneke taal een WLAN bouwen in Packet Tracer met Access Point-PT, SSID, WPA2-PSK, kanalen 1/6/11, laptop en DHCP.",
+      summary: "Leer in eenvoudige taal een WLAN bouwen in Packet Tracer met Access Point-PT, SSID, WPA2-PSK, kanalen 1/6/11, laptop en DHCP.",
       goals: ["Access Point-PT instellen met SSID, WPA2-PSK en n…","Een laptop met WPC300N draadloos verbinden en aut…","Een WPA2-wachtwoordfout en APIPA-adres (169.254.x…"],
       practice: "studievertraging-oefenen-wlan-basis", detail: "cisco-wlan-wlc-capwap-en-beveiliging"
     }
@@ -972,13 +972,13 @@
     },
     {
       nr: 7, key: "neighbour-discovery", title: "Fout zoeken: Neighbour discovery (CDP en LLDP)", time: "25 min", diff: "gemiddeld",
-      summary: "Repareer 5 kapotte netwerken waarin buren ontbreken bij CDP en LLDP met een vaste 4-stappen-aanpak in Jip-en-Janneke taal.",
+      summary: "Repareer 5 kapotte netwerken waarin buren ontbreken bij CDP en LLDP met een vaste 4-stappen-aanpak in eenvoudige taal.",
       goals: ["De vaste 4-stappen-aanpak toepassen om ontbrekend…","CDP-fouten herkennen en repareren wanneer CDP glo…","LLDP-fouten bij niet-Cisco switches oplossen met…"],
       slug: "studievertraging-foutzoeken-neighbour-discovery", detail: "cisco-cdp-lldp"
     },
     {
       nr: 8, key: "acl", title: "Fout zoeken bij ACL: 5 kapotte netwerken repareren", time: "30-45 min", diff: "gemiddeld",
-      summary: "Repareer 5 kapotte Cisco ACL-netwerken met een vaste 4-stappen-aanpak in Jip-en-Janneke taal.",
+      summary: "Repareer 5 kapotte Cisco ACL-netwerken met een vaste 4-stappen-aanpak in eenvoudige taal.",
       goals: ["Kapotte ACL's systematisch opsporen met de 4-stap…","Met show access-lists en show ip interface fouten…","Fouten in regelvolgorde en wildcardmaskers veilig…"],
       slug: "studievertraging-foutzoeken-acl", detail: "cisco-acl-troubleshooting"
     },
@@ -1008,13 +1008,13 @@
     },
     {
       nr: 13, key: "dhcp", title: "Fout zoeken bij DHCP: 5 kapotte netwerken repareren", time: "25 min", diff: "gemiddeld",
-      summary: "Oefen in Jip-en-Janneke taal met 5 veelvoorkomende DHCP-storingen op Cisco-routers: van APIPA-adressen en IP-conflicten tot een kapotte relay.",
+      summary: "Oefen in eenvoudige taal met 5 veelvoorkomende DHCP-storingen op Cisco-routers: van APIPA-adressen en IP-conflicten tot een kapotte relay.",
       goals: ["DHCP-storingen aanpakken met de 4-stappenmethode…","Een verkeerd pool-netwerk, foute default-router e…","Relay-storingen (verkeerde ip helper-address inte…"],
       slug: "studievertraging-foutzoeken-dhcp", detail: "cisco-dhcpv4-dora-server-relay-client"
     },
     {
       nr: 14, key: "port-security", title: "Fout zoeken bij Port security: 5 kapotte netwerken", time: "25-35 min", diff: "gemiddeld",
-      summary: "Oefen het opsporen en repareren van 5 port security-storingen op een Cisco-switch met een vaste 4-stappen-aanpak in Jip-en-Janneke taal.",
+      summary: "Oefen het opsporen en repareren van 5 port security-storingen op een Cisco-switch met een vaste 4-stappen-aanpak in eenvoudige taal.",
       goals: ["Met show-commando's een err-disabled poort herken…","Storingen oplossen bij dynamic auto-poorten, oude…","Controleren of maximum MAC-adressen en de hoofdsc…"],
       slug: "studievertraging-foutzoeken-port-security", detail: "cisco-port-security-basis-configuratie"
     }
@@ -1041,7 +1041,7 @@
     var nextId = svNextStepId();
     var cats = ['Alles', 'Lab', 'Basis', 'Rekenen', 'Switching', 'Routing', 'Diensten', 'Beheer', 'IPv6', 'Ontdekking', 'Beveiliging', 'Draadloos'];
     var h = '<section class="sv-roadmap" aria-label="Visueel studiepad en losse oefeningen">';
-    h += '<div class="sv-head"><div><h2 class="sv-title">Studievertraging-uur: Jip-en-Janneke studiepad &amp; losse oefeningen</h2>' +
+    h += '<div class="sv-head"><div><h2 class="sv-title">Studievertraging-uur: eenvoudige taal studiepad &amp; losse oefeningen</h2>' +
       '<p class="sv-sub">Volg alle ' + SV_PATH.length + ' onderwerpen stap voor stap in zo simpel mogelijke taal, of kies direct een losse oefening of fout-zoeken opdracht (los van de theorie-artikelen).</p></div>' +
       '<a class="btn sv-plan-link" href="#/a/studievertraging-studieplan">Volledig studieplan</a></div>';
 
@@ -1089,7 +1089,7 @@
     var visible = svFilter === 'Alles' ? SV_PATH : SV_PATH.filter(function (s) { return s.cat === svFilter; });
 
     if (svView === 'oefeningen') {
-      h += '<p class="sv-sub sv-sub-gap">Alle ' + SV_PATH.length + ' losse Jip-en-Janneke oefengidsen op een rij — direct starten in Packet Tracer, helemaal los van de theorie-artikelen.</p>';
+      h += '<p class="sv-sub sv-sub-gap">Alle ' + SV_PATH.length + ' losse eenvoudige taal oefengidsen op een rij — direct starten in Packet Tracer, helemaal los van de theorie-artikelen.</p>';
       h += '<ul class="sv-grid">';
       visible.forEach(function (s) {
         var isDone = !!svDone[s.id];
@@ -1120,7 +1120,7 @@
       h += '<p class="sv-card-desc">' + esc(s.summary) + '</p>';
       h += '<ul class="sv-goals">' + s.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>';
       h += '<div class="sv-actions">' +
-        '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(s.practice)) + '">Start oefening (Jip-en-Janneke) →</a>' +
+        '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(s.practice)) + '">Start oefening →</a>' +
         (s.troubleshoot ? '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.troubleshoot)) + '">Fout zoeken (5 cases)</a>' : '') +
         '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.detail)) + '">Uitgebreide uitleg</a>' +
         '<button type="button" class="btn sv-check' + (isDone ? ' is-done' : '') + '" data-act="sv-toggle" data-step="' + esc(s.id) + '">' + (isDone ? '✓ Afgevinkt' : 'Afvinken') + '</button>' +

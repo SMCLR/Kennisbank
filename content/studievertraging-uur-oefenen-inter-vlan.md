@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-inter-vlan
-title: Onderwerp 11 oefenen (Inter-VLAN routing): VLAN's laten praten met router-on-a-stick in Jip-en-Janneke taal
+title: Onderwerp 11 oefenen (Inter-VLAN routing): VLAN's laten praten met router-on-a-stick in eenvoudige taal
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal waarom VLAN's niet met elkaar kunnen praten zonder router en hoe je dat oplost met router-on-a-stick, subinterfaces en een trunk naar de switch.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers, Catalyst 2960-switches en Packet Tracer
 version: Cisco IOS 15.x
 difficulty: gemiddeld
 tech: [Inter-VLAN, Router-on-a-stick, Subinterface, 802.1Q, VLAN, Trunk, Cisco IOS, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, inter-vlan, router on a stick, roas, subinterface, encapsulation dot1q, default gateway, trunk, studievertraging]
+tags: [studieplan, oefenen, inter-vlan, router on a stick, roas, subinterface, encapsulation dot1q, default gateway, trunk, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-vlan, studievertraging-oefenen-access-trunking, cisco-inter-vlan-routing-vergelijking]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

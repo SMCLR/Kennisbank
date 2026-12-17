@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-syslog
-title: 'Onderwerp 34 oefenen (Syslog): meldingen verzamelen in een logboek in Jip-en-Janneke taal'
+title: 'Onderwerp 34 oefenen (Syslog): meldingen verzamelen in een logboek in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Diensten
 description: Leer in simpele taal hoe Syslog werkt op Cisco-apparaten, wat severity-levels 0 tot en met 7 betekenen en hoe je logging host, logging trap, service timestamps en show logging gebruikt in Packet Tracer.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers, switches en Packet Tracer
 version: Cisco IOS 15.x en Packet Tracer
 difficulty: beginner
 tech: [Syslog, Cisco IOS, UDP, Packet Tracer]
-tags: [syslog, logging, logging host, logging trap, severity, show logging, service timestamps, udp 514, diensten, studievertraging, jip en janneke, oefenen]
+tags: [syslog, logging, logging host, logging trap, severity, show logging, service timestamps, udp 514, diensten, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-syslog-severity-logging-host, cisco-logging-klok-ntp, cisco-ios-syslog-buffered-trap-logging-beheer]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

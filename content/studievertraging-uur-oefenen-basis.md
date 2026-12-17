@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-basis
-title: Stap 2 oefenen (Basis): Cisco-switch instellen in Jip-en-Janneke taal
+title: Stap 2 oefenen (Basis): Cisco-switch instellen in eenvoudige taal
 category: studievertraging-uur
 subcategory: Basis
 description: Leer in simpele taal hoe je een lege Cisco-switch een naam, wachtwoorden, SSH, een beheer-IP en een gateway geeft en hoe je alles veilig opslaat.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Basisconfiguratie van een Layer 2-switch
 difficulty: beginner
 tech: [Cisco IOS, Packet Tracer, SSH, Catalyst]
-tags: [studieplan, jip en janneke, oefenen, basis config, hostname, enable secret, ssh, svi, default gateway, write memory, studievertraging]
+tags: [studieplan, oefenen, basis config, hostname, enable secret, ssh, svi, default gateway, write memory, studievertraging]
 wp: [B1-K2-W1]
 related: [studievertraging-studieplan, studievertraging-basisconfiguratie-switch, studievertraging-oefenen-lab, studievertraging-oefenen-switching]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

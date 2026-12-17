@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ospf-single-area
-title: 'Onderwerp 25 oefenen (OSPF single-area): routers zelf de weg laten vinden in Jip-en-Janneke taal'
+title: 'Onderwerp 25 oefenen (OSPF single-area): routers zelf de weg laten vinden in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe OSPFv2 routers automatisch routes laat delen in area 0, hoe je router-id en passive-interface instelt en hoe je buren en routes controleert.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS (OSPFv2 voor IPv4)
 difficulty: gemiddeld
 tech: [OSPF, OSPFv2, Routing, Cisco IOS, Router, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, ospf, ospfv2, single-area, area 0, router-id, wildcard mask, passive-interface, show ip ospf neighbor, show ip route ospf, studievertraging]
+tags: [studieplan, oefenen, ospf, ospfv2, single-area, area 0, router-id, wildcard mask, passive-interface, show ip ospf neighbor, show ip route ospf, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-statische-routes, cisco-single-area-ospfv2-configuratie, cisco-ospf-neighbor-troubleshooting]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

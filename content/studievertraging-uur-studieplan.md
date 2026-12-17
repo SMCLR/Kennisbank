@@ -1,6 +1,6 @@
 ---
 id: studievertraging-studieplan
-title: Studieplan Studievertraging-uur: 50 onderwerpen en 14 fout-zoeken oefeningen (Jip-en-Janneke)
+title: Studieplan Studievertraging-uur: 50 onderwerpen en 14 fout-zoeken oefeningen (eenvoudige taal)
 category: studievertraging-uur
 subcategory: Studieplan
 description: Compleet stap-voor-stap studieplan in zo simpel mogelijke taal voor alle 50 onderwerpen en 14 losse fout-zoeken oefeningen van het Studievertraging-uur.
@@ -9,7 +9,7 @@ platform: Cisco Packet Tracer en Cisco IOS (Catalyst-switches en routers)
 version: Studieplan voor alle 50 onderwerpen en 14 fout-zoeken oefeningen van Studievertraging-uur
 difficulty: beginner
 tech: [Cisco IOS, Packet Tracer, VLAN, Trunk, VTP, STP, EtherChannel, OSPF, EIGRP, NAT, DHCP, IPv6, ACL, Port Security]
-tags: [studieplan, visueel pad, jip en janneke, oefenen, fout zoeken, stappenplan, beginner, packet tracer, switch, router, studievertraging]
+tags: [studieplan, visueel pad, oefenen, fout zoeken, stappenplan, beginner, packet tracer, switch, router, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-oefenen-lab, studievertraging-oefenen-basis, studievertraging-oefenen-vlan, studievertraging-oefenen-access-trunking, studievertraging-oefenen-vtp, studievertraging-oefenen-stp, studievertraging-oefenen-inter-vlan, studievertraging-oefenen-statische-routes, studievertraging-oefenen-dhcp, studievertraging-oefenen-port-security]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten; voer wijzigingen op echte netwerkapparatuur alleen uit met toestemming
@@ -22,7 +22,7 @@ source: Cisco Networking Academy (CCNA leerstof) | https://www.netacad.com/ | ge
 
 Netwerken lijken soms één grote bak met moeilijke afkortingen: VLAN, 802.1Q, VTP, STP, OSPF, NAT, DHCP, IPv6, ACL. Dat wordt pas lastig als je alles tegelijk probeert te leren.
 
-Daarom hakken we de hele stof in **50 kleine, overzichtelijke onderwerpen** én **14 losse 'Fout zoeken'-oefeningen**. Alles is geschreven in **echte Jip-en-Janneke taal**: korte zinnen, voorbeelden uit het dagelijks leven, een woordenlijstje bij elk onderwerp en kleine opdrachten die je direct in Packet Tracer kunt nadoen.
+Daarom hakken we de hele stof in **50 kleine, overzichtelijke onderwerpen** én **14 losse 'Fout zoeken'-oefeningen**. Alles is geschreven in **echte eenvoudige taal**: korte zinnen, voorbeelden uit het dagelijks leven, een woordenlijstje bij elk onderwerp en kleine opdrachten die je direct in Packet Tracer kunt nadoen.
 
 > [!TIP] Op de categoriepagina van **Studievertraging-uur** kun je bovenaan direct wisselen tussen drie tabbladen: **Visueel studiepad (50)**, **Losse oefeningen (50)** en **Fout zoeken (14)**. Zo kun je ook los van de theorie-artikelen direct aan de slag.
 

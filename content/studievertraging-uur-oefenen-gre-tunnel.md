@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-gre-tunnel
-title: Onderwerp 31 oefenen (GRE-tunnel): een privé-tunnel tussen routers in Jip-en-Janneke taal
+title: Onderwerp 31 oefenen (GRE-tunnel): een privé-tunnel tussen routers in eenvoudige taal
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe een GRE-tunnel twee kantoren verbindt over een openbaar netwerk, hoe je interface tunnel 0 instelt en hoe je verkeer door de tunnel routeert.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS 15.x (GRE over IPv4)
 difficulty: gemiddeld
 tech: [GRE, Tunnel, Routing, Cisco IOS, Packet Tracer]
-tags: [gre, tunnel, routing, interface tunnel, tunnel source, tunnel destination, studievertraging, jip en janneke, oefenen]
+tags: [gre, tunnel, routing, interface tunnel, tunnel source, tunnel destination, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-gre-tunnel-basis, cisco-gre-recursive-routing, netwerk-gre-ipsec-tunnels-verschil, studievertraging-oefenen-statische-routes]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

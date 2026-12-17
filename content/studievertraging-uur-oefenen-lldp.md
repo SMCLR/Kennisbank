@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-lldp
-title: Onderwerp 6 oefenen (LLDP): open buren-ontdekking in Jip-en-Janneke taal
+title: Onderwerp 6 oefenen (LLDP): open buren-ontdekking in eenvoudige taal
 category: studievertraging-uur
 subcategory: Ontdekking
 description: Leer in simpele taal wat LLDP (IEEE 802.1AB) is, hoe je het aanzet op een Cisco-switch en waarom het handig is bij meerdere merken.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: IEEE 802.1AB (LLDP)
 difficulty: gemiddeld
 tech: [LLDP, Cisco IOS, Layer 2, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, lldp, lldp run, show lldp neighbors, 802.1ab, tlv, studievertraging]
+tags: [studieplan, oefenen, lldp, lldp run, show lldp neighbors, 802.1ab, tlv, studievertraging]
 wp: [B1-K2-W1]
 related: [studievertraging-studieplan, studievertraging-lldp, studievertraging-oefenen-vtp, studievertraging-oefenen-neighbour-discovery]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-floating-static-route
-title: 'Onderwerp 30 oefenen (Floating static route): een reserve-route bouwen in Jip-en-Janneke taal'
+title: 'Onderwerp 30 oefenen (Floating static route): een reserve-route bouwen in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe een floating static route werkt als reserve-route met administratieve afstand, hoe je ip route ... 5 instelt en hoe je failover test in Packet Tracer.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS (syntaxis van ip route met administratieve afstand is stabiel)
 difficulty: gemiddeld
 tech: [Floating static route, Statische routes, Administratieve afstand, Failover, Cisco IOS, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, floating static route, backup-route, administratieve afstand, ip route, failover, tracert, studievertraging]
+tags: [studieplan, oefenen, floating static route, backup-route, administratieve afstand, ip route, failover, tracert, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-statische-routes, cisco-floating-static-route, cisco-routing-concepten-cef-ad-lpm]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-tftp-backup
-title: Onderwerp 37 oefenen (TFTP & back-up): configuratie opslaan, back-uppen en herstellen in Jip-en-Janneke taal
+title: Onderwerp 37 oefenen (TFTP & back-up): configuratie opslaan, back-uppen en herstellen in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beheer
 description: Leer in simpele taal hoe je een Cisco-configuratie opslaat in NVRAM, een kopie bewaart op een TFTP-server, een apparaat leegmaakt en je back-up terugzet.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers, switches en Packet Tracer
 version: Cisco IOS 15.x en Packet Tracer
 difficulty: beginner
 tech: [TFTP, NVRAM, Cisco IOS, Back-up, Packet Tracer]
-tags: [tftp, backup, back-up, running-config, startup-config, show startup-config, erase startup-config, reload, nvram, studievertraging, jip en janneke, oefenen]
+tags: [tftp, backup, back-up, running-config, startup-config, show startup-config, erase startup-config, reload, nvram, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-configuratie-opslaan-back-uppen, cisco-config-merge-copy-running, cisco-factory-reset-write-erase]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

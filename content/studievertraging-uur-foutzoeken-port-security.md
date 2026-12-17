@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-port-security
-title: 'Fout zoeken bij Onderwerp 14: Port security: 5 kapotte netwerken repareren in Jip-en-Janneke taal'
+title: 'Fout zoeken bij Onderwerp 14: Port security: 5 kapotte netwerken repareren in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen het opsporen en repareren van 5 veelvoorkomende port security-storingen op een Cisco-switch met een vaste 4-stappen-aanpak in makkelijke taal.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (Catalyst 2960 in Packet Tracer)
 difficulty: gemiddeld
 tech: [Port Security, Switchport, Sticky MAC, Err-disabled, Cisco IOS, Catalyst, Packet Tracer]
-tags: [port security, fout zoeken, troubleshooting, switchport, sticky, violation, err-disabled, studievertraging, jip en janneke, oefenen]
+tags: [port security, fout zoeken, troubleshooting, switchport, sticky, violation, err-disabled, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-port-security, cisco-port-security-basis-configuratie, cisco-port-security-sticky-aging, cisco-port-security-violation-modes]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

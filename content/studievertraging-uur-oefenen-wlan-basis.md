@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-wlan-basis
-title: Onderwerp 50 oefenen (WLAN basis): Wi-Fi, SSID, WPA2 en kanalen in Jip-en-Janneke taal
+title: Onderwerp 50 oefenen (WLAN basis): Wi-Fi, SSID, WPA2 en kanalen in eenvoudige taal
 category: studievertraging-uur
 subcategory: Draadloos
 description: Leer in simpele taal hoe een draadloos netwerk (WLAN) werkt in Packet Tracer met Access Point-PT, SSID, WPA2-PSK, kanalen 1/6/11 en IP via DHCP.
@@ -9,7 +9,7 @@ platform: Cisco Packet Tracer (Access Point-PT, 2911-router, 2960-switch en lapt
 version: IEEE 802.11 (2,4 GHz) en Cisco IOS 15.x in Packet Tracer
 difficulty: beginner
 tech: [WLAN, Wi-Fi, Access Point, SSID, WPA2-PSK, DHCP, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, wlan, wifi, ssid, wpa2-psk, kanalen, access point, dhcp, draadloos, studievertraging]
+tags: [studieplan, oefenen, wlan, wifi, ssid, wpa2-psk, kanalen, access point, dhcp, draadloos, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-wlan-wlc-capwap-en-beveiliging, studievertraging-oefenen-dhcp, netwerk-wifi-wpa3-sae-owe-open-netwerken]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,15 +1,15 @@
 ---
 id: studievertraging-foutzoeken-acl
-title: "Fout zoeken bij Onderwerp 8: ACL: 5 kapotte netwerken repareren in Jip-en-Janneke taal"
+title: "Fout zoeken bij Onderwerp 8: ACL: 5 kapotte netwerken repareren in eenvoudige taal"
 category: studievertraging-uur
 subcategory: Fout zoeken
-description: Repareer 5 kapotte Cisco ACL-netwerken met een vaste 4-stappen-aanpak. Leer in Jip-en-Janneke taal waarom verkeer blokkeert of juist doorlekt.
+description: Repareer 5 kapotte Cisco ACL-netwerken met een vaste 4-stappen-aanpak. Leer in eenvoudige taal waarom verkeer blokkeert of juist doorlekt.
 kind: procedure
 platform: Cisco IOS op routers en L3-switches (Packet Tracer)
 version: IPv4 ACL's, Cisco IOS 15.x
 difficulty: gemiddeld
 tech: [ACL, Cisco IOS, Troubleshooting, Wildcard mask, Packet Tracer]
-tags: [acl, fout zoeken, troubleshooting, implicit deny, wildcard mask, access-group, volgorde, in, out, studievertraging, jip en janneke, oefenen]
+tags: [acl, fout zoeken, troubleshooting, implicit deny, wildcard mask, access-group, volgorde, in, out, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-beveiliging, cisco-acl-troubleshooting, cisco-acl-extended-regels-en-volgorde]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

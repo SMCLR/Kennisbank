@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-acl-uitgebreid
-title: Onderwerp 45 oefenen (Extended ACL): verkeer filteren op poort en protocol in Jip-en-Janneke taal
+title: Onderwerp 45 oefenen (Extended ACL): verkeer filteren op poort en protocol in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beveiliging
 description: Leer in simpele taal hoe uitgebreide ACL's (extended) filteren op protocol, bron, bestemming, poortnummers en established, en oefen dit in Packet Tracer.
@@ -9,7 +9,7 @@ platform: Cisco IOS-routers en Packet Tracer
 version: Cisco IOS 15.x / Packet Tracer
 difficulty: gemiddeld
 tech: [ACL, Extended ACL, TCP, ICMP, Cisco IOS, Packet Tracer]
-tags: [acl, extended acl, access-list, established, poort, protocol, access-group, studievertraging, jip en janneke, oefenen]
+tags: [acl, extended acl, access-list, established, poort, protocol, access-group, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-acl-extended-regels-en-volgorde, cisco-acl-ipv4-standaard-uitgebreid-named, cisco-acl-troubleshooting, cisco-acl-wildcard-masker-rekenen]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

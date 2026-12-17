@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-inter-vlan
-title: "Fout zoeken bij Onderwerp 11: Inter-VLAN routing (router-on-a-stick): 5 kapotte netwerken repareren in Jip-en-Janneke taal"
+title: "Fout zoeken bij Onderwerp 11: Inter-VLAN routing (router-on-a-stick): 5 kapotte netwerken repareren in eenvoudige taal"
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Leer in makkelijke taal hoe je 5 veelgemaakte fouten bij inter-VLAN routing (router-on-a-stick) opspoort en repareert met een vaste 4-stappen-aanpak.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers, Catalyst 2960-switches en Packet Tracer
 version: Cisco IOS 15.x
 difficulty: gemiddeld
 tech: [Inter-VLAN, Router-on-a-stick, Subinterface, 802.1Q, VLAN, Trunk, Cisco IOS, Packet Tracer]
-tags: [inter-vlan, router on a stick, subinterface, encapsulation dot1q, trunk, default gateway, troubleshooting, fout zoeken, studievertraging, jip en janneke, oefenen]
+tags: [inter-vlan, router on a stick, subinterface, encapsulation dot1q, trunk, default gateway, troubleshooting, fout zoeken, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-inter-vlan, cisco-inter-vlan-routing-troubleshooting, cisco-inter-vlan-routing-vergelijking]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

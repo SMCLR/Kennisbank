@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-arp-mac-tabel
-title: "Onderwerp 20 oefenen (ARP & MAC-tabel): Hoe een switch leert in Jip-en-Janneke taal"
+title: "Onderwerp 20 oefenen (ARP & MAC-tabel): Hoe een switch leert in eenvoudige taal"
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal hoe een switch MAC-adressen leert, wat ARP doet en hoe flooding verandert in gericht unicast-verkeer.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS (Catalyst 2960 in Packet Tracer)
 difficulty: beginner
 tech: [Switching, MAC-adrestabel, ARP, Ethernet, Cisco IOS, Packet Tracer]
-tags: [mac-adres, mac-adrestabel, arp, flooding, unicast, switching, studievertraging, jip en janneke, oefenen]
+tags: [mac-adres, mac-adrestabel, arp, flooding, unicast, switching, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-mac-adrestabel, cisco-arp-tabel-show-ip-arp, studievertraging-oefenen-switching]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

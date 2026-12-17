@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ontdekking
-title: Stap 4 oefenen (Ontdekking): CDP en LLDP in Jip-en-Janneke taal
+title: Stap 4 oefenen (Ontdekking): CDP en LLDP in eenvoudige taal
 category: studievertraging-uur
 subcategory: Ontdekking
 description: Leer in simpele taal hoe switches met CDP en LLDP ontdekken welk apparaat aan welke kabel hangt, wat het verschil is en hoe je de buurtabel leest.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en routers (en Packet Tracer)
 version: Cisco CDP en IEEE 802.1AB (LLDP)
 difficulty: gemiddeld
 tech: [CDP, LLDP, Cisco IOS, Layer 2, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, ontdekking, neighbour discovery, cdp, lldp, show cdp neighbors, show lldp neighbors, studievertraging]
+tags: [studieplan, oefenen, ontdekking, neighbour discovery, cdp, lldp, show cdp neighbors, show lldp neighbors, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-lldp, studievertraging-neighbour-discovery, studievertraging-oefenen-switching, studievertraging-oefenen-beveiliging]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

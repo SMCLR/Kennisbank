@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-vtp
-title: Onderwerp 5 oefenen (VTP): VLAN's delen en de revisie-valkuil in Jip-en-Janneke taal
+title: Onderwerp 5 oefenen (VTP): VLAN's delen en de revisie-valkuil in eenvoudige taal
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal hoe VTP VLAN-lijsten deelt tussen switches, wat Server, Client en Transparent doen en hoe je de revisienummer-valkuil voorkomt.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco VTP v1, v2 en v3
 difficulty: gemiddeld
 tech: [VTP, VLAN, Trunk, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, vtp, vtp domain, vtp mode, server, client, transparent, revisienummer, studievertraging]
+tags: [studieplan, oefenen, vtp, vtp domain, vtp mode, server, client, transparent, revisienummer, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-vtp, studievertraging-oefenen-access-trunking, studievertraging-oefenen-lldp]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

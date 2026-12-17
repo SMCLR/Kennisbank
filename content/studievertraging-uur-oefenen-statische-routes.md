@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-statische-routes
-title: 'Onderwerp 12 oefenen (Statische routes): de weg wijzen aan een router in Jip-en-Janneke taal'
+title: 'Onderwerp 12 oefenen (Statische routes): de weg wijzen aan een router in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Routing
 description: Leer in simpele taal hoe je een router met statische routes en een default route de weg wijst, hoe je de routingtabel leest en waarom het terugpad ook een route nodig heeft.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS (syntaxis van ip route is stabiel)
 difficulty: gemiddeld
 tech: [Statische routes, Default route, Routingtabel, Cisco IOS, Router, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, statische route, default route, ip route, next-hop, exit-interface, routingtabel, show ip route, terugroute, studievertraging]
+tags: [studieplan, oefenen, statische route, default route, ip route, next-hop, exit-interface, routingtabel, show ip route, terugroute, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-lab, cisco-statische-routes-default-route]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

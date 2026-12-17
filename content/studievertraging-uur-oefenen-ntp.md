@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ntp
-title: Onderwerp 33 oefenen (NTP): alle netwerkklokken gelijk zetten in Jip-en-Janneke taal
+title: Onderwerp 33 oefenen (NTP): alle netwerkklokken gelijk zetten in eenvoudige taal
 category: studievertraging-uur
 subcategory: Diensten
 description: Leer in simpele taal hoe NTP alle klokken in een netwerk gelijk zet met clock set, ntp master en ntp server, en waarom gelijke tijd onmisbaar is voor logs.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en switches in Packet Tracer
 version: Cisco IOS (NTPv3 / NTPv4)
 difficulty: beginner
 tech: [NTP, Cisco IOS, Syslog, Packet Tracer]
-tags: [ntp, clock set, ntp server, ntp master, show ntp status, show clock, logs, tijdsynchronisatie, studievertraging, jip en janneke, oefenen]
+tags: [ntp, clock set, ntp server, ntp master, show ntp status, show clock, logs, tijdsynchronisatie, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-logging-klok-ntp, cisco-ntp-configuratie-authenticatie, pt-dns-http-mail-ntp-syslog-servers, cisco-syslog-meldingen-severity-lezen]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ipv6-statische-routes
-title: Onderwerp 44 oefenen (IPv6-routes): statische routes en default route instellen in Jip-en-Janneke taal
+title: Onderwerp 44 oefenen (IPv6-routes): statische routes en default route instellen in eenvoudige taal
 category: studievertraging-uur
 subcategory: IPv6
 description: Leer in simpele taal hoe je statische IPv6-routes en de default route ::/0 instelt, hoe een link-local next-hop werkt en hoe je controleert met show ipv6 route.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers (zoals 2911) en Packet Tracer
 version: Cisco IOS 15.x / IOS XE (IPv6)
 difficulty: gemiddeld
 tech: [IPv6, Statische routing, Default route, Link-Local, Cisco IOS, Packet Tracer]
-tags: [ipv6, statische routes, default route, ipv6 route, link-local, show ipv6 route, studievertraging, jip en janneke, oefenen]
+tags: [ipv6, statische routes, default route, ipv6 route, link-local, show ipv6 route, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-statische-routes, cisco-statische-routing-ipv4-ipv6, cisco-ipv6-configuratie-statisch-ospfv3, cisco-troubleshooting-statische-en-default-routes]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

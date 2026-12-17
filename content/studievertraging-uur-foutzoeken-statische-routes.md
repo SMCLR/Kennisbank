@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-statische-routes
-title: 'Fout zoeken bij Onderwerp 12: Statische routes: 5 kapotte netwerken repareren in Jip-en-Janneke taal'
+title: 'Fout zoeken bij Onderwerp 12: Statische routes: 5 kapotte netwerken repareren in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen het opsporen en repareren van 5 veelvoorkomende fouten met statische routes en default routes in Cisco IOS, uitgelegd in gewone taal.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS (syntaxis van ip route is stabiel)
 difficulty: gemiddeld
 tech: [Statische routes, Default route, Routingtabel, Troubleshooting, Cisco IOS, Router, Packet Tracer]
-tags: [statische route, default route, routingtabel, troubleshooting, fout zoeken, show ip route, next-hop, terugroute, routing loop, studievertraging, jip en janneke, oefenen]
+tags: [statische route, default route, routingtabel, troubleshooting, fout zoeken, show ip route, next-hop, terugroute, routing loop, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-statische-routes, cisco-troubleshooting-statische-en-default-routes, cisco-statische-routes-default-route]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

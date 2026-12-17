@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-ping-traceroute
-title: 'Onderwerp 19 oefenen (Ping & Traceroute): fouten opsporen met !, . en U in Jip-en-Janneke taal'
+title: 'Onderwerp 19 oefenen (Ping & Traceroute): fouten opsporen met !, . en U in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Lab
 description: Leer in simpele taal hoe je met ping en tracert/traceroute stap voor stap fouten in een netwerk lokaliseert en wat !, . en U op een Cisco-router betekenen.
@@ -9,7 +9,7 @@ platform: Cisco IOS routers, pc's en Packet Tracer
 version: Cisco IOS (ping, traceroute) en Windows/Packet Tracer pc (ping, tracert)
 difficulty: beginner
 tech: [ICMP, Ping, Traceroute, Cisco IOS, Packet Tracer]
-tags: [studievertraging, jip en janneke, oefenen, ping, traceroute, tracert, icmp, troubleshooting, router, lab]
+tags: [studievertraging, oefenen, ping, traceroute, tracert, icmp, troubleshooting, router, lab]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ping-traceroute-uitvoer-lezen, cisco-diagnose-ping-werkt-niet, cisco-icmp-ndp-ping-traceroute, studievertraging-oefenen-statische-routes]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

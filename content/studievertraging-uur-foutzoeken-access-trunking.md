@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-access-trunking
-title: "Fout zoeken bij Onderwerp 4: Access en Trunk: 5 kapotte netwerken repareren in Jip-en-Janneke taal"
+title: "Fout zoeken bij Onderwerp 4: Access en Trunk: 5 kapotte netwerken repareren in eenvoudige taal"
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen in simpele taal met het opsporen en repareren van 5 veelvoorkomende fouten bij access-poorten, 802.1Q-trunks, native VLAN's en DTP in Packet Tracer.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: IEEE 802.1Q VLAN-tagging en Cisco DTP
 difficulty: gemiddeld
 tech: [802.1Q, Trunk, Access, DTP, VLAN, Cisco IOS, Packet Tracer]
-tags: [access, trunk, 802.1q, native vlan, allowed vlan, dtp, fout zoeken, troubleshooting, studievertraging, jip en janneke, oefenen]
+tags: [access, trunk, 802.1q, native vlan, allowed vlan, dtp, fout zoeken, troubleshooting, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-access-trunking, studievertraging-access-trunking, cisco-trunk-8021q-native-vlan, cisco-native-vlan-mismatch-troubleshooting, cisco-trunk-allowed-vlan-beheren]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

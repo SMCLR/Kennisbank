@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-dhcp-snooping
-title: Onderwerp 47 oefenen (DHCP Snooping): nep-DHCP-servers blokkeren in Jip-en-Janneke taal
+title: Onderwerp 47 oefenen (DHCP Snooping): nep-DHCP-servers blokkeren in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beveiliging
 description: Leer in simpele taal hoe DHCP Snooping een nep-DHCP-server blokkeert, hoe je trusted poorten instelt en hoe je de binding-tabel uitleest in Packet Tracer.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS (Catalyst 2960 in Packet Tracer)
 difficulty: gemiddeld
 tech: [DHCP Snooping, DHCP, VLAN, Switch-beveiliging, Cisco IOS, Catalyst, Packet Tracer]
-tags: [dhcp snooping, ip dhcp snooping, trusted, untrusted, rogue dhcp, binding table, layer 2 beveiliging, studievertraging, jip en janneke, oefenen]
+tags: [dhcp snooping, ip dhcp snooping, trusted, untrusted, rogue dhcp, binding table, layer 2 beveiliging, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-dhcp-snooping-configureren, studievertraging-oefenen-dhcp, studievertraging-oefenen-port-security, netwerk-dhcp-snooping-binding-database-uitleg]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

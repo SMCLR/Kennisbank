@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-vlan
-title: Onderwerp 3 oefenen (VLAN): aparte groepen maken in Jip-en-Janneke taal
+title: Onderwerp 3 oefenen (VLAN): aparte groepen maken in eenvoudige taal
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal wat een VLAN is, hoe je VLAN's aanmaakt, poorten indeelt en controleert met show vlan brief.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches (Layer 2) en Packet Tracer
 version: IEEE 802.1Q VLAN-configuratie
 difficulty: beginner
 tech: [VLAN, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, vlan, switchport access vlan, show vlan brief, broadcast domein, studievertraging]
+tags: [studieplan, oefenen, vlan, switchport access vlan, show vlan brief, broadcast domein, studievertraging]
 wp: [B1-K2-W1]
 related: [studievertraging-studieplan, studievertraging-vlan, studievertraging-oefenen-basis, studievertraging-oefenen-access-trunking]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

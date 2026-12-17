@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-etherchannel
-title: 'Fout zoeken bij Onderwerp 10: EtherChannel: 5 kapotte netwerken repareren in Jip-en-Janneke taal'
+title: 'Fout zoeken bij Onderwerp 10: EtherChannel: 5 kapotte netwerken repareren in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Repareer 5 kapotte EtherChannel-netwerken in simpele taal met een vaste 4-stappen-aanpak, echte show-uitvoer en heldere oplossingen.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (Catalyst 2960)
 difficulty: gemiddeld
 tech: [EtherChannel, LACP, PAgP, Port-channel, Trunk, STP, Cisco IOS, Catalyst, Packet Tracer]
-tags: [etherchannel, lacp, pagp, port-channel, fout zoeken, troubleshooting, show etherchannel summary, studievertraging, jip en janneke, oefenen]
+tags: [etherchannel, lacp, pagp, port-channel, fout zoeken, troubleshooting, show etherchannel summary, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-etherchannel, cisco-etherchannel-troubleshooting-mismatch, cisco-etherchannel-lacp-configuratie]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

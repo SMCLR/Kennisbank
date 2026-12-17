@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-lab
-title: "Fout zoeken bij Onderwerp 1: Lab (devices aanmaken, kabels, ping): 5 kapotte netwerken repareren in Jip-en-Janneke taal"
+title: "Fout zoeken bij Onderwerp 1: Lab (devices aanmaken, kabels, ping): 5 kapotte netwerken repareren in eenvoudige taal"
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Leer stap voor stap 5 veelvoorkomende lab-storingen in Packet Tracer opsporen en oplossen met echte show-commando's in simpele taal.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst 2960 en Packet Tracer
 version: Packet Tracer 8.x / Cisco IOS 15
 difficulty: beginner
 tech: [Packet Tracer, Cisco IOS, Catalyst 2960, PC, Ethernet, Ping]
-tags: [fout zoeken, troubleshooting, lab, packet tracer, kabels, ping, interfaces, studievertraging, jip en janneke, oefenen]
+tags: [fout zoeken, troubleshooting, lab, packet tracer, kabels, ping, interfaces, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-lab, cisco-packet-tracer-werken-met, cisco-diagnose-ping-werkt-niet, cisco-interface-status-up-down-betekenis]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

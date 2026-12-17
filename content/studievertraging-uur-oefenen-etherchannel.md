@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-etherchannel
-title: 'Onderwerp 10 oefenen (EtherChannel): kabels bundelen in Jip-en-Janneke taal'
+title: 'Onderwerp 10 oefenen (EtherChannel): kabels bundelen in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Switching
 description: Leer in simpele taal hoe je met EtherChannel twee kabels tussen switches bundelt tot één snelle verbinding, het verschil tussen LACP, PAgP en on, en hoe je de bundel controleert met show etherchannel summary.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (Catalyst 2960)
 difficulty: gemiddeld
 tech: [EtherChannel, LACP, PAgP, Port-channel, STP, Trunk, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, etherchannel, lacp, pagp, port-channel, channel-group, active, passive, desirable, auto, show etherchannel summary, studievertraging]
+tags: [studieplan, oefenen, etherchannel, lacp, pagp, port-channel, channel-group, active, passive, desirable, auto, show etherchannel summary, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-access-trunking, cisco-etherchannel-lacp-configuratie]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

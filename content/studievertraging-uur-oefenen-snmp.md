@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-snmp
-title: Onderwerp 35 oefenen (SNMP): netwerkapparaten uitlezen en bewaken in Jip-en-Janneke taal
+title: Onderwerp 35 oefenen (SNMP): netwerkapparaten uitlezen en bewaken in eenvoudige taal
 category: studievertraging-uur
 subcategory: Diensten
 description: Leer in simpele taal hoe SNMP werkt met community strings (RO en RW), traps via snmp-server host en waarom SNMPv3 veel veiliger is dan v1 en v2c.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers/switches en Packet Tracer
 version: SNMPv1, SNMPv2c en SNMPv3 op Cisco IOS
 difficulty: beginner
 tech: [SNMP, Cisco IOS, Packet Tracer, Monitoring]
-tags: [snmp, community string, snmp-server, traps, snmpv2c, snmpv3, monitoring, studievertraging, jip en janneke, oefenen]
+tags: [snmp, community string, snmp-server, traps, snmpv2c, snmpv3, monitoring, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-snmp-v2c-v3-basis-waarschuwingen, cisco-snmpv3-polling-configureren, cisco-beheerdiensten-acl-snmp-ntp-http, snmp-concept]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

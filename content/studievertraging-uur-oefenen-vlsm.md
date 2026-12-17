@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-vlsm
-title: 'Onderwerp 17 oefenen (VLSM): subnetten op maat maken voor een IP-plan in Jip-en-Janneke taal'
+title: 'Onderwerp 17 oefenen (VLSM): subnetten op maat maken voor een IP-plan in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Rekenen
 description: Leer in simpele taal hoe je met VLSM een groot IP-blok opknipt in subnetten van verschillende grootte, zonder adressen te verspillen of te laten overlappen.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: IPv4 / VLSM (CIDR)
 difficulty: gemiddeld
 tech: [VLSM, Subnetting, CIDR, IPv4, Cisco IOS, Router, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, vlsm, subnetting, cidr, ip-plan, subnetmasker, prefix, router, studievertraging]
+tags: [studieplan, oefenen, vlsm, subnetting, cidr, ip-plan, subnetmasker, prefix, router, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ipv4-adressering-subnetting-vlsm, cisco-lab-sjabloon-vlsm-ip-plan, studievertraging-oefenen-statische-routes]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

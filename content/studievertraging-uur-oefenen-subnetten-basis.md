@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-subnetten-basis
-title: Onderwerp 16 oefenen (Subnetten): /24, /25 en /26 rekenen en bouwen in Jip-en-Janneke taal
+title: Onderwerp 16 oefenen (Subnetten): /24, /25 en /26 rekenen en bouwen in eenvoudige taal
 category: studievertraging-uur
 subcategory: Rekenen
 description: Leer in simpele taal hoe je een /24-netwerk opdeelt in /25 en /26, hoe je netwerkadres, broadcast en bruikbare hosts berekent en hoe je dit test in Packet Tracer.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: IPv4 (CIDR /24, /25 en /26)
 difficulty: beginner
 tech: [IPv4, Subnetting, CIDR, Cisco IOS, Packet Tracer]
-tags: [subnetten, subnetmasker, cidr, netwerkadres, broadcast, bruikbare hosts, rekenen, studievertraging, jip en janneke, oefenen]
+tags: [subnetten, subnetmasker, cidr, netwerkadres, broadcast, bruikbare hosts, rekenen, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ipv4-adressering-subnetting-vlsm, cisco-lab-sjabloon-vlsm-ip-plan, subnetten-uit-het-hoofd-magic-number]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

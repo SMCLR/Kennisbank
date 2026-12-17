@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-port-security
-title: 'Onderwerp 14 oefenen (Port security): alleen bekende apparaten op je switch in Jip-en-Janneke taal'
+title: 'Onderwerp 14 oefenen (Port security): alleen bekende apparaten op je switch in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Beveiliging
 description: Leer in simpele taal hoe port security op een Cisco-switch alleen bekende apparaten op een poort toelaat, wat sticky en de violation-modi doen en hoe je een err-disabled poort herstelt.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Cisco IOS 15.x (Catalyst 2960 in Packet Tracer)
 difficulty: gemiddeld
 tech: [Port Security, Switchport, Sticky MAC, Err-disabled, Cisco IOS, Catalyst, Packet Tracer]
-tags: [studieplan, jip en janneke, oefenen, port security, switchport port-security, sticky, violation, shutdown, restrict, protect, err-disabled, errdisable recovery, dhcp snooping, studievertraging]
+tags: [studieplan, oefenen, port security, switchport port-security, sticky, violation, shutdown, restrict, protect, err-disabled, errdisable recovery, dhcp snooping, studievertraging]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-beveiliging, studievertraging-oefenen-basis, cisco-port-security-dhcp-snooping-dai]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

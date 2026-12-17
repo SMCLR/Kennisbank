@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-packet-tracer-simulatie
-title: Onderwerp 18 oefenen (Simulation Mode): PDU's, OSI-lagen en de Event List in Jip-en-Janneke taal
+title: Onderwerp 18 oefenen (Simulation Mode): PDU's, OSI-lagen en de Event List in eenvoudige taal
 category: studievertraging-uur
 subcategory: Lab
 description: Leer in simpele taal hoe je in Packet Tracer Simulation Mode een PDU stap voor stap volgt, per apparaat de OSI-lagen bekijkt en de Event List gebruikt om fouten op te sporen.
@@ -9,7 +9,7 @@ platform: Cisco Packet Tracer (IOS-routers, Catalyst-switches en pc's)
 version: Cisco Packet Tracer 8.x
 difficulty: beginner
 tech: [Packet Tracer, Simulation Mode, PDU, OSI-model, ICMP, ARP, Cisco IOS]
-tags: [packet tracer, simulation mode, pdu, osi-model, event list, icmp, arp, troubleshooting, studievertraging, jip en janneke, oefenen]
+tags: [packet tracer, simulation mode, pdu, osi-model, event list, icmp, arp, troubleshooting, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-lab, cisco-troubleshooting-osi-methode, cisco-diagnose-ping-werkt-niet, cisco-icmp-ndp-ping-traceroute]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

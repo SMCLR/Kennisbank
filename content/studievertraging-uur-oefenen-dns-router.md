@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-dns-router
-title: 'Onderwerp 36 oefenen (DNS): namen vertalen naar IP-adressen in Jip-en-Janneke taal'
+title: 'Onderwerp 36 oefenen (DNS): namen vertalen naar IP-adressen in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Diensten
 description: Leer in simpele taal hoe DNS werkt als het telefoonboek van het netwerk, hoe je een DNS-server instelt in Packet Tracer en hoe een router namen opzoekt met ip name-server, ip domain-lookup en ip host.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS 15.x en Packet Tracer
 difficulty: beginner
 tech: [DNS, Cisco IOS, Packet Tracer, nslookup]
-tags: [dns, ip name-server, ip domain-lookup, ip host, nslookup, a-record, router, studievertraging, jip en janneke, oefenen]
+tags: [dns, ip name-server, ip domain-lookup, ip host, nslookup, a-record, router, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ip-dns-server-router-forwarder, studievertraging-oefenen-dhcp, dns-resolving-proces]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

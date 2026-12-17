@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-basis
-title: Fout zoeken bij Onderwerp 2: Basisconfiguratie switch: 5 kapotte netwerken repareren in Jip-en-Janneke taal
+title: Fout zoeken bij Onderwerp 2: Basisconfiguratie switch: 5 kapotte netwerken repareren in eenvoudige taal
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen het opsporen en repareren van 5 veelvoorkomende fouten bij de basisconfiguratie van een Cisco-switch met een vaste 4-stappen-aanpak in simpele taal.
@@ -9,7 +9,7 @@ platform: Cisco IOS op Catalyst-switches en Packet Tracer
 version: Basisconfiguratie van een Layer 2-switch (Catalyst 2960)
 difficulty: beginner
 tech: [Cisco IOS, Packet Tracer, SSH, Catalyst, SVI]
-tags: [basisconfiguratie, troubleshooting, fout zoeken, ssh, svi, default gateway, startup-config, console, studievertraging, jip en janneke, oefenen]
+tags: [basisconfiguratie, troubleshooting, fout zoeken, ssh, svi, default gateway, startup-config, console, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-basis, cisco-ios-switch-basis, cisco-basis-switch-en-interface-diagnose]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

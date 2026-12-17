@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-wachtwoorden-banner
-title: Onderwerp 38 oefenen (Wachtwoorden en banner): Sloten, time-outs en waarschuwingsborden instellen in Jip-en-Janneke taal
+title: Onderwerp 38 oefenen (Wachtwoorden en banner): Sloten, time-outs en waarschuwingsborden instellen in eenvoudige taal
 category: studievertraging-uur
 subcategory: Beheer
 description: Leer in simpele taal hoe je Cisco-apparaten op slot zet met enable secret, line console/vty, exec-timeout, wachtwoordversleuteling en een banner motd.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en switches in Packet Tracer
 version: Cisco IOS 15.x / Packet Tracer
 difficulty: beginner
 tech: [Cisco IOS, Wachtwoorden, Banner MOTD, Console, VTY, Packet Tracer]
-tags: [wachtwoorden, banner, enable secret, enable password, service password-encryption, line console, line vty, exec-timeout, banner motd, security passwords min-length, studievertraging, jip en janneke, oefenen]
+tags: [wachtwoorden, banner, enable secret, enable password, service password-encryption, line console, line vty, exec-timeout, banner motd, security passwords min-length, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-enable-secret-type7-wachtwoorden, cisco-line-vty-console-beveiligen, cisco-ios-banner-motd-login-exec-beheren, cisco-ios-console-vty-exec-timeout-logging-sync]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

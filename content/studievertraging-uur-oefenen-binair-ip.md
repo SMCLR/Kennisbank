@@ -1,6 +1,6 @@
 ---
 id: studievertraging-oefenen-binair-ip
-title: Onderwerp 15 oefenen (Binair & IPv4): Octetten en bits omrekenen in Jip-en-Janneke taal
+title: Onderwerp 15 oefenen (Binair & IPv4): Octetten en bits omrekenen in eenvoudige taal
 category: studievertraging-uur
 subcategory: Rekenen
 description: Leer in simpele taal hoe binair rekenen met 8 lichtschakelaars werkt en hoe je IPv4-adressen en octetten omzet van en naar decimaal.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: IPv4 (RFC 791) en Cisco IOS 15
 difficulty: beginner
 tech: [IPv4, Binair, Octet, Subnetmasker, Cisco IOS, Packet Tracer]
-tags: [studieplan, studievertraging, jip en janneke, oefenen, binair, ipv4, octet, bits, decimaal, rekenen]
+tags: [studieplan, studievertraging, oefenen, binair, ipv4, octet, bits, decimaal, rekenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, cisco-ipv4-adressering-subnetting-vlsm, subnetting-cidr, ip-bereiken-rfc1918-apipa-loopback]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten

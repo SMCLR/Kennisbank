@@ -1,6 +1,6 @@
 ---
 id: studievertraging-foutzoeken-dhcp
-title: 'Fout zoeken bij Onderwerp 13: DHCP: 5 kapotte netwerken repareren in Jip-en-Janneke taal'
+title: 'Fout zoeken bij Onderwerp 13: DHCP: 5 kapotte netwerken repareren in eenvoudige taal'
 category: studievertraging-uur
 subcategory: Fout zoeken
 description: Oefen in gewone taal met 5 veelvoorkomende DHCP-storingen op Cisco-routers in Packet Tracer, van APIPA-adressen tot een kapotte DHCP-relay.
@@ -9,7 +9,7 @@ platform: Cisco IOS op routers en Packet Tracer
 version: Cisco IOS 15.x
 difficulty: gemiddeld
 tech: [DHCP, DHCPv4, DHCP relay, Cisco IOS, Packet Tracer]
-tags: [dhcp, dora, apipa, ip dhcp pool, excluded-address, ip helper-address, troubleshooting, fout zoeken, studievertraging, jip en janneke, oefenen]
+tags: [dhcp, dora, apipa, ip dhcp pool, excluded-address, ip helper-address, troubleshooting, fout zoeken, studievertraging, oefenen]
 wp: [B1-K2-W1, B1-K2-W2]
 related: [studievertraging-studieplan, studievertraging-oefenen-dhcp, cisco-dhcpv4-dora-server-relay-client, cisco-dhcp-server-relay-ip-helper]
 rights: Oefenen in Packet Tracer vereist geen speciale rechten
