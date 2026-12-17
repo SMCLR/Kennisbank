@@ -1,0 +1,71 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke VTP-modus beheert zijn eigen VLAN's lokaal en geeft VTP-berichten wel door aan de volgende switch?",
+      "opties": ["Server", "Client", "Transparent", "Off"],
+      "antwoord": 2,
+      "uitleg": "Een transparent switch gebruikt zijn eigen VLAN-database en fungeert als doorgeefluik voor VTP-berichten (bij VTP v1 en v2)."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je probeert op SW2, die in Client-modus staat, het commando vlan 20 in te typen. Wat gebeurt er?",
+      "opties": [
+        "Het VLAN wordt aangemaakt en direct naar alle switches gestuurd",
+        "IOS weigert met de melding dat VTP VLAN-configuratie niet is toegestaan in Client-modus",
+        "Het VLAN wordt alleen aangemaakt als de trunk is uitgeschakeld",
+        "SW2 wordt automatisch omgezet naar Server-modus"
+      ],
+      "antwoord": 1,
+      "uitleg": "Een Client mag geen lokale VLAN-wijzigingen doen; hij luistert alleen naar de Server."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de domeinnaam, de VTP-modus en het Configuration Revision van een switch ziet.",
+      "antwoord": ["show vtp status", "sh vtp status"],
+      "uitleg": "Met show vtp status lees je het VTP-domein, de operating mode en het revisienummer af."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando (in de global configuratie) waarmee je de VTP-modus van een switch op transparent zet.",
+      "antwoord": ["vtp mode transparent"],
+      "uitleg": "Met vtp mode transparent zet je de switch in de modus die zijn eigen VLAN's beheert en VTP-berichten doorgeeft."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "SW1 heeft revisienummer 4 met VLAN 10, 20 en 30. SW9 komt in hetzelfde domein LAB met revisienummer 9 en alleen VLAN 1. Wat gebeurt er?",
+      "opties": [
+        "SW9 neemt niets over en SW1 houdt zijn VLAN's",
+        "SW1 neemt de lijst van SW9 over, waardoor VLAN 10, 20 en 30 verdwijnen",
+        "Beide switches voegen hun VLAN's samen tot één lijst",
+        "Er verandert niets, omdat VTP alleen bij nieuwe switches werkt"
+      ],
+      "antwoord": 1,
+      "uitleg": "Het hoogste revisienummer wint; omdat 9 hoger is dan 4, overschrijft SW1 zijn lijst met die van SW9."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "SW1 heeft het domein School en SW2 het domein school. Waarom krijgt SW2 de nieuwe VLAN's niet binnen?",
+      "opties": [
+        "Domeinnamen zijn hoofdlettergevoelig, dus het zijn twee verschillende domeinen",
+        "Het VLAN-nummer moet op SW2 eerst bestaan",
+        "VTP werkt alleen in de Off-modus",
+        "De trunk moet op access-modus staan"
+      ],
+      "antwoord": 0,
+      "uitleg": "VTP-domeinnamen onderscheiden hoofdletters; School en school zijn daardoor twee verschillende domeinen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom moet de link tussen de switches een trunk zijn om VTP te laten werken?",
+      "opties": [
+        "VTP-berichten reizen alleen over access-poorten",
+        "Een trunk is niet nodig, VTP werkt via elke poort",
+        "VTP-berichten reizen alleen over trunk-poorten",
+        "VTP werkt alleen op routers"
+      ],
+      "antwoord": 2,
+      "uitleg": "VTP-berichten worden alleen via trunk-poorten doorgegeven, nooit via access-poorten."
+    }
+  ]
+}

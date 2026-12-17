@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Op welk type poort sluit je een gewone pc of printer aan?",
+      "opties": ["Trunk-poort", "Native-poort", "Access-poort", "VTP-poort"],
+      "antwoord": 2,
+      "uitleg": "Een access-poort hoort bij precies één VLAN. Een pc begrijpt geen 802.1Q-tags, dus hij hoort op een access-poort."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een switchpoort vastzet als access-poort.",
+      "antwoord": ["switchport mode access"],
+      "uitleg": "Met switchport mode access zet je de poort op access. Daarna wijs je het VLAN toe met switchport access vlan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is de functie van de 802.1Q-tag op een trunk-poort?",
+      "opties": ["Het geeft de snelheid van de poort aan", "Het zet een IP-adres op de poort", "Het schakelt DTP uit", "Het geeft aan bij welk VLAN het frame hoort"],
+      "antwoord": 3,
+      "uitleg": "De 802.1Q-tag is een label in het frame. De ontvangende switch ziet daaraan bij welk VLAN het verkeer hoort."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op de trunk-interface waarmee je de native VLAN op 99 zet.",
+      "antwoord": ["switchport trunk native vlan 99"],
+      "uitleg": "Met switchport trunk native vlan 99 kiest de trunk VLAN 99 als native VLAN. Beide kanten van de trunk moeten hetzelfde nummer kiezen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke VTP-modus mag VLAN's aanpassen en die doorgeven aan andere switches?",
+      "opties": ["Server", "Client", "Transparent"],
+      "antwoord": 0,
+      "uitleg": "Een VTP-server mag VLAN's aanmaken en wijzigen. Die wijzigingen worden door VTP naar de andere switches gestuurd."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat zien welke poorten trunk zijn en welk native VLAN ze gebruiken?",
+      "opties": ["show vlan brief", "show interfaces trunk", "show vtp status", "show ip route"],
+      "antwoord": 1,
+      "uitleg": "Met show interfaces trunk zie je de trunk-poorten, de native VLAN en de toegestane VLAN's."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een oude switch met VTP-domein SCHOOL en revisienummer 25 wordt aangesloten op een netwerk met domein SCHOOL en revisienummer 6. Welke VLAN-lijst wint?",
+      "opties": ["De nieuwe switch met revisienummer 6", "De oude switch met revisienummer 25", "Geen van beide, de VLAN-lijsten blijven gelijk", "Dat hangt alleen af van de poort die je gebruikt"],
+      "antwoord": 1,
+      "uitleg": "Het hoogste revisienummer wint. De oude switch overschrijft daarmee de VLAN-database van de andere switches in hetzelfde domein."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de VTP-modus, het domein en het revisienummer controleert.",
+      "antwoord": ["show vtp status", "sh vtp status"],
+      "uitleg": "Met show vtp status zie je het domein, de modus en het Configuration Revision-nummer van de switch."
+    }
+  ]
+}

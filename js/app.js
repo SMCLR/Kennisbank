@@ -17,6 +17,8 @@
   var CMDS_LOADED = !!(DATA && Array.isArray(DATA.commands));
   var FULL_LOADED = !!(window.KB_DATA && Array.isArray(window.KB_DATA.articles));
   var CAT_CACHE = Object.create(null);
+  var BUCKET_COUNTS = Object.create(null);
+  var BOOT = null;
   var BUILTIN = DATA ? DATA.articles : [];
   var DATA_READY = !!DATA;
   var CATS = KB.CATEGORIES, catById = {}, wpByCode = {};
@@ -66,26 +68,73 @@
     renderSidebar();
     if (typeof updateBell === 'function') updateBell();
   }
-  function loadCategory(catId) {
-    if (FULL_LOADED || CAT_CACHE[catId] === true) return Promise.resolve();
-    if (CAT_CACHE[catId]) return CAT_CACHE[catId];
+  var loadingJobs = 0;
+  function setLoading(delta) {
+    loadingJobs = Math.max(0, loadingJobs + delta);
+    var bar = $('#topProgress');
+    if (bar) bar.classList.toggle('is-active', loadingJobs > 0);
+  }
+  function slugBucket(slug, n) {
+    if (!n || n <= 1) return 0;
+    var h = 2166136261;
+    for (var i = 0; i < slug.length; i++) {
+      h ^= slug.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) % n;
+  }
+  function unpackIndex(j) {
+    if (!j) return [];
+    if (Array.isArray(j.articles)) return j.articles;
+    if (j.v === 2 && Array.isArray(j.rows) && j.t) {
+      var t = j.t;
+      if (j.buckets) BUCKET_COUNTS = j.buckets;
+      return j.rows.map(function (r) {
+        return {
+          slug: r[0], title: r[1], category: t.c[r[2]] || '', subcategory: t.s[r[3]] || '',
+          kind: t.k[r[4]] || '', platform: t.p[r[5]] || '', difficulty: t.d[r[6]] || '',
+          verification: t.v[r[7]] || '',
+          workProcesses: (r[8] || []).map(function (i) { return t.w[i] || ''; }),
+          tags: r[9] || [], tech: r[10] || [], errorCodes: r[11] || [],
+          description: r[12] || '', createdAt: r[13] || '', updatedAt: r[14] || '',
+          commands: r[15] || []
+        };
+      });
+    }
+    return [];
+  }
+  function loadCategory(catId, slug, silent) {
+    if (FULL_LOADED) return Promise.resolve();
+    var n = BUCKET_COUNTS[catId] || 1;
+    var idx = slug ? slugBucket(slug, n) : 0;
+    var key = catId + '-' + idx;
+    if (CAT_CACHE[key] === true) return Promise.resolve();
+    if (CAT_CACHE[key]) return CAT_CACHE[key];
     if (!/^https?:$/.test(location.protocol) || !window.fetch) return Promise.resolve();
-    var p = fetch('data/cat/' + encodeURIComponent(catId) + '.json').then(function (r) {
+    if (!silent) setLoading(1);
+    var p = fetch('data/cat/' + encodeURIComponent(key) + '.json').then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
       var map = j && j.articles;
       if (map) {
-        Object.keys(map).forEach(function (slug) {
-          if (BYSLUG[slug]) Object.assign(BYSLUG[slug], map[slug]);
+        Object.keys(map).forEach(function (s) {
+          if (BYSLUG[s]) Object.assign(BYSLUG[s], map[s]);
         });
       }
-      CAT_CACHE[catId] = true;
+      CAT_CACHE[key] = true;
     }).catch(function () {
-      delete CAT_CACHE[catId];
+      delete CAT_CACHE[key];
+    }).then(function () {
+      if (!silent) setLoading(-1);
     });
-    CAT_CACHE[catId] = p;
+    CAT_CACHE[key] = p;
     return p;
+  }
+  function prefetchArticle(slug) {
+    var a = slug && BYSLUG[slug];
+    if (!a || typeof a.content === 'string') return;
+    loadCategory(a.category, a.slug, true);
   }
   var cmdsPromise = null;
   function loadCommands() {
@@ -108,7 +157,17 @@
     return cmdsPromise;
   }
   function byTitle(a, b) { return a.title.localeCompare(b.title, 'nl'); }
-  function countIn(catId) { return ALL.filter(function (a) { return a.category === catId; }).length; }
+  function countIn(catId) {
+    if (ALL.length) return ALL.filter(function (a) { return a.category === catId; }).length;
+    return (BOOT && BOOT.catCounts && BOOT.catCounts[catId]) || 0;
+  }
+  function skeletonHtml(title, rows) {
+    var h = (title ? '<h1>' + esc(title) + '</h1>' : '<div class="skel skel-h1"></div>') + '<div class="skel skel-lead"></div><div class="skel-grid">';
+    for (var i = 0; i < (rows || 4); i++) {
+      h += '<div class="skel-card"><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>';
+    }
+    return h + '</div>';
+  }
 
   /* ---------- hulpfuncties ---------- */
   var toastTimer = 0;
@@ -286,9 +345,16 @@
     }
     return Object.prototype.hasOwnProperty.call(THEME_NAMES, t) ? t : 'classic';
   }
+  function ensureSecretCss() {
+    if (document.querySelector('link[data-secret-css]')) return;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = 'css/secret.css'; l.setAttribute('data-secret-css', '1');
+    document.head.appendChild(l);
+  }
   function applyTheme(t) {
     if (!isValidTheme(t)) t = 'classic';
     if (isSecretTheme(t)) {
+      ensureSecretCss();
       var ul = getUnlocked();
       if (ul.indexOf(t) < 0) {
         ul.push(t);
@@ -594,10 +660,11 @@
     var fig = b.closest('.codeblock'), code = fig && fig.querySelector('code');
     if (!code) return;
     copyText(code.textContent).then(function (ok) {
-      b.textContent = ok ? 'Gekopieerd' : 'Kopiëren mislukt';
+      b.textContent = ok ? '✓ Gekopieerd' : 'Kopiëren mislukt';
+      b.classList.toggle('is-copied', ok);
       if (!ok) toast('Kopiëren is niet gelukt. Selecteer de tekst en kopieer handmatig.');
       clearTimeout(b._t);
-      b._t = setTimeout(function () { b.textContent = 'Kopieer'; }, 1600);
+      b._t = setTimeout(function () { b.textContent = 'Kopieer'; b.classList.remove('is-copied'); }, 1600);
     });
   });
 
@@ -616,13 +683,31 @@
   /* ---------- views ---------- */
   function viewHome() {
     activeNav = 'home';
-    var recent = ALL.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)) || byTitle(a, b); }).slice(0, 8);
+    var totalArticles = ALL.length || (BOOT && BOOT.articlesCount) || 0;
+    var totalCmds = CMDS_COUNT || CMDS.length || (BOOT && BOOT.commandsCount) || 0;
+    var recent = ALL.length
+      ? ALL.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)) || byTitle(a, b); }).slice(0, 8)
+      : (BOOT && Array.isArray(BOOT.recent) ? BOOT.recent : []);
     var hist = getHist();
-    var h = '<h1 data-site-name="1">' + esc(siteName()) + '</h1><p class="lead">Offline kennisbank voor IT-beheer. Zoek op commando, foutmelding of onderwerp, of blader per categorie. ' + ALL.length + ' artikelen.</p>';
+    var h = '<section class="hero">' +
+      '<div class="hero-copy">' +
+      '<span class="hero-kicker">Offline &amp; razendsnelle IT-kennisbank</span>' +
+      '<h1 data-site-name="1">' + esc(siteName()) + '</h1>' +
+      '<p class="lead">Direct commando’s, foutmeldingen, procedures en Jip-en-Janneke oefeningen opzoeken voor Windows, Linux, Cisco, netwerken, virtualisatie en security.</p>' +
+      '<div class="hero-actions">' +
+      '<a class="btn btn-primary" href="#/c/studievertraging-uur">Studievertraging-uur (50 onderwerpen) →</a>' +
+      '<a class="btn" href="#/commandos">Commando’s (' + totalCmds + ')</a>' +
+      '<a class="btn" href="#/leerpaden">Leerpaden</a>' +
+      '</div></div>' +
+      '<div class="hero-stats">' +
+      '<div class="stat-pill"><strong>' + totalArticles.toLocaleString('nl-NL') + '</strong><span>Artikelen</span></div>' +
+      '<div class="stat-pill"><strong>' + totalCmds.toLocaleString('nl-NL') + '</strong><span>Commando’s</span></div>' +
+      '<div class="stat-pill"><strong>' + CATS.length + '</strong><span>Categorieën</span></div>' +
+      '</div></section>';
     h += '<h2>Categorieën</h2><ul class="cat-list">' + CATS.map(function (c) {
       return '<li class="cat-item"><span class="count">' + countIn(c.id) + '</span><span class="letter">' + esc(c.letter) + '</span><a href="#/c/' + esc(c.id) + '">' + esc(c.title) + '</a><p>' + esc(c.description) + '</p></li>';
-    }).join('') + '<li class="cat-item"><span class="count">' + (CMDS_COUNT || CMDS.length) + '</span><span class="letter">L</span><a href="#/commandos">Commando\'s</a><p>Losse commando\'s per onderwerp: Cisco IOS, Windows, PowerShell, Linux en netwerktools. Klik voor uitleg en kopieer.</p></li></ul>';
-    h += '<h2>Recent bijgewerkt</h2>' + articleList(recent, true);
+    }).join('') + '<li class="cat-item"><span class="count">' + totalCmds + '</span><span class="letter">L</span><a href="#/commandos">Commando\'s</a><p>Losse commando\'s per onderwerp: Cisco IOS, Windows, PowerShell, Linux en netwerktools. Klik voor uitleg en kopieer.</p></li></ul>';
+    if (recent.length) h += '<h2>Recent bijgewerkt</h2>' + articleList(recent, true);
     if (moreVisible()) h += '<h2>Werkprocessen</h2><p>Bekijk welke artikelen bij welk werkproces (Basisdeel en Profieldeel) horen. <a href="#/wp">Naar het werkprocessen-overzicht</a></p>';
     if (hist.length) {
       h += '<h2>Recent gezocht</h2><ul class="history">' + hist.map(function (q) { return '<li><a href="' + esc(searchHash({ q: q })) + '">' + esc(q) + '</a></li>'; }).join('') + '</ul>' +
@@ -1098,7 +1183,7 @@
         h += '<h3 class="sv-card-title"><a href="#/a/' + esc(encodeURIComponent(s.practice)) + '">' + s.nr + '. ' + esc(s.title) + '</a></h3>';
         h += '<p class="sv-card-desc">' + esc(s.summary) + '</p>';
         h += '<div class="sv-actions">' +
-          '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(s.practice)) + '">Start oefening →</a>' +
+          '<a class="btn btn-primary" href="#/q/' + esc(encodeURIComponent(s.practice)) + '">Start oefening →</a>' +
           (s.troubleshoot ? '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.troubleshoot)) + '">Fout zoeken</a>' : '') +
           '<button type="button" class="btn sv-check' + (isDone ? ' is-done' : '') + '" data-act="sv-toggle" data-step="' + esc(s.id) + '">' + (isDone ? '✓ Klaar' : 'Afvinken') + '</button>' +
           '</div></li>';
@@ -1120,7 +1205,7 @@
       h += '<p class="sv-card-desc">' + esc(s.summary) + '</p>';
       h += '<ul class="sv-goals">' + s.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>';
       h += '<div class="sv-actions">' +
-        '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(s.practice)) + '">Start oefening →</a>' +
+        '<a class="btn btn-primary" href="#/q/' + esc(encodeURIComponent(s.practice)) + '">Start oefening →</a>' +
         (s.troubleshoot ? '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.troubleshoot)) + '">Fout zoeken (5 cases)</a>' : '') +
         '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.detail)) + '">Uitgebreide uitleg</a>' +
         '<button type="button" class="btn sv-check' + (isDone ? ' is-done' : '') + '" data-act="sv-toggle" data-step="' + esc(s.id) + '">' + (isDone ? '✓ Afgevinkt' : 'Afvinken') + '</button>' +
@@ -1189,13 +1274,16 @@
   function viewArticle(slug) {
     var a = BYSLUG[slug];
     activeNav = '';
-    if (!a) return notFound('Artikel niet gevonden', 'Er bestaat geen artikel met de naam “' + esc(slug || '') + '”.');
+    if (!a) {
+      if (!DATA_READY) return { title: 'Laden…', html: skeletonHtml('', 3) };
+      return notFound('Artikel niet gevonden', 'Er bestaat geen artikel met de naam “' + esc(slug || '') + '”.');
+    }
     if (typeof a.content !== 'string') {
-      loadCategory(a.category).then(function () {
+      loadCategory(a.category, a.slug).then(function () {
         var cur = KB.parseRoute(location.hash);
         if (cur.name === 'article' && cur.slug === slug && typeof BYSLUG[slug].content === 'string') render();
       });
-      return { title: a.title, html: '<h1>' + esc(a.title) + '</h1><p class="muted">Artikel laden…</p>' };
+      return { title: a.title, html: skeletonHtml(a.title, 3) };
     }
     var cat = catById[a.category], md = KB.renderMarkdown(a.content);
     var h = '<nav class="breadcrumb" aria-label="Broodkruimel"><ol><li><a href="#/">Start</a></li><li><a href="#/c/' + esc(a.category) + '">' + esc(catLabel(a.category)) + '</a></li><li aria-current="page">' + esc(a.title) + '</li></ol></nav>';
@@ -1239,6 +1327,102 @@
     if (a.category === 'studievertraging-uur') h += renderSvArticleNav(slug);
     h += '</article>' + (hasToc ? tocHtml(md.toc, slug, 'toc-aside') : '') + '</div>';
     return { title: a.title, html: h };
+  }
+
+  /* ---------- interactieve oefening (#/q/<slug>): meerkeuze en invul ---------- */
+  var QUIZ = null, quizLoading = false, LS_QUIZ = 'tkb.quiz.v1';
+  function quizAll() {
+    try { return JSON.parse(lsGet(LS_QUIZ) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function quizNorm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function quizCorrect(v, given) {
+    if (v.type === 'meerkeuze') return given === v.antwoord;
+    return v.antwoord.some(function (x) { return quizNorm(x) === quizNorm(given); });
+  }
+  function viewQuiz(slug) {
+    activeNav = '';
+    var a = BYSLUG[slug];
+    if (!a) return notFound('Oefening niet gevonden', 'Er bestaat geen oefening met de naam “' + esc(slug || '') + '”.');
+    if (!QUIZ) {
+      if (!quizLoading) {
+        quizLoading = true;
+        fetchJson('quiz.json').then(function (d) { QUIZ = d || {}; quizLoading = false; render(); },
+          function () { QUIZ = {}; quizLoading = false; render(); });
+      }
+      return { title: a.title, html: '<h1>' + esc(a.title) + '</h1><p class="muted">Oefening laden…</p>' };
+    }
+    var qz = QUIZ[slug];
+    var h = '<nav class="breadcrumb" aria-label="Broodkruimel"><ol><li><a href="#/">Start</a></li><li><a href="#/c/' + esc(a.category) + '">' + esc(catLabel(a.category)) + '</a></li><li aria-current="page">Oefening: ' + esc(a.title) + '</li></ol></nav>';
+    h += '<div class="article-layout"><article class="article"><h1>Oefening: ' + esc(a.title) + '</h1>';
+    if (!qz || !qz.vragen || !qz.vragen.length) {
+      h += '<p class="muted">Voor deze oefening zijn nog geen vragen gemaakt.</p>';
+      h += '<p><a class="btn" href="#/a/' + esc(encodeURIComponent(slug)) + '">Naar de uitleg</a></p></article></div>';
+      return { title: a.title, html: h };
+    }
+    var st = quizAll()[slug] || {};
+    var checked = st.checked || {}, given = st.answers || {};
+    var nDone = 0, nGoed = 0;
+    h += '<p class="article-desc">Beantwoord elke vraag en controleer hem. Je krijgt direct uitleg. <a href="#/a/' + esc(encodeURIComponent(slug)) + '">Lees eerst de uitleg</a> als je wilt.</p>';
+    h += '<form class="quiz" id="quiz-form" autocomplete="off">';
+    qz.vragen.forEach(function (v, i) {
+      var isChecked = !!checked[i];
+      if (isChecked) { nDone++; if (quizCorrect(v, given[i])) nGoed++; }
+      h += '<fieldset class="quiz-q' + (isChecked ? (quizCorrect(v, given[i]) ? ' is-goed' : ' is-fout') : '') + '" data-i="' + i + '"><legend>' + (i + 1) + '. ' + esc(v.vraag) + '</legend>';
+      if (v.type === 'meerkeuze') {
+        h += '<div class="quiz-opties">' + v.opties.map(function (o, j) {
+          return '<label class="quiz-optie"><input type="radio" name="q' + i + '" value="' + j + '"' + (given[i] === j ? ' checked' : '') + '> ' + esc(o) + '</label>';
+        }).join('') + '</div>';
+      } else {
+        h += '<label class="quiz-invul">Jouw antwoord: <input type="text" name="q' + i + '" value="' + esc(typeof given[i] === 'string' ? given[i] : '') + '"></label>';
+      }
+      h += '<div class="btn-row"><button type="button" class="btn quiz-check" data-i="' + i + '">Controleer</button></div>';
+      if (isChecked) {
+        var ok = quizCorrect(v, given[i]);
+        var juist = v.type === 'meerkeuze' ? v.opties[v.antwoord] : v.antwoord[0];
+        h += '<div class="quiz-feedback" aria-live="polite"><strong>' + (ok ? 'Goed.' : 'Niet helemaal. Het juiste antwoord: ' + esc(juist) + '.') + '</strong> ' + esc(v.uitleg) + '</div>';
+      } else {
+        h += '<div class="quiz-feedback" aria-live="polite"></div>';
+      }
+      h += '</fieldset>';
+    });
+    h += '</form>';
+    var total = qz.vragen.length;
+    h += '<div class="quiz-summary" id="quiz-summary">' + (nDone === total
+      ? '<p><strong>Klaar: ' + nGoed + ' van de ' + total + ' goed.</strong></p>'
+      : '<p class="muted">' + nDone + ' van de ' + total + ' gecontroleerd, ' + nGoed + ' goed.</p>') + '</div>';
+    h += '<div class="btn-row"><button type="button" class="btn" data-quiz-reset="' + esc(slug) + '">Opnieuw beginnen</button>';
+    h += '<a class="btn" href="#/a/' + esc(encodeURIComponent(slug)) + '">Naar de uitleg</a></div>';
+    h += '</article></div>';
+    return {
+      title: a.title,
+      html: h,
+      after: function () {
+        var form = document.getElementById('quiz-form');
+        if (!form) return;
+        form.addEventListener('click', function (e) {
+          var btn = e.target.closest('.quiz-check');
+          if (!btn) return;
+          var i = Number(btn.getAttribute('data-i'));
+          var v = qz.vragen[i], val;
+          if (v.type === 'meerkeuze') {
+            var sel = form.querySelector('input[name="q' + i + '"]:checked');
+            if (!sel) { btn.textContent = 'Kies eerst een antwoord'; return; }
+            val = Number(sel.value);
+          } else {
+            val = form.querySelector('input[name="q' + i + '"]').value;
+            if (!quizNorm(val)) { btn.textContent = 'Vul eerst een antwoord in'; return; }
+          }
+          var all = quizAll(), s = all[slug] || { answers: {}, checked: {} };
+          s.answers[i] = val; s.checked[i] = true; all[slug] = s;
+          lsSet(LS_QUIZ, JSON.stringify(all));
+          render();
+        });
+        var reset = document.querySelector('[data-quiz-reset]');
+        if (reset) reset.addEventListener('click', function () {
+          var all = quizAll(); delete all[slug]; lsSet(LS_QUIZ, JSON.stringify(all)); render();
+        });
+      }
+    };
   }
 
   var glossCache = null, pathCache = null;
@@ -1308,11 +1492,11 @@
     if (!A || !B) return notFound('Vergelijking niet mogelijk', 'Een of beide artikelen bestaan niet.');
     var need = [A, B].filter(function (x) { return typeof x.content !== 'string'; });
     if (need.length) {
-      Promise.all(need.map(function (x) { return loadCategory(x.category); })).then(function () {
+      Promise.all(need.map(function (x) { return loadCategory(x.category, x.slug); })).then(function () {
         var cur = KB.parseRoute(location.hash);
         if (cur.name === 'compare' && cur.a === sa && cur.b === sb) render();
       });
-      return { title: 'Vergelijken', html: '<h1>Vergelijken</h1><p class="muted">Artikelen laden…</p>' };
+      return { title: 'Vergelijken', html: skeletonHtml('Vergelijken', 2) };
     }
     function col(a) {
       var md = KB.renderMarkdown(a.content);
@@ -1708,6 +1892,7 @@
         case 'home': v = viewHome(); break;
         case 'category': v = viewCategory(r.id); break;
         case 'article': v = viewArticle(r.slug); break;
+        case "quiz": v = viewQuiz(r.slug); break;
         case 'search': v = viewSearch(r.params); break;
         case 'wp': v = r.code ? viewWp(r.code) : viewWpList(); break;
         case 'new':
@@ -1725,12 +1910,18 @@
       v = { title: 'Fout', html: '<h1>Er ging iets mis</h1><p>' + esc(err && err.message) + '</p><p><a href="#/">Naar het overzicht</a></p>' };
     }
     main.innerHTML = v.html;
+    if (lastHash !== location.hash) {
+      main.classList.remove('is-enter');
+      void main.offsetWidth;
+      main.classList.add('is-enter');
+    }
     document.title = (v.title ? v.title + ' – ' : '') + siteName();
     renderSidebar();
     qEl.value = r.name === 'search' ? (r.params.q || '') : '';
     if (v.after) v.after();
     if (lastHash !== location.hash) window.scrollTo(0, 0);
     lastHash = location.hash;
+    updateScrollUi();
     if (!firstRender) main.focus({ preventScroll: true });
     firstRender = false;
   }
@@ -1891,13 +2082,46 @@
     }
   });
 
-  /* ---------- start ---------- */
+  /* ---------- start, hover-prefetch & scroll-UI ---------- */
+  var scrollRaf = 0;
+  function updateScrollUi() {
+    var top = window.scrollY || document.documentElement.scrollTop || 0;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var rp = $('#readProgress');
+    if (rp) {
+      var isArt = KB.parseRoute(location.hash).name === 'article' && max > 240;
+      rp.classList.toggle('is-visible', isArt);
+      rp.style.transform = 'scaleX(' + Math.min(1, Math.max(0, top / max)).toFixed(4) + ')';
+    }
+    var bt = $('#backTop');
+    if (bt) bt.hidden = top < 420;
+  }
+  window.addEventListener('scroll', function () {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function () { scrollRaf = 0; updateScrollUi(); });
+  }, { passive: true });
+  var backTopBtn = $('#backTop');
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  function onLinkHover(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="#/a/"]');
+    if (!a) return;
+    var r = KB.parseRoute(a.getAttribute('href'));
+    if (r && r.name === 'article' && r.slug) prefetchArticle(r.slug);
+  }
+  document.addEventListener('pointerenter', onLinkHover, true);
+  document.addEventListener('focusin', onLinkHover, true);
+
+  var hashBound = false;
   function finishBoot() {
     DATA_READY = true;
     dataVersion = DATA ? (DATA.version || '') : '';
     updateBanner();
     recompute();
-    window.addEventListener('hashchange', render);
+    if (!hashBound) { window.addEventListener('hashchange', render); hashBound = true; }
     render();
   }
   var initTheme = getTheme();
@@ -1929,21 +2153,33 @@
   if (DATA) {
     finishBoot();
   } else if (/^https?:$/.test(location.protocol) && window.fetch) {
-    main.innerHTML = '<h1>' + esc(siteName()) + '</h1><p class="muted">Kennisbank laden…</p>';
+    main.innerHTML = skeletonHtml(siteName(), 6);
+    setLoading(1);
+    // Fase 1: razendsnelle 2 KB boot.json voor directe eerste weergave.
+    fetch('data/boot.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
+      if (b && !DATA_READY) {
+        BOOT = b;
+        CMDS_COUNT = typeof b.commandsCount === 'number' ? b.commandsCount : 0;
+        if (!hashBound) { window.addEventListener('hashchange', render); hashBound = true; }
+        render();
+      }
+    }).catch(function () {});
+    // Fase 2: compacte index.json op de achtergrond voor zoeken en alle categorieën.
     fetch('data/index.json').then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      if (j && Array.isArray(j.articles)) {
+      var list = unpackIndex(j);
+      if (list.length) {
         DATA = j;
-        BUILTIN = j.articles;
-        CMDS_COUNT = typeof j.commandsCount === 'number' ? j.commandsCount : 0;
+        BUILTIN = list;
+        CMDS_COUNT = typeof j.commandsCount === 'number' ? j.commandsCount : CMDS_COUNT;
         CMDS_LOADED = false;
         FULL_LOADED = false;
       }
+      setLoading(-1);
       finishBoot();
     }).catch(function () {
-      // Fallback naar het volledige bestand als data/index.json ontbreekt.
       fetch('data/articles.json').then(function (r) { return r.json(); }).then(function (j) {
         if (j && Array.isArray(j.articles)) {
           DATA = j;
@@ -1953,12 +2189,13 @@
           CMDS_LOADED = true;
           FULL_LOADED = true;
         }
+        setLoading(-1);
         finishBoot();
-      }).catch(function () { finishBoot(); });
+      }).catch(function () { setLoading(-1); finishBoot(); });
     });
   } else {
     // Direct geopend via file:// — laad data/articles.js als klassiek script.
-    main.innerHTML = '<h1>' + esc(siteName()) + '</h1><p class="muted">Kennisbank laden…</p>';
+    main.innerHTML = skeletonHtml(siteName(), 6);
     var s = document.createElement('script');
     s.src = 'data/articles.js';
     s.onload = function () {

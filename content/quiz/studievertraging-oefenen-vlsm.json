@@ -1,0 +1,77 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom reken je bij VLSM altijd van groot naar klein?",
+      "opties": [
+        "Omdat kleine blokken alleen op een router kunnen worden ingesteld",
+        "Zodat de blokgrenzen netjes aansluiten en er geen overlap ontstaat",
+        "Omdat een /30 altijd het eerste subnet moet zijn",
+        "Omdat grote blokken sneller worden gerouteerd"
+      ],
+      "antwoord": 1,
+      "uitleg": "Door eerst het grootste blok te plaatsen sluiten de volgende blokken aan op de grens van het vorige, zonder overlap."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een kantoor heeft 12 pc's. Welk blok en welke prefix kies je het beste?",
+      "opties": [
+        "Blok 32, prefix /27",
+        "Blok 16, prefix /28",
+        "Blok 8, prefix /29",
+        "Blok 4, prefix /30"
+      ],
+      "antwoord": 1,
+      "uitleg": "Je hebt 12 + 2 = 14 adressen nodig; het kleinste blok dat dat past is 16, wat overeenkomt met /28."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welke prefix gebruik je voor een WAN-link tussen twee routers? Typ alleen de prefix met slash.",
+      "antwoord": ["/30"],
+      "uitleg": "Een /30 biedt 4 adressen, waarvan er 2 bruikbaar zijn: precies genoeg voor de twee router-interfaces op de link."
+    },
+    {
+      "type": "invul",
+      "vraag": "Wat is het broadcastadres van het subnet 192.168.10.64/27? Typ het IP-adres.",
+      "antwoord": ["192.168.10.95"],
+      "uitleg": "Het blok van 32 begint bij .64 en eindigt bij .95 (64 + 32 - 1), dus .95 is het broadcastadres."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke adressen zijn bruikbaar voor de hosts in het subnet 192.168.10.0/26?",
+      "opties": [
+        "192.168.10.1 t/m 192.168.10.62",
+        "192.168.10.0 t/m 192.168.10.63",
+        "192.168.10.1 t/m 192.168.10.63",
+        "192.168.10.2 t/m 192.168.10.64"
+      ],
+      "antwoord": 0,
+      "uitleg": ".0 is het netwerkadres en .63 het broadcastadres, dus de bruikbare hosts lopen van .1 tot en met .62."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoeveel bruikbare hosts heeft een subnet met prefix /27?",
+      "opties": ["30", "31", "32", "62"],
+      "antwoord": 0,
+      "uitleg": "Een /27 heeft 32 adressen; daarvan zijn er 2 gereserveerd (netwerk en broadcast), dus 30 bruikbare hosts."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "R1 heeft op Gi0/0 het adres 192.168.10.1 met masker 255.255.255.192 (bereik .0 t/m .63). Je geeft Loopback0 het adres 192.168.10.50 met masker 255.255.255.224. Wat doet Cisco IOS?",
+      "opties": [
+        "Het adres wordt zonder melding geaccepteerd",
+        "IOS meldt dat het adres overlapt met GigabitEthernet0/0 en neemt het niet over",
+        "GigabitEthernet0/0 wordt automatisch uitgeschakeld",
+        "Loopback0 krijgt automatisch een vrij adres toegewezen"
+      ],
+      "antwoord": 1,
+      "uitleg": "Subnetten mogen elkaar niet overlappen; .50 met /27 valt in .32 t/m .63, dat al bij Gi0/0 hoort, dus IOS weigert het adres."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het statische route-commando op R2 waarmee R2 het subnet 192.168.10.0/26 bereikt via next-hop 192.168.10.97. Gebruik het masker in de dotted-decimale notatie.",
+      "antwoord": ["ip route 192.168.10.0 255.255.255.192 192.168.10.97"],
+      "uitleg": "Met ip route geef je het netwerk, het masker en het volgende hop-adres op; hier het WAN-adres van R1."
+    }
+  ]
+}

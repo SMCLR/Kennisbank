@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Op welk type switchpoort sluit je een gewone pc aan?",
+      "opties": ["Een trunk-poort", "Een access-poort", "Een native-poort", "Een subinterface op de router"],
+      "antwoord": 1,
+      "uitleg": "Een pc begrijpt geen 802.1Q-tags en hoort in precies één VLAN, dus hoort op een access-poort."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een poort vastzet op de access-modus.",
+      "antwoord": ["switchport mode access"],
+      "uitleg": "Met switchport mode access maakt de poort een vaste access-poort voor één VLAN."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk VLAN reist over een 802.1Q-trunk zonder tag (untagged)?",
+      "opties": ["Alle VLAN's", "Het allowed VLAN met het laagste nummer", "Het native VLAN", "VLAN 1000"],
+      "antwoord": 2,
+      "uitleg": "Het native VLAN gaat zonder naamkaartje over de trunk. Zet dat nummer aan beide kanten gelijk."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je DTP op een trunk-poort uitzet.",
+      "antwoord": ["switchport nonegotiate"],
+      "uitleg": "Met switchport nonegotiate onderhandelt de switch niet meer automatisch over trunking, zodat de verbinding voorspelbaar blijft."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando voegt VLAN 30 toe aan de allowed-lijst van een trunk, zonder de oude lijst te overschrijven?",
+      "opties": ["switchport trunk allowed vlan 30", "switchport trunk allowed vlan add 30", "switchport trunk native vlan 30", "switchport access vlan 30"],
+      "antwoord": 1,
+      "uitleg": "Het woordje add zorgt dat VLAN 30 erbij komt. Zonder add overschrijf je de hele lijst."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de status, het native VLAN en de allowed VLAN's van alle trunks in een overzicht ziet.",
+      "antwoord": ["show interfaces trunk"],
+      "uitleg": "Met show interfaces trunk zie je in één overzicht of de trunk werkt, welk native VLAN actief is en welke VLAN's erover mogen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent de melding %CDP-4-NATIVE_VLAN_MISMATCH?",
+      "opties": ["De poort is uitgeschakeld", "Het native VLAN verschilt aan beide kanten van de trunk", "De VLAN's bestaan niet op de router", "De switch heeft te weinig geheugen"],
+      "antwoord": 1,
+      "uitleg": "Deze melding betekent dat de switches aan beide kanten van de trunk een verschillend native VLAN hebben."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je DTP uit met switchport nonegotiate?",
+      "opties": ["Zodat de trunk sneller wordt", "Zodat de switch niet zelf onderhandelt en de poort voorspelbaar blijft", "Zodat VLAN's automatisch worden aangemaakt", "Zodat het native VLAN altijd VLAN 1 blijft"],
+      "antwoord": 1,
+      "uitleg": "Automatisch onderhandelen is onvoorspelbaar en onveilig. Met vastgezette poorten weet je zeker wat er gebeurt."
+    }
+  ]
+}

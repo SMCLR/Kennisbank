@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoeveel sprongen mag een pad in RIP maximaal hebben?",
+      "opties": ["8 sprongen", "30 sprongen", "15 sprongen", "16 sprongen"],
+      "antwoord": 2,
+      "uitleg": "RIP accepteert routes tot en met 15 sprongen. Bij 16 sprongen geldt een netwerk als onbereikbaar."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet RIP aan op een Cisco-router?",
+      "opties": ["ip rip enable", "rip start", "router ospf 1", "router rip"],
+      "antwoord": 3,
+      "uitleg": "Met router rip zet je RIP aan en kom je in de RIP-instellingen terecht. Daarna typ je version 2 en no auto-summary."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je alleen de RIP-routes in de routingtabel ziet.",
+      "antwoord": ["show ip route rip", "sh ip route rip"],
+      "uitleg": "Met show ip route rip filter je de routingtabel op routes die via RIP zijn geleerd, met de code R."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In show ip route staat R 172.16.20.0/24 [120/2]. Wat betekent het getal 2?",
+      "opties": ["Het aantal subnetten in het netwerk", "De versie van het RIP-protocol", "Het aantal sprongen naar het netwerk", "Het nummer van de uitgaande poort"],
+      "antwoord": 2,
+      "uitleg": "Het getal achter de administratieve afstand 120 is de hop count. Hier betekent het dat het netwerk twee sprongen ver weg ligt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je in één overzicht de RIP-versie, de timers, de netwerken en de buren ziet.",
+      "antwoord": ["show ip protocols", "sh ip protocols"],
+      "uitleg": "show ip protocols toont de RIP-versie, de timers, de netwerken onder Routing for Networks en de buurrouters onder Routing Information Sources."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je no auto-summary aan bij RIPv2?",
+      "opties": ["Zodat subnetten niet worden samengevoegd tot een groter netwerk", "Zodat RIP routes sneller doorgeeft", "Zodat de hop count verdubbelt", "Zodat de router geen IP-adres meer nodig heeft"],
+      "antwoord": 0,
+      "uitleg": "Zonder no auto-summary voegt RIP gesplitste subnetten samen tot een klassiek netwerk, waardoor pakketjes de verkeerde kant op kunnen gaan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent een route met 16 sprongen in RIP?",
+      "opties": ["De router is uitgevallen", "Het netwerk is onbereikbaar", "Het netwerk is direct aangesloten", "De route is een statische route"],
+      "antwoord": 1,
+      "uitleg": "RIP ziet 16 sprongen als te ver weg. Het netwerk geldt dan als onbereikbaar."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Op R1 is de RIP-versie op 2 gezet, en op R2 tijdelijk op 1. Waarom zie je op R1 daarna geen RIP-routes meer?",
+      "opties": ["R1 is zijn IP-adres kwijt", "De hop count staat op 0", "De default gateway van PC1 ontbreekt", "Versie 1 en versie 2 verstaan elkaar niet"],
+      "antwoord": 3,
+      "uitleg": "Routers met verschillende RIP-versies negeren elkaars updates. Controleer daarom met show ip protocols of beide routers send version 2, receive 2 tonen."
+    }
+  ]
+}

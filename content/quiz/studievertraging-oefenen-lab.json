@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke kabel gebruik je tussen een PC en een switch?",
+      "opties": ["Copper Cross-Over", "Copper Straight-Through", "Lichtblauwe console-kabel", "Fiber-kabel"],
+      "antwoord": 1,
+      "uitleg": "Een PC en een switch zijn verschillende apparaten, dus je kiest de rechte Copper Straight-Through kabel."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke kabel gebruik je tussen twee switches?",
+      "opties": ["Copper Straight-Through", "Copper Cross-Over", "Lichtblauwe console-kabel"],
+      "antwoord": 1,
+      "uitleg": "Twee switches zijn dezelfde soort apparaten, en daarvoor kies je de gekruiste Copper Cross-Over kabel."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Het lampje van een switchpoort is oranje direct na het aansluiten. Wat betekent dat?",
+      "opties": ["De poort is kapot", "De switch start de poort op en controleert die eerst (STP)", "Het IP-adres van de PC is fout", "De kabel is van de verkeerde soort"],
+      "antwoord": 1,
+      "uitleg": "Oranje betekent dat de switchpoort nog even aan het opstarten en checken is, ongeveer 30 seconden. Daarna wordt het lampje groen."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando typ je in de Command Prompt om te testen of een ander apparaat in het netwerk bereikbaar is? Geef alleen het commando, zonder IP-adres.",
+      "antwoord": ["ping"],
+      "uitleg": "Met ping stuur je een testberichtje naar het andere apparaat. Krijg je antwoord terug, dan is de verbinding in orde."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando typ je in de Command Prompt van een PC om het IP-adres en het subnetmasker te bekijken?",
+      "antwoord": ["ipconfig"],
+      "uitleg": "Met ipconfig zie je de instellingen van de netwerkkaart, zoals het IPv4-adres en het subnetmasker."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "PC1 en PC2 hebben allebei hetzelfde IP-adres 192.168.10.10. Wat is het gevolg?",
+      "opties": ["Het werkt prima, dat is normaal", "De switch kiest automatisch een van beide adressen", "Elk apparaat moet een uniek IP-adres hebben, dus dit geeft problemen", "Alleen de eerste PC krijgt internet"],
+      "antwoord": 2,
+      "uitleg": "Elk apparaat in een netwerk heeft een eigen, uniek IP-adres. Twee dezelfde adressen zorgen voor verwarring over wie wie is."
+    },
+    {
+      "type": "invul",
+      "vraag": "Je pingt naar een PC die in een ander netwerk zit, zonder router ertussen. Welke melding zie je na even wachten? Geef alleen de melding in kleine letters.",
+      "antwoord": ["request timed out"],
+      "uitleg": "Zonder router kan de switch geen berichten tussen verschillende netwerken bezorgen, dus de ping krijgt geen antwoord terug."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke knop in de simulator versnelt de tijd, zodat oranje lampjes sneller groen worden?",
+      "opties": ["Fast Forward Time", "Save", "Delete", "Esc"],
+      "antwoord": 0,
+      "uitleg": "Met Fast Forward Time gaat de tijd in de simulator sneller, zodat de switch eerder klaar is met opstarten."
+    }
+  ]
+}

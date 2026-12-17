@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet een ACL op de VTY-lijnen om de toegang tot de router te beperken?",
+      "opties": ["ip access-group", "access-class", "transport input", "login local"],
+      "antwoord": 1,
+      "uitleg": "Voor beheertoegang tot de router zelf gebruik je access-class op line vty. ip access-group is voor netwerkinterfaces."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk type ACL kijkt alleen naar het bron-IP-adres?",
+      "opties": ["Extended ACL", "Standard ACL", "Dynamic ACL", "Reflexive ACL"],
+      "antwoord": 1,
+      "uitleg": "Een standaard ACL is de simpele gastenlijst die alleen naar het bron-IP-adres kijkt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een standaard ACL met de naam vty-beheer aanmaakt.",
+      "antwoord": ["ip access-list standard vty-beheer"],
+      "uitleg": "Met ip access-list standard maak je een standaard ACL met een naam. Let op: ACL-namen zijn hoofdlettergevoelig."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat op de VTY-lijnen alleen SSH toelaat en Telnet blokkeert.",
+      "antwoord": ["transport input ssh"],
+      "uitleg": "Met transport input ssh komen alleen versleutelde SSH-verbindingen binnen op de VTY-lijnen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke permit-regel laat het hele subnet 192.168.10.0/24 door?",
+      "opties": ["permit 192.168.10.0 255.255.255.0", "permit 192.168.10.0 0.0.0.255", "permit host 192.168.10.0", "permit any 192.168.10.0"],
+      "antwoord": 1,
+      "uitleg": "In een ACL gebruik je het wildcard-masker 0.0.0.255 voor een /24-subnet."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom blokkeert access-class VTY-BEHEER out geen inkomende beheersessies?",
+      "opties": ["out filtert alleen uitgaande SSH-sessies vanaf de router", "out is niet toegestaan op VTY-lijnen", "out blokkeert al het verkeer op de router", "out vereist een extended ACL"],
+      "antwoord": 0,
+      "uitleg": "Voor inkomende SSH-sessies naar de router moet je de richting in gebruiken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom beveilig je op een switch line vty 0 15 en niet alleen line vty 0 4?",
+      "opties": ["Omdat een switch maar één VTY-lijn heeft", "Omdat een switch 16 VTY-lijnen heeft en de rest anders onbeschermd blijft", "Omdat line vty 0 4 niet bestaat op een switch", "Omdat SSH alleen op lijn 15 werkt"],
+      "antwoord": 1,
+      "uitleg": "Een switch heeft 16 VTY-lijnen, 0 t/m 15. Zet de access-class op alle lijnen, anders blijft er een achterdeur open."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat de regels en tellers van de ACL's op de router zien?",
+      "opties": ["show running-config", "show access-lists", "show users", "show ip ssh"],
+      "antwoord": 1,
+      "uitleg": "Met show access-lists zie je welke regels er staan en hoeveel keer ze zijn geraakt."
+    }
+  ]
+}

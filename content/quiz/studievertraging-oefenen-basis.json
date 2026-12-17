@@ -1,0 +1,56 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is het verschil tussen running-config en startup-config?",
+      "opties": ["Running-config staat in het RAM en is weg na een herstart; startup-config staat in NVRAM en blijft bewaard", "Running-config staat op de flash en blijft altijd bewaard", "Beide zijn hetzelfde bestand", "Startup-config staat in het RAM en verdwijnt bij elke herstart"],
+      "antwoord": 0,
+      "uitleg": "De running-config is het kladblaadje in het werkgeheugen. De startup-config is de kluis die na een herstart weer wordt geladen."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de running-config opslaat in de startup-config.",
+      "antwoord": ["write memory", "write mem", "wr", "copy running-config startup-config"],
+      "uitleg": "Met write memory sla je je instellingen op, zodat ze een herstart overleven."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je in de beheermodus een hoofdwachtwoord versleuteld instelt. Typ alleen het commando, zonder de wachtwoordwaarde.",
+      "antwoord": ["enable secret"],
+      "uitleg": "Met enable secret wordt het wachtwoord als sterke hash opgeslagen. Gebruik dit in plaats van enable password."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je hebt password ConsoleGeheim ingesteld op line console 0, maar de switch vraagt niet om een wachtwoord. Welk commando ontbreekt?",
+      "opties": ["exec-timeout", "login", "logging synchronous", "service password-encryption"],
+      "antwoord": 1,
+      "uitleg": "Zonder login controleert de lijn het wachtwoord niet. Met login zet je de wachtwoordcontrole aan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke drie dingen heeft een switch nodig voordat SSH werkt?",
+      "opties": ["Een hostname, een domeinnaam en een RSA-sleutel", "Een banner, een enable secret en een VLAN", "Een gateway, een DNS-server en een SVI", "Alleen een console-wachtwoord"],
+      "antwoord": 0,
+      "uitleg": "Zonder een eigen hostname en ip domain-name kan de switch geen RSA-sleutel maken, en SSH werkt dan niet."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een RSA-sleutel van 2048 bits aanmaakt.",
+      "antwoord": ["crypto key generate rsa modulus 2048"],
+      "uitleg": "Met modulus 2048 maak je direct een sterke RSA-sleutel voor SSH, zonder de bits later nog te moeten kiezen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom heeft een Layer 2-switch een ip default-gateway nodig?",
+      "opties": ["Om VLAN's onderling te routeren", "Voor het eigen beheerverkeer van de switch naar andere netwerken", "Om poorten te activeren", "Om de MAC-adrestabel te vullen"],
+      "antwoord": 1,
+      "uitleg": "De switch routeert zelf niet, maar het eigen beheerverkeer van de switch heeft wel een gateway nodig om andere netwerken te bereiken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de switch de naam SW1 geeft (in de configuratiemodus).",
+      "antwoord": ["hostname sw1"],
+      "uitleg": "Met hostname SW1 krijgt de switch een naambordje, en de prompt wordt daarna SW1(config)#."
+    }
+  ]
+}

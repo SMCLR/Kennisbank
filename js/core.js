@@ -683,6 +683,7 @@
     switch (p[0]) {
       case 'c': return { name: 'category', id: p[1], params: params };
       case 'a': return { name: 'article', slug: p[1], params: params };
+      case 'q': return { name: 'quiz', slug: p[1], params: params };
       case 'search': return { name: 'search', params: params };
       case 'vergelijk': return { name: 'compare', a: p[1], b: p[2], params: params };
       case 'woordenlijst': return { name: 'glossary', params: params };

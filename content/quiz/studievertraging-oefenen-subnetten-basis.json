@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk subnetmasker hoort bij de CIDR-notatie /26?",
+      "opties": ["255.255.255.0", "255.255.255.128", "255.255.255.192", "255.255.255.224"],
+      "antwoord": 2,
+      "uitleg": "Bij /26 staan 26 bits vast. Het masker is 255.255.255.192, want 256 - 64 = 192."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welke CIDR-notatie hoort bij het subnetmasker 255.255.255.128? Typ alleen de notatie, bijvoorbeeld /24.",
+      "antwoord": ["/25", "25"],
+      "uitleg": "Het masker 255.255.255.128 heeft 25 bits netwerkdeel, dus de notatie is /25."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoeveel bruikbare hosts passen er in één /26-subnet?",
+      "opties": ["60", "62", "63", "64"],
+      "antwoord": 1,
+      "uitleg": "De blokgrootte van /26 is 64. Daar trek je het netwerkadres en het broadcastadres af: 64 - 2 = 62."
+    },
+    {
+      "type": "invul",
+      "vraag": "Wat is het broadcastadres van het subnet 192.168.10.64/26? Typ alleen het IP-adres.",
+      "antwoord": ["192.168.10.127"],
+      "uitleg": "Het subnet 192.168.10.64/26 loopt van .64 tot en met .127. Het laatste adres, .127, is het broadcastadres."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk adres mag je NIET aan een pc geven in het subnet 192.168.10.0/25?",
+      "opties": ["192.168.10.1", "192.168.10.126", "192.168.10.100", "192.168.10.127"],
+      "antwoord": 3,
+      "uitleg": "192.168.10.127 is het broadcastadres van 192.168.10.0/25. Dat adres hoort bij geen enkel apparaat."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op een router ziet of de poorten op up/up staan.",
+      "antwoord": ["show ip interface brief", "sh ip interface brief", "show ip int brief", "sh ip int brief"],
+      "uitleg": "Met show ip interface brief zie je per poort het IP-adres en de status. Met up en up werkt de poort."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom weigert de router de opdracht ip address 192.168.10.64 255.255.255.192 op een poort?",
+      "opties": ["Het IP-adres is te hoog voor deze poort", "Het masker is niet geldig voor een router", "De poort staat nog uit", "Het adres is het netwerkadres van het subnet"],
+      "antwoord": 3,
+      "uitleg": "Het adres 192.168.10.64 is het netwerkadres van het /26-subnet. Daarom geeft IOS de melding Bad mask."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent het eerste puntje (.) in de uitvoer van een ping die net begint?",
+      "opties": ["De kabel is kapot", "Het IP-adres bestaat niet", "De router is uitgeschakeld", "De ARP-aanvraag zoekt eerst het MAC-adres, dat is normaal"],
+      "antwoord": 3,
+      "uitleg": "Het eerste puntje hoort bij ARP. Het apparaat zoekt eerst het MAC-adres op voordat het pakket verstuurd kan worden."
+    }
+  ]
+}

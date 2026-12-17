@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Een router heeft twee statische routes naar 192.168.2.0/24: een met AD 1 en een met AD 5. Welke route staat in show ip route?",
+      "opties": ["De route met AD 5", "De route met AD 1", "Beide routes tegelijk", "Geen van beide"],
+      "antwoord": 1,
+      "uitleg": "Een lager AD-getal wint. De route met AD 1 is de voorkeursroute en staat in de routingtabel, de AD 5-route wacht op de achtergrond."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je alleen de statische routes in de routingtabel ziet.",
+      "antwoord": ["show ip route static", "sh ip route static"],
+      "uitleg": "Met show ip route static filter je de routingtabel op statische routes, zodat je direct ziet welke route actief is."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet een floating static route met AD 5 naar 192.168.2.0/24 via next-hop 10.0.2.2?",
+      "opties": ["ip route 192.168.2.0 255.255.255.0 5 10.0.2.2", "ip route 192.168.2.0 255.255.255.0 10.0.2.2 metric 5", "ip route 192.168.2.0 255.255.255.0 10.0.2.2 5", "ip route 192.168.2.0/24 10.0.2.2 ad 5"],
+      "antwoord": 2,
+      "uitleg": "De administratieve afstand staat in IOS na de next-hop: ip route netwerk masker next-hop AD."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "De hoofdroute loopt via OSPF (AD 110). Welke administratieve afstand geef je de floating static route dan?",
+      "opties": ["AD 5", "AD 120", "AD 1", "AD 0"],
+      "antwoord": 1,
+      "uitleg": "De backup moet een hogere AD hebben dan de hoofdroute. Met AD 120 wint OSPF (110) en blijft de statische route in de reserve."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de ip route-regels in de configuratie terugziet, om hoofdroute en backup te controleren.",
+      "antwoord": ["show running-config | include ip route", "show run | include ip route"],
+      "uitleg": "Met show running-config | include ip route zie je alle statische routes uit de configuratie, ook de backup die niet in de routingtabel staat."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat gebeurt er als je bij de backup-route de AD (5) vergeet in te vullen?",
+      "opties": ["De backup-route wordt automatisch verwijderd", "De router zet de backup-route om naar OSPF", "Er verandert niets aan de routingtabel", "De backup-route krijgt AD 1 en de router gebruikt beide routes tegelijk"],
+      "antwoord": 3,
+      "uitleg": "Zonder AD krijgt de route de standaardwaarde 1. Beide routes zijn dan even goed en de router verdeelt het verkeer over beide links."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de status (up of down) van alle interfaces in een kort overzicht ziet.",
+      "antwoord": ["show ip interface brief", "sh ip interface brief", "show ip int brief", "sh ip int brief"],
+      "uitleg": "Met show ip interface brief zie je per interface het IP-adres en of hij up/up staat. Zo controleer je of de backuplink werkt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "De hoofdlink valt uit. Wat ziet R1 in show ip route static na de uitval?",
+      "opties": ["S 192.168.2.0/24 [1/0] via 10.0.1.2", "S 192.168.2.0/24 [5/0] via 10.0.2.2", "Geen enkele statische route", "S 192.168.2.0/24 [110/0] via 10.0.2.2"],
+      "antwoord": 1,
+      "uitleg": "Zodra de hoofdroute wegvalt, drijft de floating static route met AD 5 omhoog en staat die in de routingtabel via de backuplink."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk standaard-VLAN gebruik je na hardening niet meer voor gebruikers of beheer?",
+      "opties": ["VLAN 10", "VLAN 99", "VLAN 999", "VLAN 1"],
+      "antwoord": 3,
+      "uitleg": "VLAN 1 is het standaard-VLAN op elke Cisco-switch en bekend bij iedereen. Daarom gebruik je het niet voor gebruikers of beheer."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de ingebouwde webserver van de switch uitzet.",
+      "antwoord": ["no ip http server"],
+      "uitleg": "Met no ip http server zet je de HTTP-webserver van de switch uit. Op een echte switch zet je ook de beveiligde variant uit."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet de SSH-versie op 2?",
+      "opties": ["ip ssh version 2", "transport input ssh", "crypto key generate rsa", "login local"],
+      "antwoord": 0,
+      "uitleg": "Met ip ssh version 2 forceer je SSHv2 op de switch. Versie 2 is veiliger dan versie 1."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando onder line vty waarmee je alleen SSH toestaat en Telnet blokkeert.",
+      "antwoord": ["transport input ssh"],
+      "uitleg": "Met transport input ssh staat alleen SSH aan op de vty-lijnen. Telnet wordt daarmee geweigerd."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet een ongebruikte switchpoort uit?",
+      "opties": ["no shutdown", "shutdown", "switchport mode trunk", "ip address 192.168.99.2 255.255.255.0"],
+      "antwoord": 1,
+      "uitleg": "Het commando shutdown zet een poort uit. Met no shutdown zet je hem weer aan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je een ongebruikte poort naast shutdown ook in het parkeer-VLAN 999?",
+      "opties": ["VLAN 999 geeft een snellere verbinding", "shutdown werkt niet op een Catalyst-switch", "Zo blijft de poort geïsoleerd als iemand hem per ongeluk weer aanzet", "VLAN 999 geeft de poort automatisch een IP-adres"],
+      "antwoord": 2,
+      "uitleg": "Een poort in het lege parkeer-VLAN blijft buiten VLAN 1 en het gebruikersnetwerk. Zo is hij ook geïsoleerd als hij weer aangaat."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de waarschuwingstekst (banner) op de switch instelt.",
+      "antwoord": ["banner motd"],
+      "uitleg": "Met banner motd stel je de tekst in die verschijnt als iemand inlogt. Daarna volgt een scheidingsteken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke melding krijg je als je vanaf een pc met telnet probeert in te loggen, terwijl de switch alleen SSH toestaat?",
+      "opties": ["Login succeeded", "Password: prompt", "Bad mask /26 for address", "Connection refused by remote host"],
+      "antwoord": 3,
+      "uitleg": "Met transport input ssh weigert de switch de Telnet-verbinding meteen. Je krijgt dan de melding Connection refused by remote host."
+    }
+  ]
+}

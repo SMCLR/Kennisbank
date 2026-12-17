@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is de wildcardmask die bij het subnetmasker 255.255.255.0 hoort?",
+      "opties": ["255.255.255.0", "0.0.255.255", "0.0.0.255", "255.255.255.255"],
+      "antwoord": 2,
+      "uitleg": "Je trekt elk getal van het subnetmasker af van 255: 255-255=0, 255-255=0, 255-255=0 en 255-0=255, dus 0.0.0.255."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ de korte schrijfwijze in Cisco voor het adres 192.168.20.100 met wildcardmask 0.0.0.0.",
+      "antwoord": ["host 192.168.20.100"],
+      "uitleg": "Een wildcardmask 0.0.0.0 betekent dat het adres precies moet kloppen, en dat schrijf je kort als host gevolgd door het adres."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom moet in de standaard ACL van oefening 2 na de deny-regel een permit any staan?",
+      "opties": ["Zonder permit any kan de ACL niet op een interface gekoppeld worden", "Anders blokkeert de impliciete deny any ook alle andere pc's, zoals PC1", "Het zorgt dat de tellers met show access-lists werken", "Het zet de ACL automatisch op de juiste richting"],
+      "antwoord": 1,
+      "uitleg": "Onderaan elke ACL staat een onzichtbare deny any. Zonder permit any wordt al het verkeer dat niet door de deny-regel wordt gevangen, geblokkeerd."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op interface GigabitEthernet0/0.20 waarmee de standaard ACL 10 op de uitgaande richting wordt gekoppeld.",
+      "antwoord": ["ip access-group 10 out"],
+      "uitleg": "Met ip access-group 10 out plak je de ACL 10 op de uitgang van de subinterface richting VLAN 20."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een ACL staat op interface GigabitEthernet0/0.10 met de optie in. Wat betekent in?",
+      "opties": ["De ACL geldt voor alle interfaces van de router", "De ACL is alleen actief voor verkeer van de switch naar de router", "Het verkeer dat de router via die interface verlaat wordt gecontroleerd", "Het verkeer dat de router binnenkomt via die interface wordt gecontroleerd"],
+      "antwoord": 3,
+      "uitleg": "De richting bekijk je altijd vanuit de router. In betekent dat het pakket de router binnenkomt via die poort."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In de named ACL VLAN10-IN is regel 50 (permit ip any any) verwijderd. Wat gebeurt er met verkeer van PC1 naar een ander netwerk dan VLAN 20?",
+      "opties": ["Het wordt geblokkeerd door de impliciete deny any onderaan", "Het wordt doorgelaten door regel 40", "Het wordt doorgelaten omdat de ACL alleen VLAN 20 controleert", "Het wordt omgeleid naar de DNS-server"],
+      "antwoord": 0,
+      "uitleg": "Als er geen regel meer matcht, komt het pakket bij de onzichtbare impliciete deny any terecht en wordt het weggegooid."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat je in de named ACL VLAN10-IN (config-ext-nacl) geeft om alleen regel 50 te verwijderen.",
+      "antwoord": ["no 50"],
+      "uitleg": "Met no gevolgd door het regelnummer verwijder je één regel uit een named ACL, zonder de rest van de lijst te wissen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat op R1 zien hoeveel pakketten elke ACL-regel heeft geraakt?",
+      "opties": ["show ip interface brief", "show access-lists", "show ip route", "show running-config"],
+      "antwoord": 1,
+      "uitleg": "Met show access-lists zie je per regel het aantal matches, dus hoeveel pakketten de regel heeft tegengehouden of doorgelaten."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Zowel enable password als enable secret staan in de configuratie. Welk wachtwoord werkt voor de beheermodus?",
+      "opties": [
+        "Alleen het enable password",
+        "Beide, afhankelijk van de terminal die je gebruikt",
+        "Alleen het enable secret",
+        "Geen van beide, want er mag er maar één bestaan"
+      ],
+      "antwoord": 2,
+      "uitleg": "Zodra er een enable secret is, negeert IOS het enable password."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat doet het commando exec-timeout 3 30 op line console 0?",
+      "opties": [
+        "Logt de sessie na 3 minuten en 30 seconden zonder toetsaanslag automatisch uit",
+        "Logt de sessie na 30 minuten uit",
+        "Zet het wachtwoord op 330 seconden geldig",
+        "Schakelt de consolepoort volledig uit"
+      ],
+      "antwoord": 0,
+      "uitleg": "Bij exec-timeout geeft het eerste getal de minuten en het tweede getal de seconden aan."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando (in global configuratie) waarmee je een minimale wachtwoordlengte van 10 tekens instelt.",
+      "antwoord": ["security passwords min-length 10", "sec passwords min-length 10"],
+      "uitleg": "Met security passwords min-length 10 weigert IOS wachtwoorden die korter zijn dan 10 tekens."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee IOS gewone wachtwoorden (zoals console en VTY) licht versleutelt in de configuratie.",
+      "antwoord": ["service password-encryption"],
+      "uitleg": "Met service password-encryption worden wachtwoorden in de running-config omgezet naar type 7, zodat meekijkers ze niet direct kunnen lezen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je typt banner motd #Let op: netwerk #1 is prive!#. Wat gaat er mis?",
+      "opties": [
+        "De banner wordt niet getoond omdat er een cijfer in staat",
+        "De banner stopt bij de tweede # na het woord netwerk",
+        "IOS vraagt om een wachtwoord voordat de banner verschijnt",
+        "De banner wordt automatisch in hoofdletters gezet"
+      ],
+      "antwoord": 1,
+      "uitleg": "Het teken # is het scheidingsteken van de banner, dus een # in de tekst beëindigt de banner te vroeg."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke line gebruik je voor beheer via het netwerk, zoals Telnet of SSH?",
+      "opties": ["line console 0", "line vty 0 4", "line aux 0", "line con 1"],
+      "antwoord": 1,
+      "uitleg": "De VTY-lijnen zijn de virtuele ingangen voor beheer via het netwerk; line console is voor de fysieke consolepoort."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando zorgt er op een lijn voor dat IOS bij het inloggen om het ingestelde wachtwoord vraagt?",
+      "antwoord": ["login"],
+      "uitleg": "Zonder login op de lijn vraagt IOS niet om het wachtwoord, ook niet als er wel een password is ingesteld."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk type wachtwoordversleuteling gebruikt enable secret?",
+      "opties": [
+        "Type 0 (leesbaar in de configuratie)",
+        "Type 5 (hash)",
+        "Type 7 (licht versleuteld)",
+        "Geen versleuteling, het wordt als platte tekst opgeslagen"
+      ],
+      "antwoord": 1,
+      "uitleg": "Enable secret wordt als type 5 gehasht opgeslagen, wat veel veiliger is dan type 7."
+    }
+  ]
+}

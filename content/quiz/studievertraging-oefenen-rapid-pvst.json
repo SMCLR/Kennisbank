@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet Rapid PVST+ aan op een Cisco-switch?",
+      "opties": ["spanning-tree rapid enable", "spanning-tree mode rapid-pvst", "spanning-tree mode pvst-rapid", "switchport spanning-tree rapid"],
+      "antwoord": 1,
+      "uitleg": "Met spanning-tree mode rapid-pvst zet je de snelle versie van Spanning Tree aan voor alle VLAN's."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in de global configuratie waarmee SW1 de root bridge wordt voor VLAN 1.",
+      "antwoord": ["spanning-tree vlan 1 root primary"],
+      "uitleg": "Met spanning-tree vlan 1 root primary geeft de switch zichzelf een lage prioriteit, zodat hij root bridge wordt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke poortrol is de snelste weg naar de root bridge?",
+      "opties": ["Designated", "Alternate", "Root", "Backup"],
+      "antwoord": 2,
+      "uitleg": "De Root-poort is de snelste weg naar de root bridge. Elke niet-root switch heeft er precies één."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat doet BPDU Guard als er een BPDU binnenkomt op een PortFast-poort?",
+      "opties": ["Er wordt niets gedaan en de BPDU wordt genegeerd", "De poort gaat naar err-disabled", "De switch wordt root bridge", "Het VLAN wordt verwijderd"],
+      "antwoord": 1,
+      "uitleg": "BPDU Guard zet de poort direct in de status err-disabled, omdat op een pc-poort geen switch hoort te zitten."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je controleert welke spanning-tree-modus de switch draait.",
+      "antwoord": ["show spanning-tree summary", "sh spanning-tree summary", "sh spann summary"],
+      "uitleg": "Met show spanning-tree summary zie je onder andere of de switch in rapid-pvst mode draait."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom herstelt Rapid PVST+ na een kabelbreuk meestal in 1 tot 2 seconden?",
+      "opties": ["Het schakelt STP helemaal uit", "Het gebruikt alleen één VLAN", "Het zet alle poorten altijd op Forwarding", "Het wacht niet op vaste 15-seconden timers maar overlegt direct met buur-switches"],
+      "antwoord": 3,
+      "uitleg": "Rapid PVST+ onderhandelt direct met de buur-switches en schakelt een warme Alternate-poort snel naar Forwarding."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Mag je PortFast aanzetten op een trunk tussen twee switches?",
+      "opties": ["Ja, altijd", "Nee, want op een verbinding tussen switches moet STP op lussen controleren", "Ja, maar alleen samen met BPDU Guard", "Ja, zolang de trunk up is"],
+      "antwoord": 1,
+      "uitleg": "PortFast is bedoeld voor pc-poorten. Op een verbinding tussen switches kan het tijdelijk een broadcaststorm veroorzaken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in de interfaceconfiguratie waarmee je PortFast aanzet op een poort.",
+      "antwoord": ["spanning-tree portfast"],
+      "uitleg": "Met spanning-tree portfast gaat de poort direct naar Forwarding, zodat een pc niet hoeft te wachten."
+    }
+  ]
+}

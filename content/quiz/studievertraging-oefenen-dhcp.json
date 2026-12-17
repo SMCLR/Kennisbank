@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "In welke volgorde verloopt het DORA-gesprek tussen pc en DHCP-server?",
+      "opties": ["Offer, Discover, Request, Ack", "Discover, Request, Offer, Ack", "Discover, Offer, Request, Ack", "Request, Discover, Offer, Ack"],
+      "antwoord": 2,
+      "uitleg": "De pc begint met Discover, de server antwoordt met Offer, de pc kiest met Request en de server bevestigt met Ack."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op R1 waarmee je de adressen 192.168.10.1 tot en met 192.168.10.10 uitsluit van uitgifte.",
+      "antwoord": ["ip dhcp excluded-address 192.168.10.1 192.168.10.10"],
+      "uitleg": "Met ip dhcp excluded-address houd je vaste adressen zoals de gateway vrij, zodat de DHCP-server die nooit aan een pc uitdeelt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat op R1 de adressen zien die al aan pc's zijn uitgedeeld?",
+      "opties": ["show ip nat translations", "show ip route", "show running-config", "show ip dhcp binding"],
+      "antwoord": 3,
+      "uitleg": "Met show ip dhcp binding zie je per IP-adres het MAC-adres van de client en het type uitgifte."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in de DHCP-pool waarmee de clients de gateway 192.168.10.1 krijgen.",
+      "antwoord": ["default-router 192.168.10.1"],
+      "uitleg": "Met default-router stuurt de server het gateway-adres mee in het DHCP-antwoord, zodat de pc weet waar hij het netwerk uit kan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een pc krijgt het adres 169.254.88.14. Wat betekent dat?",
+      "opties": ["De pc heeft een geldig adres uit de DHCP-pool gekregen", "De pc heeft het gateway-adres van de router gekregen", "De pc kreeg geen DHCP-antwoord en gebruikt het noodadres APIPA", "De pc is aangesloten op VLAN 169"],
+      "antwoord": 2,
+      "uitleg": "Het 169.254.x.x-adres is een APIPA-noodadres dat een pc zichzelf geeft als geen enkele DHCP-server antwoordt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Op welke interface van R1 zet je ip helper-address wanneer de DHCP-server in een ander netwerk staat?",
+      "opties": ["Op Gi0/1, de interface richting de DHCP-server", "Op Gi0/0, de interface richting de pc's", "Op de DHCP-server R2 zelf", "Op de DHCP-pool van R1"],
+      "antwoord": 1,
+      "uitleg": "De DHCPDISCOVER-broadcast komt binnen op de client-interface. Daar zet je de helper-address, zodat de router de vraag gericht doorstuurt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op R2 waarmee je de terugroute naar het netwerk 192.168.10.0/24 via 10.0.0.1 instelt.",
+      "antwoord": ["ip route 192.168.10.0 255.255.255.0 10.0.0.1"],
+      "uitleg": "Met ip route geef je R2 de weg terug naar het clientnetwerk via R1, zodat het DHCP-antwoord de pc kan bereiken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom heeft R2 een terugroute nodig als DHCP-server in een ander netwerk?",
+      "opties": ["Anders krijgt R2 geen IP-adres op Gi0/0", "Anders kan R2 de leasetijd niet verlengen", "Anders kan R2 geen DNS-server bereiken", "Anders weet R2 niet waar het DHCP-antwoord naartoe moet"],
+      "antwoord": 3,
+      "uitleg": "De server ontvangt de vraag via de relay, maar moet het antwoord via een route terugsturen. Zonder ip route kent R2 het pad naar het clientnetwerk niet."
+    }
+  ]
+}

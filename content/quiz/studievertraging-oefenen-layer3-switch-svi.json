@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet routing aan op een Layer-3 switch?",
+      "opties": ["router ospf 1", "ip routing", "no switchport", "ip default-gateway 192.168.10.1"],
+      "antwoord": 1,
+      "uitleg": "Met ip routing in de global configuratie zet je het routeren op de Layer-3 switch aan. Standaard staat dit uit."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando op een fysieke switchpoort maakt er een routed port van, zodat je er direct een IP-adres op zet? Geef alleen het commando.",
+      "antwoord": ["no switchport"],
+      "uitleg": "Met no switchport wordt de poort een Layer-3 poort zonder VLAN. Daarna kun je er een ip address op zetten."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarvoor gebruiken de pc's in VLAN 10 het IP-adres van interface vlan 10 op de switch?",
+      "opties": ["Als default gateway naar andere netwerken", "Als MAC-adres van de switch", "Als naam van het VLAN", "Als subnetmasker"],
+      "antwoord": 0,
+      "uitleg": "De SVI van een VLAN is de default gateway van alle pc's in dat VLAN. Zo weten ze waar verkeer naar andere VLAN's heen moet."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom is een Layer-3 switch vaak sneller dan router-on-a-stick?",
+      "opties": ["Hij gebruikt geen IP-adressen", "Verkeer tussen VLAN's blijft binnen de switch, zonder de smalle trunk naar een losse router", "Hij heeft geen VLAN's nodig", "Hij routeert alleen het verkeer naar buiten"],
+      "antwoord": 1,
+      "uitleg": "Bij een Layer-3 switch hoeft verkeer tussen VLAN's niet heen en weer over een trunk naar een router. Het routeren gebeurt in de switch zelf."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando toont op de Layer-3 switch de routingtabel met de direct verbonden netwerken (C-routes)?",
+      "antwoord": ["show ip route"],
+      "uitleg": "Met show ip route zie je welke netwerken de switch kent. Voor elke actieve SVI staat er een C-route bij."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Beide SVI's staan op up/up, maar PC1 kan PC2 niet pingen. Welk commando is waarschijnlijk vergeten?",
+      "opties": ["hostname MLS1", "show vlan brief", "ip routing", "switchport mode trunk"],
+      "antwoord": 2,
+      "uitleg": "Zonder ip routing routeert de switch niet tussen VLAN's, ook niet als de SVI's up/up zijn."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke status zie je bij show ip interface brief voor een werkende SVI of routed port?",
+      "opties": ["up / up", "down / down", "administratively down / down", "unassigned / up"],
+      "antwoord": 0,
+      "uitleg": "Staat de interface op up en het protocol ook op up, dan is de SVI of routed port actief en bruikbaar."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando op GigabitEthernet0/1 toont of de poort nog switchport is of een routed port (Switchport: Disabled)? Geef het volledige commando.",
+      "antwoord": ["show interfaces gigabitethernet0/1 switchport", "show interfaces gi0/1 switchport"],
+      "uitleg": "Met show interfaces gigabitethernet0/1 switchport zie je of de poort Switchport: Disabled meldt. Dan is het een echte Layer-3 poort."
+    }
+  ]
+}

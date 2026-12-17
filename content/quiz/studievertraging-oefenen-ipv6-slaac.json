@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk bericht van een router vertelt pc's de /64-prefix en het gateway-adres?",
+      "opties": ["Router Solicitation", "Router Advertisement", "DHCP Offer", "ARP Reply"],
+      "antwoord": 1,
+      "uitleg": "Een Router Advertisement (RA) bevat de prefix en het link-local adres van de router. Een pc kan daar zelf om vragen met een Router Solicitation."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke 16 bits zitten er in het midden van een EUI-64 interface ID?",
+      "opties": ["FFFE", "0000", "FE80", "ABCD"],
+      "antwoord": 0,
+      "uitleg": "EUI-64 splitst het MAC-adres in twee helften en zet FFFE in het midden. Daarna klapt het 7e bit van het eerste byte om."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat op een Cisco-router IPv6-routing en het versturen van RA's aanzet.",
+      "antwoord": ["ipv6 unicast-routing"],
+      "uitleg": "Zonder ipv6 unicast-routing stuurt de router geen Router Advertisements uit, dus pc's met SLAAC krijgen geen globaal adres."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is het verschil tussen ipv6 address ... eui-64 en ipv6 address autoconfig?",
+      "opties": ["Bij eui-64 typ je de prefix zelf in; bij autoconfig haalt de router de prefix uit een RA", "Eui-64 werkt alleen met een DHCP-server", "Autoconfig maakt een loopback-interface aan", "Er is geen verschil, het zijn twee namen voor hetzelfde"],
+      "antwoord": 0,
+      "uitleg": "Met eui-64 bereken je het interface ID zelf uit het MAC-adres bij een prefix die je opgeeft. Met autoconfig leert de router de prefix uit een RA."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op de interface waarmee een router de prefix uit een RA van een andere router overneemt.",
+      "antwoord": ["ipv6 address autoconfig"],
+      "uitleg": "Met ipv6 address autoconfig luistert de router naar RA's en bouwt zelf een IPv6-adres in de gevonden prefix."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke IPv6-groep joinen routers om alle routers op het netwerk te bereiken?",
+      "opties": ["FF02::1", "FF02::2", "FE80::1", "2001:db8::"],
+      "antwoord": 1,
+      "uitleg": "FF02::2 is het adres van alle IPv6-routers op het netwerk. FF02::1 is voor alle apparaten."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke prefixlengte werkt met SLAAC?",
+      "opties": ["/48", "/64", "/128", "/32"],
+      "antwoord": 1,
+      "uitleg": "SLAAC werkt alleen bij een /64-prefix, omdat het interface ID dan precies de laatste 64 bits beslaat."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op een router de IPv6-buren en hun adressen bekijkt.",
+      "antwoord": ["show ipv6 neighbors", "show ipv6 neighbours", "sh ipv6 neighbors", "sh ipv6 neighbours"],
+      "uitleg": "Met show ipv6 neighbors zie je welke buren de router kent, inclusief het link-local adres van de buurrouter."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk decimaal getal hoort bij het binaire octet 10101000?",
+      "opties": ["160", "170", "168", "192"],
+      "antwoord": 2,
+      "uitleg": "De enen staan op 128, 32 en 8: 128 + 32 + 8 = 168."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op interface GigabitEthernet0/0 van R1 waarmee je het IP-adres 192.168.10.1 met masker 255.255.255.0 instelt.",
+      "antwoord": ["ip address 192.168.10.1 255.255.255.0"],
+      "uitleg": "Met ip address gevolgd door het IP-adres en het subnetmasker stel je het adres op de interface in."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is de binaire schrijfwijze van het decimale getal 25 als octet van 8 bits?",
+      "opties": ["00010101", "00101001", "11001000", "00011001"],
+      "antwoord": 3,
+      "uitleg": "25 = 16 + 8 + 1, dus de bits 16, 8 en 1 staan op 1. Met de voorloopnullen erbij is dat 00011001."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk decimaal getal hoort bij het binaire octet 10000010?",
+      "antwoord": ["130"],
+      "uitleg": "De enen staan op 128 en 2, dus 128 + 2 = 130."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom weigert de router het adres 192.168.10.0 met masker 255.255.255.0 als interfaceadres?",
+      "opties": ["Het masker is te groot voor een klasse C-netwerk", "Het is het netwerkadres, want alle host-bits staan op 0", "Het getal 0 is niet toegestaan in een octet", "Het adres heeft te weinig octetten"],
+      "antwoord": 1,
+      "uitleg": "Het adres met alle host-bits op 0 is de naam van het netwerk zelf en niet een huisnummer dat je aan een apparaat kunt geven."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoeveel bits staan op 1 in het subnetmasker 255.255.255.0?",
+      "opties": ["16", "32", "24", "8"],
+      "antwoord": 2,
+      "uitleg": "Elk 255-octet bevat acht enen, dus 8 + 8 + 8 = 24. Dit schrijf je als /24."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat op R1 de routetabel zien, met de regels C (Connected) en L (Local)?",
+      "opties": ["show ip interface brief", "show arp", "show ip dhcp binding", "show ip route"],
+      "antwoord": 3,
+      "uitleg": "Met show ip route zie je de routes van de router, inclusief de directe verbindingen met de regels C en L."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je in één kort overzicht de IP-adressen en de status van alle interfaces ziet.",
+      "antwoord": ["show ip interface brief"],
+      "uitleg": "Met show ip interface brief zie je per interface het IP-adres en of de poort up of down staat."
+    }
+  ]
+}

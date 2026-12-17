@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk protocol is de open standaard die apparaten van verschillende merken laat praten over hun buren?",
+      "opties": ["CDP", "LLDP", "VTP", "DTP"],
+      "antwoord": 1,
+      "uitleg": "LLDP (IEEE 802.1AB) is de open standaard die door bijna alle merken wordt gebruikt. CDP werkt alleen tussen Cisco-apparaten."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In welke status staat CDP standaard op een Cisco-switch?",
+      "opties": ["Uit", "Alleen op poort 1", "Aan", "Alleen na het commando lldp run"],
+      "antwoord": 2,
+      "uitleg": "CDP staat op Cisco-apparaten standaard aan. LLDP staat standaard uit en moet je zelf aanzetten."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het globale commando waarmee je LLDP op de hele switch aanzet.",
+      "antwoord": ["lldp run"],
+      "uitleg": "lldp run schakelt LLDP in op alle poorten van de switch. Dat commando typ je in global configuration mode."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoeveel seconden telt de Holdtime van een CDP-buur standaard af?",
+      "opties": ["30", "60", "180", "120"],
+      "antwoord": 2,
+      "uitleg": "De CDP-Holdtime begint standaard op 180 seconden. Komt er geen nieuw bericht binnen, dan verdwijnt de buur als de teller op 0 staat."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke letter staat in de capability-kolom van LLDP voor een switch?",
+      "opties": ["S", "R", "B", "H"],
+      "antwoord": 2,
+      "uitleg": "Bij LLDP staat B voor Bridge, wat in de praktijk een switch is. Bij CDP is dat juist de letter S voor Switch."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in interfaceconfiguratie waarmee je CDP op één poort uitzet.",
+      "antwoord": ["no cdp enable"],
+      "uitleg": "Met no cdp enable stopt CDP op die ene poort. Andere poorten blijven CDP-berichten sturen en ontvangen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je CDP en LLDP uit op poorten waar gebruikers-PC's op aangesloten zijn?",
+      "opties": ["Ze blokkeren het verkeer van de PC", "Ze verhogen de snelheid van de poort", "Ze lekken informatie zoals IOS-versie en beheer-IP", "Ze zijn verplicht in VLAN 1"],
+      "antwoord": 2,
+      "uitleg": "CDP en LLDP geven informatie over het apparaat vrij, zoals de naam, de IOS-versie en het beheer-IP. Een aanvaller kan die informatie misbruiken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de uitgebreide LLDP-buurinformatie bekijkt.",
+      "antwoord": ["show lldp neighbors detail", "sh lldp neighbors detail"],
+      "uitleg": "show lldp neighbors detail toont naast de standaardkolommen ook extra informatie over de buur, zoals het IP-adres."
+    }
+  ]
+}

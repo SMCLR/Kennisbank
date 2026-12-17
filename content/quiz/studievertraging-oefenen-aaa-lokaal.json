@@ -1,0 +1,56 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zijn persoonlijke accounts beter dan een gedeeld wachtwoord voor alle beheerders?",
+      "opties": ["Je ziet niet wie er inlogt en je kunt een account niet apart intrekken", "Je ziet wie er inlogt en je kunt een account intrekken zonder de rest te raken", "Het wachtwoord hoeft daardoor nooit meer veranderd te worden", "Telnet wordt daardoor automatisch ingeschakeld"],
+      "antwoord": 1,
+      "uitleg": "Met een eigen account zie je wie er inlogt, en als iemand weggaat trek je alleen dat ene account in."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat op line vty 0 4 zorgt dat de router de lokale gebruikers controleert.",
+      "antwoord": ["login local"],
+      "uitleg": "Met login local kijkt de VTY-lijn in de lokale gebruikerslijst. Met alleen login gebeurt dat niet."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zorgt dat op de VTY-lijnen alleen versleutelde SSH-verbindingen worden toegelaten?",
+      "opties": ["transport input telnet", "transport input all", "transport input ssh", "login ssh"],
+      "antwoord": 2,
+      "uitleg": "Met transport input ssh staat Telnet uit en komen alleen SSH-verbindingen binnen."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat de SSH-versie op de router op 2 zet.",
+      "antwoord": ["ip ssh version 2"],
+      "uitleg": "Met ip ssh version 2 dwing je het veiligere SSH versie 2 af in plaats van versie 1."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom mag de RSA-sleutel niet op 512 bits blijven staan als je SSH versie 2 gebruikt?",
+      "opties": ["Omdat 512 bits te lang is voor de router", "Omdat SSH versie 2 minimaal 768 bits vereist", "Omdat 512 bits alleen voor Telnet werkt", "Omdat de sleutel dan niet opgeslagen kan worden"],
+      "antwoord": 1,
+      "uitleg": "SSH versie 2 vereist minimaal 768 bits, in de praktijk kies je 1024 of 2048 bits."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de domeinnaam lab.local instelt. Dit is nodig om een RSA-sleutel te maken.",
+      "antwoord": ["ip domain-name lab.local"],
+      "uitleg": "Zonder domeinnaam kan crypto key generate rsa geen sleutel maken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat laat het commando show ssh op de router zien?",
+      "opties": ["De versie van de routersoftware", "Welke gebruikers met SSH zijn ingelogd", "De RSA-sleutel in leesbare tekst", "De inhoud van de startup-config"],
+      "antwoord": 1,
+      "uitleg": "Met show ssh zie je per sessie de versie, de versleuteling en de gebruikersnaam."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je in de configuratiemodus alleen het account van gebruiker verwijdert.",
+      "antwoord": ["no username gebruiker"],
+      "uitleg": "Met no username gebruiker haal je alleen dat ene account weg, en het account beheer blijft werken."
+    }
+  ]
+}

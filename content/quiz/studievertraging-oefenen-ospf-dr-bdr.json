@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is op Ethernet de standaard Hello-interval van OSPF?",
+      "opties": ["5 seconden", "10 seconden", "30 seconden", "40 seconden"],
+      "antwoord": 1,
+      "uitleg": "Op Ethernet roept een OSPF-router standaard elke 10 seconden Hello. De Dead-interval is 40 seconden."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is op Ethernet de standaard Dead-interval van OSPF?",
+      "opties": ["10 seconden", "20 seconden", "40 seconden", "60 seconden"],
+      "antwoord": 2,
+      "uitleg": "Blijft een buur 40 seconden zonder Hello, dan verklaart de router hem als weg. Dat is de standaard Dead-interval op Ethernet."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke ip ospf priority zorgt ervoor dat een router nooit DR of BDR wordt?",
+      "opties": ["1", "255", "0", "100"],
+      "antwoord": 2,
+      "uitleg": "Een prioriteit van 0 betekent dat de router niet meedoet aan de verkiezing. Hij blijft dan altijd DROther."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Twee routers hebben dezelfde prioriteit. Welke router wint de DR-verkiezing?",
+      "opties": ["De router met de laagste Router-ID", "De router met de hoogste Router-ID", "De router met de meeste interfaces", "De router die het eerst is opgestart"],
+      "antwoord": 1,
+      "uitleg": "Bij gelijke prioriteit wint de hoogste Router-ID. Het aantal interfaces of de opstarttijd telt niet mee."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je het OSPF-proces herstart zodat er een nieuwe DR/BDR-verkiezing komt.",
+      "antwoord": ["clear ip ospf process"],
+      "uitleg": "Met clear ip ospf process reset je het OSPF-proces. Omdat de verkiezing niet-preemptive is, is dat nodig om een nieuwe DR te laten kiezen."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in interfaceconfiguratie waarmee je de OSPF-prioriteit van die poort op 200 zet.",
+      "antwoord": ["ip ospf priority 200"],
+      "uitleg": "Met ip ospf priority 200 geef je de poort een hoog stemgewicht. Hoe hoger de prioriteit, hoe groter de kans dat de router DR wordt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke status krijgen twee gewone DROther-routers op hetzelfde Ethernetsegment na hun onderlinge kennismaking?",
+      "opties": ["FULL", "Init", "2WAY", "Down"],
+      "antwoord": 2,
+      "uitleg": "DROthers worden alleen FULL met de DR en de BDR. Met elkaar blijven ze op 2WAY, en dat is normaal."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je verandert op R1 alleen de hello-interval en dead-interval. Waarom verdwijnen de OSPF-buren op R1?",
+      "opties": ["De hostnames moeten dezelfde zijn", "De poort is up/up", "Alle routers hebben altijd dezelfde timers", "De timers moeten aan beide kanten gelijk zijn"],
+      "antwoord": 3,
+      "uitleg": "Hello- en Dead-timers moeten op beide kanten van een buurrelatie gelijk zijn. Anders negeren de routers elkaars Hello-berichten."
+    }
+  ]
+}

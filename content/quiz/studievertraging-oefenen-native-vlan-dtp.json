@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat gebeurt er als beide kanten van een kabel op dynamic auto staan?",
+      "opties": ["Er ontstaat een trunk", "Er ontstaat geen trunk, want beide wachten op elkaar", "Er ontstaat een access-poort", "De switches schakelen DTP uit"],
+      "antwoord": 1,
+      "uitleg": "Dynamic auto wacht af en vraagt niet zelf om een trunk. Twee kanten op auto leveren dus geen trunk op."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando zet DTP helemaal uit op een poort, zodat de switch niet meer onderhandelt? Geef alleen het commando.",
+      "antwoord": ["switchport nonegotiate"],
+      "uitleg": "Met switchport nonegotiate stopt de poort met onderhandelen over trunks. Zo kan een aanvaller geen trunk afdwingen via DTP."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk VLAN is op Cisco-switches standaard het native VLAN?",
+      "opties": ["VLAN 10", "VLAN 99", "VLAN 1", "VLAN 999"],
+      "antwoord": 2,
+      "uitleg": "Standaard is VLAN 1 het native VLAN. Voor een veilig netwerk pas je dat aan naar een eigen, leeg VLAN."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je geen pc's in het native VLAN van een trunk?",
+      "opties": ["Omdat pc's geen VLAN-tags kunnen lezen", "Omdat het native VLAN alleen voor routers is", "Om de snelheid te verhogen", "Om VLAN hopping door double tagging te voorkomen"],
+      "antwoord": 3,
+      "uitleg": "Bij double tagging plakt een aanvaller twee labels op een pakket in het native VLAN. Houd het native VLAN daarom leeg."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando op een trunk-poort zet het native VLAN op 99? Geef het volledige commando.",
+      "antwoord": ["switchport trunk native vlan 99"],
+      "uitleg": "Met switchport trunk native vlan 99 wordt het ongetagde verkeer op de trunk in VLAN 99 geplaatst. Dit moet aan beide kanten hetzelfde zijn."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando toont in één overzicht de trunk-status, het native VLAN en de toegestane VLAN's? Geef alleen het commando.",
+      "antwoord": ["show interfaces trunk"],
+      "uitleg": "Met show interfaces trunk zie je per trunk-poort de mode, de encapsulatie, de status en het native VLAN."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke melding verschijnt op de console als het native VLAN aan beide kanten van een trunk verschilt?",
+      "opties": ["%LINK-3-UPDOWN", "%CDP-4-NATIVE_VLAN_MISMATCH", "%SYS-5-CONFIG_I", "%PM-4-ERR_DISABLE"],
+      "antwoord": 1,
+      "uitleg": "CDP waarschuwt bij een native VLAN mismatch met de melding %CDP-4-NATIVE_VLAN_MISMATCH. Die melding toont jouw native VLAN en dat van de buur."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je ongebruikte switchpoorten op shutdown en in een parkeer-VLAN?",
+      "opties": ["Zodat niemand ongemerkt op de poort kan aansluiten en er toegang krijgt", "Om de poort sneller te maken", "Omdat ongebruikte poorten anders geen CDP sturen", "Omdat ongebruikte poorten automatisch trunk worden"],
+      "antwoord": 0,
+      "uitleg": "Een dichte poort in een leeg parkeer-VLAN geeft een aanvaller geen bruikbare toegang. Dat is onderdeel van de verdediging tegen VLAN hopping."
+    }
+  ]
+}

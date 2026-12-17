@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de huidige instellingen opslaat in NVRAM.",
+      "antwoord": ["copy running-config startup-config", "copy run start"],
+      "uitleg": "Met copy running-config startup-config kopieer je het werkgeheugen naar het vaste geheugen. Daarna laadt de router die instellingen bij een herstart."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Met welk commando bekijk je wat de router bij de volgende herstart gaat laden?",
+      "opties": ["show running-config", "show ip route", "show startup-config", "show version"],
+      "antwoord": 2,
+      "uitleg": "De startup-config is de configuratie die bij het opstarten wordt geladen. Die bekijk je met show startup-config."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Na erase startup-config en reload vraagt de router Save? [yes/no]. Wat antwoord je voor een schone router?",
+      "opties": ["yes", "no", "Typ de hostname", "Typ het enable secret"],
+      "antwoord": 1,
+      "uitleg": "Met no bewaar je de actieve running-config niet. Met yes zou je de oude configuratie weer naar NVRAM schrijven."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de running-config als back-up naar een TFTP-server stuurt.",
+      "antwoord": ["copy running-config tftp:", "copy running-config tftp"],
+      "uitleg": "Met copy running-config tftp: stuur je de actieve configuratie naar de TFTP-server. Daarna vul je het IP-adres en de bestandsnaam in."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom werkt copy tftp na een reset niet meteen?",
+      "opties": ["TFTP werkt alleen op switches", "De startup-config is te groot", "De interface heeft nog geen IP-adres en staat mogelijk uit", "De banner blokkeert TFTP"],
+      "antwoord": 2,
+      "uitleg": "Zonder IP-adres en no shutdown kan de router de TFTP-server niet bereiken. Stel daarom eerst het IP-adres in."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een back-up van de TFTP-server terugzet naar de running-config.",
+      "antwoord": ["copy tftp: running-config", "copy tftp running-config"],
+      "uitleg": "Met copy tftp: running-config haal je het bestand van de server en voeg je het samen met de running-config. Sla daarna op met copy running-config startup-config."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando-paar maakt de startup-config leeg en start de router opnieuw op?",
+      "opties": ["show startup-config en reload", "erase startup-config en reload", "copy tftp: running-config en reload"],
+      "antwoord": 1,
+      "uitleg": "Met erase startup-config wis je de opgeslagen configuratie. Met reload start je de router opnieuw op."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke bestandsnaam stelt de router standaard voor bij Destination filename als de router R1 heet?",
+      "opties": ["R1-confg", "R1-config", "running-config", "startup-config"],
+      "antwoord": 0,
+      "uitleg": "De standaardnaam die IOS voorstelt is de hostname gevolgd door -confg. Die naam staat tussen vierkante haken bij de vraag."
+    }
+  ]
+}

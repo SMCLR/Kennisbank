@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "In welk geheugen staat de running-config, en wat gebeurt ermee als de stroom uitvalt?",
+      "opties": ["In NVRAM; hij blijft bewaard", "In RAM; hij verdwijnt", "In flash; hij blijft bewaard", "In ROM; hij verdwijnt niet"],
+      "antwoord": 1,
+      "uitleg": "De running-config staat in RAM. Bij een stroomuitval is het RAM leeg, dus wat niet is opgeslagen gaat verloren."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de bestanden in flash en de vrije ruimte bekijkt (met de flash-aanduiding).",
+      "antwoord": ["show flash:", "dir flash:", "show flash", "dir flash"],
+      "uitleg": "Met show flash: of dir flash: zie je welke bestanden in flash staan en hoeveel ruimte er nog vrij is."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando slaat de running-config op in NVRAM?",
+      "opties": ["copy startup-config running-config", "copy running-config startup-config", "erase startup-config", "reload"],
+      "antwoord": 1,
+      "uitleg": "Met copy running-config startup-config kopieer je de actieve instellingen naar de startup-config in NVRAM. Daarna blijven ze bewaard na een herstart."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is het effect van config-register 0x2142 op een router?",
+      "opties": ["Hij laadt de startup-config uit NVRAM gewoon", "Hij slaat de startup-config over bij het opstarten", "Hij wist de flash bij elke herstart", "Hij zet het IOS-image terug naar de fabrieksversie"],
+      "antwoord": 1,
+      "uitleg": "Met 0x2142 negeert de router de startup-config bij het opstarten. Dat gebruik je bijvoorbeeld voor wachtwoordherstel."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in de globale configuratie waarmee je het normale config-register 0x2102 instelt.",
+      "antwoord": ["config-register 0x2102"],
+      "uitleg": "Met config-register 0x2102 laadt de router de startup-config uit NVRAM, zoals normaal."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat de startup-config in NVRAM wist.",
+      "antwoord": ["erase startup-config", "erase startup config"],
+      "uitleg": "Met erase startup-config wis je de opgeslagen configuratie in NVRAM. Dit is definitief."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom staat VLAN 10 nog op de switch na erase startup-config en reload?",
+      "opties": ["VLAN's staan in flash:vlan.dat en niet in de startup-config", "Het commando reload wist VLAN's niet", "VLAN's worden altijd via TFTP bewaard", "VLAN's staan in ROM en kun je niet wissen"],
+      "antwoord": 0,
+      "uitleg": "Gewone VLAN's staan in het bestand flash:vlan.dat. Erase startup-config wist alleen NVRAM, dus je moet vlan.dat ook apart verwijderen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk geheugen bevat de bootstrap en ROMMON voor noodherstel?",
+      "opties": ["RAM", "NVRAM", "Flash", "ROM"],
+      "antwoord": 3,
+      "uitleg": "In ROM staan de opstartcode en ROMMON. Daar kun je zelf niets in opslaan."
+    }
+  ]
+}

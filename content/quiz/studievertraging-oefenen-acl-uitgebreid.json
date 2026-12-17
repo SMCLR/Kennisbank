@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Waar plaats je een uitgebreide ACL volgens het artikel?",
+      "opties": ["Zo dicht mogelijk bij de bestemming", "Zo dicht mogelijk bij de bron", "Altijd op de DNS-server", "Op de middelste router van het netwerk"],
+      "antwoord": 1,
+      "uitleg": "Dicht bij de bron stopt verboden verkeer al bij de eerste routerpoort en belast het netwerk niet onnodig."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent eq 22 bij het protocol tcp in een uitgebreide ACL?",
+      "opties": ["Poort 22 is de bronpoort", "Bestemmingspoort 22, dus SSH", "Het IP-adres 22", "Een wildcard-masker van 22 bits"],
+      "antwoord": 1,
+      "uitleg": "eq betekent gelijk aan. Poort 22 is SSH, en bij een uitgebreide ACL is dit de bestemmingspoort."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de tellers van alle ACL's op de router bekijkt.",
+      "antwoord": ["show access-lists", "show ip access-lists", "sh access-lists", "sh ip access-lists"],
+      "uitleg": "Met show access-lists zie je per regel hoeveel keer die regel is geraakt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de tellers van alle ACL's op 0 zet.",
+      "antwoord": ["clear access-list counters", "clear ip access-list counters"],
+      "uitleg": "Met clear access-list counters begin je een nieuwe test met tellers op 0."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk wildcard-masker hoort bij een /24-subnet?",
+      "opties": ["255.255.255.0", "0.0.0.255", "255.255.255.255", "0.0.0.0"],
+      "antwoord": 1,
+      "uitleg": "Een wildcard-masker is het omgekeerde van het subnetmasker. Bij /24 is dat 0.0.0.255."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom werkt de website nog vanaf PC1 als SERVERS-NAAR-LAN alleen established toestaat?",
+      "opties": ["Omdat servers alleen antwoorden terugsturen op gesprekken die van binnenuit zijn gestart", "Omdat established alle verkeer doorlaat", "Omdat de ACL op G0/0 staat", "Omdat de implicit deny niet bestaat"],
+      "antwoord": 0,
+      "uitleg": "PC1 start het gesprek en de server stuurt alleen antwoordpakketten terug. Die laat established door."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een deny-regel 5 staat boven een permit-regel 10 die eq www toestaat. Wat gebeurt er?",
+      "opties": ["Regel 10 wordt eerst gecontroleerd", "De router stopt bij de eerste match, dus regel 5 vangt het verkeer weg", "De router weigert de hele ACL", "Het verkeer wordt gelogd en daarna doorgelaten"],
+      "antwoord": 1,
+      "uitleg": "De router leest van boven naar beneden en stopt bij de eerste match. Daarom moeten specifieke regels boven brede regels staan."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat regel 5 uit de genummerde ACL LAN-NAAR-SERVERS verwijdert, terwijl je in de configuratiemodus van die ACL zit.",
+      "antwoord": ["no 5"],
+      "uitleg": "Met no 5 haal je één regel weg op basis van het regelnummer."
+    }
+  ]
+}

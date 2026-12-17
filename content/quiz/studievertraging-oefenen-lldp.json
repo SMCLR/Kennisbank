@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is LLDP?",
+      "opties": ["Een Cisco-only protocol voor VLAN's", "Een open standaard (IEEE 802.1AB) waarmee directe buren elkaar leren kennen", "Een routingprotocol voor WAN-verbindingen", "Een beveiligingsprotocol voor wachtwoorden"],
+      "antwoord": 1,
+      "uitleg": "LLDP is een open IEEE-standaard. Elk apparaat stuurt een visitekaartje naar zijn directe buur, en dat werkt ook tussen verschillende merken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando in de global configuratie zet LLDP op een Cisco-switch aan? Geef alleen het commando.",
+      "antwoord": ["lldp run"],
+      "uitleg": "lldp run is de globale hoofdschakelaar. Zonder dit commando blijft LLDP uit, ook als je het per poort aanzet."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoe lang houdt een Cisco-switch standaard een LLDP-buur bij na het laatste visitekaartje (holdtime)?",
+      "opties": ["30 seconden", "60 seconden", "120 seconden", "300 seconden"],
+      "antwoord": 2,
+      "uitleg": "De standaard holdtime is 120 seconden. Komt er binnen die tijd niets nieuws, dan verdwijnt de buur uit de tabel."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando toont de tabel met de directe buren, met Device ID, Local Intf en Port ID? Geef alleen het commando.",
+      "antwoord": ["show lldp neighbors", "show lldp neighbours"],
+      "uitleg": "Met show lldp neighbors zie je per buur de naam, jouw eigen poort, de holdtime en de poort aan de andere kant."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet het versturen van LLDP op één poort uit?",
+      "opties": ["no lldp transmit", "no lldp run", "shutdown lldp", "no cdp run"],
+      "antwoord": 0,
+      "uitleg": "Met no lldp transmit op de interface stop je het versturen van visitekaartjes op die poort. Op de andere poorten blijft LLDP gewoon werken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je LLDP uit op poorten waar gewone PC's of laptops op zitten?",
+      "opties": ["Om de snelheid van de poort te verhogen", "Zodat een gebruiker of aanvaller geen switchnaam, IOS-versie of beheer-IP kan meelezen", "Omdat LLDP geen IP-adressen kan versturen", "Omdat PC's LLDP niet ondersteunen"],
+      "antwoord": 1,
+      "uitleg": "Een LLDP-visitekaartje bevat handige informatie over de switch. Op gebruikerspoorten wil je die informatie niet laten lekken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke kolom in de uitvoer van show lldp neighbors toont jouw eigen poort op de switch?",
+      "opties": ["Device ID", "Local Intf", "Hold-time", "Capability"],
+      "antwoord": 1,
+      "uitleg": "Local Intf is jouw eigen poort. Port ID is de poort op de buur, aan de andere kant van de kabel."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando toont of LLDP globaal actief is, met de regel Status: ACTIVE? Geef alleen het commando.",
+      "antwoord": ["show lldp"],
+      "uitleg": "Met show lldp zie je of LLDP draait en welke timers actief zijn. Daarmee controleer je of lldp run is ingeschakeld."
+    }
+  ]
+}

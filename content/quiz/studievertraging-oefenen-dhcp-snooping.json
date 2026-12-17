@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is de standaardstatus van een switchpoort zodra DHCP snooping aanstaat?",
+      "opties": ["Trusted", "Blocked", "Untrusted", "Shutdown"],
+      "antwoord": 2,
+      "uitleg": "Zodra je DHCP snooping aanzet, wordt elke poort standaard als untrusted behandeld, totdat je een poort expliciet vertrouwt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op interface FastEthernet0/1 waarmee je die poort als betrouwbaar markeert voor DHCP snooping.",
+      "antwoord": ["ip dhcp snooping trust"],
+      "uitleg": "Met ip dhcp snooping trust op de poort naar de echte DHCP-server laat je de DHCP-serverantwoorden door."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom moet je ook ip dhcp snooping vlan 10 instellen?",
+      "opties": ["Het zet VLAN 10 automatisch op trusted", "Zonder het VLAN-nummer filtert de switch in VLAN 10 niets", "Het maakt het VLAN 10 aan op de switch", "Het beperkt het aantal berichten per seconde in VLAN 10"],
+      "antwoord": 1,
+      "uitleg": "DHCP snooping werkt alleen in de VLAN's die je expliciet opgeeft. Voor VLAN 10 doet de switch dus niets zonder dit commando."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de binding-tabel van DHCP snooping uitleest.",
+      "antwoord": ["show ip dhcp snooping binding"],
+      "uitleg": "Met show ip dhcp snooping binding zie je per adres het MAC-adres, IP-adres, de leasetijd, het VLAN en de poort."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Op welke poorten zet je ip dhcp snooping trust?",
+      "opties": ["Op alle gebruikerspoorten waar pc's op zijn aangesloten", "Op de poort waar de nep-DHCP-server op zit", "Op elke poort van VLAN 10 waar een pc of printer op zit", "Op de poort naar de echte DHCP-server en op uplinks"],
+      "antwoord": 3,
+      "uitleg": "Alleen betrouwbare poorten mogen DHCP-serverantwoorden doorlaten. Gebruikerspoorten en de poort van een nepserver houd je untrusted."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke gegevens staan in de binding-tabel van de switch?",
+      "opties": ["Alleen de IP-adressen van de pc's", "Alleen de VLAN-nummers van de switch", "MAC-adres, IP-adres, leasetijd, VLAN en poort", "Het wachtwoord van de switch"],
+      "antwoord": 2,
+      "uitleg": "De binding-tabel is het logboek dat per pc bijhoudt welk MAC-adres welk IP-adres kreeg, op welk VLAN en op welke poort."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een pc krijgt het adres 169.254.x.x. Wat betekent dat?",
+      "opties": ["De pc kreeg geen DHCP-antwoord en gebruikt het noodadres APIPA", "De pc heeft een geldig adres uit de pool van de nepserver gekregen", "De pc heeft een vast adres van de switch gekregen", "De pc zit in VLAN 1"],
+      "antwoord": 0,
+      "uitleg": "Het 169.254.x.x-adres is een APIPA-noodadres. Een pc gebruikt dit als er geen DHCP-server antwoordt of als alle antwoorden worden weggegooid."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de algemene status van DHCP snooping op de switch uitleest, inclusief de trusted poorten.",
+      "antwoord": ["show ip dhcp snooping"],
+      "uitleg": "Met show ip dhcp snooping zie je of snooping aan staat, op welke VLAN's het werkt en welke poorten trusted zijn."
+    }
+  ]
+}

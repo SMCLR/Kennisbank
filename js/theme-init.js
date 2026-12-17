@@ -14,5 +14,10 @@
     if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|print)$/.test(t || '') && authList.indexOf(t) < 0) t = 'classic';
     if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|print|blueprint|newspaper|cyberpunk|retro95|brutalist|lester|koekje|friesland|wiki|sharepoint|teletext|bauhaus|macclassic|hifi|washi|deco|frosted|rozekoek|apple|kuuruur|volvo)$/.test(t || '')) t = 'classic';
     document.documentElement.setAttribute('data-theme', t);
+    if (!/^(classic|night|ocean|forest|lilac|sunset|terminal|print)$/.test(t) && !document.querySelector('link[data-secret-css]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = 'css/secret.css'; l.setAttribute('data-secret-css', '1');
+      document.head.appendChild(l);
+    }
   } catch (e) { document.documentElement.setAttribute('data-theme', 'classic'); }
 })();

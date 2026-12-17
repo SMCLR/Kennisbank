@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk IP-adres vul je op PC1 in als default gateway bij HSRP?",
+      "opties": ["Het IP-adres van R1", "Het IP-adres van R2", "Het virtuele IP-adres 192.168.10.1", "Het IP-adres van de switch"],
+      "antwoord": 2,
+      "uitleg": "Alle pc's gebruiken het virtuele IP als gateway. Zo maakt het niet uit welke router op dat moment Active is."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "R1 heeft priority 100 en R2 heeft priority 120, beide met preempt. Welke router wordt Active?",
+      "opties": ["Beide routers worden Active", "Geen van beide", "R1", "R2"],
+      "antwoord": 3,
+      "uitleg": "De router met de hoogste priority wordt Active. Met 120 wint R2 van R1 met 100."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent de letter P in de uitvoer van show standby brief?",
+      "opties": ["Dat preempt is ingesteld op die interface", "Dat de router een point-to-point verbinding heeft", "Dat de router de primaire gateway van het netwerk is", "Dat HSRP-versie 1 actief is"],
+      "antwoord": 0,
+      "uitleg": "De P geeft aan dat de router is ingesteld om de Active-rol terug te pakken na herstel. Dat komt door het commando preempt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat je op R1 onder de interface geeft om preempt voor HSRP-groep 1 aan te zetten.",
+      "antwoord": ["standby 1 preempt"],
+      "uitleg": "Met standby 1 preempt zorg je dat R1 na herstel de Active-rol weer terugpakt, mits zijn priority hoger is."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je het virtuele IP-adres 192.168.10.1 voor HSRP-groep 1 instelt op een interface.",
+      "antwoord": ["standby 1 ip 192.168.10.1"],
+      "uitleg": "Met standby 1 ip zet je het gedeelde virtuele IP voor groep 1. Beide routers moeten hetzelfde virtuele IP en groepsnummer gebruiken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de HSRP-status in een compact overzicht bekijkt.",
+      "antwoord": ["show standby brief", "sh standby brief"],
+      "uitleg": "Met show standby brief zie je per groep de priority, of preempt aan staat, welke router Active of Standby is en het virtuele IP."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat ziet R2 in show standby brief nadat R1 is uitgevallen en R2 het virtuele IP heeft overgenomen?",
+      "opties": ["Standby, met R1 als Active", "Active, met local als actieve router", "Init, omdat de poort down is", "Geen HSRP-groep meer"],
+      "antwoord": 1,
+      "uitleg": "De Standby-router neemt bij uitval van de Active-router de rol over. In show standby brief staat R2 dan op Active met local."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je preempt aan op R1, die de hoogste priority heeft?",
+      "opties": ["Zodat R1 na herstel de Active-rol terugpakt", "Zodat R1 het virtuele IP-adres verandert", "Zodat R1 een tunnel naar R2 opbouwt", "Zodat R1 geen hallo-berichten meer stuurt"],
+      "antwoord": 0,
+      "uitleg": "Zonder preempt blijft de herstelde router Standby totdat de Active-router uitvalt. Met preempt neemt R1 de Active-rol weer over."
+    }
+  ]
+}

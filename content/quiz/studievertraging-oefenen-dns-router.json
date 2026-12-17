@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat koppelt een A-record op een DNS-server aan elkaar?",
+      "opties": ["Een IP-adres aan een MAC-adres", "Een switchpoort aan een VLAN", "Een gebruikersnaam aan een wachtwoord", "Een naam aan een IPv4-adres"],
+      "antwoord": 3,
+      "uitleg": "Een A-record is een regel in het telefoonboek die een leesbare naam koppelt aan een IPv4-adres, zoals web.lab.local naar 192.168.10.10."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op R1 in de globale configuratie waarmee je het opzoeken van namen via DNS aanzet.",
+      "antwoord": ["ip domain-lookup"],
+      "uitleg": "Met ip domain-lookup zet je op de router het opzoeken van namen via DNS aan."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op R1 waarmee je de DNS-server 192.168.10.10 instelt.",
+      "antwoord": ["ip name-server 192.168.10.10"],
+      "uitleg": "Met ip name-server geef je het IP-adres van de DNS-server op, zodat de router daar namen kan opzoeken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Op PC1 werkt ping 192.168.10.10 wel, maar ping web.lab.local niet. Waar ligt de fout waarschijnlijk?",
+      "opties": ["Bij de kabel tussen PC1 en de switch", "Bij het subnetmasker van PC1", "Bij DNS: de DNS-dienst staat uit of het A-record is fout", "Bij de default gateway van PC1"],
+      "antwoord": 2,
+      "uitleg": "Omdat het IP-adres wel werkt, is het netwerk in orde. Het probleem zit dan in het telefoonboek: de DNS-dienst of de spelling van het A-record."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is het verschil tussen ip name-server en ip host op een Cisco-router?",
+      "opties": ["ip host wijst naar een DNS-server, ip name-server slaat een vaste naam lokaal op", "ip name-server wijst naar een DNS-server, ip host slaat een vaste naam lokaal op de router op", "Beide commando's doen hetzelfde", "ip name-server maakt een VLAN aan en ip host een subinterface"],
+      "antwoord": 1,
+      "uitleg": "ip name-server verwijst naar een externe DNS-server. ip host is een klein eigen telefoonboek in het geheugen van de router zelf."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat op R1 de lokale host-tabel en de ingestelde DNS-servers zien?",
+      "opties": ["show dns", "show ip dns", "show names", "show hosts"],
+      "antwoord": 3,
+      "uitleg": "Met show hosts zie je de vaste namen die je met ip host hebt ingesteld en de DNS-servers die de router gebruikt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op R1 in de globale configuratie waarmee je de naam pc1 vast koppelt aan 192.168.10.20.",
+      "antwoord": ["ip host pc1 192.168.10.20"],
+      "uitleg": "Met ip host maak je een vaste naam-naar-IP-koppeling op de router. De router kijkt daar eerst in voordat hij de DNS-server vraagt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zetten beheerders in kleine labs zonder DNS-server vaak no ip domain-lookup?",
+      "opties": ["Zodat de router zelf DNS-server wordt", "Zodat de router bij typfouten niet hoeft te wachten", "Zodat de router geen ping meer kan doen", "Zodat de host-tabel wordt gewist"],
+      "antwoord": 1,
+      "uitleg": "Zonder DNS-server blijft de router bij elke typfout wachten op een antwoord. Met no ip domain-lookup voorkom je die vertraging."
+    }
+  ]
+}

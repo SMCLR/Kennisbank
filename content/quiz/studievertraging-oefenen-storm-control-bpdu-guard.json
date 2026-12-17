@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je BPDU Guard bijna altijd samen met PortFast aan?",
+      "opties": ["BPDU Guard verhoogt de snelheid van de poort", "PortFast werkt alleen op trunks", "BPDU Guard maakt automatisch een blackhole-VLAN aan", "PortFast slaat de wachttijd over, en BPDU Guard sluit de poort als er toch een switch aanhangt"],
+      "antwoord": 3,
+      "uitleg": "PortFast laat een pc direct online gaan. BPDU Guard zorgt dat een poort die een BPDU ontvangt direct wordt uitgeschakeld, zodat er geen lus ontstaat."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat voorkomt het commando switchport nonegotiate?",
+      "opties": ["Dat PortFast wordt ingeschakeld", "Dat er een blackhole-VLAN wordt aangemaakt", "Dat DTP automatisch een trunk onderhandelt", "Dat broadcastverkeer wordt begrensd"],
+      "antwoord": 2,
+      "uitleg": "Met nonegotiate zet je DTP uit. Zo kan een aanvaller of een verkeerd aangesloten apparaat niet stiekem een trunk afdwingen."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat in de interface-modus PortFast aanzet op een access-poort.",
+      "antwoord": ["spanning-tree portfast"],
+      "uitleg": "Met spanning-tree portfast slaat de poort de Spanning Tree-wachttijd over. Dit hoort alleen op poorten naar eindapparaten."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je het broadcastverkeer op een poort begrenst tot 20 procent.",
+      "antwoord": ["storm-control broadcast level 20", "storm-control broadcast level 20.00"],
+      "uitleg": "Met storm-control broadcast level 20 remt de switch broadcastverkeer af zodra het boven 20 procent van de poortsnelheid komt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke status krijgt een poort nadat BPDU Guard een BPDU heeft ontvangen?",
+      "opties": ["blocking", "trunking", "err-disabled", "dynamic auto"],
+      "antwoord": 2,
+      "uitleg": "Na een overtreding zet de switch de poort in de status err-disabled. Die poort moet je daarna handmatig herstellen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je ongebruikte poorten in een blackhole-VLAN en zet je ze ook uit met shutdown?",
+      "opties": ["Omdat poorten in VLAN 1 niet mogen bestaan", "Als extra vangnet: ook als iemand de poort aanzet, komt een apparaat in een leeg VLAN", "Omdat shutdown het VLAN automatisch aanmaakt", "Omdat een hoger VLAN-nummer meer snelheid geeft"],
+      "antwoord": 1,
+      "uitleg": "Het blackhole-VLAN heeft geen router en geen bedrijfsdata. Zo blijft een per ongeluk ingeschakelde poort ook zonder toegang tot het netwerk."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat in de interface-modus een poort weer aanzet, nadat je hem eerst hebt uitgezet.",
+      "antwoord": ["no shutdown"],
+      "uitleg": "Met no shutdown zet je een interface weer aan. Een poort in err-disabled herstel je door eerst shutdown en daarna no shutdown te typen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is het verschil tussen storm-control en BPDU Guard?",
+      "opties": ["Storm-control remt te veel broadcastverkeer af, BPDU Guard let op BPDU's van een switch", "Beide commando's doen precies hetzelfde", "Storm-control zet VLAN's aan, BPDU Guard remt broadcasts af", "BPDU Guard remt broadcasts af, storm-control let op BPDU's"],
+      "antwoord": 0,
+      "uitleg": "Storm-control beschermt tegen een broadcaststorm door het verkeer te begrenzen. BPDU Guard beschermt tegen een ongewenste switch op een pc-poort."
+    }
+  ]
+}

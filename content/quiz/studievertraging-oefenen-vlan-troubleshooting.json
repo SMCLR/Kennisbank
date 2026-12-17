@@ -1,0 +1,83 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat alle bestaande VLAN's en hun access-poorten in een overzicht zien?",
+      "opties": ["show ip route", "show running-config", "show vlan brief", "show version"],
+      "antwoord": 2,
+      "uitleg": "Met show vlan brief zie je per VLAN de naam, de status en de access-poorten die erbij horen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent Access Mode VLAN: 10 (Inactive) bij show interfaces switchport?",
+      "opties": [
+        "De poort is een trunk die VLAN 10 doorlaat",
+        "De poort hoort bij VLAN 10, maar dat VLAN bestaat niet op deze switch",
+        "De poort staat uitgeschakeld door de beheerder",
+        "VLAN 10 is de native VLAN van de trunk"
+      ],
+      "antwoord": 1,
+      "uitleg": "Inactive betekent dat de poort wel aan een VLAN is gekoppeld, maar dat dit VLAN op de switch niet (meer) bestaat."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de actieve trunks en de toegestane VLAN's op de trunk ziet.",
+      "antwoord": ["show interfaces trunk", "sh interfaces trunk", "show int trunk", "sh int trunk"],
+      "uitleg": "Met show interfaces trunk zie je per trunk-poort welke VLAN's zijn toegestaan en actief zijn."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je wilt op een trunk VLAN 10 tijdelijk blokkeren. Welk commando past daarbij?",
+      "opties": [
+        "switchport trunk allowed vlan remove 10",
+        "switchport trunk allowed vlan add 10",
+        "no vlan 10",
+        "switchport access vlan 10"
+      ],
+      "antwoord": 0,
+      "uitleg": "Met remove haal je een VLAN van de gastenlijst van de trunk, zonder de andere VLAN's te raken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zie je de trunk-poort Gi0/1 niet terug in het overzicht van show vlan brief?",
+      "opties": [
+        "Trunk-poorten staan niet in de VLAN-database",
+        "show vlan brief toont alleen access-poorten",
+        "Trunks hebben geen VLAN-nummer",
+        "Gi0/1 is uitgeschakeld en daarom verborgen"
+      ],
+      "antwoord": 1,
+      "uitleg": "show vlan brief laat alleen access-poorten zien; trunks bekijk je met show interfaces trunk."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In welke volgorde zoek je een VLAN-storing het best uit?",
+      "opties": [
+        "Eerst de trunk, dan de pc-poort, dan het VLAN",
+        "Eerst de pc-poort, dan of het VLAN bestaat, dan de trunk",
+        "Eerst het IP-adres van de router, dan de kabels",
+        "Eerst de kabels vervangen en daarna de configuratie bekijken"
+      ],
+      "antwoord": 1,
+      "uitleg": "Je werkt van dichtbij naar ver weg: eerst de poort van de pc, daarna het VLAN en als laatste de trunk tussen de switches."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat de modus (access of trunk) en het ingestelde VLAN van poort Fa0/1 laat zien.",
+      "antwoord": ["show interfaces fastethernet0/1 switchport", "show interfaces fa0/1 switchport", "sh interfaces fa0/1 switchport", "show int fa0/1 switchport"],
+      "uitleg": "Met show interfaces fastethernet0/1 switchport zie je de Administrative Mode en de Access Mode VLAN van die ene poort."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Op SW1 staat trunk Gi0/1 ingesteld op alleen VLAN 20. Wat gebeurt er met het verkeer van VLAN 10 tussen SW1 en SW2?",
+      "opties": [
+        "Het verkeer gaat gewoon door, want VLAN 10 bestaat op beide switches",
+        "Het verkeer van VLAN 10 wordt niet over de trunk doorgelaten",
+        "De switches maken automatisch een nieuwe trunk voor VLAN 10",
+        "Het verkeer gaat via de native VLAN 1 verder"
+      ],
+      "antwoord": 1,
+      "uitleg": "Een VLAN dat niet op de allowed-lijst van de trunk staat, mag niet over die trunk, ook al bestaat het op beide switches."
+    }
+  ]
+}

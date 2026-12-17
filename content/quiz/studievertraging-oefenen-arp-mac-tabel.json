@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk adres gebruikt een switch om te leren achter welke poort een apparaat zit?",
+      "opties": ["Het bestemmings-MAC-adres", "Het afzender-MAC-adres", "Het IP-adres", "Het native VLAN"],
+      "antwoord": 1,
+      "uitleg": "Een switch leert van het afzender-MAC-adres van elk binnenkomend frame en noteert de poort in de MAC-adrestabel."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat doet een switch als het bestemmings-MAC-adres nog niet in zijn tabel staat?",
+      "opties": ["Hij laat het frame vallen", "Hij stuurt het uit alle andere poorten in hetzelfde VLAN (flooding)", "Hij stuurt het alleen naar de router", "Hij stuurt het alleen naar poort 1"],
+      "antwoord": 1,
+      "uitleg": "Zonder bekend adres stuurt de switch het frame naar alle andere poorten. Dat heet flooding."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de MAC-adrestabel van een switch bekijkt.",
+      "antwoord": ["show mac address-table", "sh mac address-table"],
+      "uitleg": "Met show mac address-table zie je per MAC-adres in welk VLAN en op welke poort het zit."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de ARP-tabel van een Cisco-switch bekijkt.",
+      "antwoord": ["show ip arp", "sh ip arp"],
+      "uitleg": "Met show ip arp zie je welk IP-adres bij welk MAC-adres hoort, voor IP-verkeer van de switch zelf."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat laat het commando arp -a op een pc zien?",
+      "opties": ["Het IP-adres gekoppeld aan een MAC-adres", "Het MAC-adres gekoppeld aan een switchpoort", "De VLAN's van de switch", "De routetabel van de pc"],
+      "antwoord": 0,
+      "uitleg": "De ARP-tabel koppelt IP-adressen aan MAC-adressen. De MAC-adrestabel van een switch koppelt MAC-adressen aan poorten."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoe lang blijft een geleerd MAC-adres standaard in de tabel staan zonder verkeer?",
+      "opties": ["60 seconden", "300 seconden", "3600 seconden", "Voor altijd"],
+      "antwoord": 1,
+      "uitleg": "De standaard aging time is 300 seconden, dus 5 minuten zonder verkeer."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando wist alle dynamisch geleerde MAC-regels van de switch?",
+      "opties": ["clear mac address-table dynamic", "no mac address-table", "clear arp", "erase mac address-table"],
+      "antwoord": 0,
+      "uitleg": "Met clear mac address-table dynamic wis je alleen de geleerde regels. De tabel vult zich daarna weer vanzelf."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom staat een pc die net op een switchpoort is aangesloten nog niet in de MAC-adrestabel?",
+      "opties": ["Hij heeft nog geen frame verstuurd", "De poort is een trunk-poort", "De switch heeft geen VLAN 1", "De MAC-tabel bevat alleen routers"],
+      "antwoord": 0,
+      "uitleg": "Een switch leert een MAC-adres pas als het apparaat zelf een frame verstuurt. Een ping van de pc vult de tabel."
+    }
+  ]
+}

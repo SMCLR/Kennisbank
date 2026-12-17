@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke combinatie van LACP-modi werkt NIET, waardoor de bundel niet opkomt?",
+      "opties": ["active met active", "active met passive", "passive met passive", "passive met active"],
+      "antwoord": 2,
+      "uitleg": "Bij LACP begint een active-poort het gesprek. Bij passive + passive wacht iedereen op de ander, dus komt de bundel niet op."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je het overzicht van alle EtherChannel-bundels en hun vlaggen ziet.",
+      "antwoord": ["show etherchannel summary", "sh etherchannel summary"],
+      "uitleg": "Met show etherchannel summary zie je per bundel of hij up (SU) of down (SD) is en welke poorten erin zitten."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando op een poort zet gigabitethernet0/1 in bundel 1 met LACP in de modus active?",
+      "opties": ["port-channel 1 mode lacp", "etherchannel 1 active", "channel-group 1 mode active", "lacp group 1 active"],
+      "antwoord": 2,
+      "uitleg": "Met channel-group 1 mode active voeg je een poort toe aan bundel 1 en kies je LACP-onderhandeling in de active-modus."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat je in de configuratie van interface port-channel 1 geeft om de bundel als trunk in te stellen.",
+      "antwoord": ["switchport mode trunk"],
+      "uitleg": "De trunk stel je in op de port-channel, niet op de losse poorten. De losse poorten nemen die instelling dan over."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke modus hoort bij PAgP (de Cisco-variant) en begint zelf het gesprek?",
+      "opties": ["auto", "active", "on", "desirable"],
+      "antwoord": 3,
+      "uitleg": "Bij PAgP is desirable de actieve modus die de onderhandeling start. Auto wacht af tot de ander begint."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In show etherchannel summary staat Po1(SD). Wat betekent dat?",
+      "opties": ["De bundel is up en in gebruik", "De bundel is down, maar staat wel in Layer 2-modus", "De bundel is een Layer 3-bundel die actief is", "De bundel wacht op een hot-standby poort"],
+      "antwoord": 1,
+      "uitleg": "De S staat voor Layer 2 en de D voor down. De bundel doet dus nu niets, er is iets mis."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke eis geldt voor alle poorten die in dezelfde bundel zitten?",
+      "opties": ["Ze mogen verschillende VLAN's hebben", "Ze moeten dezelfde speed, duplex, modus en VLAN's hebben", "Ze moeten op verschillende switches staan", "Ze mogen een verschillende snelheid hebben"],
+      "antwoord": 1,
+      "uitleg": "Alle poorten in een bundel moeten dezelfde instellingen hebben. Een poort met afwijkende instellingen valt uit de bundel."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je gigabitethernet0/1 en 0/2 in een keer selecteert om ze samen in te stellen.",
+      "antwoord": ["interface range gigabitethernet0/1 - 2", "interface range gigabitethernet0/1-2", "interface range gi0/1 - 2", "interface range gi0/1-2"],
+      "uitleg": "Met interface range stel je meerdere poorten tegelijk in, zodat ze exact dezelfde instellingen krijgen."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke code staat in show ip route voor een route die je zelf met ip route hebt ingesteld?",
+      "opties": ["C", "L", "S", "R"],
+      "antwoord": 2,
+      "uitleg": "S staat voor Static: een route die jij handmatig hebt ingesteld. C staat voor een direct aangesloten netwerk en R voor een route die via RIP is geleerd."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is het verschil tussen de code C en de code L in show ip route?",
+      "opties": ["C is het eigen adres, L is een direct aangesloten netwerk", "C is een direct aangesloten netwerk, L is het eigen adres van de router", "C en L betekenen hetzelfde", "C is de default route, L is een statische route"],
+      "antwoord": 1,
+      "uitleg": "C is het netwerk dat direct aan een interface hangt. L is het eigen IP-adres van de router zelf, altijd met masker /32."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je alleen de statische routes van de router ziet.",
+      "antwoord": ["show ip route static", "sh ip route static"],
+      "uitleg": "Met show ip route static filter je de routingtabel op routes die handmatig zijn ingesteld, met de code S."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke volgorde van argumenten heeft het commando ip route?",
+      "opties": ["next-hop, netwerk, masker", "netwerk, interface, masker", "masker, netwerk, interface", "netwerk, masker, next-hop"],
+      "antwoord": 3,
+      "uitleg": "Je typt eerst het doelnetwerk, dan het subnetmasker en daarna het next-hop adres. Bijvoorbeeld: ip route 192.168.2.0 255.255.255.0 10.0.0.2."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Het pakket van PC1 komt bij PC2 aan, maar het antwoord komt niet terug. Wat ontbreekt waarschijnlijk?",
+      "opties": ["Een route op de andere router terug naar het netwerk van PC1", "Een IP-adres voor PC2", "Een switch tussen de routers", "Een default gateway op PC1"],
+      "antwoord": 0,
+      "uitleg": "Een ping is een heen- en terugreis. De router aan de andere kant heeft ook een route nodig naar het netwerk van de afzender."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op R1 de default route instelt via de next-hop 10.0.0.2.",
+      "antwoord": ["ip route 0.0.0.0 0.0.0.0 10.0.0.2"],
+      "uitleg": "Met ip route 0.0.0.0 0.0.0.0 gevolgd door de next-hop stuur je alle onbekende netwerken naar de buurrouter."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent S* in de uitvoer van show ip route?",
+      "opties": ["Een route die via RIP is geleerd", "Een statische default route", "Een direct aangesloten netwerk", "Een route met een fout"],
+      "antwoord": 1,
+      "uitleg": "De ster betekent dat deze statische route ook als default route (gateway of last resort) gebruikt kan worden."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent 0.0.0.0 0.0.0.0 in het commando ip route 0.0.0.0 0.0.0.0 10.0.0.2?",
+      "opties": ["Alle andere netwerken, de default route", "Het eigen IP-adres van de router", "Een route die is uitgeschakeld", "Het loopback-adres van de router"],
+      "antwoord": 0,
+      "uitleg": "0.0.0.0 0.0.0.0 past op elk adres en wordt gebruikt als het bord voor alle richtingen die niet op een specifieker bord staan."
+    }
+  ]
+}

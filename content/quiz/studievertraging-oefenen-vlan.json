@@ -1,0 +1,59 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando maakt VLAN 10 aan op een Cisco-switch?",
+      "opties": ["switchport access vlan 10", "vlan 10", "interface vlan 10", "ip address 10.0.10.1 255.255.255.0"],
+      "antwoord": 1,
+      "uitleg": "Met vlan 10 maak je het VLAN aan in de global configuratie. Je geeft het daarna een naam als je wilt, maar het bestaat al na dit commando."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je alle VLAN's en hun poorten in één overzicht ziet.",
+      "antwoord": ["show vlan brief", "show vlan"],
+      "uitleg": "show vlan brief laat per VLAN de naam, de status en de poorten zien. Dat is het snelste overzicht."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je wilt poort Fa0/2 in VLAN 10 zetten. Welke reeks commando's is goed?",
+      "opties": [
+        "interface fastethernet0/2, switchport mode access, switchport access vlan 10",
+        "interface fastethernet0/2, vlan 10",
+        "interface fastethernet0/2, switchport trunk allowed vlan 10",
+        "interface fastethernet0/2, ip address 10.0.10.1 255.255.255.0"
+      ],
+      "antwoord": 0,
+      "uitleg": "Een toegangspoort krijgt switchport mode access en daarna switchport access vlan 10. Zo hoort de pc-poort bij precies één VLAN."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is een broadcast domein?",
+      "opties": [
+        "Het gebied waarin een broadcast niet mag komen",
+        "Alle apparaten die met één broadcast-IP-adres bereikbaar zijn",
+        "Het gebied waar een broadcast-frame door alle apparaten heen gaat",
+        "Een router-interface die broadcasts blokkeert"
+      ],
+      "antwoord": 2,
+      "uitleg": "Een broadcast-frame gaat naar alle apparaten in hetzelfde broadcast domein. Elk VLAN is een eigen broadcast domein."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een poort tussen twee switches als trunk instelt.",
+      "antwoord": ["switchport mode trunk"],
+      "uitleg": "Met switchport mode trunk zet je de poort in trunk-modus, zodat er meerdere VLAN's over één kabel gaan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een pc in VLAN 20 kan de pc in VLAN 10 niet pingen. Wat is de reden?",
+      "opties": [
+        "De kabel is kapot",
+        "Beide VLAN's zijn aparte broadcast domeinen en er is geen router die ertussen routeert",
+        "VLAN 10 is kleiner dan VLAN 20",
+        "Switches sturen nooit verkeer naar een ander VLAN"
+      ],
+      "antwoord": 1,
+      "uitleg": "Verkeer tussen VLAN's gaat alleen via een router of een Layer-3 switch met SVI's. Zonder die routering blijven de VLAN's gescheiden."
+    }
+  ]
+}

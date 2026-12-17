@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke switch wordt de root bridge?",
+      "opties": ["De switch met het hoogste MAC-adres", "De switch met het laagste Bridge ID", "De switch met de meeste poorten", "De switch met de hoogste priority"],
+      "antwoord": 1,
+      "uitleg": "Het Bridge ID bestaat uit de priority, het VLAN-nummer en het MAC-adres. De switch met het laagste Bridge ID wint de verkiezing."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke standaardwaarde heeft de STP-priority van een switch?",
+      "opties": ["1", "4096", "32768", "24576"],
+      "antwoord": 2,
+      "uitleg": "De standaardpriority is 32768. Je kunt alleen veelvouden van 4096 instellen, en een lager getal wint."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Switch A heeft priority 32768 en een heel laag MAC-adres. Switch B heeft priority 4096 en een hoog MAC-adres. Welke switch wordt root bridge?",
+      "opties": ["Beide tegelijk", "Geen van beide", "Switch B", "Switch A"],
+      "antwoord": 2,
+      "uitleg": "De priority telt eerst. Het MAC-adres telt pas mee als de priority gelijk is."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op een switch Rapid-PVST+ aanzet.",
+      "antwoord": ["spanning-tree mode rapid-pvst"],
+      "uitleg": "Met spanning-tree mode rapid-pvst gebruikt de switch de snelle variant van STP, die klaar is in één tot twee seconden."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee SW1 de root bridge voor VLAN 1 wordt, zonder zelf een priority te kiezen.",
+      "antwoord": ["spanning-tree vlan 1 root primary"],
+      "uitleg": "Met root primary rekent de switch zelf een priority uit die lager is dan die van de huidige root."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet de priority van VLAN 1 weer op de standaardwaarde?",
+      "opties": ["spanning-tree vlan 1 priority 1", "no spanning-tree vlan 1 root", "spanning-tree vlan 1 root secondary", "no spanning-tree vlan 1 priority"],
+      "antwoord": 3,
+      "uitleg": "Met no spanning-tree vlan 1 priority verwijder je de handmatige priority. De switch gebruikt dan weer 32768."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je PortFast en BPDU Guard samen op de poort van een pc?",
+      "opties": ["Beide zijn alleen nodig op trunks", "PortFast maakt de pc tot de root bridge", "PortFast verhoogt de snelheid, en BPDU Guard maakt de pc root bridge", "PortFast laat de pc direct online gaan, en BPDU Guard sluit de poort als er toch een switch aanhangt"],
+      "antwoord": 3,
+      "uitleg": "PortFast zorgt voor een snelle start voor eindapparaten. BPDU Guard voorkomt dat een nep-switch een lus of een verkeerde root veroorzaakt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoeveel poorten sluit STP af in een driehoek van drie switches met gelijke kosten?",
+      "opties": ["Eén poort", "Twee poorten", "Drie poorten", "Geen poorten"],
+      "antwoord": 0,
+      "uitleg": "STP zet precies één poort in de status Altn BLK. Zo wordt de kring doorbroken, terwijl alle kabels aangesloten blijven."
+    }
+  ]
+}

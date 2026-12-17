@@ -1,0 +1,72 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke drie kanalen gebruik je op 2,4 GHz zodat naburige access points elkaar niet overlappen?",
+      "opties": ["1, 2 en 3", "1, 6 en 11", "3, 7 en 9", "2, 4 en 6"],
+      "antwoord": 1,
+      "uitleg": "De kanalen 1, 6 en 11 overlappen niet met elkaar op 2,4 GHz, dus die combinatie geeft minste storing."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is de SSID van een draadloos netwerk?",
+      "opties": [
+        "Het wachtwoord waarmee je verbinding maakt",
+        "Het IP-adres van het access point",
+        "De naam van het draadloze netwerk",
+        "De versleutelingsmethode, zoals AES"
+      ],
+      "antwoord": 2,
+      "uitleg": "De SSID is de naam van het Wi-Fi-netwerk die je op je laptop ziet; hoofdletters tellen mee."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom kreeg Laptop1 een 169.254.x.x-adres toen het wachtwoord fout was?",
+      "opties": [
+        "De router had een verkeerd subnetmasker ingesteld",
+        "Het access point gaf een verkeerd IP-adres door aan de laptop",
+        "Er was geen Wi-Fi-verbinding, dus DHCP mislukte en de laptop koos zelf een APIPA-adres",
+        "De DNS-server stond verkeerd ingesteld"
+      ],
+      "antwoord": 2,
+      "uitleg": "Zonder verbinding bereikt de DHCP-aanvraag de router niet; de laptop kiest dan zelf een APIPA-adres in het bereik 169.254.x.x."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk apparaat deelt in dit scenario het IP-adres uit aan de laptop?",
+      "opties": ["Access Point", "SW1", "Laptop1 zelf", "R1 als DHCP-server"],
+      "antwoord": 3,
+      "uitleg": "R1 heeft een DHCP-pool voor het 192.168.50.0-netwerk; het access point en de switch geven alleen verkeer door."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welke beveiligingsmethode gebruikt een draadloos netwerk met één gedeeld wachtwoord (Pre-Shared Key)? Typ de naam.",
+      "antwoord": ["wpa2-psk", "wpa2 psk"],
+      "uitleg": "WPA2-PSK gebruikt een gedeeld wachtwoord en versleuteling met AES, zodat alleen bekende apparaten verbinding kunnen maken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op R1 waarmee je de DHCP-uitgifte van IP-adressen (leases) bekijkt.",
+      "antwoord": ["show ip dhcp binding", "sh ip dhcp binding"],
+      "uitleg": "Met show ip dhcp binding zie je welk IP-adres aan welk client-ID of hardware-adres is uitgegeven."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op de laptop (in de Command Prompt) waarmee je het IP-adres, het subnetmasker en de default gateway ziet.",
+      "antwoord": ["ipconfig"],
+      "uitleg": "Met ipconfig laat de Command Prompt de netwerkgegevens van de laptop zien, inclusief het via DHCP verkregen adres."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke uitspraak over een access point klopt?",
+      "opties": [
+        "Het access point deelt IP-adressen uit via DHCP aan de laptops",
+        "Het access point geeft verkeer door naar de switch en deelt zelf geen IP-adressen uit",
+        "Het access point vervangt de default gateway van het netwerk",
+        "Het access point heeft altijd een eigen IP-adres nodig voor DHCP"
+      ],
+      "antwoord": 1,
+      "uitleg": "Een access point koppelt draadloze apparaten aan het bedrade netwerk; de router of DHCP-server daarachter deelt de adressen uit."
+    }
+  ]
+}

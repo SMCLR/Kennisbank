@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent een ! in de ping-uitvoer van een Cisco-router?",
+      "opties": ["Het pakket is gelukt en er kwam antwoord terug", "Er kwam binnen twee seconden geen antwoord", "Een router meldt dat de bestemming onbereikbaar is", "Het IP-adres is ongeldig"],
+      "antwoord": 0,
+      "uitleg": "Een ! betekent dat de router antwoord kreeg op het ping-pakketje. Een . betekent dat er niets terugkwam."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent een U in de ping-uitvoer van een Cisco-router?",
+      "opties": ["Time-out na twee seconden", "Gelukt", "Een router onderweg meldt dat de bestemming onbereikbaar is", "Het pakket is te groot"],
+      "antwoord": 2,
+      "uitleg": "Een U (Unreachable) betekent dat een router actief terugmeldt dat hij de weg naar het doel niet kent of de poort dicht is."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op een Cisco-router een traceroute naar 192.168.20.10 start.",
+      "antwoord": ["traceroute 192.168.20.10"],
+      "uitleg": "Op een Cisco-router gebruik je traceroute gevolgd door het IP-adres van het doel."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op een Windows-pc de route naar 192.168.20.10 volgt.",
+      "antwoord": ["tracert 192.168.20.10"],
+      "uitleg": "Op een Windows-pc heet traceroute tracert. Elke hop die antwoordt staat op een eigen regel."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je ping van een router geeft als eerste .!!!! (5 pings). Wat is meestal de oorzaak van die eerste punt?",
+      "opties": ["Een kapotte kabel", "ARP: het MAC-adres van de volgende stap moet nog worden opgezocht", "Een verkeerd subnetmasker", "Een uitgeschakelde poort"],
+      "antwoord": 1,
+      "uitleg": "Het eerste pakket wacht op ARP om het MAC-adres te vinden. Daarna komen de !-tekens normaal door."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een interface uitzet in de interfaceconfiguratie.",
+      "antwoord": ["shutdown", "shut"],
+      "uitleg": "Met shutdown zet je de poort uit. Met no shutdown zet je hem weer aan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Bij tracert ziet PC1 bij hop 1 een antwoord, maar bij hop 2 alleen * * *. Waar zoek je het probleem eerst?",
+      "opties": ["Op PC1 zelf", "Op de router of de lijn direct achter hop 1", "Bij de DNS-server", "Op PC2 alleen"],
+      "antwoord": 1,
+      "uitleg": "Hop 1 antwoordt wel, dus de weg tot daar werkt. Het probleem zit daarna, bij de volgende router of de lijn ernaartoe."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet op R1 een statische route naar het netwerk 192.168.20.0/24 via 10.0.12.2?",
+      "opties": ["ip address 192.168.20.0 255.255.255.0", "ip default-gateway 10.0.12.2", "ip route 192.168.20.0 255.255.255.0 10.0.12.2", "route add 192.168.20.0 10.0.12.2"],
+      "antwoord": 2,
+      "uitleg": "De syntax van een statische route is ip route netwerk subnetmasker volgende-hop. De andere opties zijn geen statische route op een Cisco-router."
+    }
+  ]
+}

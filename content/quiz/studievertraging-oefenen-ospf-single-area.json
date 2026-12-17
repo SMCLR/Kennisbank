@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk wildcard mask hoort bij het subnetmasker 255.255.255.0?",
+      "opties": ["255.255.255.0", "0.0.0.0", "0.0.0.255", "255.255.255.255"],
+      "antwoord": 2,
+      "uitleg": "Een wildcard mask is het omgekeerde van het subnetmasker. 255 min 255 is 0 en 255 min 0 is 255, dus 0.0.0.255."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In welke area zet je bij single-area OSPFv2 alle netwerken?",
+      "opties": ["area 1", "area 0", "area 10", "area 255"],
+      "antwoord": 1,
+      "uitleg": "Bij single-area OSPF gebruik je altijd area 0 als hoofdwijk voor alle netwerken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je alleen de OSPF-routes in de routingtabel bekijkt.",
+      "antwoord": ["show ip route ospf", "sh ip route ospf"],
+      "uitleg": "Met show ip route ospf zie je alleen de routes die via OSPF zijn geleerd, gemarkeerd met de letter O."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet het netwerk 10.0.0.0/30 in area 0 bij OSPF?",
+      "opties": ["network 10.0.0.0 0.0.0.3 area 0", "network 10.0.0.0 255.255.255.252 area 0", "network 10.0.0.0 0.0.0.255 area 0", "network 10.0.0.0 area 0 0.0.0.3"],
+      "antwoord": 0,
+      "uitleg": "Bij network hoort een wildcard mask: 0.0.0.3 is het omgekeerde van /30. Een subnetmasker zoals 255.255.255.252 hoort hier niet."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is de standaard administrative distance van OSPF?",
+      "opties": ["1", "90", "110", "120"],
+      "antwoord": 2,
+      "uitleg": "OSPF heeft standaard administrative distance 110. Dat zie je als [110/2] in de routingtabel."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in de OSPF-routerconfiguratie waarmee je de LAN-poort Gi0/0 passief maakt.",
+      "antwoord": ["passive-interface gigabitethernet0/0", "passive-interface gi0/0"],
+      "uitleg": "Met passive-interface stop je de OSPF-Hello-berichten op die poort, terwijl het netwerk van die poort wel in OSPF blijft."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke neighbor state betekent dat de buurrelatie klaar is en de kaarten volledig zijn uitgewisseld?",
+      "opties": ["2WAY", "FULL", "Init", "ExStart"],
+      "antwoord": 1,
+      "uitleg": "FULL betekent dat de buren elkaars database volledig hebben gedeeld. Pas dan is de buurrelatie compleet."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat gebeurt er als je passive-interface zet op de poort die naar een andere router van het OSPF-netwerk gaat?",
+      "opties": ["De buurrelatie verbreekt en de route verdwijnt", "De route wordt sneller", "Er verandert niets, alleen de logging", "Het IP-adres van de poort verandert"],
+      "antwoord": 0,
+      "uitleg": "Zonder Hello-berichten op een routerlink raakt de buurrelatie kwijt en verdwijnen de routes die via die link werden geleerd."
+    }
+  ]
+}

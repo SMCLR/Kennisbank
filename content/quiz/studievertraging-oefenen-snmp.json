@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat is een trap in SNMP?",
+      "opties": ["Een verzoek van het NMS om een cijfer op te vragen", "Een codewoord dat alleen bij SNMPv3 hoort", "Een alarmmelding die de router zelf naar het NMS stuurt", "Een instelling die schrijfrechten aanzet"],
+      "antwoord": 2,
+      "uitleg": "Bij een trap stuurt de router uit zichzelf een melding naar het NMS, bijvoorbeeld als een poort uitvalt. Een Get-verzoek gaat juist van het NMS naar de router."
+    },
+    {
+      "type": "invul",
+      "vraag": "Op welke UDP-poort ontvangt de SNMP-agent op de router de Get-verzoeken? Typ alleen het poortnummer.",
+      "antwoord": ["161"],
+      "uitleg": "Het NMS stuurt verzoeken naar UDP-poort 161. De router stuurt trapmeldingen naar UDP-poort 162."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando maakt een Read-Only community string aan met de naam MIJN-CODEWOORD?",
+      "opties": ["snmp-server host MIJN-CODEWOORD RO", "snmp-server community MIJN-CODEWOORD RO", "snmp-server enable community RO", "snmp-server user MIJN-CODEWOORD RO"],
+      "antwoord": 1,
+      "uitleg": "Met snmp-server community en het achtervoegsel RO maak je een community aan die alleen mag lezen. snmp-server host stelt het trap-adres in en is iets anders."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op de router alle SNMP-regels uit de configuratie laat zien.",
+      "antwoord": ["show running-config | include snmp-server", "show run | include snmp-server", "sh run | include snmp-server"],
+      "uitleg": "Met show running-config | include snmp-server filter je alleen de regels die met snmp-server beginnen uit de actieve configuratie."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom is een Read-Write community riskant?",
+      "opties": ["De router wordt er trager van", "Traps worden er niet meer verstuurd", "De locatie van de router wordt verborgen", "Iemand op afstand kan instellingen van de router wijzigen"],
+      "antwoord": 3,
+      "uitleg": "Met RW mag het NMS via Set-verzoeken de configuratie aanpassen. Lekt zo'n codewoord uit, dan kan een aanvaller de router of poorten uitschakelen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke SNMP-versie biedt zowel controle van de afzender als versleuteling (authPriv)?",
+      "opties": ["SNMPv3", "SNMPv1", "SNMPv2c", "Read-Only community"],
+      "antwoord": 0,
+      "uitleg": "SNMPv3 kan met authPriv de afzender controleren en de gegevens versleutelen. SNMPv1 en v2c sturen de community string leesbaar over het netwerk."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Met welk commando stel je in dat R1 zijn traps naar het IP-adres 192.168.10.10 stuurt?",
+      "opties": ["snmp-server community 192.168.10.10 RO", "snmp-server trap 192.168.10.10", "snmp-server host 192.168.10.10 version 2c NMS-CODEWOORD", "snmp-server contact 192.168.10.10"],
+      "antwoord": 2,
+      "uitleg": "Het commando snmp-server host bepaalt naar welk adres de traps gaan. Daarbij hoort de versie en het codewoord."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op R1 de tellers ziet, zoals Unknown community name en het aantal Get-request PDUs.",
+      "antwoord": ["show snmp", "sh snmp"],
+      "uitleg": "show snmp toont de SNMP-tellers van de router. Een oplopende teller bij Unknown community name wijst op een verkeerd codewoord."
+    }
+  ]
+}

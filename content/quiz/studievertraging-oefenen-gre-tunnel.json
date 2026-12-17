@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat vul je bij tunnel destination op R1 in?",
+      "opties": ["192.168.20.1", "10.10.10.2", "198.51.100.2", "203.0.113.2"],
+      "antwoord": 2,
+      "uitleg": "Tunnel destination is het publieke WAN-adres van de router aan de overkant, hier R2 op 198.51.100.2. Daar moet de buiten-envelop naartoe."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Versleutelt een standaard GRE-tunnel de gegevens die erdoorheen gaan?",
+      "opties": ["Ja, altijd met AES", "Nee, GRE pakt pakketten alleen in", "Ja, met een wachtwoord op de tunnelinterface", "Alleen als keepalive aan staat"],
+      "antwoord": 1,
+      "uitleg": "GRE encapsuleert pakketten maar versleutelt ze niet. Voor beveiliging combineer je GRE in de praktijk met IPsec."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de interface Tunnel0 bekijkt om te zien of hij up/up staat.",
+      "antwoord": ["show interfaces tunnel 0", "show interface tunnel 0", "sh interfaces tunnel 0", "sh interface tunnel 0", "show interfaces tunnel0"],
+      "uitleg": "Met show interfaces tunnel 0 zie je de status, de tunnel source en destination en het transporttype GRE/IP."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het globale configuratiecommando waarmee je de tunnelinterface met nummer 0 aanmaakt en er naar overschakelt.",
+      "antwoord": ["interface tunnel 0", "int tunnel 0", "interface tunnel0"],
+      "uitleg": "Met interface tunnel 0 maak je de virtuele tunnelinterface aan en ga je in de configuratiemodus van die interface."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke router hoeft de privé-netwerken 192.168.10.0/24 en 192.168.20.0/24 NIET in zijn routingtabel te hebben?",
+      "opties": ["R1", "R2", "De ISP-router", "Geen van deze routers"],
+      "antwoord": 2,
+      "uitleg": "De ISP-router ziet alleen de buiten-enveloppen met publieke WAN-adressen. De privé-netwerken hoeven daar niet in de routingtabel."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet op R1 de route naar het LAN van R2 over de tunnel?",
+      "opties": ["ip route 192.168.20.0 255.255.255.0 198.51.100.2", "ip route 192.168.10.0 255.255.255.0 10.10.10.2", "ip route 192.168.20.0 255.255.255.0 203.0.113.2", "ip route 192.168.20.0 255.255.255.0 10.10.10.2"],
+      "antwoord": 3,
+      "uitleg": "De route naar het LAN van R2 (192.168.20.0/24) gaat via het tunnel-IP van R2 (10.10.10.2), zodat het verkeer door de tunnel loopt."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Tunnel0 staat up/up, maar de ping naar de overkant faalt. Wat is een waarschijnlijke oorzaak?",
+      "opties": ["De pc heeft een te hoog IP-adres", "De tunnel destination wijst naar het verkeerde adres", "GRE vraagt altijd om een wachtwoord", "De tunnel gebruikt automatisch IPsec"],
+      "antwoord": 1,
+      "uitleg": "GRE controleert standaard niet of de andere kant antwoordt. Een verkeerde tunnel destination geeft dus up/up met een falende ping."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op R1 een default route naar de ISP instelt, met next-hop 203.0.113.2.",
+      "antwoord": ["ip route 0.0.0.0 0.0.0.0 203.0.113.2"],
+      "uitleg": "Met ip route 0.0.0.0 0.0.0.0 203.0.113.2 stuurt R1 al het verkeer zonder bekende route naar de ISP. Zo bereikt R1 het WAN-adres van R2."
+    }
+  ]
+}

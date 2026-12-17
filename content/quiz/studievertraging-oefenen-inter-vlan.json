@@ -1,0 +1,50 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom kan PC1 in VLAN 10 PC2 in VLAN 20 niet pingen als er alleen een switch tussen zit?",
+      "opties": ["De pc's hebben een verkeerd masker ingesteld", "De switch heeft geen IP-adres", "Beide poorten staan als trunk ingesteld", "Een VLAN is een apart netwerk en alleen een router kan verkeer tussen die netwerken doorgeven"],
+      "antwoord": 3,
+      "uitleg": "Elk VLAN is een eigen netwerk. Zonder laag 3-apparaat, zoals een router, is er niemand die het verkeer van het ene VLAN naar het andere brengt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een switchpoort in de trunk-modus zet.",
+      "antwoord": ["switchport mode trunk"],
+      "uitleg": "Met switchport mode trunk laat de poort de VLAN-stempels van meerdere VLAN's door, zodat de router ze allemaal kan ontvangen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet op de switch de poort Fa0/2 in VLAN 20?",
+      "opties": ["vlan 20", "switchport trunk vlan 20", "switchport access vlan 20", "interface vlan 20"],
+      "antwoord": 2,
+      "uitleg": "Met switchport access vlan 20 wijs je een access-poort toe aan VLAN 20. Het commando vlan 20 maakt het VLAN alleen aan."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op de fysieke routerpoort Gi0/0 dat de poort aanzet, zodat de subinterfaces actief kunnen worden.",
+      "antwoord": ["no shutdown", "no shut"],
+      "uitleg": "De subinterfaces volgen de fysieke poort. Staat Gi0/0 uit, dan blijven alle subinterfaces eronder ook uit."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat doet het commando encapsulation dot1q 20 op subinterface Gi0/0.20?",
+      "opties": ["Het deurtje neemt alleen briefjes met VLAN-stempel 20 aan", "Het zet het IP-adres van alle VLAN's op 20", "Het maakt de poort een access-poort in VLAN 20", "Het zet het subnetmasker op /20"],
+      "antwoord": 0,
+      "uitleg": "Met encapsulation dot1q 20 koppel je de subinterface aan VLAN 20. Alleen frames met VLAN-stempel 20 worden door dit deurtje verwerkt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando op de router dat in één overzicht de IP-adressen en de status (up/up) van alle interfaces en subinterfaces laat zien.",
+      "antwoord": ["show ip interface brief", "sh ip interface brief", "show ip int brief", "sh ip int brief"],
+      "uitleg": "Met show ip interface brief zie je per interface en subinterface het IP-adres en of de poort up/up is."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke status zie je bij show interfaces trunk voor een werkende trunk?",
+      "opties": ["access", "down", "routed", "trunking"],
+      "antwoord": 3,
+      "uitleg": "Bij een werkende trunk staat de status op trunking. Zo zie je dat de poort VLAN-stempels doorgeeft."
+    }
+  ]
+}

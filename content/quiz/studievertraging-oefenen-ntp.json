@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "In welke modus typ je het commando clock set?",
+      "opties": ["User EXEC (R1>)", "Privileged EXEC (R1#)", "Global configuration (R1(config)#)", "Interfaceconfiguratie (R1(config-if)#)"],
+      "antwoord": 1,
+      "uitleg": "clock set is een privileged EXEC-commando. Je typt het dus in R1# en niet in configuratiemodus."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee een router zichzelf als NTP-hoofdklok met stratum 3 instelt.",
+      "antwoord": ["ntp master 3"],
+      "uitleg": "Met ntp master 3 maakt de router zichzelf tot NTP-bron op stratum 3, ook zonder externe klok."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando wijst een router aan als NTP-client met als server het IP-adres 192.168.10.1?",
+      "opties": ["clock set 192.168.10.1", "service timestamps ntp 192.168.10.1", "ntp server 192.168.10.1", "ntp master 192.168.10.1"],
+      "antwoord": 2,
+      "uitleg": "Met ntp server <ip-adres> wijs je in global configuration mode de NTP-server aan."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "R1 heeft ntp master 3. Welk stratum krijgt R2 na synchronisatie met R1?",
+      "opties": ["3", "16", "4", "2"],
+      "antwoord": 2,
+      "uitleg": "Elke stap weg van de bron telt één stratum bij op. R1 is stratum 3, dus R2 wordt stratum 4."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de synchronisatiestatus en het stratum van de klok bekijkt.",
+      "antwoord": ["show ntp status", "sh ntp status"],
+      "uitleg": "show ntp status toont of de klok gesynchroniseerd is, het stratum en de gebruikte referentieklok."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent Clock is unsynchronized, stratum 16?",
+      "opties": ["De klok is niet gesynchroniseerd met een NTP-bron", "De router is de hoofdklok", "De klok loopt exact gelijk met de bron", "De klok is 16 seconden achter"],
+      "antwoord": 0,
+      "uitleg": "Stratum 16 betekent dat het apparaat niet gesynchroniseerd is met een betrouwbare NTP-bron."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zijn gelijke tijden op alle apparaten belangrijk voor logs?",
+      "opties": ["Zodat meldingen van alle apparaten op volgorde te zetten zijn", "Zodat het wachtwoord sneller wordt gecontroleerd", "Zodat de MTU van de interfaces groter wordt", "Zodat VLAN's automatisch worden aangemaakt"],
+      "antwoord": 0,
+      "uitleg": "Pas als alle tijdstempels kloppen, kun je bij een storing zien welke gebeurtenis eerst kwam en welke daarna."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het globale commando waarmee je datum- en tijdstempels met milliseconden aan logregels toevoegt.",
+      "antwoord": ["service timestamps log datetime msec"],
+      "uitleg": "Met service timestamps log datetime msec krijgt elke logregel een datum en tijd met milliseconden. Dat commando typ je in global configuration mode."
+    }
+  ]
+}

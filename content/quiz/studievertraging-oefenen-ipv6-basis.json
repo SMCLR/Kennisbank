@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Hoe schrijf je 2001:0db8:0000:0000:0000:0000:0000:0050 zo kort mogelijk?",
+      "opties": ["2001:db8:50", "2001:db8::5", "2001:db8::50", "2001::db8:50"],
+      "antwoord": 2,
+      "uitleg": "Voorloopnullen vallen weg (0db8 wordt db8) en de vijf nul-blokken samen worden :: . Het eindblok 0050 wordt 50."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom is 2001:db8::1::5 een ongeldig IPv6-adres?",
+      "opties": ["Omdat cijfers niet na elkaar mogen staan", "Omdat een adres altijd precies vier blokken heeft", "Omdat :: meer dan één keer voorkomt", "Omdat de letter 5 geen hexadecimaal getal is"],
+      "antwoord": 2,
+      "uitleg": "Je mag :: maar één keer gebruiken. Bij twee keer weet niemand hoeveel nul-blokken er in elk deel ontbreken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je IPv6-routing op een Cisco-router aanzet.",
+      "antwoord": ["ipv6 unicast-routing"],
+      "uitleg": "Zonder ipv6 unicast-routing stuurt een Cisco-router geen IPv6-verkeer door tussen netwerken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk type IPv6-adres begint altijd met fe80?",
+      "opties": ["Global Unicast", "Link-Local", "Loopback", "Multicast"],
+      "antwoord": 1,
+      "uitleg": "Link-Local-adressen beginnen altijd met fe80. Ze werken alleen op dezelfde kabel of switch."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando (in de interface-configuratie) waarmee je op een interface het link-local adres fe80::1 instelt.",
+      "antwoord": ["ipv6 address fe80::1 link-local"],
+      "uitleg": "Met ipv6 address fe80::1 link-local geef je de interface een kort, vast link-local adres dat als gateway kan dienen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat in één overzicht de IPv6-adressen en de status van alle interfaces zien?",
+      "opties": ["show ip interface brief", "show ipv6 route", "show ipv6 neighbors", "show ipv6 interface brief"],
+      "antwoord": 3,
+      "uitleg": "Met show ipv6 interface brief zie je per interface de IPv6-adressen en of de poort up/up is."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welke prefixlengte gebruik je in deze oefening voor een standaard LAN? Typ het getal met de slash ervoor.",
+      "antwoord": ["/64", "64"],
+      "uitleg": "Een /64-prefix betekent dat de eerste vier blokken het netwerk zijn en de laatste vier het apparaat. Dat is de standaard voor LAN's."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "PC1 kan PC2 niet pingen, maar alle interfaces staan up/up en de adressen kloppen. Welk commando ontbreekt meestal op de router?",
+      "opties": ["ip default-gateway", "ipv6 unicast-routing", "hostname PC1", "banner motd"],
+      "antwoord": 1,
+      "uitleg": "Zonder ipv6 unicast-routing routeert de router geen IPv6-pakketten, ook al zijn de interfaces goed ingesteld."
+    }
+  ]
+}

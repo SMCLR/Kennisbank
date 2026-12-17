@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando in de interfaceconfiguratie zet een poort aan op een Cisco-router?",
+      "opties": ["shutdown", "no shutdown", "ip address dhcp", "exit"],
+      "antwoord": 1,
+      "uitleg": "Met no shutdown zet je een poort aan. Met shutdown zet je hem uit."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op R1 in een korte tabel de status van alle interfaces ziet.",
+      "antwoord": ["show ip interface brief", "sh ip interface brief", "show ip int brief", "sh ip int brief"],
+      "uitleg": "Met show ip interface brief zie je per interface het IP-adres en of hij up of down is."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke knop stuurt in Simulation Mode het envelopje één halte verder?",
+      "opties": ["Reset Simulation", "Capture / Forward", "Edit Filters", "Add Simple PDU"],
+      "antwoord": 1,
+      "uitleg": "Met Capture / Forward laat je het pakketje stap voor stap doorreizen."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ de naam van de modus waarin je elke stap van een pakketje zelf doorklikt (naast Realtime).",
+      "antwoord": ["simulation mode", "simulation"],
+      "uitleg": "In Simulation Mode zet je het netwerk op pauze, zodat je elke stap van een PDU kunt volgen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke OSI-lagen gebruikt een gewone switch bij het doorsturen van een pakketje?",
+      "opties": ["Laag 1 en 2", "Laag 2 en 3", "Laag 1 tot en met 4", "Alleen laag 3"],
+      "antwoord": 0,
+      "uitleg": "Een gewone switch kijkt naar de kabel (laag 1) en de MAC-adressen (laag 2), niet naar IP-adressen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat verandert router R1 aan een pakketje als het naar een ander netwerk wordt doorgestuurd?",
+      "opties": ["Alleen de IP-adressen", "Alleen de poortnummers", "De MAC-adressen", "Er verandert niets"],
+      "antwoord": 2,
+      "uitleg": "De MAC-adressen (laag 2) veranderen per netwerk. De IP-adressen (laag 3) blijven gelijk."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op R1 de routingtabel bekijkt.",
+      "antwoord": ["show ip route", "sh ip route"],
+      "uitleg": "Met show ip route zie je welke netwerken de router kent en via welke interface of next hop."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat betekent een rood kruisje op een envelopje in Simulation Mode?",
+      "opties": ["Het pakketje is weggegooid (dropped)", "Het pakketje is goed aangekomen", "Er is een ARP-vraag verstuurd", "De simulatie is opnieuw gestart"],
+      "antwoord": 0,
+      "uitleg": "Een rood kruisje betekent dat het pakketje op dat apparaat is weggegooid. In de Event List zie je waarom."
+    }
+  ]
+}

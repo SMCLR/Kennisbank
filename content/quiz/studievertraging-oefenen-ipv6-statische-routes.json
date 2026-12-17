@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke notatie is de IPv6 default route?",
+      "opties": ["0.0.0.0/0", "::/0", "fe80::/64", "::1/128"],
+      "antwoord": 1,
+      "uitleg": "De default route in IPv6 is ::/0. Hij vangt alle bestemmingen op waarvoor de router geen specifieke route heeft."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat op R1 een statische route maakt naar 2001:db8:2::/64 via buur fe80::2 op de uitgaande interface Gi0/1.",
+      "antwoord": ["ipv6 route 2001:db8:2::/64 gigabitethernet0/1 fe80::2", "ipv6 route 2001:db8:2::/64 gi0/1 fe80::2"],
+      "uitleg": "Bij een link-local next-hop moet je de uitgaande interface meegeven. Het commando is ipv6 route, gevolgd door het netwerk, de interface en het next-hop adres."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom moet je bij een fe80-next-hop ook de uitgaande interface opgeven?",
+      "opties": ["Anders wordt de route niet opgeslagen in NVRAM", "Fe80-adressen zijn te lang om in een route te zetten", "Link-local adressen gelden alleen op één kabel, dus de router moet weten welke poort hij gebruikt", "Omdat fe80 altijd naar een loopback-interface wijst"],
+      "antwoord": 2,
+      "uitleg": "Een link-local adres bestaat alleen op één kabel. Zonder uitgaande interface weet de router niet via welke poort hij het pakket moet sturen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke codeletter zie je bij een statische route in de uitvoer van show ipv6 route?",
+      "opties": ["C", "L", "S", "R"],
+      "antwoord": 2,
+      "uitleg": "De letter S staat voor Static. De letter C is voor direct aangesloten netwerken en R is voor RIP."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat IPv6-routing op een router aanzet.",
+      "antwoord": ["ipv6 unicast-routing"],
+      "uitleg": "Zonder ipv6 unicast-routing stuurt een Cisco-router geen IPv6-pakketten door, ook niet als de statische routes goed zijn."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke codeletter zie je in show ipv6 route bij het eigen adres van een routerpoort, zoals 2001:db8:1::1/128?",
+      "opties": ["S", "C", "L", "B"],
+      "antwoord": 2,
+      "uitleg": "De letter L staat voor Local: het eigen adres van de router op een interface, met een /128. De letter C is voor direct aangesloten netwerken."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando dat op R1 de default route instelt via Gi0/1 naar buur fe80::2.",
+      "antwoord": ["ipv6 route ::/0 gigabitethernet0/1 fe80::2", "ipv6 route ::/0 gi0/1 fe80::2"],
+      "uitleg": "Met ipv6 route ::/0 gevolgd door de uitgaande interface en het link-local next-hop adres stuur je alle onbekende bestemmingen naar die buur."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "PC1 kan wel R1 pingen, maar niet PC2, terwijl alle adressen kloppen. Welke route op R2 ontbreekt meestal?",
+      "opties": ["Een hostname op R2", "Een banner op R2", "Een loopback-interface op Gi0/0", "De retourroute naar 2001:db8:1::/64"],
+      "antwoord": 3,
+      "uitleg": "Een ping heen en terug. Zonder route op R2 naar het netwerk van PC1 komt het antwoord nooit terug bij PC1."
+    }
+  ]
+}

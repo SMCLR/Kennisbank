@@ -1,0 +1,51 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk protocol is de buurontdekking van Cisco zelf en staat op Cisco-apparaten standaard aan?",
+      "opties": ["CDP", "LLDP", "SNMP", "STP"],
+      "antwoord": 0,
+      "uitleg": "CDP (Cisco Discovery Protocol) staat op Cisco-apparaten standaard aan. LLDP staat op Cisco standaard uit."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In de uitvoer van show cdp neighbors: welke kolom toont de poort aan jouw eigen kant van de kabel?",
+      "opties": ["Device ID", "Port ID", "Local Intrfce", "Holdtme"],
+      "antwoord": 2,
+      "uitleg": "Local Intrfce is de poort op het apparaat waar je op bent ingelogd. Port ID is de poort aan de kant van de buur."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de CDP-buren met extra informatie zoals het IP-adres en de IOS-versie ziet.",
+      "antwoord": ["show cdp neighbors detail", "sh cdp neighbors detail"],
+      "uitleg": "Met show cdp neighbors detail zie je naast de standaardkolommen ook het IP-adres en de IOS-versie van de buur."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zie je een switch van een ander merk niet in show cdp neighbors?",
+      "opties": ["De poort is altijd down", "CDP werkt alleen tussen Cisco-apparaten", "CDP is verouderd", "Het IP-adres ontbreekt op de switch"],
+      "antwoord": 1,
+      "uitleg": "CDP is de taal van Cisco en wordt niet door andere merken gesproken. Daarvoor gebruik je LLDP."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando in interfaceconfiguratie waarmee je CDP op één poort uitzet.",
+      "antwoord": ["no cdp enable"],
+      "uitleg": "Met no cdp enable op een poort stopt CDP alleen op die poort. De rest van de switch blijft CDP gebruiken."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een verwachte buur ontbreekt. Wat controleer je als allereerste?",
+      "opties": ["De hostname van de buur", "Of de poort up/up is", "De Holdtime-waarde", "De versie van de PC"],
+      "antwoord": 1,
+      "uitleg": "Eerst controleer je de fysieke link. Is de poort niet up/up, dan komt er nooit een buur tevoorschijn."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk globale commando zet LLDP aan op een Cisco-switch?",
+      "opties": ["lldp enable", "cdp run", "lldp start", "lldp run"],
+      "antwoord": 3,
+      "uitleg": "lldp run zet LLDP aan in global configuration mode. Het commando lldp enable bestaat niet als globaal commando."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk woord aan het eind van het NAT-commando maakt er een PAT-configuratie van?",
+      "opties": ["overload", "pool", "static", "inside"],
+      "antwoord": 0,
+      "uitleg": "Met overload deel je het publieke IP-adres tussen meerdere apparaten. Het poortnummer houdt de sessies uit elkaar, en dat is PAT."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een pc heeft het privé-adres 192.168.10.10 en gaat naar buiten als 203.0.113.2. Welk adres is de Inside Local?",
+      "opties": ["203.0.113.2", "192.168.10.10", "198.51.100.10", "209.165.200.225"],
+      "antwoord": 1,
+      "uitleg": "Inside Local is het echte adres van de pc binnen je eigen netwerk. Het publieke adres 203.0.113.2 is de Inside Global."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een interne webserver moet altijd van buitenaf bereikbaar zijn op één vast publiek IP-adres. Welke NAT-vorm kies je?",
+      "opties": ["Dynamische NAT", "PAT (overload)", "Statische NAT", "Geen NAT, alleen een ACL"],
+      "antwoord": 2,
+      "uitleg": "Statische NAT maakt een vaste 1-op-1 koppeling tussen het privé-adres en het publieke adres. Daardoor is de server altijd op hetzelfde adres bereikbaar."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando zet een routerpoort in de configuratie als binnenkant (LAN) voor NAT? Geef alleen het commando.",
+      "antwoord": ["ip nat inside"],
+      "uitleg": "Met ip nat inside geef je aan dat het verkeer van die poort NAT moet ondergaan. Zonder deze labels doet NAT niets."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando toont de vertaaltabel van de router?",
+      "opties": ["show ip nat translations", "show ip interface brief", "show ip arp", "show vlan brief"],
+      "antwoord": 0,
+      "uitleg": "Met show ip nat translations zie je welke Inside Local en Inside Global adressen en poorten bij elkaar horen."
+    },
+    {
+      "type": "invul",
+      "vraag": "Welk commando toont de ACL-regels en hun tellers, zodat je ziet of een ACL-regel geraakt wordt? Geef alleen het commando.",
+      "antwoord": ["show access-lists", "show ip access-lists"],
+      "uitleg": "Met show access-lists zie je of de teller van de ACL oploopt. Dat helpt bij het zoeken van een NAT-fout."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk wildcard-masker hoort bij een /24-netwerk in een ACL?",
+      "opties": ["255.255.255.0", "0.0.0.255", "0.0.0.0", "255.255.255.255"],
+      "antwoord": 1,
+      "uitleg": "In een ACL gebruik je een wildcard-masker. Voor een /24 is dat 0.0.0.255, het omgekeerde van 255.255.255.0."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Een groep pc's moet tijdelijk een vrij publiek adres lenen uit een pool van adressen. Welke NAT-vorm is dat?",
+      "opties": ["Statische NAT", "Dynamische NAT", "Alleen een default route naar de ISP", "Geen NAT, alleen een ACL"],
+      "antwoord": 1,
+      "uitleg": "Bij dynamische NAT leent elke pc een vrij adres uit de pool. Is de pool bezet, dan moet een volgende pc wachten."
+    }
+  ]
+}

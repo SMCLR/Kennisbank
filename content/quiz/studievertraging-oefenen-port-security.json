@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet port security aan op een switchpoort?",
+      "opties": ["switchport security on", "port security sticky", "port-security enable", "switchport port-security"],
+      "antwoord": 3,
+      "uitleg": "Met switchport port-security zet je de beveiliging aan. Zonder deze regel werken de andere port-security-regels niet."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je een poort vastzet op de access-modus (in de interfaceconfiguratie).",
+      "antwoord": ["switchport mode access", "sw mode access"],
+      "uitleg": "Port security werkt alleen op een poort die vast op access staat. Dat zet je met switchport mode access."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat doet sticky bij port security?",
+      "opties": ["Het zet de poort altijd uit", "Het blokkeert alle broadcasts", "De switch leert het eerste MAC-adres en schrijft het als vast adres in de configuratie", "Het wijst een IP-adres toe aan de pc"],
+      "antwoord": 2,
+      "uitleg": "Met sticky leert de switch het MAC-adres van het eerste apparaat zelf en onthoudt het als vast adres."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de geleerde sticky-adressen opslaat zodat ze na een herstart blijven.",
+      "antwoord": ["write memory", "wr mem", "copy running-config startup-config"],
+      "uitleg": "Sticky-adressen staan eerst in de running-config. Met write memory sla je ze op in de startup-config."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "In welke status komt de poort bij violation shutdown na een vreemd apparaat?",
+      "opties": ["Secure-up", "err-disabled", "Learning", "Blocking"],
+      "antwoord": 1,
+      "uitleg": "Bij violation shutdown zet de switch de poort uit in de status err-disabled. Je herstelt hem met shutdown en no shutdown."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je in één overzicht ziet welke poorten in de status err-disabled staan.",
+      "antwoord": ["show interfaces status", "sh interfaces status", "show int status", "sh int status"],
+      "uitleg": "Met show interfaces status zie je per poort de status, en een err-disabled poort staat daar duidelijk bij."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke violation-modus weigert het vreemde apparaat, laat de poort aan staan en geeft wel een melding en teller?",
+      "opties": ["shutdown", "restrict", "protect", "sticky"],
+      "antwoord": 1,
+      "uitleg": "Bij restrict blijft de poort aan, wordt het vreemde apparaat geweerd en loopt de teller Security Violation Count op."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando laat de switch een err-disabled poort na een psecure-violation na enige tijd zelf weer aanzetten?",
+      "opties": ["errdisable recovery cause psecure-violation", "port-security recovery auto", "errdisable auto psecure", "spanning-tree recovery psecure"],
+      "antwoord": 0,
+      "uitleg": "Met errdisable recovery cause psecure-violation herstelt de switch de poort automatisch, nadat de oorzaak is verholpen."
+    }
+  ]
+}

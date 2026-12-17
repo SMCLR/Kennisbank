@@ -1,0 +1,58 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk severity-level is het ernstigst?",
+      "opties": ["4 (warnings)", "7 (debugging)", "5 (notifications)", "0 (emergencies)"],
+      "antwoord": 3,
+      "uitleg": "Hoe lager het getal, hoe ernstiger de melding. Level 0 is emergencies, het hoogste alarmniveau."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Op welke UDP-poort werkt Syslog standaard?",
+      "opties": ["161", "69", "514", "80"],
+      "antwoord": 2,
+      "uitleg": "Syslog gebruikt UDP-poort 514. Omdat UDP geen ontvangstbevestiging geeft, merkt de router niet als de server uitligt."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je op R1 het IP-adres van de Syslog-server instelt, namelijk 192.168.10.10.",
+      "antwoord": ["logging host 192.168.10.10", "logging 192.168.10.10"],
+      "uitleg": "Met logging host 192.168.10.10 vertel je de router waar de Syslog-server staat. Oudere routers gebruiken soms alleen logging 192.168.10.10."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk commando zet datum en tijd met milliseconden bij elke logregel?",
+      "opties": ["service timestamps log datetime msec", "logging on", "clock set", "logging buffered"],
+      "antwoord": 0,
+      "uitleg": "Met service timestamps log datetime msec krijgt elke logregel een datum en tijd met milliseconden. Zo zie je de volgorde van gebeurtenissen."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Je zet logging trap warnings (level 4). Welke severity-levels worden dan naar de Syslog-server gestuurd?",
+      "opties": ["Alleen level 4", "Levels 0 t/m 4", "Levels 4 t/m 7", "Levels 0 t/m 7"],
+      "antwoord": 1,
+      "uitleg": "Logging trap stuurt het ingestelde level en alle lagere getallen door. Met level 4 zijn dat de levels 0 t/m 4."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de logging-instellingen en de lokale logbuffer op de router bekijkt.",
+      "antwoord": ["show logging", "sh logging"],
+      "uitleg": "Met show logging zie je het trap-level, het server-IP en de meldingen in de lokale logbuffer."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk severity-level heeft de melding %LINK-3-UPDOWN?",
+      "opties": ["2", "5", "3", "6"],
+      "antwoord": 2,
+      "uitleg": "Het cijfer tussen de streepjes is het severity-level. In %LINK-3-UPDOWN is dat 3, dus errors."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom blijft de Syslog-server leeg als je logging trap critical instelt, terwijl Loopback0 wel meldingen maakt?",
+      "opties": ["De server is uitgeschakeld", "Loopback0 stuurt nooit logs", "critical laat alleen levels 0 t/m 2 door", "Syslog kent geen level 2"],
+      "antwoord": 2,
+      "uitleg": "Level 2 (critical) stuurt alleen de levels 0, 1 en 2 door. De meldingen van Loopback0 hebben level 3 en 5, dus die worden tegengehouden."
+    }
+  ]
+}

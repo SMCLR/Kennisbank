@@ -1,0 +1,57 @@
+{
+  "vragen": [
+    {
+      "type": "meerkeuze",
+      "vraag": "R1 draait router eigrp 100 en R2 draait router eigrp 10. Worden ze buren?",
+      "opties": ["Ja, want beide routers draaien EIGRP", "Ja, zolang de interfaces up zijn", "Alleen als passive-interface aan staat", "Nee, het AS-nummer moet op beide routers exact gelijk zijn"],
+      "antwoord": 3,
+      "uitleg": "EIGRP-buren moeten hetzelfde AS-nummer gebruiken. Met 100 en 10 horen de routers niet bij dezelfde groep."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het wildcard-masker dat hoort bij een /30 netwerk (subnetmasker 255.255.255.252).",
+      "antwoord": ["0.0.0.3"],
+      "uitleg": "Een wildcard is het omgekeerde van het subnetmasker: 255.255.255.255 min 255.255.255.252 is 0.0.0.3."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welke letter in show ip route betekent dat een route via EIGRP is geleerd?",
+      "opties": ["D", "E", "R", "S"],
+      "antwoord": 0,
+      "uitleg": "Een via EIGRP geleerde route staat met de letter D, van DUAL, het rekenalgoritme van EIGRP."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Wat doet passive-interface gigabitethernet0/0 onder router eigrp 100?",
+      "opties": ["Het netwerk van Gi0/0 wordt niet meer doorgegeven aan buren", "De poort Gi0/0 wordt uitgeschakeld", "Er worden geen Hello-berichten meer verstuurd op Gi0/0, maar het netwerk wordt wel gedeeld", "Het AS-nummer op Gi0/0 wordt gewijzigd"],
+      "antwoord": 2,
+      "uitleg": "Passive-interface stopt de Hello-berichten op die poort. Het netwerk van die poort wordt wel doorgegeven aan de andere routers."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de EIGRP-buren van een router bekijkt.",
+      "antwoord": ["show ip eigrp neighbors", "show ip eigrp neighbor", "sh ip eigrp neighbors", "sh ip eigrp neighbor"],
+      "uitleg": "Met show ip eigrp neighbors zie je welke routers als buur zijn gevonden, via welke interface en hoe lang de buurrelatie al bestaat."
+    },
+    {
+      "type": "invul",
+      "vraag": "Typ het commando waarmee je de EIGRP-topologietabel bekijkt.",
+      "antwoord": ["show ip eigrp topology", "sh ip eigrp topology"],
+      "uitleg": "De topologietabel bevat alle bekende EIGRP-routes, inclusief de reserveroutes. Een P betekent dat de route stabiel is."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Waarom zet je no auto-summary in de EIGRP-configuratie?",
+      "opties": ["Zodat EIGRP geen Hello-berichten meer stuurt", "Zodat routes niet grof worden samengevat en er geen routefouten ontstaan", "Om het AS-nummer te wijzigen", "Om de administratieve afstand te verlagen"],
+      "antwoord": 1,
+      "uitleg": "Met no auto-summary worden netwerken niet automatisch op klassegrens samengevat. Dat voorkomt routefouten, vooral bij netwerken die niet aaneengesloten zijn."
+    },
+    {
+      "type": "meerkeuze",
+      "vraag": "Welk network-commando past bij het netwerk 10.0.12.0/30 onder router eigrp 100?",
+      "opties": ["network 10.0.12.0 255.255.255.252", "network 10.0.12.0/30", "network 10.0.12.0 0.0.0.255", "network 10.0.12.0 0.0.0.3"],
+      "antwoord": 3,
+      "uitleg": "Bij het network-commando van EIGRP hoort een wildcard-masker. Voor een /30 is dat 0.0.0.3."
+    }
+  ]
+}
