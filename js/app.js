@@ -631,6 +631,539 @@
     return { title: '', html: h };
   }
 
+  var SV_PATH = [
+    {
+      nr: 1, id: 'lab', cat: 'Lab', title: 'Devices aanmaken in Packet Tracer', time: '20 min', diff: 'beginner',
+      summary: 'Apparaten neerzetten, de juiste kabel kiezen (straight-through vs. cross-over), IP-adressen invullen en pingen.',
+      goals: ['Kabels kiezen', 'IP-adres instellen', 'Oranje/groen lampje'],
+      practice: 'studievertraging-oefenen-lab', detail: 'studievertraging-devices-aanmaken', troubleshoot: 'studievertraging-foutzoeken-lab'
+    },
+    {
+      nr: 2, id: 'basis', cat: 'Basis', title: 'Basisconfiguratie van een Cisco-switch', time: '30 min', diff: 'beginner',
+      summary: 'Een lege switch een naam, wachtwoorden, SSH, een beheer-IP en een default gateway geven en alles veilig opslaan.',
+      goals: ['Hostname & secret', 'SSH aanzetten', 'Write memory'],
+      practice: 'studievertraging-oefenen-basis', detail: 'studievertraging-basisconfiguratie-switch', troubleshoot: 'studievertraging-foutzoeken-basis'
+    },
+    {
+      nr: 3, id: 'vlan', cat: 'Switching', title: 'VLAN\u2019s: aparte groepen op \u00e9\u00e9n switch', time: '25 min', diff: 'beginner',
+      summary: 'E\u00e9n switch opdelen in aparte klaslokalen (VLAN 10, 20, 99), poorten toewijzen en controleren met show vlan brief.',
+      goals: ['VLAN aanmaken', 'Access-poort koppelen', 'show vlan brief'],
+      practice: 'studievertraging-oefenen-vlan', detail: 'studievertraging-vlan', troubleshoot: 'studievertraging-foutzoeken-vlan'
+    },
+    {
+      nr: 4, id: 'trunk', cat: 'Switching', title: 'Access- en trunkpoorten (802.1Q)', time: '30 min', diff: 'gemiddeld',
+      summary: 'Meerdere VLAN\u2019s over \u00e9\u00e9n kabel tussen switches sturen met 802.1Q-labels, native VLAN en DTP uitzetten.',
+      goals: ['Access vs. trunk', 'Native VLAN', 'nonegotiate'],
+      practice: 'studievertraging-oefenen-access-trunking', detail: 'studievertraging-access-trunking', troubleshoot: 'studievertraging-foutzoeken-access-trunking'
+    },
+    {
+      nr: 5, id: 'vtp', cat: 'Switching', title: 'VTP: VLAN-lijsten delen en de revisie-valkuil', time: '25 min', diff: 'gemiddeld',
+      summary: 'VLAN\u2019s automatisch kopi\u00ebren met Server/Client/Transparent en voorkomen dat een hoog revisienummer je netwerk wist.',
+      goals: ['Server vs. Client', 'Revisienummer', 'Veilig resetten'],
+      practice: 'studievertraging-oefenen-vtp', detail: 'studievertraging-vtp', troubleshoot: 'studievertraging-foutzoeken-vtp'
+    },
+    {
+      nr: 6, id: 'lldp', cat: 'Ontdekking', title: 'LLDP: open buren-ontdekking (802.1AB)', time: '20 min', diff: 'gemiddeld',
+      summary: 'Zien welk apparaat aan welke poort hangt over alle merken heen met lldp run en show lldp neighbors.',
+      goals: ['lldp run', 'Buurtabel lezen', 'Uitzetten op PC-poort'],
+      practice: 'studievertraging-oefenen-lldp', detail: 'studievertraging-lldp', troubleshoot: 'studievertraging-foutzoeken-lldp'
+    },
+    {
+      nr: 7, id: 'neighbour', cat: 'Ontdekking', title: 'Neighbour discovery: CDP & LLDP in de praktijk', time: '25 min', diff: 'gemiddeld',
+      summary: 'Een onbekend netwerk in kaart brengen met CDP en LLDP en stap voor stap oplossen waarom een buur ontbreekt.',
+      goals: ['CDP vs. LLDP', 'Local vs. Port ID', 'Buur-storing oplossen'],
+      practice: 'studievertraging-oefenen-neighbour-discovery', detail: 'studievertraging-neighbour-discovery', troubleshoot: 'studievertraging-foutzoeken-neighbour-discovery'
+    },
+    {
+      nr: 8, id: 'acl', cat: 'Beveiliging', title: 'ACL\u2019s: de uitsmijter met de gastenlijst', time: '40 min', diff: 'gevorderd',
+      summary: 'Verkeer filteren van boven naar beneden met impliciete deny, wildcardmasks, standaard vs. uitgebreid en in/out.',
+      goals: ['Wildcardmask', 'Impliciete deny', 'in vs. out'],
+      practice: 'studievertraging-oefenen-beveiliging', detail: 'studievertraging-acl', troubleshoot: 'studievertraging-foutzoeken-acl'
+    },
+    {
+      nr: 9, id: 'stp', cat: 'Switching', title: 'STP: lussen voorkomen en de root bridge kiezen', time: '30 min', diff: 'gemiddeld',
+      summary: 'Begrijpen waarom een lus tussen switches een broadcast storm geeft en hoe Spanning Tree \u00e9\u00e9n kabel afsluit en een root bridge kiest.',
+      goals: ['Root bridge kiezen', 'Poortrollen lezen', 'PortFast & BPDU Guard'],
+      practice: 'studievertraging-oefenen-stp', detail: 'cisco-stp-rstp-concepten-en-verkiezing', troubleshoot: 'studievertraging-foutzoeken-stp'
+    },
+    {
+      nr: 10, id: 'etherchannel', cat: 'Switching', title: 'EtherChannel: kabels bundelen', time: '25 min', diff: 'gemiddeld',
+      summary: 'Meerdere kabels tussen twee switches samenvoegen tot \u00e9\u00e9n snelle verbinding met LACP en controleren met show etherchannel summary.',
+      goals: ['LACP active/passive', 'Port-channel trunk', 'Samenvatting lezen'],
+      practice: 'studievertraging-oefenen-etherchannel', detail: 'cisco-etherchannel-lacp-configuratie', troubleshoot: 'studievertraging-foutzoeken-etherchannel'
+    },
+    {
+      nr: 11, id: 'inter-vlan', cat: 'Routing', title: 'Inter-VLAN routing: router-on-a-stick', time: '30 min', diff: 'gemiddeld',
+      summary: 'VLAN\u2019s met elkaar laten praten via een router met subinterfaces, dot1q-encapsulatie en een gateway per VLAN.',
+      goals: ['Subinterfaces', 'encapsulation dot1q', 'Gateway per VLAN'],
+      practice: 'studievertraging-oefenen-inter-vlan', detail: 'cisco-inter-vlan-routing-vergelijking', troubleshoot: 'studievertraging-foutzoeken-inter-vlan'
+    },
+    {
+      nr: 12, id: 'statische-routes', cat: 'Routing', title: 'Statische routes en de default route', time: '30 min', diff: 'gemiddeld',
+      summary: 'Een router de weg wijzen met ip route, een standaardroute instellen en niet vergeten dat het antwoord ook een weg terug nodig heeft.',
+      goals: ['ip route', 'Default route', 'Terugroute'],
+      practice: 'studievertraging-oefenen-statische-routes', detail: 'cisco-statische-routes-default-route', troubleshoot: 'studievertraging-foutzoeken-statische-routes'
+    },
+    {
+      nr: 13, id: 'dhcp', cat: 'Diensten', title: 'DHCP: automatisch een IP-adres krijgen', time: '30 min', diff: 'gemiddeld',
+      summary: 'Een DHCP-pool op een router maken, adressen uitsluiten en met ip helper-address ook een server in een ander netwerk gebruiken.',
+      goals: ['DORA', 'DHCP-pool', 'ip helper-address'],
+      practice: 'studievertraging-oefenen-dhcp', detail: 'cisco-dhcpv4-dora-server-relay-client', troubleshoot: 'studievertraging-foutzoeken-dhcp'
+    },
+    {
+      nr: 14, id: 'port-security', cat: 'Beveiliging', title: 'Port security: alleen bekende apparaten', time: '30 min', diff: 'gemiddeld',
+      summary: 'Een switchpoort beperken tot bekende MAC-adressen, een indringer laten blokkeren en een err-disabled poort herstellen.',
+      goals: ['Sticky MAC', 'Violation-modes', 'Err-disabled herstellen'],
+      practice: 'studievertraging-oefenen-port-security', detail: 'cisco-port-security-dhcp-snooping-dai', troubleshoot: 'studievertraging-foutzoeken-port-security'
+    },
+    {
+      nr: 15, id: "binair-ip", cat: "Rekenen", title: "Binair rekenen en IPv4-adressen lezen", time: "30-45 min", diff: "beginner",
+      summary: "Leer met 8 lichtschakelaars (128-64-32-16-8-4-2-1) hoe octetten werken en hoe je IPv4-adressen van en naar binair omrekent in Packet Tracer.",
+      goals: ["Het rijtje van 8 bits (128-64-32-16-8-4-2-1) gebr…","Een IPv4-adres en /24-subnetmasker lezen en inste…","Verklaren waarom octetten tussen 0 en 255 liggen…"],
+      practice: "studievertraging-oefenen-binair-ip", detail: "cisco-ipv4-adressering-subnetting-vlsm"
+    },
+    {
+      nr: 16, id: "subnetten-basis", cat: "Rekenen", title: "Subnetten basis (/24, /25 en /26)", time: "35 min", diff: "beginner",
+      summary: "Leer in Jip-en-Janneke taal een /24-netwerk opdelen in /25 en /26, bereken netwerk-, broadcast- en hostadressen en test dit direct in Packet Tracer.",
+      goals: ["Uitleggen wat subnetmasker, netwerkadres, broadca…","Voor /24, /25 en /26 het masker, de blokgrootte e…","Twee /25- en /26-subnetten configureren en met pi…"],
+      practice: "studievertraging-oefenen-subnetten-basis", detail: "cisco-ipv4-adressering-subnetting-vlsm"
+    },
+    {
+      nr: 17, id: "vlsm", cat: "Rekenen", title: "VLSM: subnetten op maat knippen voor een IP-plan", time: "30 min", diff: "gemiddeld",
+      summary: "Leer hoe je met VLSM subnetten van verschillende grootte knipt uit één IP-blok, instelt in Packet Tracer en overlap voorkomt.",
+      goals: ["Een VLSM IP-plan (/26, /27 en /30) van groot naar…","De berekende VLSM-subnetten met statische routes…","De IOS-foutmelding 'overlaps with' herkennen en o…"],
+      practice: "studievertraging-oefenen-vlsm", detail: "cisco-ipv4-adressering-subnetting-vlsm"
+    },
+    {
+      nr: 18, id: "packet-tracer-simulatie", cat: "Lab", title: "Packet Tracer Simulation Mode: PDU's en OSI-lagen", time: "20-30 min", diff: "beginner",
+      summary: "Volg PDU's stap voor stap in Packet Tracer Simulation Mode, bekijk OSI-lagen per apparaat en vind fouten via de Event List.",
+      goals: ["De Event List filteren op ICMP/ARP en een Simple…","Per apparaat (pc, switch, router) de actieve OSI-…","Via een rood kruisje in de Event List en PDU Info…"],
+      practice: "studievertraging-oefenen-packet-tracer-simulatie", detail: "cisco-troubleshooting-osi-methode"
+    },
+    {
+      nr: 19, id: "ping-traceroute", cat: "Lab", title: "Ping & Traceroute: fouten opsporen met !, . en U", time: "25 min", diff: "beginner",
+      summary: "Leer met ping en tracert/traceroute stap voor stap netwerkfouten vinden en begrijp wat !, . en U op een Cisco-router betekenen.",
+      goals: ["Het verschil tussen ping en tracert/traceroute ui…","De Cisco IOS-symbolen !, . en U lezen en snappen…","Met tracert, traceroute en een mini-fout-experime…"],
+      practice: "studievertraging-oefenen-ping-traceroute", detail: "cisco-ping-traceroute-uitvoer-lezen"
+    },
+    {
+      nr: 20, id: "arp-mac-tabel", cat: "Switching", title: "ARP en MAC-adrestabel: hoe een switch leert", time: "30-45 min", diff: "beginner",
+      summary: "Leer hoe een switch MAC-adressen leert, wat ARP doet met arp -a en show ip arp, en hoe flooding overgaat in unicast.",
+      goals: ["Uitleggen hoe een switch MAC-adressen leert van h…","De MAC-adrestabel bekijken en legen met show mac…","De ARP-tabel uitlezen op een pc (arp -a) en op ee…"],
+      practice: "studievertraging-oefenen-arp-mac-tabel", detail: "cisco-mac-adrestabel"
+    },
+    {
+      nr: 21, id: "native-vlan-dtp", cat: "Switching", title: "Native VLAN en DTP veilig instellen", time: "20-30 min", diff: "gemiddeld",
+      summary: "Zet DTP uit met switchport nonegotiate, stel een eigen native VLAN in, herken CDP-mismatchmeldingen en voorkom VLAN hopping.",
+      goals: ["DTP uitschakelen op trunks met switchport nonegot…","Een eigen leeg native VLAN instellen en CDP-misma…","VLAN hopping (switch spoofing en double tagging)…"],
+      practice: "studievertraging-oefenen-native-vlan-dtp", detail: "cisco-vlans-8021q-en-dtp-matrix"
+    },
+    {
+      nr: 22, id: "layer3-switch-svi", cat: "Routing", title: "Layer-3 switch: SVI, ip routing en routed ports", time: "30 min", diff: "gemiddeld",
+      summary: "Routeer direct op een Catalyst 3560/3650 tussen VLAN's met SVI's en ip routing, en maak met no switchport een routed port naar een router.",
+      goals: ["Uitleggen hoe een Layer-3 switch tussen VLAN's ro…","SVI's (interface vlan X) en ip routing configurer…","Met no switchport een routed port maken richting…"],
+      practice: "studievertraging-oefenen-layer3-switch-svi", detail: "cisco-layer3-switch-ip-routing-svi"
+    },
+    {
+      nr: 23, id: "rapid-pvst", cat: "Switching", title: "Rapid PVST+, PortFast en BPDU Guard", time: "30-45 min", diff: "gemiddeld",
+      summary: "Leer waarom Rapid PVST+ sneller herstelt dan klassiek STP, hoe poortrollen werken en hoe je PortFast met BPDU Guard instelt.",
+      goals: ["Rapid PVST+ inschakelen met spanning-tree mode ra…","Uitleggen waarom Rapid PVST+ veel sneller herstel…","PortFast en BPDU Guard instellen op access-poorte…"],
+      practice: "studievertraging-oefenen-rapid-pvst", detail: "cisco-stp-rapid-pvst-configureren"
+    },
+    {
+      nr: 24, id: "vlan-troubleshooting", cat: "Switching", title: "VLAN-troubleshooting: problemen opsporen", time: "35 min", diff: "gemiddeld",
+      summary: "Spoor als een detective VLAN-fouten op: verkeerd VLAN, inactieve poort en geblokkeerde trunk met show-commando's.",
+      goals: ["Een poort in het verkeerde VLAN opsporen met show…","Een inactieve poort door een ontbrekend VLAN herk…","Een trunk met allowed vlan controleren met show i…"],
+      practice: "studievertraging-oefenen-vlan-troubleshooting", detail: "cisco-diagnose-geen-verbinding-tussen-vlans"
+    },
+    {
+      nr: 25, id: "ospf-single-area", cat: "Routing", title: "OSPF single-area: routers zelf de weg laten vinden", time: "30-45 min", diff: "gemiddeld",
+      summary: "Stel OSPFv2 in area 0 in met router-id en passive-interface en controleer buren en geleerde routes in Packet Tracer.",
+      goals: ["OSPFv2 single-area instellen met router ospf 1, r…","Buren en geleerde O-routes controleren met show i…","LAN-poorten op passive-interface zetten en de top…"],
+      practice: "studievertraging-oefenen-ospf-single-area", detail: "cisco-single-area-ospfv2-configuratie"
+    },
+    {
+      nr: 26, id: "ospf-dr-bdr", cat: "Routing", title: "OSPF: DR/BDR, timers & neighbor states", time: "25-35 min", diff: "gemiddeld",
+      summary: "Oefen met OSPF Hello/Dead-timers, neighbor states, DR/BDR-verkiezing met ip ospf priority en waarom buren soms niet op Full komen.",
+      goals: ["Uitleggen hoe Hello/Dead-timers, neighbor states…","De DR/BDR-verkiezing sturen met ip ospf priority…","Herkennen en oplossen waarom OSPF-buren soms niet…"],
+      practice: "studievertraging-oefenen-ospf-dr-bdr", detail: "cisco-ospf-dr-bdr-verkiezing"
+    },
+    {
+      nr: 27, id: "eigrp-basis", cat: "Routing", title: "EIGRP basis: buren maken en routes leren", time: "30 min", diff: "gemiddeld",
+      summary: "Leer hoe routers met EIGRP 100 buren worden, routes delen met wildcard-maskers en onnodige Hello-berichten stoppen met passive-interface.",
+      goals: ["EIGRP 100 instellen met no auto-summary en networ…","Buren, topology-tabel en EIGRP-routes controleren…","Onnodige Hello-berichten richting pc's stoppen me…"],
+      practice: "studievertraging-oefenen-eigrp-basis", detail: "cisco-eigrp-configuratie-troubleshooting"
+    },
+    {
+      nr: 28, id: "rip-v2", cat: "Routing", title: "RIPv2: automatisch routes delen met sprongen", time: "30 min", diff: "gemiddeld",
+      summary: "Leer hoe RIPv2 automatisch routes deelt met version 2, network, no auto-summary, hop count max 15 en show ip protocols in Packet Tracer.",
+      goals: ["Uitleggen hoe RIPv2 routes doorvertelt en waarom…","RIPv2 instellen met router rip, version 2, no aut…","De code R, hop count en show ip protocols uitleze…"],
+      practice: "studievertraging-oefenen-rip-v2", detail: "cisco-ripv2-basis"
+    },
+    {
+      nr: 29, id: "hsrp", cat: "Routing", title: "HSRP: twee routers delen één gateway", time: "30-45 min", diff: "gemiddeld",
+      summary: "Leer hoe HSRP twee routers één virtueel gateway-IP laat delen met standby ip, priority, preempt en show standby brief.",
+      goals: ["Uitleggen hoe HSRP werkt met een virtueel IP, Act…","Twee routers in Packet Tracer configureren met st…","Failover en herstel testen en de rollen controler…"],
+      practice: "studievertraging-oefenen-hsrp", detail: "cisco-hsrp-configuratie-verificatie"
+    },
+    {
+      nr: 30, id: "floating-static-route", cat: "Routing", title: "Floating static route en backup-route", time: "30-45 min", diff: "gemiddeld",
+      summary: "Stel een reserve-route in met administratieve afstand (ip route ... 5) en test failover en failback in Packet Tracer.",
+      goals: ["Uitleggen hoe een floating static route en admini…","Een hoofdroute (AD 1) en backup-route (ip route .…","Failover en failback testen met shutdown, show ip…"],
+      practice: "studievertraging-oefenen-floating-static-route", detail: "cisco-floating-static-route"
+    },
+    {
+      nr: 31, id: "gre-tunnel", cat: "Routing", title: "GRE-tunnel tussen twee routers", time: "25 min", diff: "gemiddeld",
+      summary: "Bouw in Packet Tracer een GRE-tunnel tussen twee routers, controleer de tunnelstatus en routeer privé-netwerken over een openbare verbinding.",
+      goals: ["Uitleggen hoe een GRE-tunnel werkt als privé-tunn…","Interface tunnel 0 instellen met tunnel source en…","Verkeer tussen twee LAN's over de tunnel routeren…"],
+      practice: "studievertraging-oefenen-gre-tunnel", detail: "cisco-gre-tunnel-basis"
+    },
+    {
+      nr: 32, id: "nat-pat", cat: "Diensten", title: "NAT en PAT (overload)", time: "45 min", diff: "gemiddeld",
+      summary: "Leer met een receptioniste-vergelijking hoe statische NAT, dynamische NAT en PAT werken en hoe je dit instelt in Packet Tracer.",
+      goals: ["Verschil uitleggen tussen statische NAT, dynamisc…","Statische NAT, dynamische NAT en PAT met inside/o…","Vertalingen en storingen controleren met show ip…"],
+      practice: "studievertraging-oefenen-nat-pat", detail: "cisco-nat-ipv4-static-dynamic-pat"
+    },
+    {
+      nr: 33, id: "ntp", cat: "Diensten", title: "NTP: alle netwerkklokken gelijk zetten", time: "20 min", diff: "beginner",
+      summary: "Leer hoe je met clock set, ntp master en ntp server alle netwerkklokken gelijk zet en waarom dit onmisbaar is voor logs.",
+      goals: ["Uitleggen wat NTP doet en waarom gelijke tijd bel…","De tijd instellen met clock set en controleren me…","Een NTP-master en NTP-client configureren en veri…"],
+      practice: "studievertraging-oefenen-ntp", detail: "cisco-logging-klok-ntp"
+    },
+    {
+      nr: 34, id: "syslog", cat: "Diensten", title: "Syslog en logging", time: "30 min", diff: "beginner",
+      summary: "Verzamel router- en switchmeldingen centraal met Syslog, severity-levels 0–7, logging host, logging trap en tijdstempels.",
+      goals: ["Uitleggen waarom een centrale Syslog-server via U…","Severity-levels 0 t/m 7 herkennen en instellen me…","Tijdstempels en logging host configureren in Pack…"],
+      practice: "studievertraging-oefenen-syslog", detail: "cisco-syslog-severity-logging-host"
+    },
+    {
+      nr: 35, id: "snmp", cat: "Diensten", title: "SNMP: apparaten uitlezen en bewaken", time: "30-45 min", diff: "beginner",
+      summary: "Leer de basis van SNMP met community strings (RO/RW), traps via snmp-server host en waarom SNMPv3 veiliger is dan v1 en v2c.",
+      goals: ["SNMP-basis (NMS, agent, Get, Trap) en verschil tu…","SNMPv2c en traps instellen met snmp-server commun…","Uitleggen waarom SNMPv3 (authPriv) veiliger is da…"],
+      practice: "studievertraging-oefenen-snmp", detail: "cisco-snmp-v2c-v3-basis-waarschuwingen"
+    },
+    {
+      nr: 36, id: "dns-router", cat: "Diensten", title: "DNS in een klein netwerk: namen naar IP-adressen", time: "30-45 min", diff: "beginner",
+      summary: "Leer hoe DNS als telefoonboek werkt in Packet Tracer met A-records, nslookup, ip name-server, ip domain-lookup en ip host.",
+      goals: ["Een DNS-server met A-records instellen in Packet…","Een Cisco-router koppelen aan DNS met ip domain-l…","Lokale namen instellen met ip host en DNS-fouten…"],
+      practice: "studievertraging-oefenen-dns-router", detail: "cisco-ip-dns-server-router-forwarder"
+    },
+    {
+      nr: 37, id: "tftp-backup", cat: "Beheer", title: "TFTP & configuratie back-uppen en herstellen", time: "30 min", diff: "beginner",
+      summary: "Leer configuraties opslaan in NVRAM, back-uppen naar een TFTP-server, wissen met erase/reload en weer herstellen in Packet Tracer.",
+      goals: ["Configuratie opslaan in NVRAM (copy running-confi…","Een reservekopie maken op een TFTP-server met cop…","Een router leegmaken (erase startup-config + relo…"],
+      practice: "studievertraging-oefenen-tftp-backup", detail: "cisco-configuratie-opslaan-back-uppen"
+    },
+    {
+      nr: 38, id: "wachtwoorden-banner", cat: "Beheer", title: "Wachtwoorden en banner: sloten en waarschuwingsborden", time: "25 min", diff: "beginner",
+      summary: "Leer hoe je Cisco-apparaten op slot zet met enable secret, console/VTY-wachtwoorden, exec-timeout, versleuteling en een banner motd.",
+      goals: ["Verschil tussen enable secret en enable password…","Console- en VTY-lijnen beveiligen met password, l…","Een banner motd instellen met een goed scheidings…"],
+      practice: "studievertraging-oefenen-wachtwoorden-banner", detail: "cisco-enable-secret-type7-wachtwoorden"
+    },
+    {
+      nr: 39, id: "aaa-lokaal", cat: "Beheer", title: "Lokale gebruikers en SSH-login (AAA)", time: "30 min", diff: "gemiddeld",
+      summary: "Maak persoonlijke accounts aan met username secret en login local, en zet versleuteld beheer via SSH versie 2 aan.",
+      goals: ["Persoonlijke lokale gebruikers aanmaken met usern…","Domeinnaam, RSA-sleutel (1024+ bits) en SSH versi…","Telnet blokkeren met transport input ssh, inlogge…"],
+      practice: "studievertraging-oefenen-aaa-lokaal", detail: "cisco-ssh-inschakelen-stap-voor-stap"
+    },
+    {
+      nr: 40, id: "password-recovery", cat: "Beheer", title: "Password Recovery (ROMMON & 0x2142)", time: "25 min", diff: "gemiddeld",
+      summary: "Leer hoe je een vergeten routerwachtwoord herstelt met ROMMON en config-register 0x2142, en wat Packet Tracer wel en niet ondersteunt.",
+      goals: ["Uitleggen wat ROMMON en config-register 0x2142/0x…","In Packet Tracer een vergeten routerwachtwoord he…","Het verschil tussen router- en switch-herstel ken…"],
+      practice: "studievertraging-oefenen-password-recovery", detail: "cisco-wachtwoordherstel-rommon-concept"
+    },
+    {
+      nr: 41, id: "ios-bestanden", cat: "Beheer", title: "IOS-bestanden: geheugen, flash en config-register", time: "30-45 min", diff: "beginner",
+      summary: "Leer het verschil tussen RAM, NVRAM, flash en ROM, oefen met dir, show flash:, show version, copy en delete flash:vlan.dat, en test het config-register.",
+      goals: ["Het verschil uitleggen tussen RAM, NVRAM, flash e…","Bestanden bekijken, opslaan en back-uppen met sho…","Switch-VLAN's wissen met delete flash:vlan.dat en…"],
+      practice: "studievertraging-oefenen-ios-bestanden", detail: "cisco-bestandssystemen-verify-md5"
+    },
+    {
+      nr: 42, id: "ipv6-basis", cat: "IPv6", title: "IPv6-basis: adressen lezen en instellen", time: "30 min", diff: "beginner",
+      summary: "Leer IPv6-adressen lezen en afkorten met ::, stel Global Unicast, Link-Local (fe80) en ipv6 unicast-routing in en test met ping.",
+      goals: ["IPv6-adressen lezen en afkorten met voorloopnulle…","Verschil uitleggen tussen Global Unicast (2001:db…","Router configureren met ipv6 unicast-routing en i…"],
+      practice: "studievertraging-oefenen-ipv6-basis", detail: "cisco-ipv6-basis-unicast-routing-adressen"
+    },
+    {
+      nr: 43, id: "ipv6-slaac", cat: "IPv6", title: "IPv6 SLAAC en EUI-64: zelf adressen maken", time: "30-45 min", diff: "gemiddeld",
+      summary: "Leer hoe pc's en routers via Router Advertisements, SLAAC en EUI-64 zelf een uniek IPv6-adres maken zonder DHCP-server.",
+      goals: ["Uitleggen hoe SLAAC werkt met Router Advertisemen…","Een Cisco-router met ipv6 unicast-routing en /64-…","Een IPv6-adres met EUI-64 en ipv6 address autocon…"],
+      practice: "studievertraging-oefenen-ipv6-slaac", detail: "cisco-ipv6-adressering-slaac-subnetting"
+    },
+    {
+      nr: 44, id: "ipv6-statische-routes", cat: "IPv6", title: "IPv6 statische routes en default route", time: "30-45 min", diff: "gemiddeld",
+      summary: "Leer statische IPv6-routes en de default route ::/0 met link-local next-hop instellen en testen in Packet Tracer.",
+      goals: ["IPv6-routing aanzetten en statische routes met li…","De IPv6 default route (::/0) configureren en test…","Statische IPv6-routes controleren en fouten opspo…"],
+      practice: "studievertraging-oefenen-ipv6-statische-routes", detail: "cisco-statische-routing-ipv4-ipv6"
+    },
+    {
+      nr: 45, id: "acl-uitgebreid", cat: "Beveiliging", title: "Uitgebreide ACL's (Extended)", time: "25 min", diff: "gemiddeld",
+      summary: "Filter verkeer op protocol, bron, bestemming, poortnummer (80/22) en established met uitgebreide Cisco ACL's in Packet Tracer.",
+      goals: ["Uitleggen hoe een uitgebreide ACL filtert op prot…","Een benoemde extended ACL met eq 80, eq 22 en est…","Met show access-lists match-tellers aflezen en ee…"],
+      practice: "studievertraging-oefenen-acl-uitgebreid", detail: "cisco-acl-extended-regels-en-volgorde"
+    },
+    {
+      nr: 46, id: "acl-vty", cat: "Beveiliging", title: "ACL op VTY: SSH-toegang beperken met access-class", time: "25 min", diff: "gemiddeld",
+      summary: "Beperk SSH-beheer op VTY-lijnen met een standaard ACL en access-class, en test met een toegestane en geweigerde pc.",
+      goals: ["Verschil tussen ip access-group en access-class u…","Standaard ACL maken met ip access-list standard e…","SSH-toegang in Packet Tracer testen met een toege…"],
+      practice: "studievertraging-oefenen-acl-vty", detail: "cisco-acl-vty-access-class"
+    },
+    {
+      nr: 47, id: "dhcp-snooping", cat: "Beveiliging", title: "DHCP Snooping: nep-DHCP-servers blokkeren", time: "30 min", diff: "gemiddeld",
+      summary: "Leer in Jip-en-Janneke taal hoe DHCP Snooping een rogue DHCP-server blokkeert met trusted poorten en de binding-tabel.",
+      goals: ["DHCP Snooping aanzetten met ip dhcp snooping en i…","Trusted en untrusted poorten instellen om een rog…","De snooping binding table uitlezen met show ip dh…"],
+      practice: "studievertraging-oefenen-dhcp-snooping", detail: "cisco-dhcp-snooping-configureren"
+    },
+    {
+      nr: 48, id: "storm-control-bpdu-guard", cat: "Beveiliging", title: "Storm-control, BPDU Guard en poortbeveiliging", time: "25–35 min", diff: "gemiddeld",
+      summary: "Beveilig gebruikerspoorten met PortFast, BPDU Guard, switchport nonegotiate, storm-control en een blackhole-VLAN voor ongebruikte poorten.",
+      goals: ["Gebruikerspoorten beveiligen met PortFast, BPDU G…","Ongebruikte switchpoorten afsluiten met shutdown…","Een err-disabled poort na een BPDU Guard-melding…"],
+      practice: "studievertraging-oefenen-storm-control-bpdu-guard", detail: "cisco-loopbescherming-stp-storm-control"
+    },
+    {
+      nr: 49, id: "switch-hardening", cat: "Beveiliging", title: "Switch hardenen: je switch op slot zetten", time: "30 min", diff: "gemiddeld",
+      summary: "Leer een Cisco-switch hardenen: lege poorten uit, apart management-VLAN, SSH in plaats van Telnet, HTTP uit en een banner.",
+      goals: ["Ongebruikte poorten in een parkeer-VLAN uitzetten…","SSHv2 configureren op de switch en onveilig Telne…","De HTTP-webserver uitschakelen en een zakelijke w…"],
+      practice: "studievertraging-oefenen-switch-hardening", detail: "cisco-netwerkbeveiliging-basis-hardening"
+    },
+    {
+      nr: 50, id: "wlan-basis", cat: "Draadloos", title: "WLAN basis: SSID, WPA2-PSK en kanalen 1/6/11", time: "30 min", diff: "beginner",
+      summary: "Leer in Jip-en-Janneke taal een WLAN bouwen in Packet Tracer met Access Point-PT, SSID, WPA2-PSK, kanalen 1/6/11, laptop en DHCP.",
+      goals: ["Access Point-PT instellen met SSID, WPA2-PSK en n…","Een laptop met WPC300N draadloos verbinden en aut…","Een WPA2-wachtwoordfout en APIPA-adres (169.254.x…"],
+      practice: "studievertraging-oefenen-wlan-basis", detail: "cisco-wlan-wlc-capwap-en-beveiliging"
+    }
+  ];
+  var SV_TROUBLESHOOT = [
+    {
+      nr: 1, key: "lab", title: "Fout zoeken: Lab, kabels en ping", time: "30-45 min", diff: "beginner",
+      summary: "Repareer 5 kapotte Packet Tracer-netwerken met een vaste 4-stappen-aanpak en echte show-commando's.",
+      goals: ["De vaste 4-stappen-aanpak voor foutzoeken toepassen","Met show ip interface brief en show interfaces st…","Veelvoorkomende lab-storingen (shutdown, verkeerd…"],
+      slug: "studievertraging-foutzoeken-lab", detail: "cisco-diagnose-ping-werkt-niet"
+    },
+    {
+      nr: 2, key: "basis", title: "Fout zoeken: Basisconfiguratie switch (5 cases)", time: "30 min", diff: "beginner",
+      summary: "Repareer 5 kapotte switch-situaties met een vaste 4-stappen-aanpak: SVI, default gateway, SSH, console-login en opslaan.",
+      goals: ["De 4-stappen-aanpak voor fout zoeken toepassen (k…","Een uitgeschakelde beheer-SVI (administratively d…","SSH-, console- en opslagfouten (transport input s…"],
+      slug: "studievertraging-foutzoeken-basis", detail: "cisco-ios-switch-basis"
+    },
+    {
+      nr: 3, key: "vlan", title: "Fout zoeken: 5 kapotte VLAN-netwerken repareren", time: "20 min", diff: "beginner",
+      summary: "Los 5 herkenbare VLAN-storingen op met een vaste 4-stappen-aanpak en leer fouten herkennen met show vlan brief en show interfaces status.",
+      goals: ["De 4-stappen-aanpak voor fout zoeken toepassen op…","Verkeerde VLAN-toewijzing, verwijderde VLAN's (in…","Uitgeschakelde switchpoorten en SVI's (administra…"],
+      slug: "studievertraging-foutzoeken-vlan", detail: "cisco-vlan-aanmaken-toewijzen"
+    },
+    {
+      nr: 4, key: "access-trunking", title: "Fout zoeken: Access en Trunk (5 kapotte netwerken)", time: "25-35 min", diff: "gemiddeld",
+      summary: "Oefen met het opsporen en repareren van 5 veelvoorkomende storingen bij access-poorten, 802.1Q-trunks, native VLAN's en DTP in Packet Tracer.",
+      goals: ["De 4-stappen-aanpak voor foutzoeken toepassen","Allowed VLAN- en native VLAN-fouten opsporen met…","Verkeerde poortmodi en DTP-problemen herkennen en…"],
+      slug: "studievertraging-foutzoeken-access-trunking", detail: "cisco-trunk-8021q-native-vlan"
+    },
+    {
+      nr: 5, key: "vtp", title: "Fout zoeken bij VTP: 5 kapotte netwerken repareren", time: "30-45 min", diff: "gemiddeld",
+      summary: "Oefen in gewone taal met 5 kapotte VTP-netwerken en los fouten op in domeinnamen, trunks, VTP-modi en revisienummers.",
+      goals: ["De 4-stappen-aanpak toepassen bij VTP-storingen","Fouten in VTP-domeinnaam, trunks en VTP-modi herk…","De revisienummer-valkuil herkennen en veilig hers…"],
+      slug: "studievertraging-foutzoeken-vtp", detail: "cisco-vtp-vlan-trunking-protocol"
+    },
+    {
+      nr: 6, key: "lldp", title: "Fout zoeken bij LLDP: 5 kapotte netwerken repareren", time: "25 min", diff: "gemiddeld",
+      summary: "Oefen LLDP-storingen oplossen met een vaste 4-stappen-aanpak en 5 herkenbare kapotte situaties op Cisco-switches.",
+      goals: ["De vaste 4-stappen-aanpak toepassen bij LLDP-stor…","Globaal uitgeschakeld LLDP, down-poorten en Tx/Rx…","CDP en LLDP uit elkaar houden en LLDP veilig uitz…"],
+      slug: "studievertraging-foutzoeken-lldp", detail: "cisco-cdp-lldp"
+    },
+    {
+      nr: 7, key: "neighbour-discovery", title: "Fout zoeken: Neighbour discovery (CDP en LLDP)", time: "25 min", diff: "gemiddeld",
+      summary: "Repareer 5 kapotte netwerken waarin buren ontbreken bij CDP en LLDP met een vaste 4-stappen-aanpak in Jip-en-Janneke taal.",
+      goals: ["De vaste 4-stappen-aanpak toepassen om ontbrekend…","CDP-fouten herkennen en repareren wanneer CDP glo…","LLDP-fouten bij niet-Cisco switches oplossen met…"],
+      slug: "studievertraging-foutzoeken-neighbour-discovery", detail: "cisco-cdp-lldp"
+    },
+    {
+      nr: 8, key: "acl", title: "Fout zoeken bij ACL: 5 kapotte netwerken repareren", time: "30-45 min", diff: "gemiddeld",
+      summary: "Repareer 5 kapotte Cisco ACL-netwerken met een vaste 4-stappen-aanpak in Jip-en-Janneke taal.",
+      goals: ["Kapotte ACL's systematisch opsporen met de 4-stap…","Met show access-lists en show ip interface fouten…","Fouten in regelvolgorde en wildcardmaskers veilig…"],
+      slug: "studievertraging-foutzoeken-acl", detail: "cisco-acl-troubleshooting"
+    },
+    {
+      nr: 9, key: "stp", title: "Fout zoeken bij STP: 5 kapotte netwerken repareren", time: "20-30 min", diff: "gemiddeld",
+      summary: "Repareer 5 kapotte STP-netwerken in simpele taal met een 4-stappen-aanpak, show-commando's, voorbeelduitvoer en directe Cisco IOS-fixes.",
+      goals: ["De 4-stappen-aanpak toepassen om STP-storingen me…","Een gestolen root bridge, ontbrekende PortFast en…","Trage PVST+ (ieee) omzetten naar Rapid-PVST+ (rst…"],
+      slug: "studievertraging-foutzoeken-stp", detail: "cisco-stp-troubleshooting-topology-changes"
+    },
+    {
+      nr: 10, key: "etherchannel", title: "Fout zoeken: EtherChannel", time: "30 min", diff: "gemiddeld",
+      summary: "Repareer 5 kapotte EtherChannel-netwerken met een vaste 4-stappen-aanpak, echte show-uitvoer en simpele uitleg.",
+      goals: ["De vaste 4-stappen-aanpak toepassen bij EtherChan…","Vlaggen SU, SD, P, I en s in show etherchannel su…","Fouten met modi, protocollen, snelheid en trunks…"],
+      slug: "studievertraging-foutzoeken-etherchannel", detail: "cisco-etherchannel-troubleshooting-mismatch"
+    },
+    {
+      nr: 11, key: "inter-vlan", title: "Fout zoeken: Inter-VLAN routing (router-on-a-stick)", time: "20-30 min", diff: "gemiddeld",
+      summary: "Spoor 5 veelgemaakte router-on-a-stick-fouten op en los ze op met een vaste 4-stappen-aanpak en show-commando's.",
+      goals: ["De vaste 4-stappen-aanpak toepassen bij storingen…","Een uitgeschakelde routerpoort en ontbrekende tru…","Een verkeerde dot1q-encapsulation, trunk allowed…"],
+      slug: "studievertraging-foutzoeken-inter-vlan", detail: "cisco-inter-vlan-routing-troubleshooting"
+    },
+    {
+      nr: 12, key: "statische-routes", title: "Fout zoeken: Statische routes (5 kapotte netwerken)", time: "30-45 min", diff: "gemiddeld",
+      summary: "Repareer 5 kapotte netwerken met statische en default routes via een vaste 4-stappen-aanpak in Cisco Packet Tracer.",
+      goals: ["De vaste 4-stappen-aanpak toepassen bij het opspo…","Ontbrekende terugroutes, foute next-hops, uitstaa…","Statische en default routes netjes corrigeren met…"],
+      slug: "studievertraging-foutzoeken-statische-routes", detail: "cisco-troubleshooting-statische-en-default-routes"
+    },
+    {
+      nr: 13, key: "dhcp", title: "Fout zoeken bij DHCP: 5 kapotte netwerken repareren", time: "25 min", diff: "gemiddeld",
+      summary: "Oefen in Jip-en-Janneke taal met 5 veelvoorkomende DHCP-storingen op Cisco-routers: van APIPA-adressen en IP-conflicten tot een kapotte relay.",
+      goals: ["DHCP-storingen aanpakken met de 4-stappenmethode…","Een verkeerd pool-netwerk, foute default-router e…","Relay-storingen (verkeerde ip helper-address inte…"],
+      slug: "studievertraging-foutzoeken-dhcp", detail: "cisco-dhcpv4-dora-server-relay-client"
+    },
+    {
+      nr: 14, key: "port-security", title: "Fout zoeken bij Port security: 5 kapotte netwerken", time: "25-35 min", diff: "gemiddeld",
+      summary: "Oefen het opsporen en repareren van 5 port security-storingen op een Cisco-switch met een vaste 4-stappen-aanpak in Jip-en-Janneke taal.",
+      goals: ["Met show-commando's een err-disabled poort herken…","Storingen oplossen bij dynamic auto-poorten, oude…","Controleren of maximum MAC-adressen en de hoofdsc…"],
+      slug: "studievertraging-foutzoeken-port-security", detail: "cisco-port-security-basis-configuratie"
+    }
+  ];
+  var svView = 'pad';
+  var svFilter = 'Alles';
+  var svDone = {};
+
+  function svCountDone() {
+    var n = 0;
+    SV_PATH.forEach(function (s) { if (svDone[s.id]) n++; });
+    return n;
+  }
+
+  function svNextStepId() {
+    for (var i = 0; i < SV_PATH.length; i++) {
+      if (!svDone[SV_PATH[i].id]) return SV_PATH[i].id;
+    }
+    return '';
+  }
+
+  function renderSvVisualPath() {
+    var doneCount = svCountDone();
+    var nextId = svNextStepId();
+    var cats = ['Alles', 'Lab', 'Basis', 'Rekenen', 'Switching', 'Routing', 'Diensten', 'Beheer', 'IPv6', 'Ontdekking', 'Beveiliging', 'Draadloos'];
+    var h = '<section class="sv-roadmap" aria-label="Visueel studiepad en losse oefeningen">';
+    h += '<div class="sv-head"><div><h2 class="sv-title">Studievertraging-uur: Jip-en-Janneke studiepad &amp; losse oefeningen</h2>' +
+      '<p class="sv-sub">Volg alle ' + SV_PATH.length + ' onderwerpen stap voor stap in zo simpel mogelijke taal, of kies direct een losse oefening of fout-zoeken opdracht (los van de theorie-artikelen).</p></div>' +
+      '<a class="btn sv-plan-link" href="#/a/studievertraging-studieplan">Volledig studieplan</a></div>';
+
+    h += '<div class="sv-tabs" role="tablist" aria-label="Weergave kiezen">' +
+      '<button type="button" role="tab" class="sv-tab' + (svView === 'pad' ? ' is-active' : '') + '" data-act="sv-view" data-view="pad" aria-selected="' + (svView === 'pad' ? 'true' : 'false') + '">Visueel studiepad <span class="sv-pill-cnt">' + SV_PATH.length + '</span></button>' +
+      '<button type="button" role="tab" class="sv-tab' + (svView === 'oefeningen' ? ' is-active' : '') + '" data-act="sv-view" data-view="oefeningen" aria-selected="' + (svView === 'oefeningen' ? 'true' : 'false') + '">Losse oefeningen <span class="sv-pill-cnt">' + SV_PATH.length + '</span></button>' +
+      '<button type="button" role="tab" class="sv-tab' + (svView === 'foutzoeken' ? ' is-active' : '') + '" data-act="sv-view" data-view="foutzoeken" aria-selected="' + (svView === 'foutzoeken' ? 'true' : 'false') + '">Fout zoeken (kapotte netwerken) <span class="sv-pill-cnt">' + SV_TROUBLESHOOT.length + '</span></button>' +
+      '</div>';
+
+    if (svView === 'foutzoeken') {
+      h += '<p class="sv-sub sv-sub-gap">Losse troubleshooting-oefeningen zonder eerst theorie te lezen: repareer per onderwerp 5 kapotte Packet Tracer-netwerken met een vaste 4-stappen-aanpak.</p>';
+      h += '<ul class="sv-grid">';
+      SV_TROUBLESHOOT.forEach(function (t) {
+        h += '<li class="sv-card">';
+        h += '<div class="sv-meta"><span class="sv-cat">Fout zoeken</span>' + dBadge(t.diff) + '<span class="sv-time">' + esc(t.time) + '</span></div>';
+        h += '<h3 class="sv-card-title"><a href="#/a/' + esc(encodeURIComponent(t.slug)) + '">' + t.nr + '. ' + esc(t.title) + '</a></h3>';
+        h += '<p class="sv-card-desc">' + esc(t.summary) + '</p>';
+        h += '<ul class="sv-goals">' + t.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>';
+        h += '<div class="sv-actions">' +
+          '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(t.slug)) + '">Start fout zoeken →</a>' +
+          '<a class="btn" href="#/a/' + esc(encodeURIComponent(t.detail)) + '">Achtergrond</a>' +
+          '</div></li>';
+      });
+      h += '</ul></section>';
+      return h;
+    }
+
+    if (svView === 'pad') {
+      h += '<div class="sv-progress-wrap"><div class="sv-progress-meta"><span><strong>' + doneCount + ' van ' + SV_PATH.length + '</strong> onderwerpen afgevinkt</span>' +
+        (doneCount ? '<button type="button" class="linkbtn small" data-act="sv-reset">Vinkjes wissen</button>' : '<span class="muted small">Klik per stap op “Afvinken” zodra je het snapt</span>') +
+        '</div><div class="sv-pips" role="list" aria-label="Voortgang per onderwerp">' +
+        SV_PATH.map(function (s) {
+          var cls = 'sv-pip' + (svDone[s.id] ? ' is-done' : (s.id === nextId ? ' is-next' : ''));
+          return '<button type="button" class="' + cls + '" data-act="sv-toggle" data-step="' + esc(s.id) + '" title="Stap ' + s.nr + ': ' + esc(s.title) + '" aria-label="Stap ' + s.nr + ' ' + esc(s.title) + (svDone[s.id] ? ' (afgevinkt)' : '') + '"><span>' + s.nr + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+
+    h += '<div class="sv-filters" role="group" aria-label="Filter op onderwerpcategorie">' + cats.map(function (cat) {
+      var cnt = cat === 'Alles' ? SV_PATH.length : SV_PATH.filter(function (s) { return s.cat === cat; }).length;
+      if (cnt === 0) return '';
+      var active = svFilter === cat;
+      return '<button type="button" class="sv-pill' + (active ? ' is-active' : '') + '" data-act="sv-filter" data-cat="' + esc(cat) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + esc(cat) + ' <span class="sv-pill-cnt">' + cnt + '</span></button>';
+    }).join('') + '</div>';
+
+    var visible = svFilter === 'Alles' ? SV_PATH : SV_PATH.filter(function (s) { return s.cat === svFilter; });
+
+    if (svView === 'oefeningen') {
+      h += '<p class="sv-sub sv-sub-gap">Alle ' + SV_PATH.length + ' losse Jip-en-Janneke oefengidsen op een rij — direct starten in Packet Tracer, helemaal los van de theorie-artikelen.</p>';
+      h += '<ul class="sv-grid">';
+      visible.forEach(function (s) {
+        var isDone = !!svDone[s.id];
+        h += '<li class="sv-card">';
+        h += '<div class="sv-meta"><span class="sv-cat">' + esc(s.cat) + '</span>' + dBadge(s.diff) + '<span class="sv-time">' + esc(s.time) + '</span></div>';
+        h += '<h3 class="sv-card-title"><a href="#/a/' + esc(encodeURIComponent(s.practice)) + '">' + s.nr + '. ' + esc(s.title) + '</a></h3>';
+        h += '<p class="sv-card-desc">' + esc(s.summary) + '</p>';
+        h += '<div class="sv-actions">' +
+          '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(s.practice)) + '">Start oefening →</a>' +
+          (s.troubleshoot ? '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.troubleshoot)) + '">Fout zoeken</a>' : '') +
+          '<button type="button" class="btn sv-check' + (isDone ? ' is-done' : '') + '" data-act="sv-toggle" data-step="' + esc(s.id) + '">' + (isDone ? '✓ Klaar' : 'Afvinken') + '</button>' +
+          '</div></li>';
+      });
+      h += '</ul></section>';
+      return h;
+    }
+
+    h += '<ol class="sv-steps">';
+    visible.forEach(function (s) {
+      var isDone = !!svDone[s.id];
+      var isNext = !isDone && s.id === nextId;
+      var cls = 'sv-step' + (isDone ? ' is-done' : '') + (isNext ? ' is-next' : '');
+      h += '<li class="' + cls + '">';
+      h += '<div class="sv-rail"><button type="button" class="sv-node" data-act="sv-toggle" data-step="' + esc(s.id) + '" aria-label="' + (isDone ? 'Afgevinkt: ' : 'Afvinken: ') + esc(s.title) + '">' + (isDone ? '✓' : s.nr) + '</button></div>';
+      h += '<div class="sv-card">';
+      h += '<div class="sv-meta"><span class="sv-cat">' + esc(s.cat) + '</span>' + dBadge(s.diff) + '<span class="sv-time">' + esc(s.time) + '</span>' + (isNext ? '<span class="sv-next-tag">Volgende stap</span>' : '') + '</div>';
+      h += '<h3 class="sv-card-title"><a href="#/a/' + esc(encodeURIComponent(s.practice)) + '">' + s.nr + '. ' + esc(s.title) + '</a></h3>';
+      h += '<p class="sv-card-desc">' + esc(s.summary) + '</p>';
+      h += '<ul class="sv-goals">' + s.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>';
+      h += '<div class="sv-actions">' +
+        '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(s.practice)) + '">Start oefening (Jip-en-Janneke) →</a>' +
+        (s.troubleshoot ? '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.troubleshoot)) + '">Fout zoeken (5 cases)</a>' : '') +
+        '<a class="btn" href="#/a/' + esc(encodeURIComponent(s.detail)) + '">Uitgebreide uitleg</a>' +
+        '<button type="button" class="btn sv-check' + (isDone ? ' is-done' : '') + '" data-act="sv-toggle" data-step="' + esc(s.id) + '">' + (isDone ? '✓ Afgevinkt' : 'Afvinken') + '</button>' +
+        '</div>';
+      h += '</div></li>';
+    });
+    h += '</ol></section>';
+    return h;
+  }
+
+  function renderSvArticleNav(slug) {
+    var idx = -1, mode = 'practice';
+    for (var i = 0; i < SV_PATH.length; i++) {
+      if (SV_PATH[i].practice === slug) { idx = i; mode = 'practice'; break; }
+      if (SV_PATH[i].detail === slug) { idx = i; mode = 'detail'; break; }
+      if (SV_PATH[i].troubleshoot === slug) { idx = i; mode = 'troubleshoot'; break; }
+    }
+    if (idx < 0) return '';
+    var cur = SV_PATH[idx];
+    var prev = idx > 0 ? SV_PATH[idx - 1] : null;
+    var next = idx < SV_PATH.length - 1 ? SV_PATH[idx + 1] : null;
+    var isDone = !!svDone[cur.id];
+    var h = '<nav class="sv-stepnav" aria-label="Navigatie in het visueel studiepad">';
+    h += '<div class="sv-stepnav-top"><span>Visueel studiepad · <strong>Onderwerp ' + cur.nr + ' van ' + SV_PATH.length + '</strong> (' + esc(cur.cat) + (mode === 'troubleshoot' ? ' · Fout zoeken' : '') + ')</span>' +
+      '<button type="button" class="btn sv-check' + (isDone ? ' is-done' : '') + '" data-act="sv-toggle" data-step="' + esc(cur.id) + '">' + (isDone ? '✓ Onderwerp afgevinkt' : 'Onderwerp afvinken') + '</button></div>';
+    h += '<div class="sv-stepnav-links">';
+    var linkFor = function (item) {
+      if (mode === 'detail') return item.detail;
+      if (mode === 'troubleshoot' && item.troubleshoot) return item.troubleshoot;
+      return item.practice;
+    };
+    h += prev ? '<a class="btn" href="#/a/' + esc(encodeURIComponent(linkFor(prev))) + '">← ' + prev.nr + '. ' + esc(prev.title) + '</a>' : '<span></span>';
+    h += '<a class="btn" href="#/c/studievertraging-uur">Terug naar overzicht</a>';
+    if (mode === 'practice' && cur.troubleshoot) {
+      h += '<a class="btn" href="#/a/' + esc(encodeURIComponent(cur.troubleshoot)) + '">Fout zoeken →</a>';
+    } else if (mode === 'troubleshoot') {
+      h += '<a class="btn" href="#/a/' + esc(encodeURIComponent(cur.practice)) + '">Oefengids openen</a>';
+    }
+    h += next ? '<a class="btn btn-primary" href="#/a/' + esc(encodeURIComponent(linkFor(next))) + '">' + next.nr + '. ' + esc(next.title) + ' →</a>' : '<span></span>';
+    h += '</div></nav>';
+    return h;
+  }
+
   function viewCategory(id) {
     var c = catById[id];
     if (!c) { activeNav = ''; return notFound('Categorie niet gevonden', 'Deze categorie bestaat niet.'); }
@@ -641,6 +1174,7 @@
     order.sort(function (x, y) { return x.localeCompare(y, 'nl'); });
     var h = '<nav class="breadcrumb" aria-label="Broodkruimel"><ol><li><a href="#/">Start</a></li><li aria-current="page">' + esc(c.letter + '. ' + c.title) + '</li></ol></nav>';
     h += '<h1>' + esc(c.letter + '. ' + c.title) + '</h1><p class="lead">' + esc(c.description) + '</p>';
+    if (id === 'studievertraging-uur') h += renderSvVisualPath();
     if (!list.length) h += '<p class="muted">In deze categorie staan nog geen artikelen.</p>';
     order.forEach(function (s) { h += '<h2>' + esc(s) + '</h2>' + articleList(subs[s]); });
     return { title: c.title, html: h };
@@ -702,6 +1236,7 @@
     h += '<div class="btn-row"><button type="button" class="btn" data-act="pdf">Download als PDF</button></div>';
     h += '<p class="muted small">Kies in de printdialoog “Opslaan als PDF”.</p>';
     h += '<div class="btn-row compare-row"><label for="cmp-with">Vergelijk met</label><select id="cmp-with">' + same.map(function (x) { return '<option value="' + esc(x.slug) + '">' + esc(x.title) + '</option>'; }).join('') + '</select><button type="button" class="btn" data-act="compare" data-slug="' + esc(slug) + '"' + (same.length ? '' : ' disabled') + '>Vergelijk</button></div>';
+    if (a.category === 'studievertraging-uur') h += renderSvArticleNav(slug);
     h += '</article>' + (hasToc ? tocHtml(md.toc, slug, 'toc-aside') : '') + '</div>';
     return { title: a.title, html: h };
   }
@@ -1144,6 +1679,22 @@
     else if (act === 'compare') {
       var o = document.getElementById('cmp-with');
       if (o && o.value) go('#/vergelijk/' + encodeURIComponent(b.getAttribute('data-slug')) + '/' + encodeURIComponent(o.value));
+    } else if (act === 'sv-view') {
+      svView = b.getAttribute('data-view') || 'pad';
+      render();
+    } else if (act === 'sv-filter') {
+      svFilter = b.getAttribute('data-cat') || 'Alles';
+      render();
+    } else if (act === 'sv-toggle') {
+      var sid = b.getAttribute('data-step');
+      if (sid) {
+        svDone[sid] = !svDone[sid];
+        render();
+      }
+    } else if (act === 'sv-reset') {
+      svDone = {};
+      render();
+      toast('Voortgang in het visueel studiepad gewist.');
     }
   });
 

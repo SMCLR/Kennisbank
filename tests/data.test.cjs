@@ -69,3 +69,20 @@ test('data: verplichte velden aanwezig', () => {
     assert.ok(KB.CATEGORIES.some((c) => c.id === a.category), a.slug);
   });
 });
+
+test('data: leerpaden bevatten alleen geldige artikelen en unieke id\'s', () => {
+  const s = new Set(articles.map((a) => a.slug));
+  const paths = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'leerpaden.json'), 'utf8'));
+  assert.ok(Array.isArray(paths) && paths.length > 0);
+  const ids = new Set();
+  const bad = [];
+  paths.forEach((p) => {
+    assert.ok(p.id && p.titel && p.beschrijving && p.niveau, p.id || '(geen id)');
+    assert.ok(!ids.has(p.id), 'dubbel leerpad-id: ' + p.id);
+    ids.add(p.id);
+    (p.stappen || []).forEach((st) => {
+      if (!s.has(st)) bad.push(p.id + ' -> ' + st);
+    });
+  });
+  assert.deepEqual(bad, []);
+});

@@ -20,7 +20,7 @@
     { id: 'ontwerp', letter: 'J', title: 'Ontwerp, documentatie en beheer', description: 'Netwerk- en IP-plannen, HA/SLA, cloudmodellen, OTAP, AVG/GDPR, TCO, BCP/DRP, risico\'s en overdracht.' },
     { id: 'cisco', letter: 'K', title: 'Cisco', description: 'Cisco IOS: switching, VLAN, STP, EtherChannel, routing, OSPF, HSRP, ACL, NAT, Port Security, IPv6 en troubleshooting.' },
     { id: 'oefenopdrachten', letter: 'M', title: 'Oefenopdrachten', description: 'Uitwerkbare IT-oefenopdrachten per categorie: opdracht, beoordelingscriteria en verwachte uitkomst.' },
-    { id: 'studievertraging-uur', letter: 'N', title: 'Studievertraging-uur', description: 'Onderwerpen die we nog niet snappen, extra uitgebreid uitgelegd: basisconfiguratie, VTP, LLDP, neighbour discovery, VLAN, access/trunking, devices aanmaken en ACL.' }
+    { id: 'studievertraging-uur', letter: 'N', title: 'Studievertraging-uur', description: '50 netwerkonderwerpen en 14 losse fout-zoeken oefeningen in zo simpel mogelijke Jip-en-Janneke taal: van Packet Tracer, binair rekenen en VLAN/STP tot OSPF, NAT, DHCP, IPv6, ACL en port security.' }
   ];
 
   const WORKPROCESSES = [

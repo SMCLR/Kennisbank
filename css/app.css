@@ -1535,3 +1535,70 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 12px
 
 /* Verborgen SVG-filterdefinities (geen inline style vanwege CSP) */
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Visueel studiepad binnen Studievertraging-uur */
+.sv-roadmap { margin: 22px 0 34px; padding: 20px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; }
+.sv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.sv-title { margin: 0 0 4px; font-size: 1.25rem; }
+.sv-sub { margin: 0; color: var(--muted); max-width: 66ch; }
+.sv-sub-gap { margin-bottom: 14px; }
+.sv-plan-link { flex-shrink: 0; text-decoration: none; }
+
+.sv-progress-wrap { margin-bottom: 16px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.sv-progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: .92rem; }
+.sv-pips { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 5px; }
+.sv-pip { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0; font: inherit; font-size: .82rem; font-weight: 700; color: var(--muted); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.sv-pip:hover { border-color: var(--accent); color: var(--fg); }
+.sv-pip.is-next { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.sv-pip.is-done { background: var(--tip-bg); border-color: var(--tip-bd); color: var(--tip-fg); }
+
+.sv-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.sv-tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font: inherit; font-size: .92rem; font-weight: 600; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.sv-tab:hover { border-color: var(--accent); }
+.sv-tab.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.sv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.sv-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.sv-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font: inherit; font-size: .88rem; font-weight: 600; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.sv-pill:hover { border-color: var(--accent); }
+.sv-pill.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.sv-pill-cnt { font-size: .78rem; opacity: .82; }
+
+.sv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.sv-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 16px; }
+.sv-step:last-child { padding-bottom: 0; }
+.sv-rail { position: relative; display: flex; justify-content: center; }
+.sv-step:not(:last-child) .sv-rail::after { content: ""; position: absolute; top: 36px; bottom: -16px; left: 50%; width: 3px; transform: translateX(-50%); background: var(--border); border-radius: 2px; }
+.sv-step.is-done:not(:last-child) .sv-rail::after { background: var(--tip-bd); }
+.sv-node { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: inherit; font-weight: 700; font-size: .95rem; background: var(--bg); color: var(--fg); border: 2px solid var(--border); cursor: pointer; flex-shrink: 0; }
+.sv-node:hover { border-color: var(--accent); }
+.sv-step.is-next .sv-node { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg); }
+.sv-step.is-done .sv-node { background: var(--tip-bd); color: #ffffff; border-color: var(--tip-bd); }
+
+.sv-card { padding: 14px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.sv-step.is-next .sv-card { border-color: var(--accent); }
+.sv-step.is-done .sv-card { border-color: var(--tip-bd); background: var(--bg); }
+.sv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .82rem; }
+.sv-cat { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); font-weight: 700; }
+.sv-time { color: var(--muted); font-weight: 600; }
+.sv-next-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--info-bg); color: var(--info-fg); border: 1px solid var(--info-bd); font-weight: 700; }
+.sv-card-title { margin: 0 0 6px; font-size: 1.05rem; }
+.sv-card-title a { color: var(--fg); text-decoration: none; }
+.sv-card-title a:hover { color: var(--accent); text-decoration: underline; }
+.sv-card-desc { margin: 0 0 10px; color: var(--muted); font-size: .93rem; }
+.sv-goals { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sv-goals li { padding: 2px 8px; font-size: .8rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; color: var(--fg); }
+.sv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sv-actions a.btn { text-decoration: none; }
+.sv-check.is-done { background: var(--tip-bg); border-color: var(--tip-bd); color: var(--tip-fg); font-weight: 600; }
+
+.sv-stepnav { margin: 26px 0 10px; padding: 14px 16px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px; }
+.sv-stepnav-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; font-size: .92rem; }
+.sv-stepnav-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.sv-stepnav-links a.btn { text-decoration: none; }
+
+@media (max-width: 640px) {
+  .sv-roadmap { padding: 14px; }
+  .sv-pips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sv-step { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+  .sv-node { width: 32px; height: 32px; font-size: .88rem; }
+}
